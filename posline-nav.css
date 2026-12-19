@@ -1,0 +1,34 @@
+/* POSLINE 共用無框側欄 */
+:root{--posline-nav-w:246px;--posline-nav-bg:#0c0b0a;--posline-nav-ink:#f1eadc;--posline-nav-muted:#9b9488;--posline-nav-gold:#e6cf9c;--posline-nav-accent:#c8a45c}
+html.posline-shell{scroll-padding-left:var(--posline-nav-w)}
+body.posline-shell-body{padding-left:var(--posline-nav-w)!important}
+#posline-nav{position:fixed;z-index:30000;left:0;top:0;bottom:0;width:var(--posline-nav-w);padding:28px 18px 22px;background:var(--posline-nav-bg);color:var(--posline-nav-ink);font:14px/1.45 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;box-sizing:border-box;border:0;box-shadow:none;scrollbar-width:none;}
+#posline-nav::-webkit-scrollbar{width:0;height:0;display:none}
+#posline-nav .pn-brand{color:var(--posline-nav-gold);font:900 22px/1.2 "Noto Serif TC",serif;letter-spacing:.14em;margin:0 10px 2px}
+#posline-nav .pn-caption{color:var(--posline-nav-muted);font-size:10px;letter-spacing:.16em;margin:0 10px 24px}
+#posline-nav .pn-group{color:var(--posline-nav-muted);font-size:11px;letter-spacing:.13em;margin:16px 10px 5px}
+#posline-nav a,#posline-nav button{display:block;width:100%;box-sizing:border-box;text-align:left;text-decoration:none;border:0;background:transparent;color:var(--posline-nav-ink);padding:9px 10px;border-radius:0;font:700 14px/1.35 inherit;cursor:pointer}
+#posline-nav a:hover,#posline-nav a.pn-active,#posline-nav button:hover{color:var(--posline-nav-gold);background:#1d1a17}
+#posline-nav .pn-bottom{margin-top:auto;padding-top:16px}
+#posline-nav .pn-fs{color:var(--posline-nav-gold);border-top:1px solid #2b2722;border-radius:0;padding-top:15px}
+#posline-nav-toggle{display:none;position:fixed;z-index:30002;left:12px;top:12px;width:44px;height:44px;border:0;border-radius:9px;background:#161412;color:var(--posline-nav-gold);font-size:23px;cursor:pointer;box-shadow:0 4px 18px #0008}
+#posline-nav-overlay{display:none;position:fixed;z-index:29999;inset:0;background:#0008}
+@media(max-width:800px){
+ body.posline-shell-body{padding-left:0!important}
+ #posline-nav{transform:translateX(-101%);transition:transform .22s ease;box-shadow:10px 0 35px #0009}
+ html.posline-nav-open #posline-nav{transform:translateX(0)}
+ #posline-nav-toggle{display:block}
+ html.posline-nav-open #posline-nav-overlay{display:block}
+}
+@media(min-width:801px){#posline-nav-toggle{display:none!important}}
+
+/* 桌面／Chrome Kiosk：左側選單閒置後自動收合，滑到左邊窄條即展開 */
+@media(min-width:801px){
+ html.posline-nav-collapsed body.posline-shell-body{padding-left:28px!important}
+ html.posline-nav-collapsed #posline-nav{width:28px;padding-left:3px;padding-right:3px;overflow:hidden;transition:width .2s ease,padding .2s ease}
+ html.posline-nav-collapsed #posline-nav:hover{width:var(--posline-nav-w);padding-left:18px;padding-right:18px;overflow:auto}
+ html.posline-nav-collapsed #posline-nav>*{opacity:0;visibility:hidden;transition:opacity .12s ease}
+ html.posline-nav-collapsed #posline-nav:hover>*{opacity:1;visibility:visible}
+ html.posline-nav-collapsed #posline-nav:before{content:'P';position:absolute;top:28px;left:0;width:28px;text-align:center;color:var(--posline-nav-gold);font-weight:900;font-size:16px;opacity:1;visibility:visible}
+ html.posline-nav-collapsed #posline-nav:hover:before{opacity:0;visibility:hidden}
+}

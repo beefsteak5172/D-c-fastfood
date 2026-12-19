@@ -1,0 +1,50 @@
+<!-- ===== 餐點完成通知（客人端）：貼在 1.html（點餐頁）最後面的 </body> 前面，不用改其他程式碼 =====
+     送出訂單時（客人按鈕＝使用者手勢）詢問「是否允許通知」；之後每 10 秒背景查自己這張單，
+     店員在看板按「完成」→ 這裡跳全螢幕「餐點好了」＋通知＋震動＋提示音。
+     注意：LINE 內建瀏覽器常常不支援系統通知（不會跳「允許通知」），所以一定會有全螢幕提示當備援；
+     客人關掉 LINE／頁面就查不到，那種情況靠看板完成時的 LINE 官方帳號推播。 -->
+<script>
+(()=>{
+const KEY='posline_watch',POLL=10000,TTL=6*3600*1000;
+const load=()=>{try{return(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).filter(w=>Date.now()-w.ts<TTL)}catch(e){return[]}};
+const save=l=>{try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}};
+let busy=false,ac=null,titleT=null;
+const canN=()=>'Notification' in window;
+// 1) 按「送出訂單」＝使用者手勢，這時才能跳「允許通知」
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-act="submit"]'))return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
+  if(canN()&&Notification.permission==='default'){try{const r=Notification.requestPermission();if(r&&r.catch)r.catch(()=>{})}catch(x){}}
+},true);
+// 2) 訂單送出成功（S.done 出現，體驗版 TEST 不追）→ 記到監看清單
+let lastNo='';
+setInterval(()=>{
+  try{if(typeof S!=='undefined'&&S.done&&S.done.orderNumber&&!S.done.demo&&typeof DEMO!=='undefined'&&!DEMO&&S.done.orderNumber!==lastNo){
+    lastNo=S.done.orderNumber;const l=load();if(!l.some(w=>w.no===lastNo)){l.push({no:lastNo,table:S.table||'',ts:Date.now()});save(l)}}}catch(e){}
+},800);
+// 3) 背景查進度
+async function check(){
+  if(busy)return;const l=load();if(!l.length)return;busy=true;
+  try{
+    const tk=(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'';
+    for(const w of l.slice()){
+      let r;try{r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'line_order_status',orderNo:w.no,idToken:tk})})).json()}catch(e){continue}
+      if(!r.ok){if(/找不到|格式|本人/.test(r.error||'')){save(load().filter(x=>x.no!==w.no))}continue}
+      if(r.state==='DONE'){save(load().filter(x=>x.no!==w.no));ready(w.no,r.table||w.table)}
+    }
+  }finally{busy=false}
+}
+function ready(no,table){
+  const msg=table?('桌 '+table+' 的餐點好了，馬上為您送上'):'您的餐點好了，請來取餐';
+  try{if(canN()&&Notification.permission==='granted')new Notification('🍽️ 餐點好了',{body:msg+'\n訂單 '+no})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch(e){}
+  try{if(ac){ac.resume();[880,1100].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.3;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.27)})}}catch(e){}
+  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'無名牛排 LINE 點餐':'🍽️ 餐點好了！';if(n>20){clearInterval(titleT);document.title='無名牛排 LINE 點餐'}},800);
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:24px';
+  d.innerHTML='<div style="background:#fff;border-radius:20px;box-sizing:border-box;max-width:360px;width:100%;padding:28px 20px;text-align:center"><div style="font-size:56px">🍽️</div><h2 style="margin:8px 0">餐點好了！</h2><div style="color:#78716c;line-height:1.7">'+msg+'<br>訂單 '+no+'</div><button style="box-sizing:border-box;margin-top:18px;width:100%;padding:14px;border:0;border-radius:10px;background:#b45309;color:#fff;font-weight:800;font-size:16px">知道了</button></div>';
+  d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);
+}
+setInterval(check,POLL);setTimeout(check,2000);
+})();
+</script>

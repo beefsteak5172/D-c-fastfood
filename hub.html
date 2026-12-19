@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0b0a">
+<title>無名牛排｜全掌握中心</title>
+<style>
+:root{--bg:#0c0b0a;--pan:#161412;--pan2:#1d1a17;--gold:#c8a45c;--gold2:#e6cf9c;--ink:#f1eadc;--mut:#9b9488;--ok:#7fc79a;--bad:#e08a7a;--warn:#f0b35a;--line:#2b2722}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px 40px}
+.w{max-width:1100px;margin:0 auto}
+h1{font:900 28px "Noto Serif TC",serif;letter-spacing:.14em;color:var(--gold2);margin:6px 0 2px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+h2{font:700 18px "Noto Serif TC",serif;letter-spacing:.1em;color:var(--gold2);margin:22px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.c{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.c span{display:block;font-size:12px;color:var(--mut);letter-spacing:.1em}
+.c b{display:block;font-size:20px;color:var(--gold2);margin-top:2px;overflow-wrap:anywhere}
+.c b.ok{color:var(--ok)}.c b.bad{color:var(--bad)}.c b.warn{color:var(--warn)}
+a.p{display:block;text-decoration:none;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:92px}
+a.p:active,a.p:hover{border-color:var(--gold)}
+a.p h3{font-size:17px;color:var(--gold2)}
+a.p p{font-size:13px;color:var(--mut);margin-top:4px}
+a.p em{font-style:normal;font-size:11px;color:var(--gold);border:1px solid #5e4a29;border-radius:99px;padding:0 8px;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em}
+code{background:var(--pan2);padding:1px 6px;border-radius:6px;font-size:13px;color:var(--gold2)}
+button{font:inherit;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #5e4a29;background:var(--pan2);color:var(--gold2);font-weight:700}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+</style><link rel="stylesheet" href="posline-nav.css">
+</head><body><div class="w">
+<h1>全掌握中心</h1>
+<div class="sub">一頁看全部：後端狀態、所有頁面入口、檔案該放哪裡　<button id="rf" type="button">重新檢查</button></div>
+
+<h2>後端即時狀態</h2>
+<div class="grid">
+  <div class="c"><span>後端連線</span><b id="sConn">檢查中…</b></div>
+  <div class="c"><span>後端版本</span><b id="sVer">—</b></div>
+  <div class="c"><span>LINE 點餐</span><b id="sOrd">—</b></div>
+  <div class="c"><span>菜單版本</span><b id="sMenu">—</b></div>
+  <div class="c"><span>今日營業</span><b id="sHrs">—</b></div>
+  <div class="c"><span>最早取餐時段</span><b id="sSlot">—</b></div>
+</div>
+
+<h2>頁面入口（點了就開）</h2>
+<div class="grid">
+  <a class="p" href="control_board.html"><h3>總看板<em>店內</em></h3><p>待驗證／製作／完成 一頁處理，可開關 LINE 點餐</p></a>
+  <a class="p" href="kitchen_board.html"><h3>廚房看板<em>廚房</em></h3><p>出餐、完成通知、推播登記、歷史</p></a>
+  <a class="p" href="tool_orders.html"><h3>訂單工具<em>店內</em></h3><p>查單、補單、處理異常</p></a>
+  <a class="p" href="payment_board.html"><h3>匯款審核<em>店內</em></h3><p>看匯款截圖、核准或退回，待審核會響火車提示音</p></a>
+  <a class="p" href="store.html"><h3>店家頁<em>客人</em></h3><p>營業時間、公休、店家資訊</p></a>
+  <a class="p" href="index.html"><h3>LINE 點餐頁<em>客人</em></h3><p>客人在 LINE 開啟的點餐入口</p></a>
+  <a class="p" href="progress.html"><h3>顧客進度頁<em>客人</em></h3><p>客人看自己的單、點數、完成通知</p></a>
+  <a class="p" href="payment_upload.html"><h3>回報匯款<em>客人</em></h3><p>從 LINE 上傳轉帳資料與匯款截圖</p></a>
+  <a class="p" href="kiosk.html"><h3>Kiosk 點餐<em>機台</em></h3><p>現場自助點餐畫面</p></a>
+  <a class="p" href="../POS_店內使用/1.html"><h3>POS（1.html）<em>本機</em></h3><p>只在店內電腦開；GitHub 上不放這個</p></a>
+  <a class="p" href="file_index.html"><h3>檔案總表<em>工具</em></h3><p>所有頁面、POS、後端與支援檔案的直接連結</p></a>
+</div>
+
+<h2>檔案放哪裡（部署對照）</h2>
+<table>
+<tr><th>檔案</th><th>放到</th><th>更新方式</th></tr>
+<tr><td><code>GAS_後端/LineAll.gs</code></td><td>Apps Script「程式碼.gs」</td><td>整份貼上 → 部署 → 管理部署作業 → 編輯 → 新版本 → 部署；再執行 <code>v24_selfCheck</code>、<code>v25_selfCheck</code>、<code>v27_paymentSelfCheck</code></td></tr>
+<tr><td><code>posline-main/*</code>（含 control_board.html、hub.html）</td><td>GitHub Pages（beefsteak5172/posline）</td><td>整個資料夾內容覆蓋上傳；<code>promo_16x9.mp4</code> 不變可不傳</td></tr>
+<tr><td><code>POS_店內使用/1.html</code></td><td>店內 Windows 電腦（搭 invoice_server_lpt1.py）</td><td>覆蓋舊檔；菜單有改要在 POS 重新上傳菜單</td></tr>
+</table>
+<div class="tip">三個地方的版本不一致是最常出問題的原因：改完後端先看上面「後端版本」，再開各頁測一張單。</div>
+</div>
+<script>
+(function(){
+var GAS='https://script.google.com/macros/s/AKfycbz7ticSCPFHAyB8QMoU27eKjbpQvxbAVBWuXazsC5_qVFS13-n1h3UjnB96TAa1pyiO/exec';
+var $=function(i){return document.getElementById(i)};
+function get(a){return fetch(GAS+'?action='+a+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})}
+function set(id,t,c){var e=$(id);e.textContent=t;e.className=c||''}
+function toMin(s){var a=String(s||'').split(':');return(+a[0]||0)*60+(+a[1]||0)}
+function run(){
+  set('sConn','檢查中…');
+  get('ping').then(function(r){
+    set('sConn','正常','ok');set('sVer',r.moduleVersion||'—');set('sOrd',r.ordering===false?'已暫停':'開放中',r.ordering===false?'bad':'ok')
+  }).catch(function(){set('sConn','連不上','bad')});
+  get('line_menu_version').then(function(r){set('sMenu',r.ok?r.menuVersion:'尚無菜單',r.ok?'':'warn')}).catch(function(){});
+  get('get_public_hours').then(function(r){
+    if(!r.ok){set('sHrs','讀取失敗','bad');return}
+    if(!r.hoursOn){set('sHrs','未啟用營業時間','warn');return}
+    var g=r.currentDayRanges||[];
+    set('sHrs',g.length?g.map(function(x){return x[0]+'–'+x[1]}).join('、'):'今天公休',g.length?'ok':'bad')
+  }).catch(function(){set('sHrs','讀取失敗','bad')});
+  get('get_pickup_slot').then(function(r){
+    set('sSlot',r.open?(r.slot.date.slice(5)+' '+r.slot.time):'未開放預訂',r.open?'':'warn')
+  }).catch(function(){set('sSlot','讀取失敗','bad')});
+}
+$('rf').onclick=run;run();setInterval(run,60000);
+})();
+</script><script src="fs-wake.js" data-btn></script><script src="posline-nav.js" data-base="./"></script>
+</body></html>
