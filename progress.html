@@ -1,0 +1,3417 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>無名牛排 LINE 點餐</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>
+(function(){
+function fill(){var q=document.getElementById('vqr');if(!q||q.dataset.done===q.dataset.v)return;
+ try{var g=qrcode(0,'M');g.addData(String(q.dataset.v||''));g.make();q.innerHTML=g.createSvgTag({cellSize:6,margin:0,scalable:true});
+ var sv=q.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%';sv.removeAttribute('width');sv.removeAttribute('height')}q.dataset.done=q.dataset.v}catch(e){q.style.display='none'}}
+function start(){new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});fill()}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<style>
+:root{--ink:#1c1917;--mut:#78716c;--line:#e7e5e4;--bg:#fafaf9;--pri:#b45309;--ok:#15803d;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}input,textarea{font:inherit;width:100%;border:1px solid #d6d3d1;border-radius:8px;padding:9px}
+.mut{color:var(--mut)}.err{color:var(--bad)}
+header{position:sticky;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:5}header small{display:block;color:#a8a29e;margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:var(--hh,58px);z-index:4}
+.chip{flex:none;padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:700}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.list{padding:12px 12px 110px;display:grid;gap:10px;max-width:1100px;margin:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.card .tx{flex:1;min-width:0}.card .th{width:72px;height:72px;border-radius:10px;object-fit:cover;background:#f5f5f4;flex:none;margin-right:12px}
+.opt.off,.card.off{cursor:not-allowed}.opt .ot{display:block;font-weight:800;color:#b91c1c}.card .offtag{flex:none;margin-left:8px;padding:6px 10px;border-radius:8px;background:#fee2e2;color:#b91c1c;font-weight:800;font-size:14px;text-align:center;line-height:1.2}.card .offtag small{display:block;font-weight:600;font-size:11px;margin-top:2px}.card b{font-size:16px}.card .p{color:var(--pri);font-weight:800;margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.btn{width:100%;padding:14px;border-radius:10px;font-weight:800;background:var(--pri);color:#fff}.btn:disabled{background:#d6d3d1;color:#78716c}.btn.ok{background:var(--ok)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sh-b{overflow:auto;padding:12px 16px;flex:1}.sh-f{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.grp h4{margin:14px 0 6px}.grp h4 small{color:var(--mut);font-weight:400;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{padding:8px 12px;border-radius:10px;border:1px solid #d6d3d1;background:#fff}.opt.on{background:var(--pri);color:#fff;border-color:var(--pri)}.opt small{margin-left:4px;opacity:.8}
+.grp[data-sec="ad"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grp[data-sec="ad"] .opt{width:100%;min-width:0;min-height:44px;padding:10px 8px;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.grp[data-sec="ad"] .opt small{display:block;margin:3px 0 0}
+.opt.hz{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:112px;text-align:center}.opt .zi{width:88px;height:64px;object-fit:cover;border-radius:8px;background:#f5f5f4}
+.qb{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 16px;background:#fafaf9;border-bottom:1px solid var(--line)}.qb .c{display:flex;align-items:center;gap:16px}.qb button{width:36px;height:36px;border-radius:50%;background:#e7e5e4;font-size:20px}.qb b{font-size:18px;min-width:20px;text-align:center}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ln .d{font-size:13px;color:var(--mut)}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0;font-weight:700}.fld{margin-top:10px}.fld label{font-size:13px;color:var(--mut)}
+/* 品項頁：全螢幕。寬螢幕左邊固定顯示圖片＋菜單說明，右邊選項；窄螢幕說明放在選項最上面 */
+.full{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
+.fh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--ink);color:#fff}
+.fh button{background:transparent;color:#fff;font-size:22px;padding:0 6px}
+.fbody{flex:1;min-height:0;display:flex}
+.side{display:none;width:380px;flex:none;overflow:auto;padding:16px;border-right:1px solid var(--line);background:#fffbeb}
+.main{flex:1;min-width:0}
+.pic{width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#f5f5f4}
+.inl{display:block;margin-bottom:8px}
+@media(min-width:760px){.side{display:block}.inl{display:none}}
+.info{border:1px solid #fde68a;border-radius:12px;background:#fffbeb}.info .hd{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;background:transparent;text-align:left;font-weight:700;color:var(--pri)}.info .hd span{font-weight:400;font-size:13px;color:var(--mut)}
+.info .tx{padding:0 12px 12px;font-size:15px;line-height:1.7}.info .tx .l{margin-top:4px}.info .tx .l b{color:var(--pri);margin-right:6px}.info .tx .g{height:8px}
+/* 進場歡迎畫面（全螢幕，比照 1.html 登入後進全螢幕） */
+.wel{position:fixed;inset:0;z-index:40;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.wel h1{font-size:34px;margin:0 0 4px}.wel .sub{color:#fbbf24;font-weight:800;margin-bottom:48px}
+.wel .hi{font-size:20px;margin-bottom:6px}.wel .tb{display:inline-block;background:#fbbf24;color:#1c1917;font-weight:900;padding:6px 18px;border-radius:99px;margin:8px 0 18px;font-size:20px}
+.wel .tip{color:#a8a29e;font-size:13px;margin:16px 0 26px;line-height:1.7}.wel .btn{max-width:360px;font-size:18px;padding:16px}
+.pt{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:#fffbeb;border-bottom:1px solid var(--line)}.pb{flex:none;padding:7px 14px;border-radius:99px;border:1px solid #d6d3d1;background:#fff;font-weight:700}.pb.on{background:var(--pri);color:#fff;border-color:var(--pri)}.pb.cp{border-style:dashed;color:var(--pri)}
+.hdr>div{flex:1;min-width:0}.srch{width:100%;background:#292524;color:#fff;border:1px solid #57534e;border-radius:99px;padding:9px 14px;margin-bottom:4px}.srch::placeholder{color:#a8a29e}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px}.mebtn{flex:none;background:#fbbf24;color:#1c1917;font-weight:800;border-radius:99px;padding:7px 12px}
+.bad{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(220,38,38,.2)}.btn.warn{background:#d6d3d1;color:#44403c}.grp.flash{animation:fl 1.4s}@keyframes fl{0%,60%{background:#fee2e2}100%{background:transparent}}
+.grp h4 small.cn{color:var(--pri);font-weight:700}
+/* 一次只顯示一欄的進度列 */
+.stp{display:flex;align-items:center;gap:10px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}.stp button{background:transparent;color:var(--pri);font-weight:700;width:76px;text-align:left}.stp .dots{display:flex;gap:6px;flex:1}.dot{height:6px;flex:1;border-radius:3px;background:#e7e5e4}.dot.done{background:var(--pri);opacity:.45}.dot.on{background:var(--pri)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;padding:9px 16px;border-radius:99px;display:none;z-index:99}
+/* 菜單說明自動往下捲動的開關鈕（只在菜單說明展開時出現） */
+#autoBtn{position:fixed;right:12px;bottom:90px;z-index:60;display:none;background:rgba(28,25,23,.85);color:#fff;padding:9px 14px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+/* 小螢幕自動收合：往下滑時收起上方列，往上滑再出來 */
+@media(max-width:759px){
+header{transition:transform .25s}.chips{transition:top .25s}
+body.hid header{transform:translateY(-100%)}body.hid .chips{top:0}
+.full .fh,.full .qb{transition:max-height .25s,padding .25s,opacity .2s;max-height:90px;overflow:hidden}
+.full.fold .fh,.full.fold .qb{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border:0}
+}
+/* Kiosk：禁止選取文字、長按選單、拖曳圖片（輸入框例外） */
+html,body{overscroll-behavior:none;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+input[type=checkbox]{width:auto;flex:0 0 auto}
+img{-webkit-user-drag:none;user-drag:none}
+</style></head><body>
+<div id="app"><p style="padding:24px" class="mut">載入中…</p></div>
+<script>
+(function(){
+  setTimeout(function(){
+    var a=document.getElementById('app');
+    if(!a || !/載入中/.test(a.textContent||'')) return;
+    a.innerHTML='<div style="max-width:520px;margin:0 auto;padding:42px 22px;text-align:center;font-family:system-ui,Microsoft JhengHei,sans-serif;line-height:1.8;color:#292524"><h2 style="margin:0 0 12px">餐點進度</h2><p>LINE 登入頁沒有正常回應，請按下面按鈕重新開啟。</p><a href="https://liff.line.me/2010802929-xm910dQL?go=progress" style="display:block;background:#078f44;color:#fff;text-decoration:none;border-radius:12px;padding:13px 16px;font-weight:800;margin:14px 0">重新從 LINE 開啟餐點進度</a><a href="https://beefsteak5172.github.io/D-c-fastfood/index.html" style="color:#078f44">回到點餐首頁</a><p style="font-size:12px;color:#78716c;margin-top:22px">若仍無法開啟，請先關閉目前頁面，再從 LINE 聊天室重新點選。</p></div>';
+  },5000);
+})();
+</script>
+<div id="toast"></div>
+<script>
+const LIFF_ID='2010802929-xm910dQL';
+const GAS='https://script.google.com/macros/s/AKfycbz7ticSCPFHAyB8QMoU27eKjbpQvxbAVBWuXazsC5_qVFS13-n1h3UjnB96TAa1pyiO/exec';
+const TAX=0.05, STORE='無名牛排', IMG='./img/';      // 菜單圖片放在 GitHub posline 的 img 資料夾，檔名與店裡後台相同
+// 雲端菜單沒帶圖片檔名的品項（POS 圖片是內嵌的），用 storeItemId 對應 GitHub img 資料夾的檔名。POS 之後有送檔名就優先用 POS 的。
+const IMGMAP={"item-copy-1789341778592-424":"img_a94ee99cd4edfdd2021c2ad6b0bd93b3.jpg","set-2":"img_9a64da8cc79317bc3d64a6fe11fa83b6.jpg","set-3":"img_9a64da8cc79317bc3d64a6fe11fa83b6.jpg","set-5":"img_88238a00efb38284f39650024018ee66.jpg","item-copy-1771368418901-485":"img_88238a00efb38284f39650024018ee66.jpg","item-copy-1771372614585-309":"img_37241d8345a9a90f950f723fa1b5a845.jpg","item-copy-1771410805480-768":"img_37241d8345a9a90f950f723fa1b5a845.jpg","item-copy-1771376779973-220":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1791033653405-253":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790764468265-349":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790128853167-566":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790555093040-214":"img_a94ee99cd4edfdd2021c2ad6b0bd93b3.jpg","item-copy-1780439490014-850":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1780446851637-403":"img_80f8f978b258fb28cbc3af8b431651c0.jpg","item-copy-1780450551245-280":"img_80f8f978b258fb28cbc3af8b431651c0.jpg","item-copy-1780447144486-519":"img_419a40b50c9dffb10968303e298b01f3.jpg","set-6":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1778105285644-291":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1771376907030-290":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1791174008754-412":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","set-7":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1788519519717-629":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1771377168596-851":"img_7df2c156589207f0f7454da4ad308777.jpg","set-16":"img_7df2c156589207f0f7454da4ad308777.jpg","item-copy-1771371986790-546":"img_fa27b3209f93c0e0594db055e29a8bb0.jpg","item-copy-1771372367011-798":"img_fa27b3209f93c0e0594db055e29a8bb0.jpg","set-8":"img_298af3dfd8a282559aef8a77342b4c46.jpg","set-9":"img_640f1eff6e8f0be7ac9555beb2e73bb0.jpg","set-10":"img_f8d915ba5700a7cc66aafb0fad489fe7.jpg","set-11":"img_f90f8061fb85fc892e56edebdff06ccb.jpg","set-12":"img_86422aa41e3ee671eef0203a394e18b6.jpg","set-13":"img_31fb48e046bca93170be20385cf7d5b8.jpg","new-1764137431776":"img_cef6889593bbf814a58696eb35a06251.jpg","item-copy-1771377929934-597":"img_7af893fdcf70ee1762d7d471d2bcf0d7.jpg","item-copy-1771378141619-171":"img_dbe6b5475a17c77b87666894d490cea8.jpg","new-1773366441434":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367110237":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367260040":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367480695":"img_46433046d6f32e10da87536daff0add3.jpg","item-copy-1773382668016-696":"img_ee3549c23262d75170a9253c7325e502.jpg","combo-1":"img_c704b8ad99da4f345c5e1540e7a5cff2.jpg","combo-2":"img_69210bbe93b160d328d8cda1f03a8795.jpg","combo-3":"img_9b0031ec00aa1872960f2bd4f550620a.jpg","combo-4":"img_01e7e383b752197056700c57649db7ab.jpg","item-copy-1771373955462-569":"img_5ee4dd0782d39d94c62d666e320f7030.jpg","item-copy-1771374818059-440":"img_828a7637850ce269eff505ad156db188.jpg","item-copy-1771399623743-676":"img_bbf93ca1cedce1b8e33085ce57e2a804.jpg","item-copy-1791251195531-709":"img_bbf93ca1cedce1b8e33085ce57e2a804.jpg","new-1764055833688":"img_c00859fbd7f194efea1958773812545c.jpg","new-1764113395532":"img_8134e726fbaeca81f9e17614d6d955a8.jpg","new-1764114004553":"img_55f071a8a37bd67cc6daa3269f60397f.jpg","new-1764139296065":"img_0e7a3784b5142c5d761e8ad5cd522a3b.jpg","new-1764142318844":"img_3842ee7cfd15a9133924f41ee0fe2110.jpg","new-1764143588229":"img_e1e52cab423aca5ec387e427e4f7f99b.jpg","new-1764147065700":"img_331547afc1faa8270492ccd74d46500c.jpg","new-1764150725254":"img_2b94479470d0b9212f35540c437fb9a5.jpg","new-1764302517995":"img_e50d7183e772413a31e77f5c3ca5c82f.jpg","new-1764306141529":"img_ccdc02a5019cbcc41a96da55a078d9db.jpg","new-1766012854402":"img_8bc1fc27b3fda2b5fc8a10bbcb21687a.jpg","new-1766018666497":"img_06ea7b2903aa31a07febf6f80058e165.jpg","dessert-choice-single":"img_476578a15d3fe3df1a7e7caae19a3e6b.jpg","dessert-choice-set":"img_d54629a590b6b458d5449221ede7c4c9.jpg","new-1764049861468":"img_73277649029733ae1c40d4120f8382f3.jpg","new-1764051965261":"img_922e360ab75e8868840e436edb6b23b0.jpg","new-1764136677788":"img_5f10efc36a4aa990cf4a23329ee96f55.jpg","new-1764141442929":"img_ee233511f363d6bd4f945debc92b575c.jpg","new-1764144341637":"img_330d5753690e413bd27d18f42255bbab.jpg","new-1764146546912":"img_5d98e1ab27b4e5e10bd8f352e66d3e52.jpg","new-1764147869003":"img_a8f596f2a0914bf0cdda96250feeb207.jpg","new-1764148684647":"img_c8fa77f7aa623678af7a96b8602df589.jpg","new-1764151297304":"img_5b80a1dd2bfcb861d6517eb071b3502b.jpg","new-1764161016739":"img_e876f90bb70f8ebf289610d6749a4c1b.jpg","new-1764161591153":"img_53d215c1580490882617773f9e5889d5.jpg","new-1764294334704":"img_8b142011cda7e3479f9a09afd28a8672.jpg","new-1764301388743":"img_1e465942d909c4cf259ae84c6bd59b27.jpg","new-1764301589550":"img_296a57c579850bd5d459cabe15b525b7.jpg","new-1765354088425":"img_edf355a69452ed85516ed5e0d5624f9d.jpg"};
+// 官方帳號加好友網址（v13 起外帶不再要求加好友，這個只留給「加入好友」按鈕備用）
+const OA_URL='https://line.me/R/ti/p/%40749xnqif';
+const STORE_PHONE='', STORE_ADDR='';
+const REVIEW_URL='https://search.google.com/local/writereview?placeid=ChIJcxnHBm2rQjQRQMK_ivsAi5Y';   // 貼上 Google 評論連結（Google 商家→取得更多評論→複製連結）；留空就不顯示「給我們評價」   // v52：填店家電話／地址後，進度頁才會出現「撥打電話」「導航到店」按鈕（留空就不顯示）
+const VER='2026-12-10-v53-progress-pinbar';   // 版本號：改檔就改這裡，歡迎畫面左下會顯示，用來確認載到的是不是新檔
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US');
+const toast=(m,ms)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',ms||2200)};
+const imgUrl=n=>n?IMG+encodeURIComponent(String(n).split('/').pop()):'';
+// 手機＝手機 UA 且螢幕短邊 < 600px。不是手機（電腦、平板）＝ Kiosk 模式：按開始點餐就全螢幕，退出全螢幕就關閉網頁。手機不強制全螢幕。
+const PHONE=/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600;
+const KIOSK=!PHONE;
+const TABLE=(()=>{try{const q=new URLSearchParams(location.search);let t=q.get('table');
+  if(!t){const st=q.get('liff.state');if(st)t=new URLSearchParams(st.replace(/^\/?\??/,'')).get('table')}
+  const okT=x=>/^[A-Za-z0-9-]{1,10}$/.test(x)?x.toUpperCase():'';
+  t=okT((t||'').trim());
+  // 只有網址或 LIFF state 明確帶桌號才是內用；沒有桌號一律視為外帶／外送。
+  // 不再沿用上一個分頁的桌號，避免外帶入口誤顯示內用欄位。
+  try{if(t)sessionStorage.setItem('posline_table',JSON.stringify({t,ts:Date.now()}));
+    else sessionStorage.removeItem('posline_table')}catch(e){}
+  return t}catch(e){return ''}})();
+// LIFF 深連結捷徑：go=me 開我的點數；go=progress 直接開顧客餐點進度看板。
+const LIFF_GO=(()=>{try{const q=new URLSearchParams(location.search);let g=q.get('go');
+  if(!g){const st=q.get('liff.state');if(st)g=new URLSearchParams(st.replace(/^\/?\??/,'')).get('go')}
+  return g||''}catch(e){return ''}})();
+const GOME=LIFF_GO==='me';
+const DIRECT_PROGRESS=(()=>{try{return new URLSearchParams(location.search).get('go')==='progress'}catch(e){return false}})();
+// v48：LINE 內建瀏覽器（UA 含 Line/）本來就是從 LIFF 進來的，網址主機是 github.io 而非 liff.line.me，
+// 舊寫法會把它再導回 liff.line.me → 無限轉圈、進度頁打不開。改成：LINE 內不轉址；外部瀏覽器只轉一次。
+if(DIRECT_PROGRESS&&location.hostname!=='liff.line.me'&&!/Line\//i.test(navigator.userAgent||'')){
+  let _done=false;try{_done=sessionStorage.getItem('posline_pg_redir')==='1';sessionStorage.setItem('posline_pg_redir','1')}catch(e){}
+  if(!_done){location.replace('https://liff.line.me/'+LIFF_ID+'?go=progress');throw Error('LIFF_REDIRECT')}
+}
+const GPROGRESS=LIFF_GO==='progress';
+const DEMO=TABLE==='TEST';   // 桌號 TEST＝體驗版：整個流程照跑，但最後不會真的送單，只顯示假的驗證碼
+const S={table:TABLE,menu:null,cat:'',cart:[],sel:null,sheet:'',started:false,busy:false,err:'',done:null,infoOpen:undefined,me:null,friend:null,offer:null,q:'',fs:false,user:{id:'',name:''},form:{phone:'',date:'',time:'',note:'',orderType:'pickup',agree:false,courier:'',courierOther:''},opts:null};
+// 同一份尚未完成的 payload 會保留同一個隨機 UUID；只比較記憶體中的 payload，不將客人資料放進 request id。
+let pendingSubmitPayload='',pendingSubmitFingerprint='',pendingSubmitRequestId='';
+try{const pending=JSON.parse(sessionStorage.getItem('posline_pending_submit_v1')||'null');if(pending&&/^[a-f0-9]{64}$/.test(pending.fingerprint)&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(pending.id)){pendingSubmitFingerprint=pending.fingerprint;pendingSubmitRequestId=pending.id}}catch(e){}
+async function requestPayloadFingerprint(text){try{const c=window.crypto;if(!c||!c.subtle||!window.TextEncoder)return '';const d=await c.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+function secureRequestId(){
+  const c=window.crypto;
+  if(c&&typeof c.randomUUID==='function')return c.randomUUID();
+  if(!c||typeof c.getRandomValues!=='function')throw new Error('SECURE_UUID_UNAVAILABLE');
+  const b=new Uint8Array(16);c.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+
+const act=a=>(a||[]).filter(x=>x.active!==false&&x.isAvailable!==false&&x.isHidden!==true);
+const cats=()=>[...new Set(S.menu.items.map(i=>i.category||'其他'))];
+// 任選方案（POS 品項的 pickTiers，例：任選3樣$529／任選4樣$629）：規格變成「選 N 樣」，整組固定總價
+const tiers=it=>(Array.isArray(it.pickTiers)?it.pickTiers:[]).map(t=>({n:Math.floor(Number(t.n)),price:Math.round(Number(t.price))})).filter(t=>t.n>=1&&t.price>0).sort((a,b)=>a.n-b.n);
+const isTier=it=>onN(it.sizes)>0&&tiers(it).length>0;
+const newPart=()=>({size:'',sizes:[],ti:0,opt:{},add:[],share:false});
+// 共享：品項 shareable 且有規格 → 客人可選「共享」；總人數＝1＋sharePeople（預設共2人）；配餐群組每位各選一次；共享加價 shareFee 一套收一次
+const canShare=it=>!!it.shareable&&onN(it.sizes)>0;
+const heads=it=>1+Math.max(1,Math.min(29,parseInt(it.sharePeople,10)||1));
+const grps=s=>{const it=S.sel.it;if(!(s&&s.share&&canShare(it)))return it.groups;const H=heads(it),o=[];it.groups.forEach(g=>{for(let h=0;h<H;h++)o.push({...g,groupKey:g.groupKey+'#'+h,title:g.title+'（第'+(h+1)+'位）'})});return o};
+const tierOf=s=>{const T=tiers(S.sel.it);return T[Math.min(s.ti||0,T.length-1)]};
+const szShort=s=>isTier(S.sel.it)?(s.sizes.length<tierOf(s).n||!!ruleMiss(s)):!s.size;
+const fromPrice=it=>isTier(it)?Math.min(...tiers(it).map(t=>t.price)):(it.sizes.length?Math.min(...(onN(it.sizes)?it.sizes.filter(z=>!z._off):it.sizes).map(s=>s.price)):it.basePrice);
+const sub=()=>S.cart.reduce((s,l)=>s+l.unit*l.qty,0);
+// ===== v16 組合餐加價／群組限制（與 POS 同一套算法）=====
+const sur=z=>Math.max(0,Number(z&&z.comboSurcharge)||0);
+const selZ=(it,s)=>s.sizes.map(id=>it.sizes.find(z=>z.id===id)).filter(Boolean);
+// 有加價的那份＝加價金額（已含它自己那一份），其餘份數照 整組價÷N 分攤。例：任選3樣$529，雞腿＋煎魚＋鴨胸(+200)＝529×2/3＋200＝$553
+const tierPrice=s=>{const it=S.sel.it,t=tierOf(s),zs=selZ(it,s).filter(z=>sur(z)>0);return Math.round(t.price*(t.n-zs.length)/t.n+zs.reduce((a,z)=>a+sur(z),0))};
+// 每套同一群組最多幾樣：有欄位規則用該欄 max，沒有就用 sizeGroupMax（POS 預設 1，例：牛肉最多 1 種）
+const gcap=(it,g)=>{const r=(it.sizeGroupRules||[]).find(x=>x.name===g);return r?(r.max>0?r.max:99):Math.max(1,it.sizeGroupMax||1)};
+const gcnt=(it,s,g)=>selZ(it,s).filter(z=>z.limitGroup===g).length;
+const grpFull=(it,s,id)=>{const z=it.sizes.find(x=>x.id===id);if(!z||!z.limitGroup)return false;const c=gcap(it,z.limitGroup);if(gcnt(it,s,z.limitGroup)<c)return false;toast('「'+z.limitGroup+'」每套最多選 '+c+' 樣，請先取消一項');return true};
+const ruleMiss=s=>{const it=S.sel.it;for(const r of it.sizeGroupRules||[]){if(r.min>0&&it.sizes.some(z=>!z._off&&z.limitGroup===r.name)&&gcnt(it,s,r.name)<r.min)return'「'+r.name+'」每套至少選 '+r.min+' 樣'}return''};
+
+async function init(){
+  console.log('line_1 version',VER,'kiosk',KIOSK);
+  // v49：進度頁不要等 liff.init（最久 12 秒）才出畫面，先用本機紀錄立刻畫出，避免 5 秒看門狗誤報「LINE 登入頁沒有正常回應」。
+  if(POSLINE_STANDALONE_PROGRESS){try{POSLINE_PROGRESS_ROWS=poslineProgressLoadRows();poslineProgressRender('正在確認 LINE 登入…')}catch(e){console.warn('early progress render',e)}}
+  // 餐點進度模式：LIFF 登入時依驗證身分列出本人訂單；一般瀏覽器保留專屬追蹤碼相容。
+  let liffReady=false;
+  try{
+    await Promise.race([liff.init({liffId:LIFF_ID}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('LIFF_INIT_TIMEOUT')),12000))]);
+    liffReady=true;POSLINE_LIFF_READY=true;
+    const inLiff=!!(liff.isInClient&&liff.isInClient());
+    // 聊天室按鈕若直接開 progress.html，先轉到 LIFF 正式入口，避免落入要求回聊天室的畫面。
+    if(POSLINE_STANDALONE_PROGRESS){
+      const canonical='https://liff.line.me/'+LIFF_ID+'?go=progress';
+      // v50：不在 LINE 內建瀏覽器（例如電腦版 LINE 點開的是一般瀏覽器）且還沒登入 → 先走 LINE 登入拿身分，否則永遠「未取得 LINE 登入資訊」。只試一次，避免轉圈。
+      if(!inLiff&&!DEMO&&typeof liff.isLoggedIn==='function'&&!liff.isLoggedIn()&&typeof liff.login==='function'){
+        let tried=false;try{tried=sessionStorage.getItem('posline_pg_login')==='1';sessionStorage.setItem('posline_pg_login','1')}catch(e){}
+        if(!tried){liff.login({redirectUri:'https://beefsteak5172.github.io/D-c-fastfood/index.html?go=progress'+(location.hash||'')});return}
+      }
+      await poslineStartStandaloneProgress(liffReady);return
+    }
+    // 支援 LINE 內建瀏覽器及桌機／手機外部瀏覽器；外部瀏覽器先完成 LINE 登入。
+    const loggedIn=!!(liff.isLoggedIn&&liff.isLoggedIn());
+    if(!inLiff&&!DEMO&&!loggedIn){
+      if(typeof liff.login==='function'){liff.login({redirectUri:location.href});return}
+      blockOutside();return;
+    }
+    if(inLiff||loggedIn){const p=await liff.getProfile();S.user={id:p.userId,name:p.displayName};S.form.name=p.displayName;if(inLiff)await refreshFriend();}
+  }catch(e){
+    console.warn('LIFF',e);
+    if(POSLINE_STANDALONE_PROGRESS){await poslineStartStandaloneProgress(liffReady);return}
+    if(!DEMO){blockOutside();return}      // 主點餐頁 LIFF 初始化失敗仍不放行
+  }
+  const d=new Date();S.form.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  loadSlot();
+  await loadMenu();
+  if(GOME&&S.menu){S.started=true;render();openMe()}   // ?go=me：略過歡迎畫面，直接看點數與訂單（關掉後就是菜單）
+}
+
+const POSLINE_STANDALONE_PROGRESS = /(?:^|\/)progress\.html$/i.test(location.pathname) || GPROGRESS;
+let POSLINE_LIFF_READY=false, POSLINE_PROGRESS_ROWS = [], POSLINE_PROGRESS_BUSY = false, POSLINE_PROGRESS_REFRESH_AGAIN = false, POSLINE_PROGRESS_TOKEN = '', POSLINE_PROGRESS_ACCOUNT = false, POSLINE_PROGRESS_NOTE = '';
+function poslineProgressLoadRows(){
+  const map=new Map(), now=Date.now(), ttl=6*60*60*1000;
+  const add=x=>{if(!x||!/^L\d{6}-\d{3,}$/.test(String(x.no||'')))return;
+    const ts=Number(x.ts)||now;if(now-ts>ttl||ts>now+60000)return;
+    const old=map.get(String(x.no))||{};map.set(String(x.no),{...old,...x,no:String(x.no),ts,wt:String(x.wt||old.wt||''),table:String(x.table||old.table||'')});};
+  try{JSON.parse(localStorage.getItem('posline_watch')||'[]').forEach(add)}catch(e){}
+  try{JSON.parse(localStorage.getItem('posline_prog')||'[]').forEach(add)}catch(e){}
+  return [...map.values()];
+}
+function poslineProgressImportHash(){
+  try{const q=new URLSearchParams((location.hash||'').replace(/^#/,''));const no=q.get('no'),wt=q.get('w');
+    if(!no||!wt||!/^L\d{6}-\d{3,}$/.test(no))return;
+    const rows=poslineProgressLoadRows();if(!rows.some(x=>x.no===no))rows.push({no,table:q.get('t')||'',wt,ts:Number(q.get('ts'))||Date.now()});
+    localStorage.setItem('posline_watch',JSON.stringify(rows));
+  }catch(e){}
+}
+
+// v52：進度頁內容擴充（品項、金額、預約時間、驗證碼、前面幾單、外送交接、完成醒目、聯絡店家）。欄位來自 GAS v28 的 my_line_order_status，只有 LINE 本人驗證成功時才有。
+function poslineProgressExtra(x,state){
+  let h='';const no=String(x.no||''),n=no.split('-').pop(),dine=!!x.table;
+  if(state==='DONE'||state==='HANDED'){
+    h+='<div class="pg-big">'+(dine?'桌 '+esc(x.table)+' 請取餐':(state==='HANDED'?'已交給外送員':'取餐號 '+esc(n)))+'</div>';
+    try{const k='posline_vib_'+no;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');if(navigator.vibrate)navigator.vibrate([300,150,300,150,500])}}catch(e){}
+  }
+  if(state==='HOLD'&&x.code){
+    h+='<div class="pg-sec"><div style="font-weight:800">您的驗證碼</div><div class="pg-code">'+esc(x.code)+'</div><div>'+(dine?'請把這 4 位數字告訴店員，確認後才會開始製作。':'請把這 4 位數字傳到官方帳號聊天室，店家確認後才會開始製作。')+'</div>'
+      +(dine?'':poslinePayUi(x,no))+(POSLINE_PROGRESS_TOKEN?'<button type="button" class="pg-cancel" data-cancel="'+esc(no)+'">取消這張訂單</button>':'')+'</div>';
+  }
+  const rows=[];
+  if(!dine&&x.pickup)rows.push((x.type==='delivery'?'預約交接時間：':'預約取餐：')+esc(x.pickup));
+  if(state==='WAIT'&&x.ahead>=0)rows.push(x.ahead>0?'前面還有 <b>'+x.ahead+'</b> 張單':'前面沒有其他單，下一個就是您');
+  if(x.type==='delivery'&&x.courier)rows.push('外送公司：'+esc(x.courier));
+  if(state==='HANDED'&&x.handedAt){try{rows.push('交接時間：'+esc(new Date(x.handedAt).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'})))}catch(e){}}
+  if(!dine&&x.paid)rows.push('已確認收款');
+  if(rows.length)h+='<div class="pg-sec">'+rows.map(r=>'<div>'+r+'</div>').join('')+'</div>';
+  if(x.items&&x.items.length){
+    h+='<div class="pg-sec">'+x.items.map(it=>'<div class="pg-row"><span>'+esc(it.name)+(it.detail&&it.detail.length?'<div class="pg-sub">'+esc(it.detail.join('、'))+'</div>':'')+'</span><b>×'+esc(String(it.qty))+'</b></div>').join('')
+      +(x.discount>0?'<div class="pg-row pg-sub"><span>優惠折抵</span><span>-$'+esc(String(x.discount))+'</span></div>':'')
+      +(x.total>0?'<div class="pg-row" style="margin-top:6px;font-weight:900"><span>合計（含稅）</span><span>$'+esc(String(x.total))+'</span></div>':'')+'</div>';
+  }
+  h+=poslineReviewUi(x,state,no);
+  return h;
+}
+function poslinePayUi(x,no){
+  const p=x.payment,st=p&&p.status;
+  const btn='<a class="pg-pay" href="'+esc('https://liff.line.me/'+LIFF_ID+'?go=payment_upload&orderNo='+encodeURIComponent(no))+'">回報匯款</a>';
+  if(st==='PENDING')return '<div style="margin-top:8px;font-weight:800;color:#92400e">📨 匯款紀錄已送出，等待店家核對</div>';
+  if(st==='REJECTED')return '<div style="margin-top:8px;font-weight:800;color:#b91c1c">❌ 匯款紀錄被退回'+(p.note?'：'+esc(p.note):'')+'，請確認後重新回報</div>'+btn;
+  return btn}
+function poslineProgressActions(){
+  let a='<button type="button" data-rv-open>✍️ 寫評論</button><a href="'+esc(OA_URL)+'">💬 私訊店家</a>';
+  if(typeof STORE_PHONE==='string'&&STORE_PHONE)a+='<a href="tel:'+esc(STORE_PHONE)+'">📞 撥打電話</a>';
+  if(typeof STORE_ADDR==='string'&&STORE_ADDR)a+='<a href="'+esc('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(STORE_ADDR))+'">📍 導航到店</a>';
+  a+='<a href="'+esc('https://liff.line.me/'+LIFF_ID+'?go=me')+'">⭐ 我的點數</a>';
+  const back=new URLSearchParams(location.search).get('back')||'';   // 內用自動跳過來時，保留回到本桌加點的入口
+  if(/^[A-Za-z0-9-]{1,10}$/.test(back))a+='<a href="'+esc(location.pathname+'?table='+encodeURIComponent(back))+'">➕ 加點</a>';
+  return '<div class="pg-acts">'+a+'</div>';
+}
+function poslineProgressRender(note){
+  const root=$('app');if(!root)return;
+  document.title='餐點進度｜'+STORE;
+  root.innerHTML='<style>.pg{max-width:760px;margin:0 auto;padding:18px 14px 38px;font-family:system-ui,-apple-system,sans-serif;color:#1c1917}.pg h1{font-size:26px;margin:4px 0 14px}.pg-cancel{display:block;margin-top:10px;background:none;border:1px solid #d6d3d1;border-radius:10px;padding:8px 12px;color:#78716c;font-weight:700;font-size:13px}.pg-card{background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:18px 16px;margin:14px 0;box-shadow:0 4px 18px rgba(28,25,23,.06)}.pg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pg-no{font-size:13px;color:#78716c;font-weight:700}.pg-state{font-size:23px;font-weight:900;color:#b45309;margin:4px 0 12px}.pg-badge{font-size:12px;background:#fef3c7;color:#92400e;border-radius:99px;padding:6px 10px;font-weight:800;white-space:nowrap}.pg-track{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin:18px 0 8px}.pg-track:before{content:"";position:absolute;top:13px;left:16%;right:16%;height:4px;background:#e7e5e4;border-radius:9px}.pg-track[data-step="1"]:after,.pg-track[data-step="2"]:after,.pg-track[data-step="3"]:after{content:"";position:absolute;top:13px;left:16%;height:4px;background:#fbbf24;border-radius:9px;width:0}.pg-track[data-step="2"]:after{width:34%}.pg-track[data-step="3"]:after{width:68%}.pg-step{position:relative;text-align:center;font-size:12px;color:#78716c;font-weight:700}.pg-dot{width:30px;height:30px;border-radius:50%;background:#e7e5e4;border:3px solid #fff;box-shadow:0 0 0 1px #d6d3d1;margin:0 auto 7px;display:grid;place-items:center;position:relative;z-index:1}.pg-step.on{color:#92400e}.pg-step.on .pg-dot,.pg-step.done .pg-dot{background:#fbbf24;box-shadow:0 0 0 1px #f59e0b;color:#1c1917}.pg-meta{font-size:12px;color:#78716c;margin-top:12px}.pg-empty{min-height:8px}.pg-link{display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;color:#fff;background:#078f44;border-radius:12px;padding:14px 16px;text-decoration:none;font-size:16px;font-weight:900;margin:4px 0 16px}.pg-link:active{background:#067638}.pg-done{border-color:#16a34a;background:#f0fdf4;animation:pgp 1.6s ease-in-out infinite}@keyframes pgp{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}50%{box-shadow:0 0 0 10px rgba(22,163,74,0)}}.pg-big{font-size:34px;font-weight:900;color:#166534;text-align:center;margin:6px 0 10px}.pg-code{font-size:40px;font-weight:900;letter-spacing:8px;text-align:center;color:#9a3412;margin:8px 0}.pg-sec{margin-top:12px;padding-top:12px;border-top:1px dashed #e7e5e4;font-size:14px;line-height:1.7}.pg-row{display:flex;justify-content:space-between;gap:8px}.pg-sub{font-size:12px;color:#78716c}.pg-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pg-acts a,.pg-pay{flex:1 1 40%;display:block;text-align:center;padding:11px 8px;border-radius:11px;background:#f5f5f4;color:#1c1917;text-decoration:none;font-weight:800;font-size:14px;box-sizing:border-box}.pg-pay{background:#078f44;color:#fff;margin-top:8px}.pg-acts{position:sticky;top:0;z-index:5;margin:0 0 10px;padding:8px 0;background:rgba(250,250,249,.96)}.pg-acts a,.pg-acts button{flex:1 1 30%;min-width:0;padding:9px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg-acts button{border:0;border-radius:11px;background:#078f44;color:#fff;font-weight:800;font-family:inherit;cursor:pointer;box-sizing:border-box}.pg-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.pg-hold{padding:12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-weight:800;line-height:1.6}</style>'
+    +'<main class="pg"><h1>餐點進度</h1><span class="pg-sr" id="pg-push-msg" aria-live="polite"></span><div id="pg-info"></div><div id="posline-progress-list"></div></main>';
+  const info=document.getElementById('pg-info');
+  if(info){let t='';if(POSLINE_INFO.announce)t+='<div style="background:#fef3c7;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:800;color:#92400e;white-space:pre-line">📢 '+esc(POSLINE_INFO.announce)+'</div>';if(POSLINE_INFO.hours)t+='<div style="color:#57534e;font-size:14px;margin:6px 2px">🕒 '+esc(POSLINE_INFO.hours)+'</div>';if(POSLINE_INFO.prep)t+='<div style="color:#075985;font-size:16px;margin:6px 2px;font-weight:800">⏱ '+esc(POSLINE_INFO.prep)+'</div>';info.innerHTML=t}
+  const box=document.getElementById('posline-progress-list');
+  if(!POSLINE_PROGRESS_ROWS.length){box.innerHTML='<div class="pg-empty" aria-live="polite"><div style="padding:18px 14px;text-align:center;color:#78716c;line-height:1.7">'+esc(note||'目前沒有可顯示的有效訂單。')+'</div></div>';}
+  const states={HOLD:'待驗證',WAIT:'已收到訂單',PREP:'餐點準備中',DONE:'餐點已完成',HANDED:'已交給外送員',END:'餐點已完成',EXPIRED:'驗證期限已過'};
+  POSLINE_PROGRESS_ROWS.forEach(x=>{
+    const state=x._state||'WAIT';
+    const step=state==='DONE'||state==='END'||state==='HANDED'?3:state==='PREP'?2:1;
+    const card=document.createElement('section');card.className='pg-card'+(state==='DONE'||state==='HANDED'?' pg-done':'');
+    const safeNo=esc(x.no||x.orderNo||'');
+    const badge=x.table?'桌號 '+esc(x.table):'取餐訂單';
+    const message=x._message||states[state]||'正在查詢訂單狀態…';
+    const meta=(x.table?'桌號 '+esc(x.table)+' · ':'')+'最後更新 '+esc(x._updated||'查詢中');
+    card.innerHTML='<div class="pg-top"><div><div class="pg-no">訂單編號</div><div style="font-size:19px;font-weight:900;margin-top:2px">'+safeNo+'</div></div><span class="pg-badge">'+badge+'</span></div>'
+      +(state==='HOLD'||state==='EXPIRED'?'<div class="pg-hold">'+esc(message)+'</div>':'<div class="pg-state">'+esc(message)+'</div><div class="pg-track" data-step="'+step+'"><div class="pg-step '+(step>=1?'on':'')+'"><div class="pg-dot">'+(step>1?'✓':'1')+'</div>已收到</div><div class="pg-step '+(step>=2?'on':'')+'"><div class="pg-dot">'+(step>2?'✓':'2')+'</div>準備中</div><div class="pg-step '+(step>=3?'on':'')+'"><div class="pg-dot">✓</div>已完成</div></div>')
+      +poslineProgressExtra(x,state)+'<div class="pg-meta">'+meta+'</div>';
+    box.appendChild(card);
+    card.querySelectorAll('[data-cancel]').forEach(b=>{b.onclick=()=>poslineCancelOrder(b.dataset.cancel,b)});
+  });
+  try{const mn=root.querySelector('main.pg');const h1=mn&&mn.querySelector('h1');if(h1)h1.insertAdjacentHTML('afterend',poslineProgressActions());const rb=mn&&mn.querySelector('[data-rv-open]');if(rb)rb.onclick=poslineReviewOpen}catch(e){}
+  if(document.getElementById('pg-rv')&&!document.querySelector('#pg-rv textarea'))poslineReviewPaint();   // 視窗開著但資料剛查回來時更新；正在填寫時不重繪
+  const link=document.getElementById('pg-liff');
+  if(link)link.onclick=e=>{const href=link.href;if(POSLINE_PROGRESS_TOKEN){e.preventDefault();poslineProgressRefresh(true);if(window.__poslineProgressEnablePush)window.__poslineProgressEnablePush(true)}else if(window.__poslineProgressEnablePush){e.preventDefault();Promise.resolve(window.__poslineProgressEnablePush(true)).catch(()=>{}).finally(()=>location.assign(href))}};
+}
+
+function poslineProgressLoadRows(){
+  const map=new Map(),now=Date.now(),ttl=6*60*60*1000;
+  const add=x=>{if(!x||!/^L\d{6}-\d{3,}$/.test(String(x.no||'')))return;const ts=Number(x.ts)||now;if(now-ts>ttl||ts>now+60000)return;const old=map.get(String(x.no))||{};map.set(String(x.no),{...old,...x,no:String(x.no),ts,wt:String(x.wt||old.wt||''),table:String(x.table||old.table||'')})};
+  try{JSON.parse(localStorage.getItem('posline_watch')||'[]').forEach(add)}catch(e){}
+  try{JSON.parse(localStorage.getItem('posline_prog')||'[]').forEach(add)}catch(e){}
+  return [...map.values()];
+}
+function poslineProgressImportHash(){
+  try{const q=new URLSearchParams((location.hash||'').replace(/^#/,''));const no=q.get('no'),wt=q.get('w');if(!no||!wt||!/^L\d{6}-\d{3,}$/.test(no))return;const rows=poslineProgressLoadRows();if(!rows.some(x=>x.no===no))rows.push({no,table:q.get('t')||'',wt,ts:Number(q.get('ts'))||Date.now()});localStorage.setItem('posline_watch',JSON.stringify(rows))}catch(e){}
+}
+window.__poslineProgressToken=()=>POSLINE_PROGRESS_TOKEN;
+window.__poslineProgressOrderSig=()=>POSLINE_PROGRESS_ROWS.filter(x=>['WAIT','PREP','HOLD'].includes(x._state)).map(x=>x.no).filter(Boolean).sort().join(',');
+window.__poslineProgressRefresh=()=>poslineProgressRefresh(true);
+window.__poslineProgressPushUpdate=(text)=>{const e=document.getElementById('pg-push-msg');if(e)e.textContent=String(text||'')};
+async function poslineProgressFetchAccount(){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const response=await fetch(GAS,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'my_line_order_status',idToken:POSLINE_PROGRESS_TOKEN})});
+    const r=await response.json();
+    if(!r||!r.ok)throw new Error((r&&r.error)||'LINE 身分驗證失敗');
+    POSLINE_PROGRESS_ACCOUNT=true;POSLINE_PROGRESS_NOTE='已依 LINE 帳號安全查詢本人訂單。';
+    const next=(Array.isArray(r.orders)?r.orders:[]).map(o=>({no:String(o.orderNo||''),table:String(o.table||''),ts:Date.parse(o.createdAt)||Date.now(),_state:String(o.state||'WAIT'),_updated:new Date().toLocaleTimeString('zh-TW',{hour12:false}),_source:'account',type:String(o.orderType||''),pickup:String(o.pickup||''),items:Array.isArray(o.items)?o.items:[],total:Number(o.total)||0,discount:Number(o.discount)||0,code:String(o.verifyCode||''),ahead:(typeof o.ahead==='number'?o.ahead:-1),courier:String(o.courierCompany||''),handedAt:String(o.handedAt||''),paid:!!o.paid,payment:o.payment||null,review:o.review||null})).filter(o=>/^L\d{6}-\d{3,}$/.test(o.no));
+    POSLINE_PROGRESS_ROWS=next;
+    next.forEach(o=>{if(o._state==='DONE'&&Date.now()-o.ts<90*60*1000&&window.__poslineNotifyMealReady)window.__poslineNotifyMealReady(o.no,o.table)});
+    if(window.__poslineProgressPushSync)window.__poslineProgressPushSync(window.__poslineProgressOrderSig());
+    return true;
+  }finally{clearTimeout(to)}
+}
+async function poslineProgressRefresh(force){
+  if(POSLINE_PROGRESS_BUSY){if(force)POSLINE_PROGRESS_REFRESH_AGAIN=true;return}POSLINE_PROGRESS_BUSY=true;
+  try{
+    if(POSLINE_PROGRESS_TOKEN){
+      try{await poslineProgressFetchAccount()}catch(e){POSLINE_PROGRESS_NOTE='LINE 查詢暫時失敗，請稍後再試。';if(!POSLINE_PROGRESS_ACCOUNT)POSLINE_PROGRESS_ROWS=poslineProgressLoadRows()}
+    }else{
+      for(const row of POSLINE_PROGRESS_ROWS){
+        if(!row.wt){row._message='此訂單沒有可用追蹤憑證，請從 LINE 開啟本人訂單查詢。';continue}
+        const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
+        try{const response=await fetch(GAS,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'line_order_status',orderNo:row.no,idToken:'',watch:row.wt,v:2})});const r=await response.json();if(r&&r.ok){row._state=r.state;row._message=({HOLD:'待驗證：請在官方帳號聊天室傳送驗證碼',WAIT:'已收到訂單，等待製作',PREP:'餐點準備中',DONE:'餐點已完成，請取餐',HANDED:'已交給外送員',END:'餐點已完成',EXPIRED:'驗證期限已過'}[r.state]||'訂單狀態：'+String(r.state||'未知'))}else row._message=(r&&r.off)?'店家目前暫停進度查詢。':(r&&r.error==='不是本人的訂單'?'追蹤憑證不符，請從專屬連結重新開啟。':'暫時無法取得進度：'+String((r&&r.error)||'請稍後重試'))}catch(e){row._message='連線暫時失敗，系統會自動重試。'}finally{clearTimeout(to)}row._updated=new Date().toLocaleTimeString('zh-TW',{hour12:false});
+      }
+    }
+  }finally{POSLINE_PROGRESS_BUSY=false;poslineProgressRender(POSLINE_PROGRESS_NOTE||'');if(POSLINE_PROGRESS_REFRESH_AGAIN){POSLINE_PROGRESS_REFRESH_AGAIN=false;setTimeout(()=>poslineProgressRefresh(),0)}}
+}
+let POSLINE_INFO={hours:'',announce:'',prep:''};
+async function poslineProgressFetchInfo(){
+  try{const r=await (await fetch(GAS+'?action=get_pickup_slot&_='+Date.now(),{cache:'no-store'})).json();
+    if(r&&r.ok){POSLINE_INFO={hours:String(r.hoursToday||''),announce:String(r.announce||''),prep:r.prepMin>0?'目前備餐約 '+r.prepMin+' 分鐘':''};poslineProgressRender(POSLINE_PROGRESS_NOTE||'')}}catch(e){}
+}
+let POSLINE_RV={};
+function poslineRvDraft(no){return POSLINE_RV[no]||(POSLINE_RV[no]={stars:0,text:''})}
+function poslineReviewUi(x,state,no){
+  // 卡片上只顯示已送出的評價；撰寫入口移到上方「寫評論」按鈕
+  if(!(state==='DONE'||state==='HANDED'||state==='END')||!x.review)return '';
+  return '<div class="pg-sec">'+poslineRvDone(x.review)+'</div>';
+}
+function poslineRvDone(rv){
+  let h='<div style="font-weight:800">您的評價</div><div style="font-size:24px;color:#f59e0b;letter-spacing:2px">'+'★'.repeat(rv.stars)+'<span style="color:#d6d3d1">'+'★'.repeat(5-rv.stars)+'</span></div>'
+    +(rv.text?'<div style="white-space:pre-line;margin-top:4px">'+esc(rv.text)+'</div>':'')+'<div class="pg-sub" style="margin-top:4px">謝謝您的回饋！</div>';
+  if(typeof REVIEW_URL==='string'&&REVIEW_URL)h+='<a class="pg-pay" href="'+esc(REVIEW_URL)+'">⭐ 也到 Google 留個評價</a>';
+  return h;
+}
+let POSLINE_RV_SEL='',POSLINE_RV_SENT='';
+function poslineReviewOpen(){
+  if(document.getElementById('pg-rv'))return;
+  POSLINE_RV_SEL='';POSLINE_RV_SENT='';
+  const w=document.createElement('div');w.id='pg-rv';
+  w.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(28,25,23,.55);overflow:auto;padding:24px 14px;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;color:#1c1917';
+  w.innerHTML='<div role="dialog" aria-modal="true" aria-label="寫評論" style="max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:16px;line-height:1.7"><div id="pg-rv-body"></div>'
+    +'<button type="button" id="pg-rv-close" style="width:100%;margin-top:10px;border:1px solid #d6d3d1;background:#fff;color:#57534e;border-radius:11px;padding:11px;font-weight:800;font-size:14px">關閉</button></div>';
+  document.body.appendChild(w);
+  w.querySelector('#pg-rv-close').onclick=()=>w.remove();
+  poslineReviewPaint();
+}
+function poslineReviewPaint(){
+  const box=document.getElementById('pg-rv-body');if(!box)return;
+  const done=POSLINE_PROGRESS_ROWS.filter(x=>x._source==='account'&&['DONE','HANDED','END'].includes(x._state));
+  const todo=done.filter(x=>!x.review);
+  const sent=done.find(x=>x.no===POSLINE_RV_SENT&&x.review);
+  if(sent){box.innerHTML=poslineRvDone(sent.review);return}
+  if(!POSLINE_PROGRESS_TOKEN){box.innerHTML='<div style="font-weight:800">請從 LINE 開啟才能寫評論</div><a class="pg-pay" style="display:block;text-align:center;padding:11px;border-radius:11px;background:#078f44;color:#fff;text-decoration:none;font-weight:800;margin-top:10px" href="'+esc('https://liff.line.me/'+LIFF_ID+'?go=progress')+'">用 LINE 開啟</a>';return}
+  if(!todo.length){
+    const last=done.find(x=>x.review);
+    box.innerHTML=last?poslineRvDone(last.review):'<div style="font-weight:800">目前沒有可以評論的訂單</div><div style="font-size:14px;color:#57534e">餐點完成後，再點「寫評論」就能填寫。</div>';return;
+  }
+  if(!todo.some(x=>x.no===POSLINE_RV_SEL))POSLINE_RV_SEL=todo[0].no;
+  const no=POSLINE_RV_SEL,d=poslineRvDraft(no);
+  let stars='';for(let i=1;i<=5;i++)stars+='<button type="button" data-rv-star="'+i+'" aria-label="'+i+' 顆星" style="background:none;border:0;padding:2px 6px;font-size:40px;line-height:1.1;cursor:pointer;color:'+(i<=d.stars?'#f59e0b':'#d6d3d1')+'">★</button>';
+  const pick=todo.length>1?'<select id="pg-rv-order" style="width:100%;margin:6px 0;padding:8px;border:1px solid #d6d3d1;border-radius:10px;font-size:15px;background:#fff;color:#1c1917">'+todo.map(x=>'<option value="'+esc(x.no)+'"'+(x.no===no?' selected':'')+'>訂單 '+esc(x.no)+'</option>').join('')+'</select>':'<div style="font-size:13px;color:#78716c">訂單 '+esc(no)+'</div>';
+  box.innerHTML='<div style="font-weight:900;font-size:18px">給我們一點回饋</div>'+pick+'<div style="text-align:center;margin:6px 0">'+stars+'</div>'
+    +'<textarea data-rv-text maxlength="300" rows="4" placeholder="想跟我們說的話（選填）" style="width:100%;box-sizing:border-box;border:1px solid #d6d3d1;border-radius:10px;padding:8px 10px;font-size:16px;font-family:inherit;background:#fff;color:#1c1917">'+esc(d.text)+'</textarea>'
+    +'<button type="button" data-review style="width:100%;border:0;cursor:pointer;margin-top:8px;padding:12px;border-radius:11px;background:#078f44;color:#fff;font-weight:800;font-size:15px">送出評價</button>';
+  box.querySelectorAll('[data-rv-star]').forEach(b=>{b.onclick=()=>{d.stars=Number(b.dataset.rvStar);poslineReviewPaint()}});
+  box.querySelector('[data-rv-text]').oninput=e=>{d.text=e.target.value};
+  const sel=box.querySelector('#pg-rv-order');if(sel)sel.onchange=()=>{POSLINE_RV_SEL=sel.value;poslineReviewPaint()};
+  const btn=box.querySelector('[data-review]');btn.onclick=()=>poslineSubmitReview(no,btn);
+}
+async function poslineSubmitReview(no,btn){
+  const d=poslineRvDraft(no);
+  if(!(d.stars>=1)){alert('請先點選星星');return}
+  if(!POSLINE_PROGRESS_TOKEN)return;
+  if(btn){btn.disabled=true;btn.textContent='送出中…'}
+  try{
+    const r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submit_line_review',idToken:POSLINE_PROGRESS_TOKEN,orderNo:no,stars:d.stars,text:d.text})})).json();
+    if(!r||!r.ok){alert((r&&(r.error||r.message))||'送出失敗，請稍後再試');if(btn){btn.disabled=false;btn.textContent='送出評價'}}
+    else{
+      const row=POSLINE_PROGRESS_ROWS.find(x=>x.no===no);if(row)row.review={stars:d.stars,text:d.text.trim()};
+      delete POSLINE_RV[no];POSLINE_RV_SENT=no;poslineReviewPaint();
+    }
+  }catch(e){alert('網路異常，請稍後再試');if(btn){btn.disabled=false;btn.textContent='送出評價'}}
+  poslineProgressRefresh(true);
+}
+async function poslineCancelOrder(no,btn){
+  if(!POSLINE_PROGRESS_TOKEN)return;
+  if(!confirm('確定要取消訂單 '+no+' 嗎？取消後無法恢復。'))return;
+  if(btn){btn.disabled=true;btn.textContent='取消中…'}
+  try{
+    const r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'cancel_my_line_order',idToken:POSLINE_PROGRESS_TOKEN,orderNo:no})})).json();
+    if(!r||!r.ok)alert((r&&(r.error||r.message))||'取消失敗，請私訊店家');
+    else{try{['posline_watch','posline_prog'].forEach(k=>{const a=JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(a.filter(x=>x&&x.no!==no)))})}catch(e){}}
+  }catch(e){alert('網路異常，請稍後再試')}
+  poslineProgressRefresh(true);
+}
+async function poslineStartStandaloneProgress(liffReady){
+  if(window.__poslineProgressStarted)return;window.__poslineProgressStarted=true;
+  poslineProgressImportHash();POSLINE_PROGRESS_ROWS=poslineProgressLoadRows();
+  poslineProgressRender('正在確認 LINE 登入…');
+  try{if(liffReady&&typeof liff!=='undefined'&&liff.getIDToken)POSLINE_PROGRESS_TOKEN=liff.getIDToken()||''}catch(e){console.warn('LIFF progress auth unavailable',e)}
+  if(!POSLINE_PROGRESS_TOKEN){
+    // v51：手機 LINE 內拿不到身分 → 多半不是從 LIFF 網址進來（例如聊天室按鈕直接指向 github.io）。在 LINE 內只重走一次正式 LIFF 入口。
+    let inC=false,logged=false;try{inC=!!(liff.isInClient&&liff.isInClient());logged=!!(liff.isLoggedIn&&liff.isLoggedIn())}catch(e){}
+    let tried=false;try{tried=sessionStorage.getItem('posline_pg_liffretry')==='1'}catch(e){}
+    if(liffReady&&inC&&!tried){try{sessionStorage.setItem('posline_pg_liffretry','1')}catch(e){}location.replace('https://liff.line.me/'+LIFF_ID+'?go=progress');return}
+    POSLINE_PROGRESS_NOTE='未取得 LINE 登入資訊；若要跨裝置查本人訂單，請按下方按鈕在 LINE 開啟。（診斷：LIFF就緒='+liffReady+'，LINE內='+inC+'，已登入='+logged+'，網址='+location.host+location.pathname+'）';
+  }
+  await poslineProgressRefresh();
+  poslineProgressFetchInfo();if(!window.__poslineInfoTimer)window.__poslineInfoTimer=setInterval(poslineProgressFetchInfo,300000);
+  if(!window.__poslineProgressTimer)window.__poslineProgressTimer=setInterval(poslineProgressRefresh,12000);
+  const resume=async()=>{if(document.hidden)return;try{if(!POSLINE_LIFF_READY&&typeof liff!=='undefined'&&liff.init){await Promise.race([liff.init({liffId:LIFF_ID}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('LIFF_INIT_TIMEOUT')),12000))]);POSLINE_LIFF_READY=true}if(!POSLINE_PROGRESS_TOKEN&&typeof liff!=='undefined'&&liff.getIDToken){const token=liff.getIDToken();if(token){POSLINE_PROGRESS_TOKEN=token;POSLINE_PROGRESS_ACCOUNT=false;POSLINE_PROGRESS_NOTE='已重新取得 LINE 登入資訊。'}}}catch(e){}await poslineProgressRefresh(true)};
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',resume);
+}
+
+function blockOutside(){
+  $('app').innerHTML='<div class="wel"><h1>'+esc(STORE)+'</h1><div class="sub">需要完成 LINE 登入才能保護訂單</div>'
+   +'<p style="max-width:420px;margin:0 auto 18px;line-height:1.7;color:#57534e">本頁支援電腦與手機瀏覽器。若未自動跳轉登入，請重新開啟點餐連結；外帶不必先加好友，送單後再把驗證碼傳到官方帳號聊天室。</p>'
+   +'<a class="btn" href="https://liff.line.me/'+LIFF_ID+'">重新開啟點餐</a><p style="margin-top:14px"><a href="'+esc(OA_URL)+'" style="color:#06c755;text-decoration:underline;font-weight:700">開啟官方帳號聊天室</a></p></div>';
+}
+async function refreshFriend(){try{if(typeof liff!=='undefined'&&liff.isInClient&&liff.isInClient()){const f=await liff.getFriendship();S.friend=!!f.friendFlag}}catch(e){}}   // 查是否已加官方帳號好友（v13：只記錄，不再擋單）
+// ===== v14 菜單自動更新（上架／下架／售完／恢復供應） =====
+// 把雲端菜單整理成頁面用的格式（補圖片檔名、濾掉下架／售完的品項、規格、選項、加購）
+// v34：「下架」＝前台照樣顯示、標示下架、不能點（與 POS 一致）；只有「隱藏」(isHidden) 才完全不顯示
+const hasFlag=x=>x&&(('isHidden' in x)||('isAvailable' in x));
+const isHid=x=>x.isHidden===true||(x.active===false&&!hasFlag(x));   // 新菜單：只有 isHidden 才算隱藏；舊菜單（還沒有狀態欄位）active:false 一律當隱藏，等 POS 重新上傳後才會分開
+const isOffItem=x=>x.isAvailable===false||x.active===false;
+const offLast=a=>[...a.filter(x=>!x._off),...a.filter(x=>x._off)];   // 上架排前、下架排後，各自維持原順序
+const vis=a=>offLast((a||[]).filter(x=>!isHid(x)).map(x=>isOffItem(x)?{...x,_off:true}:x));   // 隱藏的不顯示；下架的保留並標 _off（規格、選項、加購也一樣）
+const onN=a=>(a||[]).filter(x=>!x._off).length;
+function prepMenu(m){
+  m.items.forEach(it=>{if(!it.image&&IMGMAP[it.storeItemId])it.image=IMGMAP[it.storeItemId]});
+  m.items=m.items.filter(x=>!isHid(x)).map(it=>{
+    const sizes=vis(it.sizes),groups=(it.groups||[]).map(g=>({...g,options:vis(g.options)})).filter(g=>g.options.length);
+    if(isOffItem(it))return {...it,_off:true,sizes,groups};
+    const k=onN(sizes);let off=false,pt=it.pickTiers;
+    if(sizes.length&&!k)off=true;                                              // 規格全部下架 → 整個品項不能點
+    if(groups.some(g=>g.required&&!onN(g.options)))off=true;                     // 必選群組全部下架 → 不能點
+    if(Array.isArray(pt)&&pt.length){pt=pt.filter(t=>Math.floor(Number(t.n))<=k);if(sizes.length&&!pt.length)off=true}   // 任選 N 樣：可選的不夠 N 樣的方案不顯示
+    return {...it,_off:off,sizes,groups,pickTiers:pt}});
+  m.items=offLast(m.items);m.addons=vis(m.addons);return m}
+// 購物車裡的這一行，在新菜單裡還點得到嗎？（品項、規格、選項、加購任何一個不見了就算不能點）
+function cartInvalid(l,m){const it=m.items.find(i=>i.id===l.itemId);if(!it||it._off)return true;
+  const hasSz=id=>it.sizes.some(z=>z.id===id&&!z._off);
+  if(l.sizeIds&&l.sizeIds.length){if(!l.sizeIds.every(hasSz))return true}else if(it.sizes.length&&!hasSz(l.size))return true;
+  const op=new Set();it.groups.forEach(g=>g.options.forEach(o=>{if(!o._off)op.add(o.id)}));
+  if((l.optionIds||[]).some(id=>!op.has(id)))return true;
+  if((l.addonIds||[]).some(id=>!m.addons.some(a=>a.id===id&&!a._off)))return true;
+  return false}
+// 客人正在選的品項：把已經不存在的規格／選項／加購清掉
+function fixSel(x,it){const sz=new Set(it.sizes.filter(z=>!z._off).map(z=>z.id)),op=new Set(),ad=new Set(S.menu.addons.filter(a=>!a._off).map(a=>a.id));it.groups.forEach(g=>g.options.forEach(o=>{if(!o._off)op.add(o.id)}));
+  x.parts.forEach(p=>{if(p.size&&!sz.has(p.size))p.size='';p.sizes=p.sizes.filter(i=>sz.has(i));Object.keys(p.opt).forEach(k=>{p.opt[k]=p.opt[k].filter(i=>op.has(i))});p.add=p.add.filter(i=>ad.has(i))})}
+// 重新讀雲端菜單：版本沒變就什麼都不做；有變就換上新菜單、把購物車裡已下架／售完的拿掉、重畫畫面。
+// 重新上架／恢復供應的品項，換上新菜單後就會自動出現在清單裡。
+// force＝送單前呼叫（不管是否正在送出都要查）。客人正在輸入文字時先跳過，下一輪再更新。
+let _rfBusy=false;
+async function refreshMenu(force){
+  const res={changed:false,removed:[]};
+  if(_rfBusy||!S.menu||(S.busy&&!force))return res;
+  _rfBusy=true;
+  try{
+    const r=await (await fetch(GAS+'?action=get_line_menu&_='+Date.now(),{cache:'no-store'})).json();
+    if(!r||!r.ok||r.ordering===false||!r.menu||r.menu.menuVersion===S.menu.menuVersion)return res;
+    const ae=document.activeElement;if(!force&&ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return res;
+    const m=prepMenu(r.menu);S.menu=m;res.changed=true;
+    if(!cats().includes(S.cat))S.cat=cats()[0]||'';
+    S.cart=S.cart.filter(l=>{if(cartInvalid(l,m)){res.removed.push(l.name);return false}return true});
+    let gone='';
+    if(S.sel){const ni=m.items.find(i=>i.id===S.sel.it.id);
+      if(!ni||ni._off){gone=S.sel.it.name;S.sel=null;if(S.sheet==='item')S.sheet=''}else{S.sel.it=ni;fixSel(S.sel,ni)}}
+    if(!S.cart.length&&S.sheet==='cart')S.sheet='';
+    render();
+    if(gone)toast('「'+gone+'」剛售完或下架，已關閉選擇畫面',4500);
+    else if(res.removed.length)toast('「'+[...new Set(res.removed)].join('、')+'」剛售完或下架，已從購物車移除',4500);
+  }catch(e){}
+  finally{_rfBusy=false}
+  return res}
+async function loadMenu(){
+  try{
+    const r=await (await fetch(GAS+'?action=get_line_menu&_='+Date.now(),{cache:'no-store'})).json();
+    if(!r.ok)throw new Error(r.error||'無菜單');
+    if(r.ordering===false){$('app').innerHTML='<div style="padding:40px 24px;text-align:center"><div style="font-size:44px">⏸️</div><h3>目前暫停 LINE 點餐</h3><p class="mut">請洽店員現場點餐，謝謝您。</p></div>';return}
+    S.menu=prepMenu(r.menu);S.cat=cats()[0]||'';render();
+  }catch(e){$('app').innerHTML='<p style="padding:24px" class="err">菜單載入失敗：'+esc(e.message)+'<br>請稍後重新整理</p>'}
+}
+function welcome(){return `<div class="wel"><h1>${STORE}</h1><div class="sub">LINE 掃碼點餐</div><button class="btn" data-act="start">開始點餐 →</button><div style="position:absolute;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;color:#78716c">版本 ${VER}　模式：${TABLE?(DEMO?'內用體驗 ':'內用 ')+esc(TABLE):'外帶（沒讀到桌號）'}${KIOSK?'　Kiosk':''}</div></div>`}
+const matches=it=>{const q=S.q.trim().toLowerCase();if(!q)return(it.category||'其他')===S.cat;
+  return(it.name+' '+(it.category||'')+' '+it.sizes.map(z=>z.name).join(' ')+' '+(it.info||'')).toLowerCase().includes(q)};
+function listHtml(){const items=S.menu.items.filter(matches);
+  const img=it=>it.image?`<img class="th" loading="lazy" src="${esc(imgUrl(it.image))}" alt="" onerror="this.style.display='none'">`:'';
+  return items.map(it=>it._off
+    ?`<button type="button" class="card off" data-off="${esc(it.name)}" aria-disabled="true">${img(it)}<div class="tx"><b>${esc(it.name)}</b><div class="p">${money(fromPrice(it))}${it.sizes.length>1?' 起':''}</div></div><span class="offtag">下架<small>暫停供應</small></span></button>`
+    :`<button class="card" data-item="${it.id}">${img(it)}<div class="tx"><b>${esc(it.name)}</b><div class="p">${money(fromPrice(it))}${it.sizes.length>1?' 起':''}${it.info?' <span class="mut" style="font-weight:400;font-size:12px">📖 有說明</span>':''}</div></div><span>＋</span></button>`).join('')||`<p class="mut">${S.q.trim()?'找不到「'+esc(S.q.trim())+'」':'此分類沒有品項'}</p>`}
+function chipsHtml(){const sr=!!S.q.trim();return cats().map(c=>`<button class="chip ${!sr&&c===S.cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+function fixHh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+function render(){
+  if(!S.started){$('app').innerHTML=welcome();return}
+  const n=S.cart.reduce((s,l)=>s+l.qty,0);
+  $('app').innerHTML=`<header class="hdr"><div><input class="srch" id="q" type="search" placeholder="🔍 搜尋菜單（例如：鴨、魚、牛排）" value="${esc(S.q)}" autocomplete="off"></div><button class="mebtn" data-act="me">👤 我的點數</button></header>
+  ${DEMO?'<div style="background:#fef3c7;color:#92400e;font-weight:700;font-size:14px;text-align:center;padding:7px 12px">🧪 體驗版（桌號 TEST）：送出訂單不會真的送到廚房</div>':''}
+  <div id="ann"></div>
+  <nav class="chips" id="chp">${chipsHtml()}</nav>
+  <main class="list" id="lst">${listHtml()}</main>
+  ${n?`<div class="bar"><button class="btn" data-act="cart">🛒 ${n} 件　小計 ${money(sub())}　查看購物車</button></div>`:''}<div id="host"></div>`;
+  fixHh();paintAnn();sheet();
+}
+const P=()=>S.sel.parts[S.sel.cur];
+// 選項群組可複選：limit = 要選幾項（組合餐「選3種主菜」就是 limit 3）。沒設定 limit 就是單選。
+const lim=g=>Math.max(1,Math.floor(Number(g.limit))||1);
+const cnt=(s,g)=>(s.opt[g.groupKey]||[]).length;
+const gShort=(s,g)=>g.required&&cnt(s,g)<lim(g);   // 必選群組要選滿 limit 項才算完成
+function unit(s){s=s||P();const it=S.sel.it;let u=it.basePrice||0;if(isTier(it)){u=tierPrice(s)}else if(it.sizes.length){const z=it.sizes.find(x=>x.id===s.size);u=z?z.price:0}
+  grps(s).forEach(g=>(s.opt[g.groupKey]||[]).forEach(id=>{const o=g.options.find(x=>x.id===id);if(o)u+=o.price}));
+  s.add.forEach(id=>{const a=S.menu.addons.find(x=>x.id===id);if(a)u+=a.price});if(s.share&&canShare(it))u+=Math.max(0,Number(it.shareFee)||0);return u}
+function pMiss(s){const it=S.sel.it;if(isTier(it)){if(szShort(s)){const tn=tierOf(s).n;return s.sizes.length<tn?'請選擇規格（任選 '+tn+' 樣，還差 '+(tn-s.sizes.length)+' 樣）':ruleMiss(s)}}else if(it.sizes.length&&!s.size)return'請選擇規格';
+  for(const g of grps(s))if(gShort(s,g)){const L=lim(g);return L>1?'請選擇 '+g.title+'（還差 '+(L-cnt(s,g))+' 項）':'請選擇 '+g.title}return''}
+function missing(){const ps=S.sel.parts;for(let i=0;i<ps.length;i++){const m=pMiss(ps[i]);if(m)return(ps.length>1?'第'+(i+1)+'份：':'')+m}return''}
+const total=()=>S.sel.parts.reduce((t,p)=>t+unit(p),0);
+function sheet(){
+  const h=$('host');if(!h)return;
+  const top=h.querySelector('.sh-b')?.scrollTop||0,sd=h.querySelector('.side')?.scrollTop||0;   // 重畫前記住兩個捲動位置（選項區＋左側菜單說明區）
+  h.innerHTML=S.sheet==='item'?itemSheet():S.sheet==='cart'?cartSheet():S.sheet==='done'?doneSheet():S.sheet==='me'?meSheet():'';
+  const b=h.querySelector('.sh-b');if(b)b.scrollTop=top;
+  const sdEl=h.querySelector('.side');if(sdEl)sdEl.scrollTop=sd;
+}
+function secList(){const s=P(),it=S.sel.it,L=[];
+  if(it.sizes.length)L.push({k:'sz',req:true,ok:!szShort(s)});
+  if(canShare(it))L.push({k:'sh',req:false,ok:!!s.share});grps(s).forEach((g,i)=>L.push({k:'g'+i,req:!!g.required,ok:g.required?!gShort(s,g):cnt(s,g)>0}));
+  if(S.menu.addons.length)L.push({k:'ad',req:false,ok:s.add.length>0});return L}
+// 一次只顯示一欄（S.sel.sec＝目前第幾欄）。這一欄滿足條件就自動換到下一欄；選填欄用「下一步／略過」按鈕。
+function secMsg(s,k){const it=S.sel.it;
+  if(k==='sz'){if(isTier(it)){if(szShort(s)){const tn=tierOf(s).n;return s.sizes.length<tn?'請選擇規格（任選 '+tn+' 樣，還差 '+(tn-s.sizes.length)+' 樣）':ruleMiss(s)}return''}return s.size?'':'請選擇規格'}
+  if(k&&k[0]==='g'){const g=grps(s)[+k.slice(1)];if(g&&gShort(s,g)){const L=lim(g);return L>1?'請選擇 '+g.title+'（還差 '+(L-cnt(s,g))+' 項）':'請選擇 '+g.title}}
+  return''}
+const toTop=()=>{const b=document.querySelector('#host .sh-b');if(b)b.scrollTop=0};
+// 加入購物車時還有沒選好的：帶到那一份、那一欄
+function goMissing(){const x=S.sel;const i=x.parts.findIndex(p=>pMiss(p));if(i<0)return false;
+  const msg=missing();x.cur=i;
+  const p=x.parts[i],it=x.it;let k=null;
+  if(it.sizes.length&&szShort(p))k='sz';else{const gi=grps(p).findIndex(g=>gShort(p,g));if(gi>=0)k='g'+gi}
+  const ki=secList().map(q=>q.k).indexOf(k);if(ki>=0)x.sec=ki;
+  sheet();toTop();
+  setTimeout(()=>{const el=k&&document.querySelector('#host [data-sec="'+k+'"]');if(el)el.classList.add('flash')},60);
+  toast(msg);return true}
+// 這一欄選滿了：自動到下一欄；已經是最後一欄且有多份，就換到下一份還沒選好的
+function nextStep(k){const x=S.sel,cur0=x.cur,L=secList().map(q=>q.k),i=L.indexOf(k);if(i<0)return;
+  setTimeout(()=>{if(S.sel!==x||S.sheet!=='item'||x.cur!==cur0||(x.sec||0)!==i)return;
+    if(i<L.length-1){x.sec=i+1}
+    else if(x.qty>1&&!pMiss(P())){let j=x.parts.findIndex((q,n)=>n>x.cur&&pMiss(q));if(j<0)j=x.parts.findIndex(q=>pMiss(q));if(j<0)return;x.cur=j;x.sec=0}
+    else return;
+    sheet();toTop()},250)}
+function fmtInfo(s){return String(s||'').split('\n').map(x=>x.trim()).map(x=>{
+  if(!x)return'<div class="g"></div>';
+  const m=/^([^\s：:，。]{1,8})[：:]\s*(.*)$/.exec(x);
+  return m?`<div class="l"><b>${esc(m[1])}</b>${esc(m[2])}</div>`:`<div class="l">${esc(x)}</div>`}).join('')}
+// 菜單說明可收合：電腦／平板寬螢幕（≥760px）預設展開（配合自動往下），手機預設收合；客人點過就照客人的（開新品項時重設）
+const wide=()=>matchMedia('(min-width:760px)').matches;
+const infoIsOpen=()=>S.infoOpen===undefined?wide():S.infoOpen===true;
+function infoBlock(it){if(!it.info)return'';const o=infoIsOpen();return `<div class="info"><button class="hd" data-act="info">📖 菜單說明<span>${o?'收合 ▲':'展開 ▼'}</span></button>${o?`<div class="tx">${fmtInfo(it.info)}</div>`:''}</div>`}
+const zPic=z=>z&&z.image?`<img class="zi" loading="lazy" src="${esc(imgUrl(z.image))}" alt="" onerror="this.style.display='none'">`:'';
+const zCls=z=>z&&z.image?'hz':'';
+function picBlock(it){return it.image?`<img class="pic" src="${esc(imgUrl(it.image))}" alt="${esc(it.name)}" onerror="this.style.display='none'">`:''}
+function itemSheet(){
+  const sel=S.sel,s=P(),it=sel.it,miss=missing();
+  const tabs=sel.step===1&&sel.qty>1?`<div class="pt">${sel.parts.map((p,i)=>`<button class="pb ${i===sel.cur?'on':''}" data-part="${i}">第${i+1}份${pMiss(p)?'':' ✓'}</button>`).join('')}${sel.cur>0?'<button class="pb cp" data-act="cp">複製第1份</button>':''}</div>`:'';
+  const T=isTier(it)?tiers(it):null,tn=T?tierOf(s):null,tcur=T?Math.min(s.ti||0,T.length-1):0;
+  const sizes=T?`<div class="grp" data-sec="sz"><h4>任選 ${tn.n} 樣<small>必選</small><small class="cn">已選 ${s.sizes.length}/${tn.n}${s.sizes.length>=tn.n?'・'+money(tierPrice(s)):''}</small></h4>${T.length>1?`<div class="opts" style="margin-bottom:8px">${T.map((t,ti)=>`<button class="opt ${ti===tcur?'on':''}" data-ti="${ti}">任選 ${t.n} 樣<small>${money(t.price)}</small></button>`).join('')}</div>`:`<div class="mut" style="margin-bottom:6px">整組 ${money(tn.price)}${it.sizes.some(z=>sur(z)>0)?'（標示 + 的品項另加價）':''}</div>`}<div class="opts">${it.sizes.map(z=>`<button class="opt ${zCls(z)} ${z._off?'off':''} ${s.sizes.includes(z.id)?'on':''}" data-size="${z.id}">${zPic(z)}${esc(z.name)}${z._off?'<small class="ot">下架</small>':sur(z)>0?'<small>+'+money(sur(z))+'</small>':''}</button>`).join('')}</div></div>`:it.sizes.length?`<div class="grp" data-sec="sz"><h4>規格<small>必選</small></h4><div class="opts">${it.sizes.map(z=>`<button class="opt ${zCls(z)} ${z._off?'off':''} ${s.size===z.id?'on':''}" data-size="${z.id}">${zPic(z)}${esc(z.name)}${z._off?'<small class="ot">下架</small>':'<small>'+money(z.price)+'</small>'}</button>`).join('')}</div></div>`:'';
+  const gArr=grps(s).map((g,gi)=>{const L=lim(g),n=cnt(s,g),tag=L>1?`${g.required?'必選 '+L+' 項':'最多 '+L+' 項'}<small class="cn">已選 ${n}/${L}</small>`:(g.required?'必選':'選填');
+    return `<div class="grp" data-sec="g${gi}"><h4>${esc(g.title)}<small>${tag}</small></h4><div class="opts">${g.options.map(o=>`<button class="opt ${o._off?'off':''} ${(s.opt[g.groupKey]||[]).includes(o.id)?'on':''}" data-gk="${esc(g.groupKey)}" data-oid="${o.id}">${esc(o.name)}${o._off?'<small class="ot">下架</small>':o.price?`<small>+${money(o.price)}</small>`:''}</button>`).join('')}</div></div>`});
+  const adds=S.menu.addons.length?`<div class="grp" data-sec="ad"><h4>加購<small>選填</small></h4><div class="opts">${S.menu.addons.map(a=>`<button class="opt ${a._off?'off':''} ${s.add.includes(a.id)?'on':''}" data-add="${a.id}">${esc(a.name)}${a._off?'<small class="ot">下架</small>':'<small>+'+money(a.price)+'</small>'}</button>`).join('')}</div></div>`:'';
+  const shareHtml=canShare(it)?`<div class="grp" data-sec="sh"><h4>共享<small>選填</small></h4><div class="opts"><button class="opt ${!s.share?'on':''}" data-sh="0">不共享</button><button class="opt ${s.share?'on':''}" data-sh="1">共享 ${heads(it)} 人${Number(it.shareFee)>0?'<small>+'+money(it.shareFee)+'</small>':''}</button></div>${s.share?`<div class="mut" style="margin-top:8px;line-height:1.6">同一套 ${heads(it)} 人一起吃，請分盤。下一步每位各選一次熟度、飲料等配餐。</div>`:''}</div>`:'';
+  const hasSide=it.info||it.image;
+  const SL=secList(),L=SL.map(x=>x.k),ci=Math.min(sel.sec||0,Math.max(0,L.length-1)),cs=SL[ci]||null,ck=cs?cs.k:'',last=ci>=L.length-1;
+  const secHtml=ck==='sz'?sizes:ck==='sh'?shareHtml:ck==='ad'?adds:ck?gArr[+ck.slice(1)]:'';
+  const stp=sel.step===1&&L.length?`<div class="stp">${ci>0?'<button data-act="prev">← 上一步</button>':'<span style="width:76px"></span>'}<div class="dots">${L.map((k,i)=>`<span class="dot ${i===ci?'on':i<ci?'done':''}"></span>`).join('')}</div><span class="mut">${ci+1}/${L.length}</span></div>`:'';
+  const cm=cs&&cs.req&&!cs.ok?secMsg(s,ck):'';
+  let nextPart=-1;if(sel.qty>1){nextPart=sel.parts.findIndex((q,i)=>i>sel.cur&&pMiss(q));if(nextPart<0)nextPart=sel.parts.findIndex((q,i)=>i!==sel.cur&&pMiss(q))}
+  let foot;
+  if(sel.step===0)foot=`<button class="btn" data-act="step1">下一步 →　共 ${sel.qty} 份</button>`;
+  else if(cm)foot=`<button class="btn warn" data-act="next">${esc(cm)}</button>`;
+  else if(!last)foot=`<button class="btn" data-act="next">${cs&&!cs.req&&!cs.ok?'略過 →':'下一步 →'}</button>`;
+  else if(!pMiss(s)&&nextPart>=0)foot=`<button class="btn" data-act="nextpart">下一份（第 ${nextPart+1} 份）→</button>`;
+  else foot=`<button class="btn ${miss?'warn':''}" data-act="add">${miss?esc(miss):'加入購物車　'+money(total())}</button>`;
+  return `<div class="full"><div class="fh"><b>${esc(it.name)}</b><button data-act="x">✕</button></div>
+  ${sel.step===0?`<div class="qb"><span class="mut">數量</span><div class="c"><button data-q="-1">−</button><b>${sel.qty}</b><button data-q="1">＋</button></div></div>`:`<div class="qb"><span class="mut">共 ${sel.qty} 份</span><span data-act="step0" style="color:var(--pri);font-weight:700;cursor:pointer">← 改數量</span></div>`}${tabs}${stp}
+  <div class="fbody">${hasSide?`<aside class="side">${picBlock(it)}${infoBlock(it)}</aside>`:''}
+  <div class="sh-b main">${hasSide?`<div class="inl">${picBlock(it)}${infoBlock(it)}</div>`:''}${sel.step===0?'<p class="mut" style="margin-top:14px;text-align:center">請先選擇數量，按「下一步」後，依序選每一份的內容</p>':secHtml}</div></div>
+  <div class="sh-f">${foot}</div></div>`;
+}
+// ===== v24：外帶／外送、系統算的取餐時段、同意聲明 =====
+// ★ 聲明文字（草稿，請店家自行修改）。改文字時，後端 LO_AGREE_VER 的版本號也要加一（p1→p2／d1→d2），訂單才留得住客人當時同意的版本。
+// v34：聲明改成「逐條、全文攤開」顯示（文字內容不變，版本號不用動）
+const AGREE_P_LIST=['訂單需先完成付款，並把驗證碼傳給本店 LINE，店員確認後才會開始製作。','請於上述取餐時段內到店取餐。'];
+const AGREE_D_LIST=['本店不提供自營外送，外送須由顧客自行聯絡外送平台或外送員到店取餐。','下單時請選擇外送公司（選「其他」時請填寫公司名稱），並依訂單完成頁顯示的外送員取餐時段安排取餐。','外送員到店時，請提供外送平台訂單編號或司機資料，供店家核對訂單後交付餐點。','餐點交付外送員後，配送時間、路線及運送狀況由外送平台或外送員負責；若有配送延誤或途中問題，請聯繫所使用的外送服務。'];
+const agreeBox=(title,arr)=>`<div style="padding:12px 14px;background:#fff7ed;border:1px solid #fdba74;border-radius:10px"><div style="font-weight:800;color:#9a3412;margin-bottom:8px">${title}</div><ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.8">${arr.map(x=>`<li style="margin-bottom:6px;overflow-wrap:anywhere;word-break:break-word">${esc(x)}</li>`).join('')}</ol></div>`;
+const AGREE_P='我了解：訂單需先完成付款，並把驗證碼傳給本店 LINE，店員確認後才會開始製作；請於上述取餐時段內到店取餐。';
+const AGREE_D='本店不提供自營外送，外送須由顧客自行聯絡外送平台或外送員到店取餐。下單時請選擇外送公司（選「其他」時請填寫公司名稱），並依訂單完成頁顯示的外送員取餐時段安排取餐。外送員到店時，請提供外送平台訂單編號或司機資料，供店家核對訂單後交付餐點。餐點交付外送員後，配送時間、路線及運送狀況由外送平台或外送員負責；若有配送延誤或途中問題，請聯繫所使用的外送服務。';
+// ===== v25：首次消費／生日優惠（金額以後端為準；這裡只負責顯示）=====
+async function loadOffer(){try{if(DEMO)return;const tk=(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'';if(!tk)return;
+  const r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'get_line_offers',idToken:tk})})).json();if(r&&r.ok)S.offer=r}catch(e){}}
+const offerAmt=t=>{const o=S.offer&&S.offer.eligible;return(!S.table&&o&&o.amount>0)?Math.min(o.amount,Math.max(0,t-1)):0};
+function bdHtml(){const o=S.offer;if(!o||!(o.birthday>0))return'';
+  if(o.birthdayMonth)return`<div class="mut" style="margin-top:10px;text-align:center">🎂 生日月份：${o.birthdayMonth} 月（當月外帶／外送折 ${money(o.birthday)}，每年一次）</div>`;
+  return`<div style="margin-top:12px;padding:10px;background:#fffbeb;border:1px dashed var(--pri);border-radius:10px;text-align:center"><div style="font-weight:800">🎂 設定生日月份，當月外帶／外送折 ${money(o.birthday)}</div><div class="mut" style="font-size:12px;margin:2px 0 8px">只能設定一次，設定後不能自己修改</div><select id="bdm" style="width:auto;padding:8px;border:1px solid #d6d3d1;border-radius:8px">${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')}</select> <button class="opt" data-act="setbd">確定</button></div>`}
+async function setBirthday(){const el=$('bdm'),m=el?Number(el.value):0;if(!(m>=1&&m<=12)){toast('請選擇生日月份');return}
+  if(!confirm('生日月份設定後不能自己修改，確定是 '+m+' 月嗎？'))return;
+  try{const tk=(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'';
+    const r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'set_line_birthday',idToken:tk,month:m})})).json();
+    if(r&&r.ok){await loadOffer();toast('已設定生日月份：'+m+' 月')}else toast((r&&(r.message||r.error))||'設定失敗',3500)
+  }catch(e){toast('網路異常，請稍後再試')}
+  if(S.sheet==='me')sheet()}
+function paintAnn(){const el=document.getElementById('ann');if(!el)return;const o=S.opts||{};let h='';
+  if(o.announce)h+='<div style="background:#fef3c7;color:#92400e;font-weight:800;padding:10px 14px;white-space:pre-line;text-align:center">📢 '+esc(o.announce)+'</div>';
+  const x=[];if(o.lastOrder&&o.lastOrder.time&&(!S.table||o.lastOrder.dine))x.push(o.lastOrder.passed?'⏰ 已過今日最後點餐時間 '+o.lastOrder.time:'⏰ 今日最後點餐 '+o.lastOrder.time);if(o.prepMin>0)x.push('⏱ 目前備餐約 '+o.prepMin+' 分鐘');
+  if(x.length)h+='<div style="background:#e0f2fe;color:#075985;font-weight:800;padding:8px 14px;text-align:center">'+x.map(esc).join('　')+'</div>';
+  el.innerHTML=h}
+async function loadSlot(){try{const r=await (await fetch(GAS+'?action=get_pickup_slot&_='+Date.now(),{cache:'no-store'})).json();if(r&&r.ok){S.opts=r;paintAnn()}}catch(e){}}
+function takeHtml(){
+  const f=S.form,o=S.opts,ty=f.orderType==='delivery'?'delivery':'pickup';
+  const pz=(o&&o.pause)||{};
+  const tb=(k,t)=>{const off=!!pz[k];return `<button type="button" class="opt" data-ot="${k}" ${off?'disabled':''} style="flex:1;${ty===k&&!off?'background:var(--pri);color:#fff;border-color:var(--pri);font-weight:800':''}${off?';opacity:.45;text-decoration:line-through':''}">${t}${off?'（暫停）':''}</button>`};
+  let h=`<div class="fld"><label>取餐方式</label><div style="display:flex;gap:8px">${tb('pickup','🛍️ 外帶自取')}${tb('delivery','🛵 外送（自行叫外送）')}</div></div>`;
+  if(!o)return h+'<p class="mut">正在取得取餐時段…</p>';
+  if(o.announce)h='<div style="background:#fef3c7;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-weight:800;color:#92400e;white-space:pre-line">📢 '+esc(o.announce)+'</div>'+h;
+  if(pz[ty]){const lo=o.lastOrder&&o.lastOrder.passed;return h+'<p class="err">'+(lo?'已過今日最後點餐時間 '+esc(o.lastOrder.time)+'，外帶與外送已收單，請洽店員':'目前暫停'+(ty==='delivery'?'外送':'外帶')+'，請改選'+(ty==='delivery'?'外帶自取':'外送')+'或洽店員')+'</p>'}
+  if(!o.open)return h+`<p class="err">${esc(o.message||'目前未開放預訂')}</p>`+(o.hoursToday?`<p class="mut">${esc(o.hoursToday)}</p>`:'');
+  const s=o.slot||{};
+  h+=`<div class="fld"><label>${ty==='delivery'?'外送員取餐時段':'取餐時段'}</label><div style="padding:10px 12px;background:#f5f5f4;border-radius:8px;font-weight:800">${esc(s.date)} ${esc(s.time)}–${esc(s.end)}</div><div class="mut" style="font-size:12px;margin-top:2px">由系統依目前時間自動安排（最快為 2 小時後的整點），無法自選。${o.hoursToday?esc(o.hoursToday):''}</div></div>`;
+  if(ty==='delivery'){
+    const cs=o.couriers||[];
+    h+=`<div class="fld"><label>外送公司</label><select data-f="courier"><option value="">請選擇</option>${cs.map(c=>`<option value="${esc(c)}" ${f.courier===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`;
+    if(f.courier==='其他')h+=`<div class="fld"><label>外送公司名稱</label><input data-f="courierOther" value="${esc(f.courierOther||'')}" maxlength="20"></div>`;
+  }
+  if(ty==='delivery'){
+    h+=`<div class="fld" style="margin-top:12px">${agreeBox('外送取餐聲明（請完整閱讀）',AGREE_D_LIST)}
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.6"><input type="checkbox" data-f="agree" ${f.agree?'checked':''} style="margin-top:4px"><span>我已閱讀並同意上述外送取餐聲明</span></label>
+    </div>`;
+  }else{
+    h+=`<div class="fld" style="margin-top:12px">${agreeBox('外帶取餐說明（請完整閱讀）',AGREE_P_LIST)}
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.6"><input type="checkbox" data-f="agree" ${f.agree?'checked':''} style="margin-top:4px"><span>我已閱讀並同意上述取餐說明</span></label>
+    </div>`;
+  }
+  return h;
+}
+function bankHtml(d){const b=d&&d.bank;if(S.table||!b)return '';
+  const row=(k,v)=>v?`<div><span class="mut">${k}</span> <b>${esc(v)}</b></div>`:'';
+  return `<div style="margin:10px 0;padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;text-align:left"><div style="font-weight:800;margin-bottom:4px">轉帳資訊</div>${row('銀行',b.bank)}${row('帳號',b.account)}${row('戶名',b.name)}${b.note?`<div class="mut" style="font-size:13px;margin-top:4px">${esc(b.note)}</div>`:''}</div>`}
+function slotHtml(d){if(S.table||!d||!d.slot)return '';
+  return `<div style="margin:8px 0;font-weight:800">${d.orderType==='delivery'?'🛵 外送員取餐':'🛍️ 外帶取餐'}時段：${esc(d.slot.date)} ${esc(d.slot.time)}</div>`}
+function cartSheet(){
+  const t=sub(),dsc=offerAmt(t),tx=t-dsc,tax=Math.round(tx*TAX),f=S.form;
+  return `<div class="ov" data-act="close"><div class="sheet"><div class="sh-h"><b>購物車</b><button data-act="x">✕</button></div><div class="sh-b">
+  ${S.cart.map((l,i)=>`<div class="ln"><div><b>${esc(l.name)}</b><div class="d">${esc(l.desc)}</div><div class="d">${money(l.unit)} × ${l.qty}</div></div><div><button class="opt" data-cq="${i}|-1">−</button> <b>${l.qty}</b> <button class="opt" data-cq="${i}|1">＋</button><br><button class="opt err" style="margin-top:6px" data-rm="${i}">移除</button></div></div>`).join('')||'<p class="mut">購物車是空的</p>'}
+  <div class="tot"><span>小計（未稅）</span><span>${money(t)}</span>${dsc?`<span style="color:var(--ok)">🎁 ${esc(S.offer.eligible.label)}</span><span style="color:var(--ok)">-${money(dsc)}</span>`:''}<span>營業稅 ${TAX*100}%</span><span>${money(tax)}</span><span>應付總額</span><span>${money(tx+tax)}</span></div>
+  <div class="fld"><label>姓名</label><input data-f="name" value="${esc(f.name||'')}" maxlength="30"></div>
+  ${S.table?'':`<div style="margin-top:14px;padding:8px 10px;background:#fffbeb;border:1px dashed var(--pri);border-radius:8px;color:var(--pri);font-weight:700;font-size:14px">（內用不必填寫以下外帶／外送資訊↓）<div class="mut" style="font-weight:400;font-size:12px;margin-top:2px">內用請掃桌上 QR Code 點餐</div></div>`}
+  ${S.table?'':`<div class="fld"><label>手機（必填，09 開頭 10 碼）</label><input data-f="phone" type="tel" inputmode="numeric" maxlength="10" value="${esc(f.phone)}"></div>`}
+  ${S.table?`<p class="mut">內用：桌號 <b>${esc(S.table)}</b>，同桌的朋友掃同一個 QR 一起點，單會合併給廚房。</p>${DEMO?'<p style="color:#92400e;font-weight:700">🧪 體驗版：按送出只會顯示假的驗證碼，不會真的送單。</p>':''}`:`${takeHtml()}`}
+  <div class="fld"><label>備註（選填）</label><textarea data-f="note" rows="2" maxlength="200">${esc(f.note)}</textarea></div>
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>
+  <div class="sh-f"><button class="btn ok" data-act="submit" ${S.busy||!S.cart.length||(!S.table&&S.opts&&S.opts.open===false)?'disabled':''}>${S.busy?'送出中…':'送出訂單'}</button></div></div></div>`;
+}
+const pickNoOf=n=>{n=String(n||'');const p=n.split('-');return p.length>1?p[p.length-1]:''};   // 取餐號＝訂單編號最後一段（跟看板上的「取餐號」一致）
+function doneSheet(){const d=S.done;return `<div class="ov" data-act="close"><div class="sheet"><div class="sh-b" style="text-align:center"><div style="font-size:44px">✅</div><h3>${DEMO?'體驗版：訂單未送出':'訂單已送出'}</h3>${S.table?`<div style="font-weight:800">桌號 ${esc(S.table)}</div>`:''}${pickNoOf(d.orderNumber)?`<div style="font-size:18px;color:var(--mut);font-weight:700;margin-top:6px">取餐號</div><div style="font-size:72px;line-height:1.05;font-weight:900">${esc(pickNoOf(d.orderNumber))}</div><div class="mut" style="font-size:14px">訂單編號 ${esc(d.orderNumber||'')}</div>`:`<div style="font-size:24px;font-weight:800">${esc(d.orderNumber||'')}</div>`}${d.verifyCode?`<div style="margin:12px 0;padding:14px;background:#fffbeb;border:2px dashed var(--pri);border-radius:14px"><div class="mut">${S.table?'驗證碼（請告訴店員）':'驗證碼（請傳給本店 LINE）'}</div><div style="font-size:44px;font-weight:900;letter-spacing:8px;color:var(--pri)">${esc(d.verifyCode)}</div><div id="vqr" data-v="${esc(d.verifyCode)}" style="margin:8px auto 0;width:170px;height:170px;background:#fff;padding:6px;border-radius:8px"></div><div class="mut" style="font-size:12px;margin-top:2px">給店員掃描，免報數字</div><div class="mut" style="font-size:13px">${S.table?'店員輸入驗證碼後才會開始製作':'收到您傳來的驗證碼後才會開始製作'}，${d.holdMin||15} 分鐘內有效</div>${S.table?'':''}</div>`:''}${d.discount>0?`<div style="margin:8px 0;font-weight:800;color:var(--ok)">🎁 已套用${esc(d.discountLabel||'優惠')} -${money(d.discount)}</div>`:''}${slotHtml(d)}${bankHtml(d)}${(!S.table&&!DEMO)?`<a href="payment_upload.html?orderNo=${encodeURIComponent(d.orderNumber||'')}" class="btn" style="display:block;text-align:center;text-decoration:none;background:#2563eb;margin-top:10px">回報匯款／上傳紀錄</a>`:''}${(!DEMO)?`<button class="btn" style="display:block;width:100%;margin-top:10px;background:#078f44" data-act="contact">有問題？私訊店家</button>`:''}${DEMO?'<div style="margin:10px 0;padding:10px;background:#fef3c7;border-radius:10px;font-weight:700">🧪 這張單沒有真的送出，驗證碼是假的，不用告訴店員</div>':''}<p class="mut">${S.table?'請把驗證碼告訴店員，驗證後餐點才會送進廚房。':'匯款完成後請按上方按鈕上傳；若訂單、匯款或取餐有問題，請按「有問題？私訊店家」。'}<br>餐點進度頁會自動更新，餐點好了會提醒您。</p></div></div></div>`}
+function meSheet(){const m=S.me||{},d=m.data;let b;
+  if(m.loading)b='<p class="mut" style="text-align:center">查詢中…</p>';
+  else if(m.err)b=`<p class="err">${esc(m.err)}</p>`;
+  else{const g=d.goal,n=Math.min(d.stamps,g);
+    b=`<div style="text-align:center"><div class="mut">${esc(d.name||S.user.name||'')}</div>
+    <div style="font-size:26px;letter-spacing:4px;margin:8px 0">${Array.from({length:g},(_,i)=>i<n?'🟠':'⚪').join('')}</div>
+    <div style="font-weight:800">${d.stamps>=g?'🎁 已集滿！下次來店請告訴店員兌換':'目前 '+d.stamps+' 點，再 '+(g-d.stamps)+' 點送 1 份'}</div>
+    <div class="mut" style="margin-top:6px">來店 ${d.visits} 次・累計集點 ${d.earned}・已兌換 ${d.redeemed} 次</div></div>
+    ${bdHtml()}<h4 style="margin:16px 0 4px">最近訂單</h4>${d.orders.map(o=>`<div class="ln"><div><b>${esc(o.orderNo)}</b> <span class="mut">${o.table?'桌 '+esc(o.table):'外帶'}</span><div class="d">${esc(o.items.join('、'))}</div></div><div style="text-align:right"><div>${money(o.total)}</div><div class="d">${esc(new Date(o.at).toLocaleDateString('zh-TW'))}</div></div></div>`).join('')||'<p class="mut">還沒有訂單</p>'}`}
+  return `<div class="ov" data-act="close"><div class="sheet"><div class="sh-h"><b>👤 我的點數・訂單</b><button data-act="x">✕</button></div><div class="sh-b">${b}</div></div></div>`}
+async function openMe(){S.me={loading:true};S.sheet='me';sheet();
+  try{const tk=(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'';
+    if(!tk)S.me={err:'請從 LINE 開啟本頁才能查詢。若已從 LINE 開啟仍看到這個訊息，請店家到 LINE Developers 把 LIFF 的 openid 權限打開。'};
+    else{const r=await (await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'my_loyalty',idToken:tk})})).json();
+      S.me=r.ok?{data:r}:{err:r.message||r.error||'查詢失敗'}}
+  }catch(e){S.me={err:'網路異常，請稍後再試'}}
+  if(S.sheet==='me')sheet();
+  await loadOffer();if(S.sheet==='me')sheet()}
+async function submit(){
+  const f=S.form;S.err='';
+  let bad='';
+  if(!(f.name||'').trim()){S.err='請填寫姓名';bad='name'}else if(f.phone.trim()&&!/^09\d{8}$/.test(f.phone.trim())){S.err='手機須為 09 開頭的 10 碼（也可以不填）';bad='phone'}else if(!S.table&&!/^09\d{8}$/.test((f.phone||'').trim())){S.err='請填寫手機（09 開頭 10 碼），店家用來核對訂單';bad='phone'}
+  else if(!S.table&&!(S.opts&&S.opts.open&&S.opts.slot)){S.err=(S.opts&&S.opts.message)||'目前未開放預訂，請稍後再試';bad='ot';loadSlot()}
+  else if(!S.table&&S.opts&&S.opts.pause&&S.opts.pause[f.orderType]){S.err='目前暫停'+(f.orderType==='delivery'?'外送':'外帶')+'，請改選其他取餐方式';bad='ot';loadSlot()}
+  else if(!S.table&&f.orderType==='delivery'&&!f.courier){S.err='請選擇外送公司';bad='courier'}
+  else if(!S.table&&f.orderType==='delivery'&&f.courier==='其他'&&!(f.courierOther||'').trim()){S.err='請填寫外送公司名稱';bad='courierOther'}
+  else if(!S.table&&!f.agree){S.err='請先閱讀並勾選同意說明';bad='agree'}
+  if(S.err){sheet();setTimeout(()=>{const el=document.querySelector('#host [data-f="'+bad+'"]');if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('bad');try{el.focus({preventScroll:true})}catch(x){}},60);return}
+  if(DEMO){S.busy=true;sheet();await new Promise(r=>setTimeout(r,700));      // 體驗版：不送後端，直接給假單號、假驗證碼
+    S.done={ok:true,orderNumber:'體驗-'+Math.floor(100+Math.random()*900),verifyCode:String(Math.floor(1000+Math.random()*9000))};
+    S.cart=[];S.sheet='done';S.busy=false;return render()}
+  S.busy=true;sheet();
+  try{
+    const rr=await refreshMenu(true);       // v14：送單前再確認一次菜單。有品項剛下架／售完就先擋下來，讓客人看過購物車再送
+    if(rr.changed){S.busy=false;S.err=(rr.removed.length?'「'+[...new Set(rr.removed)].join('、')+'」剛售完或下架，已從購物車移除。':'菜單剛更新。')+'請確認購物車後，再按一次送出。';sheet();return}
+    // text/plain 避免 CORS 預檢；GAS 端以 e.postData.contents 解析
+    const payload={
+      action:'submit_line_order',idToken:(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'',menuVersion:S.menu.menuVersion,lineUserId:S.user.id,lineName:S.user.name,
+      table:S.table,customerName:f.name,customerPhone:f.phone,pickupDate:S.table?'':S.opts.slot.date,pickupTime:S.table?'':S.opts.slot.time,note:f.note,
+      orderType:S.table?undefined:f.orderType,agreeVer:S.table?undefined:((S.opts.agree||{})[f.orderType]||''),courierCompany:(!S.table&&f.orderType==='delivery')?f.courier:undefined,courierOther:(!S.table&&f.orderType==='delivery'&&f.courier==='其他')?f.courierOther:undefined,
+      lines:S.cart.map(l=>({itemId:l.itemId,sizeId:l.size,sizeIds:l.sizeIds||undefined,optionIds:l.optionIds,addonIds:l.addonIds,share:l.share||undefined,quantity:l.qty}))};
+    const payloadKey=JSON.stringify(payload),fingerprint=await requestPayloadFingerprint(payloadKey);
+    if(payloadKey!==pendingSubmitPayload&&!(fingerprint&&fingerprint===pendingSubmitFingerprint&&pendingSubmitRequestId)){
+      pendingSubmitPayload=payloadKey;pendingSubmitFingerprint=fingerprint;pendingSubmitRequestId=secureRequestId();
+      try{if(fingerprint)sessionStorage.setItem('posline_pending_submit_v1',JSON.stringify({fingerprint:fingerprint,id:pendingSubmitRequestId}));else sessionStorage.removeItem('posline_pending_submit_v1')}catch(e){}
+    }else pendingSubmitPayload=payloadKey;
+    const res=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},payload,{clientRequestId:pendingSubmitRequestId}))});
+    const r=await res.json();
+    // 先留在訂單完成畫面，讓客人看見驗證碼並可加入好友傳送；進度頁改由完成畫面的按鈕手動開啟。
+    if(r.ok){pendingSubmitPayload='';pendingSubmitFingerprint='';pendingSubmitRequestId='';try{sessionStorage.removeItem('posline_pending_submit_v1')}catch(e){}S.done=r;recProg(r);S.cart=[];S.sheet='done';S.busy=false;render();return}
+    S.err=r.message||r.error||'送出失敗';
+    if(r.slot&&S.opts){S.opts.open=true;S.opts.slot=r.slot}   // v24：取餐時段滾動了，改顯示新的，請客人重新確認
+    if(/菜單已更新/.test(S.err)){S.cart=[];S.sheet='';S.busy=false;await loadMenu();alert('菜單剛更新過，購物車已清空，請重新點餐。');return}
+  }catch(e){S.err=e&&e.message==='SECURE_UUID_UNAVAILABLE'?'無法安全建立送單識別碼，請更新瀏覽器後再試':'網路異常，請稍後再試'}
+  S.busy=false;sheet();
+}
+// ===== 餐點進度頁（progress.html）：送單後把單記進 posline_prog，進度頁與點餐頁共用 =====
+function progUrl(no,table,wt,code,ts){return 'https://liff.line.me/'+LIFF_ID+'?go=progress'}
+function recProg(d){try{if(!d||!d.orderNumber||DEMO)return;const K='posline_prog';let l=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(l))l=[];
+  if(!l.some(o=>o&&o.no===d.orderNumber)){l.push({no:d.orderNumber,table:S.table||'',ts:Date.now(),wt:d.watch||'',code:d.verifyCode||'',ty:d.orderType||'',hm:d.holdMin||0});localStorage.setItem(K,JSON.stringify(l))}}catch(e){}}
+function openProg(url){if(window.__progOpen)return;window.__progOpen=true;
+  const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:100000;background:#fafaf9';
+  w.innerHTML='<iframe src="'+url+'" allow="autoplay; screen-wake-lock; vibrate" style="width:100%;height:100%;border:0;display:block"></iframe>';
+  document.body.appendChild(w);
+  const off=ev=>{if(ev.data!=='posline-prog-close')return;window.removeEventListener('message',off);window.__progOpen=false;w.remove();setTimeout(leaveKiosk,300)};   // 進度頁按「知道了」即關閉進度視窗並結束點餐頁
+  window.addEventListener('message',off)}
+window.addEventListener('message',ev=>{const m=ev.data;if(!m||m.type!=='posline-prog-external'||typeof m.url!=='string')return;   // v21：進度頁請求用手機瀏覽器開啟（LINE 內建瀏覽器收不到鎖屏推播）
+  try{const u=new URL(m.url,location.href);if(u.origin!==location.origin)return;
+    if(typeof liff!=='undefined'&&liff.openWindow){liff.openWindow({url:u.href,external:true})}else window.open(u.href,'_blank')}catch(e){}});
+// v22：在 LINE 內建瀏覽器裡，進度頁一律自動用手機瀏覽器開啟（內建瀏覽器收不到鎖屏推播）；開不了才退回原本的頁內進度頁
+function openProgSmart(url){
+  if(!KIOSK&&/Line\//i.test(navigator.userAgent)&&typeof liff!=='undefined'&&liff.openWindow){
+    try{liff.openWindow({url:new URL(url,location.href).href,external:true});try{toast('已用手機瀏覽器開啟餐點進度')}catch(x){}return}catch(e){}
+  }
+  openProg(url);
+}
+function goProgress(){const d=S.done||{};recProg(d);openProgSmart(progUrl(d.orderNumber,S.table,d.watch,d.verifyCode,Date.now()))}
+$('app').addEventListener('click',e=>{
+  const t=e.target.closest('[data-cat],[data-item],[data-off],[data-act],[data-ot],[data-size],[data-gk],[data-add],[data-q],[data-cq],[data-rm],[data-part],[data-ti],[data-sh]');if(!t)return;const d=t.dataset;
+  if(d.act==='start'){   // 好友狀態不作為下單門檻；避免 LIFF 回報延遲或誤判時反覆把客人送回聊天室。
+    S.started=true;
+    if(KIOSK){try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(x){}}   // 只有電腦／平板才進全螢幕，手機不強制
+    if(PHONE){try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(x){}}   // 手機：盡量隱藏上方手機狀態列；LINE 不允許就維持原樣（退出全螢幕不會關頁面）
+    return render()}
+  if(d.cat!==undefined){S.cat=d.cat;S.q='';return render()}
+  if(d.off!==undefined){toast('「'+d.off+'」目前下架，暫停供應',2500);return}
+  if(d.item!==undefined){const it=S.menu.items.find(i=>i.id===d.item);if(!it||it._off){toast('此品項目前下架，暫停供應',2500);return}S.sel={it,step:0,qty:1,cur:0,sec:0,parts:[newPart()]};S.infoOpen=undefined;S.sheet='item';return sheet()}
+  if(d.ot!==undefined){if(S.form.orderType!==d.ot){S.form.orderType=d.ot;S.form.agree=false;S.err=''}return sheet()}   // v24：切換外帶／外送（聲明版本不同，要重新勾選）
+  if(d.act==='prog'){goProgress();return}
+  if(d.act==='me')return openMe();
+  if(d.act==='setbd')return setBirthday();
+  if(d.act==='info'){S.infoOpen=!infoIsOpen();return sheet()}
+  if(d.act==='close'){if(e.target!==t)return;S.sheet='';S.err='';return render()}
+  if(d.act==='x'){S.sheet='';S.err='';return render()}
+  if(d.act==='cart'){S.sheet='cart';sheet();if(!S.table){loadSlot().then(()=>{if(S.sheet==='cart')sheet()});loadOffer().then(()=>{if(S.sheet==='cart')sheet()})}return}   // v24：每次打開購物車重新取最新取餐時段
+  if(d.act==='step1'){S.sel.step=1;S.sel.cur=0;S.sel.sec=0;S.infoOpen=undefined;sheet();toTop();return}
+  if(d.act==='next'){const SL=secList(),i=Math.min(S.sel.sec||0,Math.max(0,SL.length-1)),c=SL[i];if(c&&c.req&&!c.ok){toast(secMsg(P(),c.k));return}if(i<SL.length-1){S.sel.sec=i+1;sheet();toTop()}return}
+  if(d.act==='prev'){S.sel.sec=Math.max(0,(S.sel.sec||0)-1);sheet();toTop();return}
+  if(d.act==='nextpart'){const x=S.sel;if(pMiss(P())){goMissing();return}let j=x.parts.findIndex((q,n)=>n>x.cur&&pMiss(q));if(j<0)j=x.parts.findIndex((q,n)=>n!==x.cur&&pMiss(q));if(j<0)return;x.cur=j;x.sec=0;sheet();toTop();return}
+  if(d.act==='step0'){S.sel.step=0;S.infoOpen=undefined;sheet();return}
+  if(d.part!==undefined){S.sel.cur=+d.part;const SL=secList(),bad=SL.findIndex(q=>q.req&&!q.ok);S.sel.sec=bad>=0?bad:0;sheet();toTop();return}
+  if(d.act==='cp'){const a0=S.sel.parts[0],c=P();c.size=a0.size;c.sizes=a0.sizes.slice();c.ti=a0.ti;c.share=a0.share;c.opt=JSON.parse(JSON.stringify(a0.opt));c.add=a0.add.slice();S.sel.sec=Math.max(0,secList().length-1);return sheet()}
+  if(d.act==='add'){if(goMissing())return;const sel=S.sel,it=sel.it;           // 每一份各自一行（選項相同的自動合併數量）
+    sel.parts.forEach(s=>{const T=isTier(it),tn=T?tierOf(s):null,z=T?null:it.sizes.find(x=>x.id===s.size),nm=[];if(T)s.sizes.forEach(id=>nm.push(it.sizes.find(x=>x.id===id).name));
+      grps(s).forEach(g=>(s.opt[g.groupKey]||[]).forEach(id=>nm.push(g.options.find(o=>o.id===id).name)));
+      s.add.forEach(id=>nm.push('加購 '+S.menu.addons.find(a=>a.id===id).name));
+      const ln={itemId:it.id,size:s.size,sizeIds:T?s.sizes.slice():null,pickN:T?tn.n:0,optionIds:[].concat(...grps(s).map(g=>s.opt[g.groupKey]||[])),addonIds:s.add.slice(),qty:1,unit:unit(s),name:it.name+(T?' 任選'+tn.n+'樣':z?' '+z.name:''),desc:((s.share&&canShare(it))?'【共享'+heads(it)+'人】':'')+nm.join('、'),share:(s.share&&canShare(it))?1:0};
+      const same=S.cart.find(l=>l.itemId===ln.itemId&&l.size===ln.size&&JSON.stringify(l.sizeIds)===JSON.stringify(ln.sizeIds)&&l.desc===ln.desc&&JSON.stringify(l.optionIds)===JSON.stringify(ln.optionIds)&&JSON.stringify(l.addonIds)===JSON.stringify(ln.addonIds)&&l.qty<10);
+      same?same.qty++:S.cart.push(ln)});
+    S.sheet='';S.sel=null;render();return toast('已加入購物車')}
+  if(d.act==='contact'){
+    const d0=S.done||{},no=String(d0.orderNumber||'').trim(),pickupNo=pickNoOf(no);
+    const uploadUrl=(!S.table&&no)?'\n匯款上傳：\nhttps://liff.line.me/'+LIFF_ID+'?go=payment_upload&orderNo='+encodeURIComponent(no):'';const message='您好，我的訂單有問題，請協助處理。\n訂單編號：'+no+(pickupNo?'\n取餐號：'+pickupNo:'')+uploadUrl;
+    const url='https://line.me/R/oaMessage/'+encodeURIComponent('@749xnqif')+'/?'+encodeURIComponent(message);
+    try{if(typeof liff!=='undefined'&&liff.openWindow)liff.openWindow({url,external:true});else location.href=url}catch(x){location.href=url}
+    return;
+  }
+  if(d.act==='submit')return submit();
+  if(d.sh!==undefined){const s=P(),on=d.sh==='1';if(!!s.share!==on){s.share=on;s.opt={}}sheet();nextStep('sh');return}
+  if(d.ti!==undefined){const s=P();s.ti=+d.ti;s.sizes.length=Math.min(s.sizes.length,tierOf(s).n);return sheet()}
+  if(d.size!==undefined){const zz=S.sel.it.sizes.find(x=>x.id===d.size);if(zz&&zz._off){toast('「'+zz.name+'」目前下架，暫停供應',2500);return}const s=P();
+    if(isTier(S.sel.it)){const n=tierOf(s).n,i=s.sizes.indexOf(d.size);       // 任選：點一下選、再點取消，選滿才自動跳下一欄
+      if(i>=0)s.sizes.splice(i,1);else if(s.sizes.length>=n){toast('最多選 '+n+' 樣，請先取消一項');return}else if(grpFull(S.sel.it,s,d.size)){return}else s.sizes.push(d.size);
+      sheet();if(s.sizes.length>=n)nextStep('sz');return}
+    s.size=d.size;sheet();nextStep('sz');return}
+  if(d.gk!==undefined){{const gg=grps(P()).find(g=>g.groupKey===d.gk),oo=gg&&gg.options.find(x=>x.id===d.oid);if(oo&&oo._off){toast('「'+oo.name+'」目前下架，暫停供應',2500);return}}const k=d.gk,GR=grps(P()),gi=GR.findIndex(g=>g.groupKey===k),g=GR[gi],o=P().opt,c=o[k]||[],L=lim(g);
+    if(L===1){o[k]=c.includes(d.oid)?(g.required?c:[]):[d.oid]}                      // 單選：點別的就換，必選不能取消
+    else if(c.includes(d.oid)){o[k]=c.filter(x=>x!==d.oid)}                           // 複選：再點一次取消
+    else if(c.length>=L){toast('「'+g.title+'」最多選 '+L+' 項，請先取消一項');}
+    else{o[k]=c.concat(d.oid)}
+    sheet();if(cnt(P(),g)>=L)nextStep('g'+gi);return}                                 // 選滿才自動跳下一欄／下一份
+  if(d.add!==undefined){{const ad=S.menu.addons.find(x=>x.id===d.add);if(ad&&ad._off){toast('「'+ad.name+'」目前下架，暫停供應',2500);return}}const a=P().add,i=a.indexOf(d.add);i>=0?a.splice(i,1):a.push(d.add);return sheet()}
+  if(d.q!==undefined){const x=S.sel,n=Math.min(10,Math.max(1,x.qty+Number(d.q)));x.qty=n;while(x.parts.length<n)x.parts.push(newPart());x.parts.length=n;if(x.cur>=n)x.cur=n-1;return sheet()}
+  if(d.cq!==undefined){const[i,v]=d.cq.split('|'),l=S.cart[+i];l.qty=Math.min(10,Math.max(1,l.qty+Number(v)));return sheet()}
+  if(d.rm!==undefined){S.cart.splice(+d.rm,1);if(!S.cart.length)S.sheet='';return S.sheet?sheet():render()}
+});
+$('app').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;$('lst').innerHTML=listHtml();$('chp').innerHTML=chipsHtml();return}
+  const k=e.target.dataset.f;if(k)S.form[k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+$('app').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.f==='courier'){S.form.courier=e.target.value;sheet()}});   // v24：選到「其他」要跳出名稱欄
+
+// ===== Kiosk 模式 =====
+// 右鍵、長按選單、選取文字、拖曳：全部禁止（輸入框例外，客人要打字）
+['contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;e.preventDefault()}));
+// 電腦／平板：進過全螢幕、之後退出（按 ESC、F11 等）→ 關閉網頁
+function leaveKiosk(){
+  try{if(typeof liff!=='undefined'&&liff.isInClient())liff.closeWindow()}catch(e){}
+  try{window.close()}catch(e){}
+  setTimeout(()=>{try{location.replace('about:blank')}catch(e){try{document.body.replaceChildren()}catch(x){}}},700);   // 一般瀏覽器不准 JS 關窗時，改顯示空白頁
+}
+const COARSE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function reFs(){try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(x){}}
+function goStart(){
+  if(S.busy)return;   // 正在送單就不重設，避免單送一半被清掉
+  S.started=false;S.cart=[];S.sel=null;S.sheet='';S.cat='';S.q='';S.err='';S.done=null;S.infoOpen=undefined;
+  document.body.classList.remove('hid');
+  try{render()}catch(e){}
+  try{scrollTo(0,0)}catch(e){}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{
+  if(!KIOSK)return;
+  const on=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  if(on)S.fs=true;
+  else if(S.fs&&S.started){if(COARSE){S.fs=false;goStart()}else leaveKiosk()}   // 觸控平板：手指從邊緣滑動也會退出全螢幕，不能直接關頁；改回到歡迎畫面並清空購物車，客人按「開始點餐」才重新進全螢幕（電腦按 ESC／F11 仍直接關閉）     // 確實進過全螢幕才會觸發，不支援全螢幕的裝置不會被誤關
+}));
+// 小螢幕自動收合：主頁往下滑收起搜尋列＋分類列；品項頁往下滑收起標題列＋數量列（往上滑／回到頂端再出現）
+(function(){const small=()=>innerWidth<760;let y0=0;
+  addEventListener('scroll',()=>{if(!small()){document.body.classList.remove('hid');return}
+    const y=scrollY,d=y-y0;if(Math.abs(d)<8)return;y0=y;
+    if(d>0&&y>90)document.body.classList.add('hid');else if(d<0||y<30)document.body.classList.remove('hid')},{passive:true});
+  const last=new WeakMap();
+  document.addEventListener('scroll',e=>{const m=e.target;if(!small()||!m||!m.classList||!m.classList.contains('main'))return;
+    const f=m.closest('.full');if(!f)return;const t=m.scrollTop,p=last.get(m)||0;last.set(m,t);
+    if(t>p+4&&t>40&&m.scrollHeight-m.clientHeight>160)f.classList.add('fold');else if(t<p-4||t<8)f.classList.remove('fold')},true)})();
+init();
+// v14 菜單自動更新：每 60 秒、以及從別的 App 切回來時，重新讀一次雲端菜單（店裡上架／下架／設今日售完，客人開著頁面也會自己更新）
+setInterval(()=>{if(!document.hidden)refreshMenu()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMenu()});
+</script>
+<!-- ===== 菜單說明自動往下（只限電腦／平板寬螢幕，手機不啟用）：
+     進入品項頁，左側「📖 菜單說明」預設展開，1.5 秒後自動往下；捲到底停 4 秒再回頂端重新往下。
+     點說明文字、左側空白處或右下按鈕＝暫停，再點＝繼續；滑鼠滑輪／手指滑動可上下移動（先讓出 2 秒）。
+     菜單清單頁、其他畫面都不會自動捲動。 ===== -->
+<script>
+(()=>{
+const AS={on:true,pause:0,spd:30,acc:0,last:0,key:null,endAt:0,wait:4000};   // spd＝每秒往下幾個像素；wait＝捲到底停幾毫秒再回頂端
+const now=()=>performance.now();
+const btn=document.createElement('button');btn.id='autoBtn';document.body.appendChild(btn);
+// 目前看得到的菜單說明文字，以及它的捲動容器（左側 .side，只有寬螢幕才有；手機看不到就不啟用）
+const box=()=>{const tx=[...document.querySelectorAll('#host .side .info .tx')].find(x=>x.getClientRects().length>0);
+  if(!tx)return null;const c=tx.closest('.side');return c?{tx,c}:null};
+const canScroll=c=>c.scrollHeight-c.clientHeight>2;
+const atEnd=c=>c.scrollTop>=c.scrollHeight-c.clientHeight-2;
+const toggle=()=>{const b=box();if(!b)return;
+  if(AS.on)AS.on=false;else{if(atEnd(b.c))b.c.scrollTop=0;AS.on=true;AS.pause=now()+300;AS.endAt=0}};
+btn.addEventListener('click',e=>{e.stopPropagation();toggle()});
+document.addEventListener('click',e=>{                 // 捕獲階段，不影響原本的點擊處理
+  const t=e.target;
+  if(t.closest('#autoBtn'))return;
+  if(t.closest('[data-act="info"]')){                  // 展開／收合菜單說明：展開時從頭開始自動往下
+    AS.on=true;AS.pause=now()+1200;AS.acc=0;AS.endAt=0;
+    setTimeout(()=>{const b=box();if(b)b.c.scrollTop=0},0);return}
+  if(S.sheet==='item'&&box()&&t.closest('.info .tx, .side')&&!t.closest('button'))toggle();   // 點說明文字或左側空白處：暫停／繼續
+},true);
+const hold=()=>{AS.pause=now()+2000};                  // 滑鼠輪／手指滑動／鍵盤時，先讓出 2 秒，手動捲動不會被搶
+addEventListener('wheel',hold,{passive:true});addEventListener('touchmove',hold,{passive:true});addEventListener('keydown',hold);
+let lastTxt='';
+const loop=ts=>{requestAnimationFrame(loop);
+  const k=S.sheet==='item'?S.sel:null;
+  if(k!==AS.key){AS.key=k;if(k){AS.on=true;AS.pause=ts+1500;AS.acc=0;AS.endAt=0}}   // 每開一個新品項，自動往下重新開始
+  const b=k?box():null,can=!!b&&canScroll(b.c);
+  btn.style.display=can?'block':'none';
+  const tx=AS.on?'⏸ 暫停自動往下':'▶ 自動往下';if(tx!==lastTxt){btn.textContent=tx;lastTxt=tx}
+  const dt=Math.min(64,ts-(AS.last||ts));AS.last=ts;
+  if(!can||!AS.on||ts<AS.pause)return;
+  if(atEnd(b.c)){                                      // 捲到底：停 wait 毫秒，再回頂端重新往下
+    if(!AS.endAt)AS.endAt=ts;
+    else if(ts-AS.endAt>=AS.wait){b.c.scrollTop=0;AS.endAt=0;AS.acc=0;AS.pause=ts+1500}
+    return}
+  AS.endAt=0;
+  AS.acc+=AS.spd*dt/1000;const px=Math.floor(AS.acc);if(px>=1){AS.acc-=px;b.c.scrollTop+=px}
+};
+requestAnimationFrame(loop);
+})();
+</script>
+<!-- ===== 餐點完成通知（客人端，v13）：
+     送出訂單後，把單號＋追蹤碼記在這支手機，每 8 秒背景查「自己這張單」的進度；
+     店員在看板按「通知客人」→ 這裡跳全螢幕「餐點好了」＋震動＋循環鈴聲，直到客人按「知道了」。
+     鈴聲用 <audio>（不受 iPhone 靜音開關影響），客人第一次點螢幕時先解鎖播放權限。
+     左下角小提示條顯示追蹤狀態，點一下可測試音效。
+     v15：fetch 加 10 秒逾時，避免 busy 卡死。 ===== -->
+<script>
+(()=>{
+const KEY='posline_watch',POLL=8000,TTL=6*3600*1000;
+const load=()=>{try{return(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).filter(w=>Date.now()-w.ts<TTL)}catch(e){return[]}};
+const save=l=>{try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}};
+let busy=false,ac=null,titleT=null,vibT=null;
+const canN=()=>'Notification' in window;
+// ---- 提示音：<audio> 播放自己產生的雙音 WAV，循環到客人按「知道了」 ----
+function makeWav(){
+  const sr=16000,n=sr*1.2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=i/sr,ph=t%0.3,f=Math.floor(t/0.3)%2?1100:880,env=Math.max(0,1-ph/0.3);
+    v.setInt16(44+i*2,Math.sin(2*Math.PI*f*t)*env*0.9*32767,true)}
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+const au=new Audio(makeWav());au.loop=true;au.preload='auto';
+let unlocked=false;
+const unlock=()=>{
+  if(!unlocked){unlocked=true;
+    try{au.muted=true;const p=au.play();(p&&p.then?p:Promise.resolve()).then(()=>{au.pause();au.currentTime=0;au.muted=false}).catch(()=>{au.muted=false;unlocked=false})}catch(e){au.muted=false;unlocked=false}}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(x){}
+};
+['click','touchend'].forEach(ev=>document.addEventListener(ev,unlock,true));
+function beepFallback(){try{if(ac){ac.resume();[880,1100].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.3;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.27)})}}catch(e){}}
+async function startRing(){
+  clearInterval(vibT);
+  const vib=()=>{try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}};vib();vibT=setInterval(vib,2000);
+  try{au.muted=false;au.volume=0.6;au.currentTime=0;await au.play();clearTimeout(window.__silT);window.__silT=setTimeout(stopRing,10000);return true}catch(e){beepFallback();return false}   // v25：音量 60%，響 10 秒自動停
+}
+function stopRing(){clearInterval(vibT);try{au.pause();au.currentTime=0}catch(e){}}
+['click','touchend'].forEach(ev=>document.addEventListener(ev,()=>{if(!au.paused)stopRing()},true));   // v25：點畫面任何地方先靜音
+// ---- 狀態提示條（點一下＝測試音效）----
+const chip=document.createElement('div');
+chip.style.cssText='position:fixed;left:8px;bottom:78px;z-index:150;background:rgba(28,25,23,.85);color:#fff;font-size:12px;padding:5px 10px;border-radius:99px;display:none;max-width:90vw;cursor:pointer';
+chip.onclick=()=>{startRing();setTimeout(stopRing,1500)};
+const tm=()=>new Date().toLocaleTimeString('zh-TW',{hour12:false});
+const say=()=>{};   // 已移除左下角「點我測試音效」提示條
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-act="submit"]'))return;
+  if(canN()&&Notification.permission==='default'){try{const r=Notification.requestPermission();if(r&&r.catch)r.catch(()=>{})}catch(x){}}
+},true);
+// 訂單送出成功（S.done 出現，體驗版 TEST 不追）→ 記到監看清單（含追蹤碼）
+let lastNo='';
+setInterval(()=>{
+  try{if(S.done&&S.done.orderNumber&&!DEMO&&S.done.orderNumber!==lastNo){
+    lastNo=S.done.orderNumber;const l=load();
+    if(!l.some(w=>w.no===lastNo)){l.push({no:lastNo,table:S.table||'',ts:Date.now(),wt:S.done.watch||''});save(l);check()}}}catch(e){}
+},800);
+async function check(){
+  if(POSLINE_STANDALONE_PROGRESS||busy||window.__progOpen)return;const l=load();if(!l.length){say('');return}busy=true;
+  try{
+    const tk=(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'';
+    for(const w of l.slice()){
+      let r;const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);
+      try{r=await (await fetch(GAS,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'line_order_status',orderNo:w.no,idToken:tk,watch:w.wt||'',v:2})})).json()}catch(e){say('🔔 '+w.no+'：連線失敗 '+tm());continue}finally{clearTimeout(to)}
+      if(r.off){say('🔔 點餐已暫停，通知暫停 '+tm());continue}
+      if(!r.ok){say('🔔 '+w.no+'：'+(r.error||'錯誤')+' '+tm());if(/找不到|格式/.test(r.error||''))save(load().filter(x=>x.no!==w.no));continue}
+      say('🔔 追蹤 '+w.no+'：'+({HOLD:'待驗證',WAIT:'等待中',PREP:'準備中',DONE:'完成',HANDED:'已交給外送員',END:'已結束',EXPIRED:'已逾時'}[r.state]||r.state)+'（'+tm()+'）'+(w.wt?'':' [無追蹤碼]'));
+      if(r.state==='HANDED'||r.state==='END'||r.state==='EXPIRED'){save(load().filter(x=>x.no!==w.no));continue}   // v24：外送已交接／靜默完成／驗證逾時：清掉追蹤，不響鈴
+      if(r.state==='DONE'){save(load().filter(x=>x.no!==w.no));if(Date.now()-w.ts<90*60*1000)ready(w.no,r.table||w.table)}   // v22：超過 90 分鐘的舊單不再響
+    }
+  }finally{busy=false}
+}
+// 取餐通知佇列：即使重新整理／暫時離開頁面，尚未按「知道了」的通知仍會保留。
+const PENDING_KEY='posline_pickup_pending',PENDING_TTL=24*3600*1000;
+const pendingLoad=()=>{try{return(JSON.parse(localStorage.getItem(PENDING_KEY)||'[]')||[]).filter(x=>x&&Date.now()-x.ts<PENDING_TTL)}catch(e){return[]}};
+const pendingSave=a=>{try{localStorage.setItem(PENDING_KEY,JSON.stringify(a))}catch(e){}};
+const ackMark=no=>{try{const K='posline_acked';let k=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(k))k=[];k=k.filter(x=>x&&Date.now()-x.ts<24*3600*1000);k.push({no:String(no),ts:Date.now()});localStorage.setItem(K,JSON.stringify(k))}catch(e){}};
+const wasAcked=no=>{try{return(JSON.parse(localStorage.getItem('posline_acked')||'[]')||[]).some(x=>x&&x.no===String(no)&&Date.now()-x.ts<24*3600*1000)}catch(e){return false}};
+let toastBox=null,ringing=false;
+function pendingToast(){
+  let a=pendingLoad();
+  if(!a.length){if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='無名牛排 LINE 點餐';return}
+  const x=a[0],pickupNo=String(x.no||'').split('-').pop();
+  const msg=x.table?('桌 '+esc(x.table)+' 請取餐並買單。本店不收服務費，用完餐請幫忙回收餐具'):'您的餐點好了，請來取餐';
+  const ref=x.table?('訂單 '+esc(x.no)):('取餐號 '+esc(pickupNo));
+  if(!toastBox){
+    toastBox=document.createElement('div');
+    toastBox.style.cssText='position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:99999;width:min(370px,calc(100vw - 28px));background:#fff;color:#1c1917;border:2px solid #b45309;border-radius:18px;padding:17px 16px 14px;box-shadow:0 8px 32px rgba(0,0,0,.28);font-family:system-ui,"Microsoft JhengHei",sans-serif;';
+    document.body.appendChild(toastBox);
+  }
+  toastBox.innerHTML='<div style="display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:#92400e"><span style="font-size:27px">🍽️</span><span>餐點好了！</span></div>'
+    +'<div style="font-size:16px;line-height:1.65;margin:8px 0 12px">'+msg+'<br><b>'+ref+'</b>'+(a.length>1?'<br><small style="color:#78716c">另有 '+(a.length-1)+' 筆待確認通知</small>':'')+'</div>'
+    +'<button type="button" data-pickup-ack style="width:100%;padding:12px;border:0;border-radius:11px;background:#b45309;color:#fff;font-size:16px;font-weight:800">知道了</button>'
+    +'<div style="font-size:11px;color:#78716c;text-align:center;margin-top:7px">按下「知道了」即可停止鈴聲</div>';
+  const ack=toastBox.querySelector('[data-pickup-ack]');
+  ack.onclick=()=>{const now=pendingLoad();const gone=now.shift();if(gone)ackMark(gone.no);pendingSave(now);if(now.length){pendingToast()}else{if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='無名牛排 LINE 點餐';
+    if(!POSLINE_STANDALONE_PROGRESS&&!load().length&&!(S.cart&&S.cart.length))setTimeout(leaveKiosk,300)}};   // 按「知道了」後，沒有其他追蹤中的單、購物車也是空的 → 關閉網頁
+}
+function presentPending(sendSystem){
+  const a=pendingLoad();pendingSave(a);if(!a.length)return;
+  const x=a[0],pickupNo=String(x.no||'').split('-').pop();
+  const msg=x.table?('桌 '+x.table+' 請取餐並買單。本店不收服務費，用完餐請幫忙回收餐具'):'您的餐點好了，請來取餐';
+  const ref=x.table?('訂單 '+x.no):('取餐號 '+pickupNo);
+  if(sendSystem&&!x.notified){
+    try{if(canN()&&Notification.permission==='granted'){new Notification('🍽️ 餐點好了',{body:msg+'\n'+ref,tag:'done-'+x.no,renotify:false});x.notified=true;pendingSave(a)}}catch(e){}
+  }
+  pendingToast();
+  if(!ringing){ringing=true;startRing()}
+  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'無名牛排 LINE 點餐':'🍽️ 餐點好了！'},800);
+}
+async function ready(no,table){
+  if(wasAcked(no))return;   // 已在進度頁按過「知道了」就不再響
+  const a=pendingLoad();
+  if(a.some(x=>String(x.no)===String(no)))return;   // 首次載入／輪詢不重複建立同單提醒
+  a.push({no:String(no),table:table||'',ts:Date.now(),notified:false});pendingSave(a);
+  presentPending(true);
+}
+window.__poslineNotifyMealReady=(no,table)=>ready(no,table);
+// 重新開啟／回到點餐頁時，恢復尚未確認的取餐通知。
+if(pendingLoad().length)presentPending(false);
+setInterval(check,POLL);setTimeout(check,2000);
+// 內用：驗證碼通過後，手機自動切到餐點進度（客人正在加點、購物車有東西時不跳走，清空後才跳）
+let dineBusy=false;
+async function dineAutoProgress(){
+  const d=S.done;
+  if(dineBusy||document.hidden||!PHONE||DEMO||POSLINE_STANDALONE_PROGRESS||!S.table||!d||!d.hold||!d.orderNumber||!d.watch)return;
+  if(S.busy||S.sel||S.cart.length||(S.sheet!=='done'&&S.sheet!==''))return;
+  dineBusy=true;
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await (await fetch(GAS,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'line_order_status',orderNo:d.orderNumber,watch:d.watch,v:2})})).json();
+    // 查詢期間客人可能又開始點餐，跳轉前再確認一次
+    if(r&&r.ok&&['WAIT','PREP','DONE','END'].includes(r.state)&&S.done===d&&!S.busy&&!S.sel&&!S.cart.length&&(S.sheet==='done'||S.sheet===''))
+      location.replace(location.pathname+'?go=progress&back='+encodeURIComponent(S.table));
+    else if(r&&r.ok&&r.state==='EXPIRED')d.hold=false;
+  }catch(e){}finally{clearTimeout(to);dineBusy=false}
+}
+setInterval(dineAutoProgress,5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dineAutoProgress()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(pendingLoad().length){ringing=false;presentPending(false)}}});
+})();
+</script>
+<!-- v23：已移除左下角「⏳ 餐點製作中」等候小視窗；只保留「有追蹤中的單時保持螢幕常亮」 -->
+<script>
+(()=>{
+const KEY='posline_watch',TTL=6*3600*1000;
+const list=()=>{try{return(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).filter(w=>Date.now()-w.ts<TTL)}catch(e){return[]}};
+let wl=null;
+async function keepAwake(){try{if(list().length&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+setInterval(keepAwake,5000);keepAwake();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});
+})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getMessaging, getToken, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
+const FB={apiKey:"AIzaSyCcZhqRGv5bhB0Wyl6aqxCuFNRnxMPm2dU",authDomain:"wuming-steak-notification.firebaseapp.com",projectId:"wuming-steak-notification",storageBucket:"wuming-steak-notification.firebasestorage.app",messagingSenderId:"885018990674",appId:"1:885018990674:web:d4f54b77d63323f585678b"};
+const VAPID="BL7rfOP85dWTgtH1E0gJ3D5kGcXTHrsuy7JtTTYZ82QFdxLKt39Hu2nrYyHFBWWtDUtBDeXY2LAXgWdJSddbgoQ";
+const GAS="https://script.google.com/macros/s/AKfycbz7ticSCPFHAyB8QMoU27eKjbpQvxbAVBWuXazsC5_qVFS13-n1h3UjnB96TAa1pyiO/exec";
+const SW="./customer-push-sw.js";
+let supported=false,app=null,messaging=null,registering=false,lastSig='',lastTry=0;
+const setNote=t=>{if(window.__poslineProgressPushUpdate)window.__poslineProgressPushUpdate(t)};
+const iosHomeScreenNeeded=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+function supportMessage(){return iosHomeScreenNeeded()?'iPhone/iPad 請先用 Safari「加入主畫面」開啟；LINE 內建瀏覽器可能不支援背景推播。':'此瀏覽器不支援背景推播，請改用支援通知的 Safari 或 Chrome。'}
+async function registerMine(requestPermission,allowNoToken){
+  if(registering)return;registering=true;
+  try{
+    if(!supported)throw new Error(supportMessage());
+    if(Notification.permission==='denied')throw new Error('通知權限已被封鎖，請到瀏覽器設定允許通知。');
+    if(Notification.permission!=='granted'){
+      if(!requestPermission)throw new Error('尚未允許通知。');
+      const p=await Notification.requestPermission();if(p!=='granted')throw new Error('瀏覽器沒有允許通知。');
+    }
+    const idToken=window.__poslineProgressToken&&window.__poslineProgressToken();
+    if(!idToken){if(allowNoToken)return;throw new Error('請在 LINE 開啟本人訂單查詢並完成登入。')}
+    app=app||initializeApp(FB);messaging=messaging||getMessaging(app);
+    const reg=await navigator.serviceWorker.register(SW);await navigator.serviceWorker.ready;
+    const token=await getToken(messaging,{vapidKey:VAPID,serviceWorkerRegistration:reg});
+    if(!token)throw new Error('無法取得推播代碼，請確認通知設定後重試。');
+    const res=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register_customer_push_mine',idToken,token,url:'https://liff.line.me/2010802929-xm910dQL?go=progress'})});
+    const data=await res.json();if(!data||!data.ok)throw new Error(data&&data.error||'通知登記失敗，請稍後重試。');
+    lastSig=window.__poslineProgressOrderSig?window.__poslineProgressOrderSig():'';
+    setNote(data.registered?'餐點完成通知已開啟；餐點完成時會推播提醒。':'通知已允許；目前沒有待完成訂單，新訂單查詢後會自動加入。');
+  }catch(e){setNote((e&&e.message)||'通知設定失敗，請稍後再試。')}
+  finally{registering=false}
+}
+window.__poslineProgressEnablePush=(requestPermission)=>registerMine(!!requestPermission,!window.__poslineProgressToken?.());
+window.__poslineProgressPushSync=(sig)=>{
+  if(!supported||!('Notification'in window)||Notification.permission!=='granted'||!window.__poslineProgressToken?.())return;
+  if(!sig)return;
+  if(sig===lastSig||registering||Date.now()-lastTry<30000)return;
+  lastTry=Date.now();registerMine(false,false);
+};
+(async()=>{
+  try{supported=!!(('Notification'in window)&&('serviceWorker'in navigator)&&await isSupported())}catch(e){supported=false}
+  if(!supported)return;
+  if(Notification.permission==='granted'){
+    for(let i=0;i<20&&!(window.__poslineProgressToken&&window.__poslineProgressToken());i++)await new Promise(r=>setTimeout(r,300));
+    if(window.__poslineProgressToken&&window.__poslineProgressToken())await registerMine(false,false);
+  }
+})();
+</script>
+<script src="./kiosk-guard.js"></script>
+</body></html>
