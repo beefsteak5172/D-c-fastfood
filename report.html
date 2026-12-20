@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>營業日報</title>
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--ink:#16221e;--mut:#667570;--line:#dde4e0;--acc:#0e6b5c;--neg:#b3412e;--bar:#bfdcd5}
+@media(prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2622;--ink:#e8efec;--mut:#92a29c;--line:#2c3a35;--acc:#5fcab5;--neg:#ec8f7c;--bar:#25544a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--mut);font-size:14px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)!important}.pos{color:var(--acc)!important}
+.list{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.day{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left}
+.day:last-child{border-bottom:0}.day:hover,.day.on{background:var(--bg)}
+.day .d{color:var(--mut);font-size:14px}.day .bar{height:10px;background:var(--bar);border-radius:5px}
+.day .v{font-variant-numeric:tabular-nums;font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}.kv:last-child{border-bottom:0}
+.kv span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.msg{padding:24px;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1 id="shop">營業日報</h1>
+<div class="sub" id="upd">載入中…</div>
+<div class="top"><label>月份 <select id="mon"></select></label></div>
+<div id="out"></div>
+</main>
+<script>
+/* 資料位置：預設是本頁旁邊的 reports/index.json。要換位置可用 ?base=網址，例如 report.html?base=./data/ */
+const BASE=new URLSearchParams(location.search).get("base")||"./reports/";
+const $=s=>document.querySelector(s),M=n=>"$"+Math.round(n||0).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DATA=null,SEL="";
+async function init(){
+  try{const r=await fetch(BASE+"index.json",{cache:"no-store"});if(!r.ok)throw 0;DATA=await r.json()}
+  catch(e){$("#upd").textContent="";$("#out").innerHTML='<div class="msg">讀不到 reports/index.json。<br>請確認已把 data_simple\\reports 資料夾放到同一個網站底下。</div>';return}
+  $("#shop").textContent=(DATA.shop||"")+" 營業日報";
+  $("#upd").textContent="資料更新：" + new Date(DATA.updated).toLocaleString("zh-TW",{hour12:false});
+  const ms=[...new Set(DATA.days.map(d=>d.date.slice(0,7)))].sort().reverse();
+  $("#mon").innerHTML=ms.map(m=>`<option>${m}</option>`).join("");
+  $("#mon").onchange=draw;draw();
+}
+function draw(){
+  const m=$("#mon").value,L=DATA.days.filter(d=>d.date.startsWith(m)).sort((a,b)=>a.date<b.date?1:-1);
+  if(!L.length){$("#out").innerHTML='<div class="msg">這個月沒有資料</div>';return}
+  const rev=L.reduce((s,d)=>s+d.rev,0),n=L.reduce((s,d)=>s+d.n,0),net=L.reduce((s,d)=>s+d.net,0),mx=Math.max(1,...L.map(d=>d.rev));
+  if(!SEL||!SEL.startsWith(m))SEL=L[0].date;
+  $("#out").innerHTML=`<div class="stats"><div><b>${M(rev)}</b>${m} 營收</div><div><b>${n}</b>單數</div><div><b class="${net<0?"neg":"pos"}">${M(net)}</b>淨額</div></div>
+  <h2>每日營收</h2><div class="list">${L.map(d=>`<button class="day ${d.date===SEL?"on":""}" data-d="${d.date}"><span class="d">${d.date.slice(5)}</span><span class="bar" style="width:${Math.max(3,d.rev/mx*100)}%"></span><span class="v">${M(d.rev)}</span></button>`).join("")}</div>
+  <div id="det"></div>`;
+  document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{SEL=b.dataset.d;draw();$("#det").scrollIntoView({behavior:"smooth",block:"start"})});
+  detail(L.find(d=>d.date===SEL));
+}
+function detail(d){
+  if(!d)return;
+  const rows=o=>Object.entries(o||{}).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><span>${M(v)}</span></div>`).join("")||'<div class="kv"><span>—</span><span></span></div>';
+  $("#det").innerHTML=`<h2>${d.date} 明細</h2><div class="stats"><div><b>${M(d.rev)}</b>營收</div><div><b>${d.n}</b>單數</div><div><b>${M(d.avg)}</b>客單價</div></div>
+  <h2>付款方式</h2><div class="list">${rows(d.pay)}</div><h2>內用／外帶</h2><div class="list">${rows(d.type)}</div>
+  <h2>熱銷品項</h2><div class="list">${(d.top||[]).map(t=>`<div class="kv"><span>${esc(t.n)}</span><span>×${t.q}</span></div>`).join("")||'<div class="kv"><span>—</span><span></span></div>'}</div>
+  <h2>收支</h2><div class="list"><div class="kv"><span>營收</span><span>${M(d.rev)}</span></div><div class="kv"><span>支出</span><span>${M(d.exp)}</span></div><div class="kv"><span>進貨</span><span>${M(d.buy)}</span></div><div class="kv"><span>淨額</span><span class="${d.net<0?"neg":"pos"}">${M(d.net)}</span></div></div>`;
+}
+init();
+</script>
+</body>
+</html>
