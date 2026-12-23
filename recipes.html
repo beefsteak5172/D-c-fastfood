@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>阿北配方總覽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,45 @@
     .overlay{align-items:center;padding:28px}
     .sheet{border-radius:26px}
   }
+
+  /* ---- 明亮版：仿世界第一 Allrecipes／BBC Good Food 的白底大圖卡片 ---- */
+  :root{--bg:#fff9f0;--bg2:#fff3e2;--panel:#ffffff;--panel2:#ffffff;--ink:#2b2118;--muted:#6f6152;--faint:#9a8a76;--gold:#e4572e;--gold2:#c7431f;--gold-ink:#ffffff;--shadow:0 10px 30px rgba(120,72,20,.14)}
+  body{background:linear-gradient(180deg,#fff3e2 0,#fff9f0 340px,#fffdf8 100%);color:var(--ink)}
+  a{color:var(--gold2)}
+  .side{background:#ffffff;box-shadow:24px 0 48px -30px rgba(120,72,20,.35)}
+  .brand h1{color:#2b2118}
+  .menu button{color:#57493a}
+  .menu button .n{background:#ffe8d6;color:#c7431f}
+  .menu button:hover{background:#fff1e3;color:#2b2118}
+  .menu button.active{background:linear-gradient(135deg,#f2703f,#e4572e);color:#fff;box-shadow:0 12px 26px -10px rgba(228,87,46,.65)}
+  .menu button.active .n{background:rgba(255,255,255,.25);color:#fff}
+  .hero h2{color:#2b2118}
+  .search input{background:#ffffff;color:#2b2118;box-shadow:inset 0 0 0 2px #f3c9a8,0 14px 30px -18px rgba(120,72,20,.45);min-height:56px;font-size:16px}
+  .search input::placeholder{color:#b39a7d}
+  .search input:focus{box-shadow:inset 0 0 0 2px #e4572e,0 14px 30px -18px rgba(120,72,20,.45)}
+  .card{background:#ffffff;box-shadow:var(--shadow)}
+  .card:hover{box-shadow:0 22px 44px -16px rgba(120,72,20,.35)}
+  .thumb::after{background:linear-gradient(transparent,rgba(43,33,24,.45))}
+  .badge{background:rgba(255,255,255,.92);color:#c7431f;box-shadow:0 6px 16px rgba(120,72,20,.3)}
+  .badge.soon-badge{background:rgba(255,255,255,.92);color:#8a7a66}
+  .meta span{color:#c7431f;background:#ffe8d6}
+  .meta span.grey{color:#8a7a66;background:#f3ece2}
+  .open{color:#e4572e}
+  footer.site{box-shadow:0 -30px 44px -38px rgba(228,87,46,.5)}
+  .overlay{background:rgba(43,33,24,.55)}
+  .sheet{background:#fffdf8;box-shadow:0 -24px 70px rgba(120,72,20,.4)}
+  .sheet .heroimg::after{background:linear-gradient(transparent,rgba(255,253,248,.96))}
+  .sheet h3{color:#2b2118;text-shadow:none}
+  .sheet h4{color:#c7431f}
+  .ing .row{box-shadow:0 12px 16px -16px rgba(228,87,46,.55)}
+  .ing .row b{color:#c7431f}
+  .steps li{color:#453829}
+  .steps li::before{background:linear-gradient(135deg,#f2703f,#e4572e);color:#fff;box-shadow:0 8px 20px -8px rgba(228,87,46,.7)}
+  .secrets div{background:#fff3e6;box-shadow:inset 0 0 0 1px #f3c9a8}
+  .secrets b{color:#c7431f}
+  .links a,.backbtn{background:linear-gradient(135deg,#f2703f,#e4572e);color:#fff;box-shadow:0 14px 30px -12px rgba(228,87,46,.7)}
+  .links a.ghost{color:#c7431f;background:#ffe8d6;box-shadow:inset 0 0 0 1px #f3c9a8}
+  @media (max-width:860px){.side{background:#ffffff;box-shadow:0 22px 36px -24px rgba(120,72,20,.4)}.menu button{background:#fff1e3}}
 </style>
 </head>
 <body>
