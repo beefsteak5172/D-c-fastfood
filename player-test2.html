@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>播放器測試・可樂雞翅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#222}
+header{padding:16px;font-weight:700;font-size:20px}
+.card{width:min(92vw,360px);margin:8px auto;cursor:pointer}
+.card img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;background:#111}
+.card p{font-size:18px;font-weight:600;margin:10px 2px}
+#stage{position:fixed;inset:0;background:#000;display:none;z-index:10}
+#stage.on{display:block}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+#bar{position:absolute;top:0;left:0;right:0;padding:14px 16px;color:#fff;font-size:18px;font-weight:700;
+background:linear-gradient(rgba(0,0,0,.55),transparent);transition:opacity .3s;pointer-events:none}
+#bar.hide{opacity:0}
+#prog{position:absolute;top:0;left:0;height:3px;background:#f60;width:0}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;pointer-events:none}
+</style></head><body>
+<header>畚旦阿北的廚藝站・播放器測試</header>
+<div class="card" id="card">
+<img src="https://drive.google.com/thumbnail?id=1VDmS_jFotGK5gz9kmt3bGDDwZRi6m3Z3&sz=w600" alt="可樂雞翅">
+<p>可樂雞翅・點我全屏播放</p></div>
+<div id="stage">
+<video id="v" playsinline preload="auto"></video>
+<div id="prog"></div><div id="bar">可樂雞翅</div><div id="msg">載入中…</div>
+</div>
+<script>
+const stage=document.getElementById('stage'),v=document.getElementById('v'),
+bar=document.getElementById('bar'),msg=document.getElementById('msg'),prog=document.getElementById('prog');
+let timer;
+function showBar(){bar.classList.remove('hide');clearTimeout(timer);
+ timer=setTimeout(()=>bar.classList.add('hide'),2000)}
+document.getElementById('card').addEventListener('click',async()=>{
+ stage.classList.add('on');showBar();msg.textContent='載入中…';msg.style.display='flex';
+ try{await stage.requestFullscreen();if(screen.orientation&&screen.orientation.lock)
+   screen.orientation.lock('portrait').catch(()=>{})}catch(e){
+   if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+ v.muted=true;
+ if(!v.src){try{
+   const r=await fetch('cola-test.txt');if(!r.ok)throw 0;
+   const b64=await r.text(),bin=atob(b64),buf=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+   v.src=URL.createObjectURL(new Blob([buf],{type:'video/mp4'}));
+ }catch(e){msg.textContent='串流失敗';return}}
+ try{await v.play();v.muted=false}catch(e){try{await v.play()}catch(e2){msg.textContent='播放失敗，點畫面再試'}}
+});
+v.addEventListener('playing',()=>{msg.style.display='none';showBar()});
+v.addEventListener('waiting',()=>{msg.textContent='緩衝中…';msg.style.display='flex'});
+v.addEventListener('error',()=>{msg.textContent='串流失敗';msg.style.display='flex'});
+v.addEventListener('timeupdate',()=>{if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
+stage.addEventListener('click',()=>{showBar();v.muted=false;if(v.paused)v.play().catch(()=>{})});
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement){stage.classList.remove('on');v.pause()}});
+</script></body></html>
