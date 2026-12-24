@@ -6,8 +6,6 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>畚旦阿北的廚藝站</title>
-<link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin>
-<link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -79,15 +77,14 @@ footer.site .name{color:var(--muted);font-weight:900}
 
 /* Shorts player */
 html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavior:none}
-body.player-open main,body.player-open .topbar,body.player-open footer,body.player-open .kiosk{visibility:hidden}
 .card{border:0;padding:0;font:inherit;color:inherit}
 .player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
 .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
 .stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;object-position:50% 50%;transition:opacity .45s ease}
-.stage video{display:none}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2}.stage .cover{z-index:1;pointer-events:none}.gesture{display:none}.p-progress{display:none}.player .p-btn,.player .p-nav{opacity:.92;pointer-events:auto}.player .p-btn{pointer-events:auto}
-.p-loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:none;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}.p-loading.show{display:flex}.p-loading i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:pspin .8s linear infinite}@keyframes pspin{to{transform:rotate(360deg)}}
+.stage iframe{position:absolute;left:-5%;top:-5%;display:block;width:110%;height:110%;border:0;opacity:0;transition:opacity .45s ease;background:transparent;pointer-events:none}
+.stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 .p-shade{display:none;position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(rgba(20,10,4,.55),transparent);z-index:2;pointer-events:none}
@@ -104,9 +101,6 @@ body.player-open main,body.player-open .topbar,body.player-open footer,body.play
 @media(max-width:640px){.p-meta{left:68px;right:14px}.p-meta h2{font-size:17px}.p-meta .p-cat{display:none}.p-meta .p-pos{font-size:11px;margin-top:2px}.p-hint{display:none}.p-nav{right:8px}.p-btn{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.player:fullscreen,.player:-webkit-full-screen{width:100%;height:100%}
-html:fullscreen .player.open,html:-webkit-full-screen .player.open{height:100%}
-@media(max-width:640px){.stage{width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9))}}
 /* Kiosk fullscreen */
 .kiosk{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#fff8ef,#ffe3c8);display:grid;place-items:center;text-align:center;padding:24px}
 .kiosk[hidden]{display:none}
@@ -160,7 +154,7 @@ main{background:#fff}
   <img draggable="false" class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
   <div class="stage" id="stage">
     <img draggable="false" class="cover" id="pCover" alt="">
-    <video id="pVideo" playsinline webkit-playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="影片"></video><iframe id="pFrame" title="影片播放" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="p-loading" id="pLoading"><i></i><span>載入中…</span></div>
+    <div id="pFrame"></div>
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
@@ -197,6 +191,11 @@ var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid"
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
 function visible(){return DATA.filter(function(r){return (state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
+function playUrl(r){
+ if(r.d)return "https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1&rm=minimal";
+ var m=String(r.yt||"").match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{6,})/);
+ return m?"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1":"";
+}
 function renderMenu(){
  menuEl.innerHTML=CATS.map(function(c){
   return '<button type="button" data-cat="'+c.id+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'">'+c.name+'<span class="n">'+countFor(c.id)+'</span></button>';
@@ -222,179 +221,70 @@ menuEl.addEventListener("click",function(e){
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();renderGrid()});
 render();
 
-/* Shorts player TEST (user 2026-12-25): Drive preview embed, fullscreen
-   on card tap. Native Drive stream spun forever on the user's phone, so
-   try the preview player first. Its Google toolbar is Google-controlled.
-   Our own chrome hides after 2s. */
+/* Shorts player: Drive/YouTube iframe autoplay, cover underneath, never a black screen */
 var playerEl=document.getElementById("player"),stageEl=document.getElementById("stage"),
-    videoEl=document.getElementById("pVideo"),coverEl=document.getElementById("pCover"),
-    backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture"),
-    loadingEl=document.getElementById("pLoading"),frameEl=document.getElementById("pFrame");
-var playList=[],playIdx=-1,lastCard=null,navLock=0,chromeTimer=null,endTimer=null;
-var playSeq=0,retryCount=0,retryTimer=null,lastTime=-1,lastAdvance=0,started=false;
-function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2000)}
+    frameHost=document.getElementById("pFrame"),coverEl=document.getElementById("pCover"),
+    backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture");
+var playList=[],playIdx=-1,lastCard=null,readyTimer=null,navLock=0,chromeTimer=null,endTimer=null;
+function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2600)}
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
-function nativeUrl(r,retry){
-  /* export=view serves Content-Disposition: inline + 206 ranges, so mobile
-     browsers stream it in-page. Drive first-byte is slow (seconds), so
-     never cache-bust or reload a stream that is still loading: that
-     restarts the download and spins forever. Retry only on a real error,
-     via the alternate host, same file. */
-  return retry%2
-    ? "https://drive.google.com/uc?id="+r.d+"&export=view&confirm=t"
-    : "https://drive.usercontent.google.com/download?id="+r.d+"&export=view&confirm=t";
-}
-var prewarmedId=null;
-function prewarm(r){/* Drive preview test: no native prewarm. */}
-function updatePos(){
-  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
-}
-var wantSound=false;
-function tryPlay(){
-  /* Muted autoplay is always allowed and starts fastest; unmute as soon
-     as frames are moving (the tap's user-activation usually still counts,
-     otherwise one tap on the picture turns sound on). */
-  videoEl.muted=true;
-  var p;try{p=videoEl.play()}catch(e){p=null}
-  if(p&&p.catch)p.catch(function(){});
-}
-function loadNative(r,retry){
-  videoEl.src=nativeUrl(r,retry);
-  videoEl.load();
-  tryPlay();
-}
-function scheduleRetry(){
-  if(playerEl.hidden||playIdx<0||retryTimer)return;
-  if(retryCount>=3){loadingEl.querySelector("span").textContent="載入較慢，點畫面重試";loadingEl.classList.add("show");return}
-  var seq=playSeq,delay=600;
-  retryTimer=setTimeout(function(){
-    retryTimer=null;
-    if(seq!==playSeq||playerEl.hidden)return;
-    retryCount++;videoEl.muted=true;
-    loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
-    loadNative(playList[playIdx],retryCount);
-  },delay);
-}
-frameEl.addEventListener("load",function(){if(!playerEl.hidden){loadingEl.classList.remove("show");stageEl.classList.add("ready");showChrome()}});
-videoEl.addEventListener("playing",function(){
-  started=true;retryCount=0;lastTime=videoEl.currentTime;lastAdvance=Date.now();
-  if(wantSound&&videoEl.muted){videoEl.muted=false;if(videoEl.paused)tryPlay()}
-  warmNext();
-  loadingEl.classList.remove("show");
-  if(!stageEl.classList.contains("ready")){stageEl.classList.add("ready");showChrome()}
-  updatePos();
-});
-videoEl.addEventListener("canplay",function(){loadingEl.classList.remove("show");stageEl.classList.add("ready")});
-videoEl.addEventListener("waiting",function(){if(!started)loadingEl.classList.add("show")});
-videoEl.addEventListener("stalled",function(){if(!started)loadingEl.classList.add("show")});
-videoEl.addEventListener("error",function(){if(!playerEl.hidden&&playIdx>-1)scheduleRetry()});
-videoEl.addEventListener("volumechange",updatePos);
-videoEl.addEventListener("timeupdate",function(){
-  if(videoEl.duration){
-    document.getElementById("pBar").style.width=(videoEl.currentTime/videoEl.duration*100)+"%";
-    if(videoEl.duration-videoEl.currentTime<=4)document.getElementById("pEnd").classList.add("show");
-  }
-});
-videoEl.addEventListener("ended",function(){videoEl.currentTime=0;tryPlay()});
-videoEl.addEventListener("contextmenu",function(e){e.preventDefault()});
-/* Watchdog: if the stream never starts or freezes, reload the native
-   stream (muted, so autoplay is always allowed). No embed, ever. */
-setInterval(function(){
-  return; /* Drive preview test: no native watchdog */
-  if(playerEl.hidden||playIdx<0||videoEl.ended)return;
-  var now=Date.now();
-  if(videoEl.currentTime!==lastTime){lastTime=videoEl.currentTime;lastAdvance=now;return}
-  if(videoEl.error){scheduleRetry();return}
-  /* A slow Drive stream is still downloading: reloading it restarts from
-     zero and is exactly what made the spinner never end. Only rescue a
-     stream that produced nothing at all for 25s. */
-  if(!started&&videoEl.readyState===0&&now-lastAdvance>25000){lastAdvance=now;scheduleRetry()}
-},3000);
-var warmTimer=null;
-function warmNext(){return;
-  /* disabled in Drive preview test */
-  clearTimeout(warmTimer);
-  warmTimer=setTimeout(function(){
-    if(playerEl.hidden||!playList.length)return;
-    var n=playList[(playIdx+1)%playList.length];
-    try{fetch(nativeUrl(n,0),{headers:{Range:"bytes=0-1"},mode:"no-cors"}).catch(function(){})}catch(e){}
-  },4000);
-}
 function showVideo(i){
  if(!playList.length)return;
  playIdx=(i+playList.length)%playList.length;
  var r=playList[playIdx];
- playSeq++;retryCount=0;started=false;lastTime=-1;lastAdvance=Date.now();
- clearTimeout(retryTimer);retryTimer=null;
  stageEl.classList.remove("ready");
  coverEl.src=r.img;coverEl.alt=r.t;backdropEl.src=r.img;coverEl.onerror=backdropEl.onerror=function(){if(this.src.indexOf("oardefault")>-1)this.src=this.src.replace("oardefault","hqdefault")};
  document.getElementById("pCat").textContent=r.rank?(r.c+"・第"+r.rank+"名"):r.c;
  document.getElementById("pTitle").textContent=r.t;
- updatePos();
- document.getElementById("pBar").style.width="0";
+ document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
+ frameHost.innerHTML="";document.getElementById("pBar").style.width="0";
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
- loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
- videoEl.removeAttribute("poster");
- wantSound=true;prewarmedId=null;
- frameEl.src="https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1";
-}
-function enterFullscreen(){
-  /* Fullscreen on every tap-to-play, phones included. Fullscreen the whole
-     document (same element the kiosk uses) so closing the player returns
-     to the fullscreen wall instead of tripping the kiosk exit-close. */
-  try{
-    if(document.fullscreenElement||document.webkitFullscreenElement)return;
-    var el=document.documentElement;
-    var r=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):(el.webkitRequestFullscreen&&el.webkitRequestFullscreen());
-    if(r&&r.catch)r.catch(function(){
-      var r2=el.requestFullscreen&&el.requestFullscreen();
-      if(r2&&r2.catch)r2.catch(function(){iosVideoFullscreen()});
-    });
-    if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});
-  }catch(e){iosVideoFullscreen()}
-}
-function iosVideoFullscreen(){
-  /* iPhone Safari has no element fullscreen; use the video's own. */
-  try{
-    if(videoEl.webkitEnterFullscreen&&!videoEl.webkitDisplayingFullscreen){
-      if(videoEl.readyState>=1)videoEl.webkitEnterFullscreen();
-      else videoEl.addEventListener("loadedmetadata",function h(){videoEl.removeEventListener("loadedmetadata",h);if(!playerEl.hidden)try{videoEl.webkitEnterFullscreen()}catch(e){}});
-    }
-  }catch(e){}
+ function iframeFallback(){
+   if(frameHost.querySelector("iframe"))return;
+   frameHost.innerHTML="";
+   var f=document.createElement("iframe");
+   f.src=playUrl(r);f.title=r.t;
+   f.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture");
+   f.setAttribute("allowfullscreen","");
+   f.addEventListener("load",function(){clearTimeout(readyTimer);readyTimer=setTimeout(function(){stageEl.classList.add("ready")},600)});
+   frameHost.appendChild(f);
+ }
+ if(r.d){
+   var v=document.createElement("video");
+   v.src="https://drive.usercontent.google.com/download?id="+r.d+"&export=download&confirm=t";
+   v.autoplay=true;v.controls=false;v.setAttribute("controlsList","nodownload noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=function(){return false};v.removeAttribute("controls");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
+   v.preload="auto";v.poster=r.img;
+   v.addEventListener("playing",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});
+   v.addEventListener("timeupdate",function(){if(v.duration){document.getElementById("pBar").style.width=(v.currentTime/v.duration*100)+"%";if(v.duration-v.currentTime<=4)document.getElementById("pEnd").classList.add("show")}});
+   v.addEventListener("ended",function(){v.currentTime=0;v.play().catch(function(){})});
+   v.addEventListener("error",iframeFallback);
+   frameHost.appendChild(v);
+   var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});
+   clearTimeout(readyTimer);
+   readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},12000);
+ }else iframeFallback();
 }
 function openPlayer(i,card){
- enterFullscreen();
  playList=visible();lastCard=card||null;
  playerEl.hidden=false;playerEl.classList.add("open");
  document.body.classList.add("player-open");document.documentElement.classList.add("player-open");
- showChrome();
+ hideChrome();
  showVideo(i);
  gestureEl.focus({preventScroll:true});
 }
 function closePlayer(){
- clearTimeout(endTimer);clearTimeout(retryTimer);retryTimer=null;hideChrome();
- playSeq++;
- videoEl.pause();videoEl.removeAttribute("src");frameEl.src="about:blank";
- loadingEl.classList.remove("show");
+ clearTimeout(readyTimer);clearTimeout(endTimer);hideChrome();
+ frameHost.innerHTML="";
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
- playIdx=-1;prewarmedId=null;wantSound=false;
+ playIdx=-1;
  if(lastCard)lastCard.focus({preventScroll:true});
 }
 function step(d){
  var now=Date.now();if(now-navLock<450)return;navLock=now;
- showChrome();
  showVideo(playIdx+d);
 }
-gridEl.addEventListener("pointerdown",function(e){
- var b=e.target.closest("button.card");if(!b)return;
- prewarm(visible()[parseInt(b.getAttribute("data-i"),10)]);
-},{passive:true});
-gridEl.addEventListener("mouseover",function(e){
- var b=e.target.closest("button.card");if(!b)return;
- prewarm(visible()[parseInt(b.getAttribute("data-i"),10)]);
-},{passive:true});
 gridEl.addEventListener("click",function(e){
  var b=e.target.closest("button.card");if(!b)return;
  openPlayer(parseInt(b.getAttribute("data-i"),10),b);
@@ -408,13 +298,7 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();step(1)}
  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}
 });
-gestureEl.addEventListener("click",function(){
- enterFullscreen();
- showChrome();
- wantSound=true;
- /* Drive preview handles play/pause itself. */
- updatePos();
-});
+gestureEl.addEventListener("click",function(){var was=playerEl.classList.contains("chrome");showChrome();var v=frameHost.querySelector("video");if(v&&v.muted){v.muted=false;v.play().catch(function(){})}else if(v&&was){if(v.paused)v.play().catch(function(){});else v.pause()}});
 gestureEl.addEventListener("wheel",function(e){
  e.preventDefault();
  if(Math.abs(e.deltaY)<24)return;
