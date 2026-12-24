@@ -83,8 +83,8 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
 .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
 .stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;object-position:50% 50%;transition:opacity .45s ease}
-.stage iframe{position:absolute;left:0;top:-14%;display:block;width:100%;height:128%;border:0;opacity:0;transition:opacity .45s ease;background:transparent;pointer-events:none}
-.stage.ready iframe{opacity:1}
+.stage video{z-index:1}.stage .cover{z-index:2;pointer-events:none}
+.p-loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:none;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}.p-loading.show{display:flex}.p-loading i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:pspin .8s linear infinite}@keyframes pspin{to{transform:rotate(360deg)}}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 .p-shade{display:none;position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(rgba(20,10,4,.55),transparent);z-index:2;pointer-events:none}
@@ -101,6 +101,9 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 @media(max-width:640px){.p-meta{left:68px;right:14px}.p-meta h2{font-size:17px}.p-meta .p-cat{display:none}.p-meta .p-pos{font-size:11px;margin-top:2px}.p-hint{display:none}.p-nav{right:8px}.p-btn{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.player:fullscreen,.player:-webkit-full-screen{width:100%;height:100%}
+html:fullscreen .player.open,html:-webkit-full-screen .player.open{height:100%}
+@media(max-width:640px){.stage{width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9))}}
 /* Kiosk fullscreen */
 .kiosk{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#fff8ef,#ffe3c8);display:grid;place-items:center;text-align:center;padding:24px}
 .kiosk[hidden]{display:none}
@@ -154,7 +157,7 @@ main{background:#fff}
   <img draggable="false" class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
   <div class="stage" id="stage">
     <img draggable="false" class="cover" id="pCover" alt="">
-    <div id="pFrame"></div>
+    <video id="pVideo" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="影片"></video><div class="p-loading" id="pLoading"><i></i><span>載入中…</span></div>
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
@@ -191,11 +194,6 @@ var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid"
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
 function visible(){return DATA.filter(function(r){return (state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
-function playUrl(r){
- if(r.d)return "https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1&rm=minimal";
- var m=String(r.yt||"").match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{6,})/);
- return m?"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1":"";
-}
 function renderMenu(){
  menuEl.innerHTML=CATS.map(function(c){
   return '<button type="button" data-cat="'+c.id+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'">'+c.name+'<span class="n">'+countFor(c.id)+'</span></button>';
@@ -221,66 +219,124 @@ menuEl.addEventListener("click",function(e){
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();renderGrid()});
 render();
 
-/* Shorts player: Drive/YouTube iframe autoplay, cover underneath, never a black screen */
+/* Shorts player: native <video> only (Drive inline stream), custom chrome
+   that hides after 2s, subtitles are burned into the 9:16 frame so nothing
+   may cover the bottom of the stage. Never fall back to a Drive preview
+   embed: its Google toolbar cannot auto-hide and covers the subtitles.
+   Native failures retry the native stream instead. */
 var playerEl=document.getElementById("player"),stageEl=document.getElementById("stage"),
-    frameHost=document.getElementById("pFrame"),coverEl=document.getElementById("pCover"),
-    backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture");
-var playList=[],playIdx=-1,lastCard=null,readyTimer=null,navLock=0,chromeTimer=null,endTimer=null;
+    videoEl=document.getElementById("pVideo"),coverEl=document.getElementById("pCover"),
+    backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture"),
+    loadingEl=document.getElementById("pLoading");
+var playList=[],playIdx=-1,lastCard=null,navLock=0,chromeTimer=null,endTimer=null;
+var playSeq=0,retryCount=0,retryTimer=null,lastTime=-1,lastAdvance=0,started=false;
 function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2000)}
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
+function nativeUrl(r,retry){
+  /* export=view serves Content-Disposition: inline + 206 ranges, so mobile
+     browsers stream it in-page. export=download is an attachment (phones
+     refuse inline playback) and the old uc endpoint now returns 403. */
+  return "https://drive.usercontent.google.com/download?id="+r.d+"&export=view&confirm=t"+(retry?"&retry="+retry:"");
+}
+function updatePos(){
+  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length+(videoEl.muted&&started?"・點畫面開聲音":"");
+}
+function tryPlay(){
+  var p;
+  try{p=videoEl.play()}catch(e){p=null}
+  if(p&&p.catch)p.catch(function(){
+    if(!videoEl.muted){videoEl.muted=true;var q=videoEl.play();if(q&&q.catch)q.catch(function(){})}
+  });
+}
+function loadNative(r,retry){
+  videoEl.src=nativeUrl(r,retry);
+  videoEl.load();
+  tryPlay();
+}
+function scheduleRetry(){
+  if(playerEl.hidden||playIdx<0||retryTimer)return;
+  if(retryCount>=8){loadingEl.querySelector("span").textContent="載入較慢，點畫面重試";loadingEl.classList.add("show");return}
+  var seq=playSeq,delay=Math.min(2000*Math.pow(2,retryCount),12000);
+  retryTimer=setTimeout(function(){
+    retryTimer=null;
+    if(seq!==playSeq||playerEl.hidden)return;
+    retryCount++;videoEl.muted=true;
+    loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
+    loadNative(playList[playIdx],retryCount);
+  },delay);
+}
+videoEl.addEventListener("playing",function(){
+  started=true;retryCount=0;lastTime=videoEl.currentTime;lastAdvance=Date.now();
+  loadingEl.classList.remove("show");
+  if(!stageEl.classList.contains("ready")){stageEl.classList.add("ready");showChrome()}
+  updatePos();
+});
+videoEl.addEventListener("waiting",function(){if(!started)loadingEl.classList.add("show")});
+videoEl.addEventListener("stalled",function(){if(!started)loadingEl.classList.add("show")});
+videoEl.addEventListener("error",function(){if(!playerEl.hidden&&playIdx>-1)scheduleRetry()});
+videoEl.addEventListener("volumechange",updatePos);
+videoEl.addEventListener("timeupdate",function(){
+  if(videoEl.duration){
+    document.getElementById("pBar").style.width=(videoEl.currentTime/videoEl.duration*100)+"%";
+    if(videoEl.duration-videoEl.currentTime<=4)document.getElementById("pEnd").classList.add("show");
+  }
+});
+videoEl.addEventListener("ended",function(){videoEl.currentTime=0;tryPlay()});
+videoEl.addEventListener("contextmenu",function(e){e.preventDefault()});
+/* Watchdog: if the stream never starts or freezes, reload the native
+   stream (muted, so autoplay is always allowed). No embed, ever. */
+setInterval(function(){
+  if(playerEl.hidden||playIdx<0||videoEl.ended)return;
+  var now=Date.now();
+  if(videoEl.currentTime!==lastTime){lastTime=videoEl.currentTime;lastAdvance=now;return}
+  if(!videoEl.paused&&videoEl.readyState>=3)return;
+  if(now-lastAdvance>9000){lastAdvance=now;scheduleRetry()}
+},3000);
 function showVideo(i){
  if(!playList.length)return;
  playIdx=(i+playList.length)%playList.length;
  var r=playList[playIdx];
+ playSeq++;retryCount=0;started=false;lastTime=-1;lastAdvance=Date.now();
+ clearTimeout(retryTimer);retryTimer=null;
  stageEl.classList.remove("ready");
  coverEl.src=r.img;coverEl.alt=r.t;backdropEl.src=r.img;coverEl.onerror=backdropEl.onerror=function(){if(this.src.indexOf("oardefault")>-1)this.src=this.src.replace("oardefault","hqdefault")};
  document.getElementById("pCat").textContent=r.rank?(r.c+"・第"+r.rank+"名"):r.c;
  document.getElementById("pTitle").textContent=r.t;
- document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
- frameHost.innerHTML="";document.getElementById("pBar").style.width="0";
+ updatePos();
+ document.getElementById("pBar").style.width="0";
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
- function iframeFallback(){
-   if(frameHost.querySelector("iframe"))return;
-   frameHost.innerHTML="";
-   var f=document.createElement("iframe");
-   f.src=playUrl(r);f.title=r.t;
-   f.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture");
-   f.setAttribute("allowfullscreen","");
-   f.addEventListener("load",function(){clearTimeout(readyTimer);readyTimer=setTimeout(function(){stageEl.classList.add("ready");showChrome()},600)});
-   frameHost.appendChild(f);
- }
- if(r.d){
-   var v=document.createElement("video");
-   v.src="https://drive.usercontent.google.com/download?id="+r.d+"&export=download&confirm=t";
-   v.autoplay=true;v.muted=true;v.setAttribute("muted","");v.controls=false;v.setAttribute("controlsList","nodownload noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=function(){return false};v.removeAttribute("controls");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
-   v.preload="auto";v.poster=r.img;
-   v.addEventListener("playing",function(){clearTimeout(readyTimer);if(!stageEl.classList.contains("ready"))showChrome();stageEl.classList.add("ready");if(v.muted&&!v.dataset.unmuteTried){v.dataset.unmuteTried="1";v.muted=false;setTimeout(function(){if(v.paused){v.muted=true;v.play().catch(function(){})}},350)}});
-   v.addEventListener("timeupdate",function(){if(v.duration){document.getElementById("pBar").style.width=(v.currentTime/v.duration*100)+"%";if(v.duration-v.currentTime<=4)document.getElementById("pEnd").classList.add("show")}});
-   v.addEventListener("ended",function(){v.currentTime=0;v.play().catch(function(){})});
-   v.addEventListener("error",iframeFallback);
-   frameHost.appendChild(v);
-   var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});
-   clearTimeout(readyTimer);
-   (function checkNative(attempt){
-     readyTimer=setTimeout(function(){
-       if(!frameHost.contains(v))return;
-       if(v.readyState>=3){if(v.paused){v.muted=true;v.play().catch(function(){})}return}
-       if(v.readyState>=2&&attempt<2){
-         if(v.paused){v.muted=true;v.play().catch(function(){})}
-         checkNative(attempt+1);return;
-       }
-       if(attempt===0){
-         v.src="https://drive.google.com/uc?export=download&id="+r.d;
-         v.muted=true;v.play().catch(function(){});
-         checkNative(1);return;
-       }
-       iframeFallback();
-     },attempt?8000:12000);
-   })(0);
- }else iframeFallback();
+ loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
+ videoEl.poster=r.img;
+ videoEl.muted=false; /* card tap / swipe is a user gesture: try sound first */
+ loadNative(r,0);
+}
+function enterFullscreen(){
+  /* Fullscreen on every tap-to-play, phones included. Fullscreen the whole
+     document (same element the kiosk uses) so closing the player returns
+     to the fullscreen wall instead of tripping the kiosk exit-close. */
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement)return;
+    var el=document.documentElement;
+    var r=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):(el.webkitRequestFullscreen&&el.webkitRequestFullscreen());
+    if(r&&r.catch)r.catch(function(){
+      var r2=el.requestFullscreen&&el.requestFullscreen();
+      if(r2&&r2.catch)r2.catch(function(){iosVideoFullscreen()});
+    });
+    if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});
+  }catch(e){iosVideoFullscreen()}
+}
+function iosVideoFullscreen(){
+  /* iPhone Safari has no element fullscreen; use the video's own. */
+  try{
+    if(videoEl.webkitEnterFullscreen&&!videoEl.webkitDisplayingFullscreen){
+      if(videoEl.readyState>=1)videoEl.webkitEnterFullscreen();
+      else videoEl.addEventListener("loadedmetadata",function h(){videoEl.removeEventListener("loadedmetadata",h);if(!playerEl.hidden)try{videoEl.webkitEnterFullscreen()}catch(e){}});
+    }
+  }catch(e){}
 }
 function openPlayer(i,card){
+ enterFullscreen();
  playList=visible();lastCard=card||null;
  playerEl.hidden=false;playerEl.classList.add("open");
  document.body.classList.add("player-open");document.documentElement.classList.add("player-open");
@@ -289,8 +345,10 @@ function openPlayer(i,card){
  gestureEl.focus({preventScroll:true});
 }
 function closePlayer(){
- clearTimeout(readyTimer);clearTimeout(endTimer);hideChrome();
- frameHost.innerHTML="";
+ clearTimeout(endTimer);clearTimeout(retryTimer);retryTimer=null;hideChrome();
+ playSeq++;
+ videoEl.pause();videoEl.removeAttribute("src");videoEl.load();
+ loadingEl.classList.remove("show");
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
  playIdx=-1;
@@ -314,7 +372,16 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();step(1)}
  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}
 });
-gestureEl.addEventListener("click",function(){var was=playerEl.classList.contains("chrome");showChrome();var v=frameHost.querySelector("video");if(v&&v.muted){v.muted=false;v.play().catch(function(){})}else if(v&&was){if(v.paused)v.play().catch(function(){});else v.pause()}});
+gestureEl.addEventListener("click",function(){
+ enterFullscreen();
+ showChrome();
+ if(videoEl.muted)videoEl.muted=false;
+ if(videoEl.paused||videoEl.error||videoEl.readyState===0){
+   if(videoEl.error||retryCount>=8){retryCount=0;lastAdvance=Date.now();loadNative(playList[playIdx],0)}
+   else tryPlay();
+ }
+ updatePos();
+});
 gestureEl.addEventListener("wheel",function(e){
  e.preventDefault();
  if(Math.abs(e.deltaY)<24)return;
