@@ -15,6 +15,16 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;cursor:pointer}
+/* Anti-copy: no text selection / image drag / long-press callout (search input stays usable) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+.p-watermark{position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:4;pointer-events:none;color:rgba(255,255,255,.38);font-size:13px;font-weight:700;letter-spacing:.35em;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.p-end{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:8px;background:rgba(26,15,8,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;white-space:nowrap;backdrop-filter:blur(6px)}
+.p-end.show{display:flex}
+.p-end a{color:#ffb38a;text-decoration:none}
+.site-foot{max-width:1320px;margin:0 auto;padding:18px 20px 34px;color:var(--muted);font-size:13px;text-align:center}
+.site-foot a{color:var(--brand);font-weight:700;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,248,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1320px;margin:0 auto;padding:14px 20px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
@@ -121,14 +131,17 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 </main>
 <footer class="site"><span class="name">無名牛排</span>　台北市南港區南港路一段 57 號<br>362 支影片都在這裡，點一下全螢幕播放，上滑看下一支。</footer>
 
+<footer class="site-foot">© 畚旦阿北的廚藝站 · <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">beefsteak5172.github.io/D-c-fastfood/recipes.html</a><br>影片與配方未經同意禁止轉載、複製或下載再上傳</footer>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="影片播放器" hidden>
-  <img class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
+  <img draggable="false" class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
   <div class="stage" id="stage">
-    <img class="cover" id="pCover" alt="">
+    <img draggable="false" class="cover" id="pCover" alt="">
     <div id="pFrame"></div>
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
+    <div class="p-watermark" aria-hidden="true">畚旦阿北的廚藝站</div>
+    <div class="p-end" id="pEnd">畚旦阿北的廚藝站 <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html" target="_blank" rel="noopener">看全部配方</a></div>
     <button type="button" class="p-btn p-close" id="pClose" aria-label="關閉播放器"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="p-nav">
       <button type="button" class="p-btn" id="pPrev" aria-label="上一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
@@ -154,7 +167,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
 function visible(){return DATA.filter(function(r){return (state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?" 全球第"+r.rank+"名":"")).indexOf(state.q)>-1)})}
 function playUrl(r){
- if(r.d)return "https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1";
+ if(r.d)return "https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1&rm=minimal";
  var m=String(r.yt||"").match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{6,})/);
  return m?"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1":"";
 }
@@ -169,7 +182,7 @@ function renderGrid(){
  if(!list.length){gridEl.innerHTML='<div class="empty"><b>找不到這一道</b>換個分類看看，或清除搜尋字詞。</div>';return}
  gridEl.innerHTML=list.map(function(r,i){
   return '<button type="button" class="card" data-i="'+i+'" aria-label="播放'+esc(r.t)+'影片">'+
-   '<img src="'+r.img+'" alt="'+esc(r.t)+'" loading="lazy" decoding="async" onerror="if(this.src.indexOf(\'oardefault\')>-1)this.src=this.src.replace(\'oardefault\',\'hqdefault\')">'+
+   '<img draggable="false" src="'+r.img+'" alt="'+esc(r.t)+'" loading="lazy" decoding="async" onerror="if(this.src.indexOf(\'oardefault\')>-1)this.src=this.src.replace(\'oardefault\',\'hqdefault\')">'+
    '<span class="shade"></span><span class="cat">'+r.c+'</span>'+(r.rank?'<span class="rank">全球第'+r.rank+'名</span>':'')+
    '<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg></span>'+
    '<span class="ct">'+esc(r.t)+'</span></button>';
@@ -187,7 +200,7 @@ render();
 var playerEl=document.getElementById("player"),stageEl=document.getElementById("stage"),
     frameHost=document.getElementById("pFrame"),coverEl=document.getElementById("pCover"),
     backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture");
-var playList=[],playIdx=-1,lastCard=null,readyTimer=null,navLock=0,chromeTimer=null;
+var playList=[],playIdx=-1,lastCard=null,readyTimer=null,navLock=0,chromeTimer=null,endTimer=null;
 function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2600)}
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
 function showVideo(i){
@@ -200,6 +213,8 @@ function showVideo(i){
  document.getElementById("pTitle").textContent=r.t;
  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
  frameHost.innerHTML="";document.getElementById("pBar").style.width="0";
+ document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
+ endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
  function iframeFallback(){
    if(frameHost.querySelector("iframe"))return;
    frameHost.innerHTML="";
@@ -213,16 +228,16 @@ function showVideo(i){
  if(r.d){
    var v=document.createElement("video");
    v.src="https://drive.usercontent.google.com/download?id="+r.d+"&export=download&confirm=t";
-   v.autoplay=true;v.controls=false;v.removeAttribute("controls");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
+   v.autoplay=true;v.controls=false;v.setAttribute("controlsList","nodownload noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=function(){return false};v.removeAttribute("controls");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
    v.preload="auto";v.poster=r.img;
    v.addEventListener("playing",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});
-   v.addEventListener("timeupdate",function(){if(v.duration)document.getElementById("pBar").style.width=(v.currentTime/v.duration*100)+"%"});
+   v.addEventListener("timeupdate",function(){if(v.duration){document.getElementById("pBar").style.width=(v.currentTime/v.duration*100)+"%";if(v.duration-v.currentTime<=4)document.getElementById("pEnd").classList.add("show")}});
    v.addEventListener("ended",function(){v.currentTime=0;v.play().catch(function(){})});
    v.addEventListener("error",iframeFallback);
    frameHost.appendChild(v);
    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});
    clearTimeout(readyTimer);
-   readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},12000);
+   readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},5000);
  }else iframeFallback();
 }
 function openPlayer(i,card){
@@ -234,7 +249,7 @@ function openPlayer(i,card){
  gestureEl.focus({preventScroll:true});
 }
 function closePlayer(){
- clearTimeout(readyTimer);hideChrome();
+ clearTimeout(readyTimer);clearTimeout(endTimer);hideChrome();
  frameHost.innerHTML="";
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
@@ -275,6 +290,22 @@ gestureEl.addEventListener("touchend",function(e){
  touchY=touchX=null;
  if(Math.abs(dy)>48&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);
 },{passive:true});
+
+/* Anti-copy: block right-click menu, copy/cut, drag, save/print/view-source shortcuts.
+   Search input keeps normal typing/paste. This deters casual copying only. */
+(function(){
+ function inInput(e){return e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||"")}
+ document.addEventListener("contextmenu",function(e){e.preventDefault()});
+ document.addEventListener("copy",function(e){if(!inInput(e))e.preventDefault()});
+ document.addEventListener("cut",function(e){if(!inInput(e))e.preventDefault()});
+ document.addEventListener("dragstart",function(e){e.preventDefault()});
+ document.addEventListener("selectstart",function(e){if(!inInput(e))e.preventDefault()});
+ document.addEventListener("keydown",function(e){
+   if(inInput(e))return;
+   var k=(e.key||"").toLowerCase();
+   if((e.ctrlKey||e.metaKey)&&["s","p","u","c","x"].indexOf(k)>-1)e.preventDefault();
+ });
+})();
 
 /* Kiosk: enter fullscreen on first tap (browser requires a user gesture);
    leaving fullscreen closes the page, or shows the close prompt if the
