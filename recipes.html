@@ -86,7 +86,7 @@ body.player-open main,body.player-open .topbar,body.player-open footer,body.play
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
 .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
 .stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;object-position:50% 50%;transition:opacity .45s ease}
-.stage video{z-index:1}.stage .cover{z-index:2;pointer-events:none}
+.stage video{display:none}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2}.stage .cover{z-index:1;pointer-events:none}.gesture{display:none}.p-progress{display:none}
 .p-loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:none;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}.p-loading.show{display:flex}.p-loading i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:pspin .8s linear infinite}@keyframes pspin{to{transform:rotate(360deg)}}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
@@ -160,7 +160,7 @@ main{background:#fff}
   <img draggable="false" class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
   <div class="stage" id="stage">
     <img draggable="false" class="cover" id="pCover" alt="">
-    <video id="pVideo" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="影片"></video><div class="p-loading" id="pLoading"><i></i><span>載入中…</span></div>
+    <video id="pVideo" playsinline webkit-playsinline preload="none" disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="影片"></video><iframe id="pFrame" title="影片播放" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="p-loading" id="pLoading"><i></i><span>載入中…</span></div>
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
@@ -222,15 +222,14 @@ menuEl.addEventListener("click",function(e){
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();renderGrid()});
 render();
 
-/* Shorts player: native <video> only (Drive inline stream), custom chrome
-   that hides after 2s, subtitles are burned into the 9:16 frame so nothing
-   may cover the bottom of the stage. Never fall back to a Drive preview
-   embed: its Google toolbar cannot auto-hide and covers the subtitles.
-   Native failures retry the native stream instead. */
+/* Shorts player TEST (user 2026-12-25): Drive preview embed, fullscreen
+   on card tap. Native Drive stream spun forever on the user's phone, so
+   try the preview player first. Its Google toolbar is Google-controlled.
+   Our own chrome hides after 2s. */
 var playerEl=document.getElementById("player"),stageEl=document.getElementById("stage"),
     videoEl=document.getElementById("pVideo"),coverEl=document.getElementById("pCover"),
     backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture"),
-    loadingEl=document.getElementById("pLoading");
+    loadingEl=document.getElementById("pLoading"),frameEl=document.getElementById("pFrame");
 var playList=[],playIdx=-1,lastCard=null,navLock=0,chromeTimer=null,endTimer=null;
 var playSeq=0,retryCount=0,retryTimer=null,lastTime=-1,lastAdvance=0,started=false;
 function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2000)}
@@ -246,15 +245,9 @@ function nativeUrl(r,retry){
     : "https://drive.usercontent.google.com/download?id="+r.d+"&export=view&confirm=t";
 }
 var prewarmedId=null;
-function prewarm(r){
-  /* Start buffering on finger-down, before the click opens the player,
-     so playback begins the moment the card is tapped. */
-  if(!r||!playerEl.hidden||prewarmedId===r.d)return;
-  prewarmedId=r.d;videoEl.muted=true;videoEl.preload="auto";
-  videoEl.src=nativeUrl(r,0);videoEl.load();
-}
+function prewarm(r){/* Drive preview test: no native prewarm. */}
 function updatePos(){
-  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length+(videoEl.muted&&started?"・點畫面開聲音":"");
+  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
 }
 var wantSound=false;
 function tryPlay(){
@@ -282,6 +275,7 @@ function scheduleRetry(){
     loadNative(playList[playIdx],retryCount);
   },delay);
 }
+frameEl.addEventListener("load",function(){if(!playerEl.hidden){loadingEl.classList.remove("show");stageEl.classList.add("ready");showChrome()}});
 videoEl.addEventListener("playing",function(){
   started=true;retryCount=0;lastTime=videoEl.currentTime;lastAdvance=Date.now();
   if(wantSound&&videoEl.muted){videoEl.muted=false;if(videoEl.paused)tryPlay()}
@@ -306,6 +300,7 @@ videoEl.addEventListener("contextmenu",function(e){e.preventDefault()});
 /* Watchdog: if the stream never starts or freezes, reload the native
    stream (muted, so autoplay is always allowed). No embed, ever. */
 setInterval(function(){
+  return; /* Drive preview test: no native watchdog */
   if(playerEl.hidden||playIdx<0||videoEl.ended)return;
   var now=Date.now();
   if(videoEl.currentTime!==lastTime){lastTime=videoEl.currentTime;lastAdvance=now;return}
@@ -316,9 +311,8 @@ setInterval(function(){
   if(!started&&videoEl.readyState===0&&now-lastAdvance>25000){lastAdvance=now;scheduleRetry()}
 },3000);
 var warmTimer=null;
-function warmNext(){
-  /* After this one is playing, wake Drive up for the next short so a
-     swipe starts fast. One tiny range request, no full download. */
+function warmNext(){return;
+  /* disabled in Drive preview test */
   clearTimeout(warmTimer);
   warmTimer=setTimeout(function(){
     if(playerEl.hidden||!playList.length)return;
@@ -342,9 +336,8 @@ function showVideo(i){
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
  loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
  videoEl.removeAttribute("poster");
- wantSound=true;
- if(prewarmedId===r.d&&videoEl.src){prewarmedId=null;tryPlay()}
- else{prewarmedId=null;loadNative(r,0)}
+ wantSound=true;prewarmedId=null;
+ frameEl.src="https://drive.google.com/file/d/"+r.d+"/preview?autoplay=1";
 }
 function enterFullscreen(){
   /* Fullscreen on every tap-to-play, phones included. Fullscreen the whole
@@ -382,7 +375,7 @@ function openPlayer(i,card){
 function closePlayer(){
  clearTimeout(endTimer);clearTimeout(retryTimer);retryTimer=null;hideChrome();
  playSeq++;
- videoEl.pause();videoEl.removeAttribute("src");videoEl.load();
+ videoEl.pause();videoEl.removeAttribute("src");frameEl.src="about:blank";
  loadingEl.classList.remove("show");
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
@@ -419,9 +412,7 @@ gestureEl.addEventListener("click",function(){
  enterFullscreen();
  showChrome();
  wantSound=true;
- if(videoEl.error||retryCount>=3){retryCount=0;lastAdvance=Date.now();loadNative(playList[playIdx],0)}
- else if(started){videoEl.muted=false;if(videoEl.paused)tryPlay()}
- else tryPlay();
+ /* Drive preview handles play/pause itself. */
  updatePos();
 });
 gestureEl.addEventListener("wheel",function(e){
