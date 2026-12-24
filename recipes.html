@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>畚旦阿北的廚藝站</title>
+<link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin>
+<link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -77,6 +79,7 @@ footer.site .name{color:var(--muted);font-weight:900}
 
 /* Shorts player */
 html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavior:none}
+body.player-open main,body.player-open .topbar,body.player-open footer,body.player-open .kiosk{visibility:hidden}
 .card{border:0;padding:0;font:inherit;color:inherit}
 .player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
@@ -234,19 +237,33 @@ function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer)
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
 function nativeUrl(r,retry){
   /* export=view serves Content-Disposition: inline + 206 ranges, so mobile
-     browsers stream it in-page. export=download is an attachment (phones
-     refuse inline playback) and the old uc endpoint now returns 403. */
-  return "https://drive.usercontent.google.com/download?id="+r.d+"&export=view&confirm=t"+(retry?"&retry="+retry:"");
+     browsers stream it in-page. Drive first-byte is slow (seconds), so
+     never cache-bust or reload a stream that is still loading: that
+     restarts the download and spins forever. Retry only on a real error,
+     via the alternate host, same file. */
+  return retry%2
+    ? "https://drive.google.com/uc?id="+r.d+"&export=view&confirm=t"
+    : "https://drive.usercontent.google.com/download?id="+r.d+"&export=view&confirm=t";
+}
+var prewarmedId=null;
+function prewarm(r){
+  /* Start buffering on finger-down, before the click opens the player,
+     so playback begins the moment the card is tapped. */
+  if(!r||!playerEl.hidden||prewarmedId===r.d)return;
+  prewarmedId=r.d;videoEl.muted=true;videoEl.preload="auto";
+  videoEl.src=nativeUrl(r,0);videoEl.load();
 }
 function updatePos(){
   document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length+(videoEl.muted&&started?"・點畫面開聲音":"");
 }
+var wantSound=false;
 function tryPlay(){
-  var p;
-  try{p=videoEl.play()}catch(e){p=null}
-  if(p&&p.catch)p.catch(function(){
-    if(!videoEl.muted){videoEl.muted=true;var q=videoEl.play();if(q&&q.catch)q.catch(function(){})}
-  });
+  /* Muted autoplay is always allowed and starts fastest; unmute as soon
+     as frames are moving (the tap's user-activation usually still counts,
+     otherwise one tap on the picture turns sound on). */
+  videoEl.muted=true;
+  var p;try{p=videoEl.play()}catch(e){p=null}
+  if(p&&p.catch)p.catch(function(){});
 }
 function loadNative(r,retry){
   videoEl.src=nativeUrl(r,retry);
@@ -255,8 +272,8 @@ function loadNative(r,retry){
 }
 function scheduleRetry(){
   if(playerEl.hidden||playIdx<0||retryTimer)return;
-  if(retryCount>=8){loadingEl.querySelector("span").textContent="載入較慢，點畫面重試";loadingEl.classList.add("show");return}
-  var seq=playSeq,delay=Math.min(2000*Math.pow(2,retryCount),12000);
+  if(retryCount>=3){loadingEl.querySelector("span").textContent="載入較慢，點畫面重試";loadingEl.classList.add("show");return}
+  var seq=playSeq,delay=600;
   retryTimer=setTimeout(function(){
     retryTimer=null;
     if(seq!==playSeq||playerEl.hidden)return;
@@ -267,10 +284,13 @@ function scheduleRetry(){
 }
 videoEl.addEventListener("playing",function(){
   started=true;retryCount=0;lastTime=videoEl.currentTime;lastAdvance=Date.now();
+  if(wantSound&&videoEl.muted){videoEl.muted=false;if(videoEl.paused)tryPlay()}
+  warmNext();
   loadingEl.classList.remove("show");
   if(!stageEl.classList.contains("ready")){stageEl.classList.add("ready");showChrome()}
   updatePos();
 });
+videoEl.addEventListener("canplay",function(){loadingEl.classList.remove("show");stageEl.classList.add("ready")});
 videoEl.addEventListener("waiting",function(){if(!started)loadingEl.classList.add("show")});
 videoEl.addEventListener("stalled",function(){if(!started)loadingEl.classList.add("show")});
 videoEl.addEventListener("error",function(){if(!playerEl.hidden&&playIdx>-1)scheduleRetry()});
@@ -289,9 +309,23 @@ setInterval(function(){
   if(playerEl.hidden||playIdx<0||videoEl.ended)return;
   var now=Date.now();
   if(videoEl.currentTime!==lastTime){lastTime=videoEl.currentTime;lastAdvance=now;return}
-  if(!videoEl.paused&&videoEl.readyState>=3)return;
-  if(now-lastAdvance>9000){lastAdvance=now;scheduleRetry()}
+  if(videoEl.error){scheduleRetry();return}
+  /* A slow Drive stream is still downloading: reloading it restarts from
+     zero and is exactly what made the spinner never end. Only rescue a
+     stream that produced nothing at all for 25s. */
+  if(!started&&videoEl.readyState===0&&now-lastAdvance>25000){lastAdvance=now;scheduleRetry()}
 },3000);
+var warmTimer=null;
+function warmNext(){
+  /* After this one is playing, wake Drive up for the next short so a
+     swipe starts fast. One tiny range request, no full download. */
+  clearTimeout(warmTimer);
+  warmTimer=setTimeout(function(){
+    if(playerEl.hidden||!playList.length)return;
+    var n=playList[(playIdx+1)%playList.length];
+    try{fetch(nativeUrl(n,0),{headers:{Range:"bytes=0-1"},mode:"no-cors"}).catch(function(){})}catch(e){}
+  },4000);
+}
 function showVideo(i){
  if(!playList.length)return;
  playIdx=(i+playList.length)%playList.length;
@@ -307,9 +341,10 @@ function showVideo(i){
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
  loadingEl.querySelector("span").textContent="載入中…";loadingEl.classList.add("show");
- videoEl.poster=r.img;
- videoEl.muted=false; /* card tap / swipe is a user gesture: try sound first */
- loadNative(r,0);
+ videoEl.removeAttribute("poster");
+ wantSound=true;
+ if(prewarmedId===r.d&&videoEl.src){prewarmedId=null;tryPlay()}
+ else{prewarmedId=null;loadNative(r,0)}
 }
 function enterFullscreen(){
   /* Fullscreen on every tap-to-play, phones included. Fullscreen the whole
@@ -351,7 +386,7 @@ function closePlayer(){
  loadingEl.classList.remove("show");
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
- playIdx=-1;
+ playIdx=-1;prewarmedId=null;wantSound=false;
  if(lastCard)lastCard.focus({preventScroll:true});
 }
 function step(d){
@@ -359,6 +394,14 @@ function step(d){
  showChrome();
  showVideo(playIdx+d);
 }
+gridEl.addEventListener("pointerdown",function(e){
+ var b=e.target.closest("button.card");if(!b)return;
+ prewarm(visible()[parseInt(b.getAttribute("data-i"),10)]);
+},{passive:true});
+gridEl.addEventListener("mouseover",function(e){
+ var b=e.target.closest("button.card");if(!b)return;
+ prewarm(visible()[parseInt(b.getAttribute("data-i"),10)]);
+},{passive:true});
 gridEl.addEventListener("click",function(e){
  var b=e.target.closest("button.card");if(!b)return;
  openPlayer(parseInt(b.getAttribute("data-i"),10),b);
@@ -375,11 +418,10 @@ document.addEventListener("keydown",function(e){
 gestureEl.addEventListener("click",function(){
  enterFullscreen();
  showChrome();
- if(videoEl.muted)videoEl.muted=false;
- if(videoEl.paused||videoEl.error||videoEl.readyState===0){
-   if(videoEl.error||retryCount>=8){retryCount=0;lastAdvance=Date.now();loadNative(playList[playIdx],0)}
-   else tryPlay();
- }
+ wantSound=true;
+ if(videoEl.error||retryCount>=3){retryCount=0;lastAdvance=Date.now();loadNative(playList[playIdx],0)}
+ else if(started){videoEl.muted=false;if(videoEl.paused)tryPlay()}
+ else tryPlay();
  updatePos();
 });
 gestureEl.addEventListener("wheel",function(e){
