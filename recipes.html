@@ -253,7 +253,7 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();step(1)}
  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}
 });
-gestureEl.addEventListener("click",function(){var v=frameHost.querySelector("video");if(v){if(v.paused)v.play().catch(function(){});else v.pause()}});
+gestureEl.addEventListener("click",function(){var v=frameHost.querySelector("video");if(v){if(v.muted){v.muted=false;v.play().catch(function(){})}else if(v.paused)v.play().catch(function(){});else v.pause()}});
 gestureEl.addEventListener("wheel",function(e){
  e.preventDefault();
  if(Math.abs(e.deltaY)<24)return;
