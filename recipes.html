@@ -34,10 +34,10 @@ main{max-width:1320px;margin:0 auto;padding:16px 20px 8px}
 .countline{color:var(--faint);font-size:13px;margin:2px 2px 14px}
 .countline b{color:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:16px}
-.card{display:block;position:relative;text-decoration:none;text-align:left;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#f7e3c8;box-shadow:0 14px 30px -16px rgba(160,90,40,.45);transition:transform .22s ease,box-shadow .22s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;content-visibility:auto;contain-intrinsic-size:auto 320px}
+.card{display:block;position:relative;text-decoration:none;text-align:left;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#f7e3c8;box-shadow:0 14px 30px -16px rgba(160,90,40,.45);transition:transform .22s ease,box-shadow .22s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -18px rgba(180,90,40,.55)}
 .card:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.78);transform-origin:50% 45%}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .card .shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(43,22,8,.82))}
 .card .cat{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--brand);font-size:11px;font-weight:900;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
 .card .ytb{position:absolute;top:10px;right:10px;background:var(--brand);color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px}
@@ -65,14 +65,14 @@ footer.site .name{color:var(--muted);font-weight:900}
 }
 
 /* Shorts player */
-body.player-open{overflow:hidden}
+html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavior:none}
 .card{border:0;padding:0;font:inherit;color:inherit}
-.player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none}
+.player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
-.stage{position:relative;margin:0 auto;width:min(100vw,calc(100dvh*9/16));height:100dvh;max-width:100vw;background:#2a180c;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}
-.stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.78);transform-origin:50% 45%;transition:opacity .45s ease}
-.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease;background:transparent}
+.stage{position:relative;margin:0 auto;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh;background:#2a180c;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}
+.stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:opacity .45s ease}
+.stage iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s ease;background:transparent}
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:88px;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
@@ -201,7 +201,7 @@ function showVideo(i){
 function openPlayer(i,card){
  playList=visible();lastCard=card||null;
  playerEl.hidden=false;playerEl.classList.add("open");
- document.body.classList.add("player-open");
+ document.body.classList.add("player-open");document.documentElement.classList.add("player-open");
  showVideo(i);
  gestureEl.focus({preventScroll:true});
 }
@@ -209,7 +209,7 @@ function closePlayer(){
  clearTimeout(readyTimer);
  frameHost.innerHTML="";
  playerEl.classList.remove("open");playerEl.hidden=true;
- document.body.classList.remove("player-open");
+ document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
  playIdx=-1;
  if(lastCard)lastCard.focus({preventScroll:true});
 }
