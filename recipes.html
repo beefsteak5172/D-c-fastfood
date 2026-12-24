@@ -90,13 +90,12 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    Push it 186px below the stage (off-screen) and extend the black bar
    over the margin; video shift stays 24px so subtitles/top label are unchanged. */
 @media(orientation:portrait) and (max-width:1024px){
-/* Brand black bar hides the Drive toolbar: video shifted up 84px so the
-   burned-in subtitle sits fully above the bar; the bar (top edge 114px
-   above the stage bottom) covers the whole Drive toolbar zone below the
-   subtitle text. Stage nudged down so the step label stays on screen. */
-.stage{overflow:visible;transform:translate(-50%,-44%)}
-.stage iframe{top:-364px;height:calc(100% + 560px)}
-.p-blackbar{bottom:-220px;height:334px;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box}
+/* Brand black bar hides the Drive toolbar: video shifted further up and
+   the bar moved down so the burned-in subtitle sits fully above the bar
+   (previous version covered the subtitle's lower half on phones). */
+.stage{overflow:visible;transform:translate(-50%,-45.5%)}
+.stage iframe{top:-384px;height:calc(100% + 560px)}
+.p-blackbar{bottom:-245px;height:334px;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box}
 .p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
 .stage::before{content:none}
