@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drive播放器測試・可樂雞翅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
+h1{font-size:20px;padding:16px 8px 4px}p{color:#ccc;font-size:14px;padding:0 16px}
+.card{width:min(72vw,320px);margin:16px auto;cursor:pointer;border-radius:14px;overflow:hidden;background:#000}
+.card img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}
+.card div{padding:12px;font-size:18px}
+#stage{position:fixed;inset:0;background:#000;display:none;overflow:hidden;z-index:9}
+#stage.on{display:block}
+/* Drive iframe 加高180px並上移60px：上方標題列與下方工具列都被裁到畫面外，
+   9:16影片在iframe內置中，字幕完整留在畫面內 */
+#stage iframe{position:absolute;left:0;top:-60px;width:100%;height:calc(100dvh + 180px);border:0}
+#close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;z-index:10;
+ width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px}
+</style></head><body>
+<h1>Drive 播放器測試</h1>
+<p>點卡全屏播放。工具列裁到畫面外，字幕應完整露出。</p>
+<div class="card" id="card">
+<img src="https://drive.google.com/thumbnail?id=1VDmS_jFotGK5gz9kmt3bGDDwZRi6m3Z3&sz=w400" alt="可樂雞翅">
+<div>▶ 可樂雞翅</div></div>
+<div id="stage"><button id="close">✕</button></div>
+<script>
+var stage=document.getElementById('stage'),frame=null;
+document.getElementById('card').onclick=function(){
+ stage.classList.add('on');
+ if(stage.requestFullscreen)stage.requestFullscreen().catch(function(){});
+ if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(function(){});
+ frame=document.createElement('iframe');
+ frame.src='https://drive.google.com/file/d/1VDmS_jFotGK5gz9kmt3bGDDwZRi6m3Z3/preview?autoplay=1';
+ frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;
+ stage.appendChild(frame);
+};
+document.getElementById('close').onclick=function(){
+ if(frame){frame.remove();frame=null;}
+ stage.classList.remove('on');
+ if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+};
+</script></body></html>
