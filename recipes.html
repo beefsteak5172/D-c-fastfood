@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>畚旦阿北的廚藝站</title>
@@ -81,11 +81,11 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 .player{position:fixed;inset:0;z-index:100;background:#000;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
-.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:transparent;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:transparent}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
-.stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;object-position:50% 50%;transition:opacity .45s ease;animation:kenburns 9s ease-in-out infinite alternate}
-.stage.ready .cover{opacity:0;animation:none}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:transparent;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:transparent}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
+.stage .cover{position:absolute;z-index:0;pointer-events:none;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;object-position:50% 50%;transition:opacity .45s ease;animation:kenburns 9s ease-in-out infinite alternate}
+.stage.ready .cover{opacity:0;visibility:hidden;animation:none}
 @keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.2%)}}
-.gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.p-loading{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:rgba(20,12,6,.55);padding:10px 18px;border-radius:999px;font-weight:800;pointer-events:none}.stage.ready .p-loading{display:none}.gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
 .p-shade{display:none;position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(rgba(20,10,4,.55),transparent);z-index:2;pointer-events:none}
 .p-meta{position:absolute;left:72px;right:84px;top:max(14px,env(safe-area-inset-top));z-index:4;color:#fff;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .p-meta .p-cat{display:inline-block;background:rgba(255,255,255,.94);color:#e84e1b;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;margin-bottom:8px}
@@ -155,7 +155,7 @@ main{background:#fff}
     <img draggable="false" class="cover" id="pCover" alt="">
     <div id="pFrame"></div>
     <div class="p-shade"></div>
-    <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
+    <div class="p-loading" id="pLoading">載入中…</div><div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
     <div class="p-end" id="pEnd">畚旦阿北的廚藝站 <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html" target="_blank" rel="noopener">看全部配方</a></div>
     <button type="button" class="p-btn p-close" id="pClose" aria-label="關閉播放器"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -242,20 +242,21 @@ function showVideo(i){
    "https://drive.usercontent.google.com/download?id="+r.d+"&export=download&authuser=0&confirm=t"
  ],srcIdx=0,retryCount=0;
  var v=document.createElement("video");
- v.autoplay=true;v.controls=false;v.removeAttribute("controls");
+ v.autoplay=true;v.muted=true;v.setAttribute("autoplay","");v.setAttribute("muted","");v.controls=false;v.removeAttribute("controls");
  v.setAttribute("controlsList","nodownload noremoteplayback nofullscreen");
  v.disablePictureInPicture=true;v.oncontextmenu=function(){return false};
  v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
- v.preload="auto";v.poster=r.img;
+ v.preload="auto";
  function tryPlay(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})})}
+ v.addEventListener("playing",function(){try{v.muted=false}catch(e){}});
  function loadSource(){v.src=sources[srcIdx];v.load();tryPlay();
    clearTimeout(readyTimer);
+   /* Do NOT switch source on a timer: on slow networks that restarts the
+      download forever and the video never plays. Switch only on error. */
    readyTimer=setTimeout(function(){
-     if(v.readyState>=3)return;
-     if(srcIdx<sources.length-1){srcIdx++;loadSource()}
-     else if(retryCount<3){retryCount++;srcIdx=0;loadSource()}
-     /* else: keep cover/poster, tap retries via gesture handler; NO iframe */
-   },15000);
+     if(v.readyState>=2||v.currentTime>0)return;
+     var el=document.getElementById("pLoading");if(el)el.textContent="載入較慢，請稍候…點畫面重試";
+   },20000);
  }
  v.addEventListener("playing",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});
  /* Never stay paused while the player is open: a tap must not stop the
@@ -313,7 +314,7 @@ gestureEl.addEventListener("click",function(){
  showChrome();
  var v=frameHost.querySelector("video");if(!v)return;
  if(v.muted)v.muted=false;
- if(v.readyState<2){try{v.load()}catch(e){}}
+ /* never v.load() on tap: it restarts buffering */
  var pr=v.play();
  if(pr&&pr.catch)pr.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})});
 });
@@ -362,8 +363,8 @@ gestureEl.addEventListener("touchend",function(e){
    var r=el.requestFullscreen?el.requestFullscreen():el.webkitRequestFullscreen&&el.webkitRequestFullscreen();
    if(r&&r.catch)r.catch(function(){});
  }
- document.getElementById("kioskBtn").addEventListener("click",go);
- document.getElementById("kioskAgain").addEventListener("click",function(){exit.hidden=true;go()});
+ document.getElementById("kioskBtn").addEventListener("click",function(){enter.hidden=true;go()});enter.addEventListener("click",function(){enter.hidden=true;go()});
+ document.getElementById("kioskAgain").addEventListener("click",function(){exit.hidden=true;armed=false;go()});
  function onChange(){
    if(fs()){armed=true;enter.hidden=true;exit.hidden=true}
    else if(armed){
