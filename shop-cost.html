@@ -71,6 +71,11 @@ ol.tutlist{padding-left:24px}ol.tutlist li{margin:7px 0}
 <nav><button data-t="day" class="on">每日記帳</button><button data-t="fix">固定費用</button><button data-t="dish">菜色成本</button><button data-t="sheet">連試算表</button><button data-t="bak">備份</button></nav>
 
 <section id="day">
+<div class="card" id="daySetup" style="border:2px solid var(--g)">
+<b id="daySetupTitle">第一次用？先連接你的 Google 試算表</b>
+<p id="daySetupText" style="margin:6px 0">設定一次約 3 分鐘，之後每日記帳存檔就能上傳到你自己的試算表，清除暫存、換手機都不怕。我們看不到你的帳。</p>
+<button class="main" id="dayGoSetup" type="button" style="width:100%;font-size:18px;padding:14px">▶ 連接設定入口：看 3 分鐘動畫示範</button>
+</div>
 <label>月份<input type="month" id="month"></label>
 <div class="big">本月損益<b id="mp"></b><span id="ms"></span></div>
 <h2>記一天</h2><div class="grid">
@@ -214,7 +219,11 @@ try{cfg={...cfg,...JSON.parse(localStorage.getItem(CFGKEY)||'{}')}}catch(e){}
 function saveCfg(){cfg={url:$('execUrl').value.trim(),token:$('execToken').value,sheet:$('sheetUrl').value.trim(),auto:$('autoSync').checked};
 try{localStorage.setItem(CFGKEY,JSON.stringify(cfg))}catch(e){}syncState()}
 function syncState(){const on=!!(cfg.url&&cfg.token);$('syncState').textContent=on?('已設定連接 Google 試算表'+(cfg.auto?'，存檔後會自動上傳。':'，請記得按「上傳到我的試算表」。')+'資料存進你自己的試算表，我們看不到。'):'尚未連接 Google 試算表：清除瀏覽器資料或換手機，紀錄會不見。請到「連試算表」頁籤設定，或每週下載備份。';
-$('syncState').className=on?'ok':'warn'}
+$('syncState').className=on?'ok':'warn';
+const dt=$('daySetupTitle'),dx=$('daySetupText'),db=$('dayGoSetup');
+if(dt){dt.textContent=on?'已連接你的 Google 試算表':'第一次用？先連接你的 Google 試算表';
+dx.textContent=on?(cfg.auto?'每日記帳存檔後會自動上傳到你自己的試算表，我們看不到你的帳。':'每日記帳存檔後，請到「連試算表」按「上傳到我的試算表」，或開啟自動上傳。'):'設定一次約 3 分鐘，之後每日記帳存檔就能上傳到你自己的試算表，清除暫存、換手機都不怕。我們看不到你的帳。';
+db.textContent=on?'⚙ 連接設定入口（看動畫／改設定）':'▶ 連接設定入口：看 3 分鐘動畫示範';}}
 function validCfg(){saveCfg();
 if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.url)){alert('請貼上部署後的 /exec 網址（script.google.com 開頭、/exec 結尾）。');return false}
 if(cfg.token.length<8){alert('密碼至少 8 個字，而且要與 Apps Script 的 TOKEN 相同。');return false}return true}
@@ -275,6 +284,8 @@ function openSheetTab(){document.querySelector('nav button[data-t="sheet"]').cli
 setTimeout(()=>$('tut').scrollIntoView({behavior:'smooth',block:'start'}),60);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tutPlay();}
 $('goTut').onclick=openSheetTab;
+$('dayGoSetup').onclick=openSheetTab;
+syncState();
 tutShow(0);
 if(location.hash==='#sheet'||location.hash==='#tut')openSheetTab();
 
