@@ -102,13 +102,13 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 /* All offsets are in cqw (1% of stage width), tuned at 390px wide, so the
    iframe shift, brand bar and subtitle gap scale proportionally on any
    phone size/aspect instead of being fixed pixels for one device. */
-.stage iframe{top:-411px;top:-105.5cqw;height:calc(100% + 560px);height:calc(100% + 143.6cqw)}
-.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease;transform:translateY(-62px);transform:translateY(-16cqw)}
+.stage iframe{top:-438px;top:-112.5cqw;height:calc(100% + 560px);height:calc(100% + 143.6cqw)}
+.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease;transform:translateY(-90px);transform:translateY(-23cqw)}
 /* Drive progress line sits just above the brand bar and cannot be styled
    cross-origin. The bar stays raised permanently (not only after the 2s
    chrome timer) so the progress line never reappears on tap; the burned-in
    subtitle still ends above the raised bar. */
-.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-62px);transform:translateY(-16cqw)}
+.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-90px);transform:translateY(-23cqw)}
 .p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-size:clamp(14px,4.4cqw,20px);font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
 .stage::before{content:none}
