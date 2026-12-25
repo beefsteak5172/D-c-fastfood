@@ -201,13 +201,21 @@ main{background:#fff}
 .donate-box{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:16px;padding:20px 22px;color:#5b4632;text-align:center;font-size:15px;line-height:1.9}
 .donate-box h3{margin:0 0 6px;font-size:18px;color:#be123c}
 .donate-box p{margin:0}
-.love-pop{position:fixed;inset:0;z-index:300;background:rgba(40,20,10,.45);display:grid;place-items:center;padding:20px}
+.love-pop{position:fixed;inset:0;z-index:300;background:rgba(40,20,10,.45);display:grid;place-items:center;padding:16px}
 .love-pop[hidden]{display:none}
-.love-card{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:20px;max-width:380px;width:100%;padding:26px 24px;text-align:center;color:#5b4632;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+.love-card{display:flex;flex-direction:column;background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:20px;max-width:380px;width:100%;max-height:calc(100dvh - 32px);padding:22px 24px;text-align:center;color:#5b4632;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
 .love-card .heart{font-size:40px;line-height:1}
 .love-card h3{margin:8px 0 8px;font-size:20px;color:#be123c}
-.love-card p{margin:0 0 18px;font-size:15px;line-height:1.9}
-.love-card button{border:0;border-radius:999px;padding:13px 36px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f43f5e,#e84e1b);cursor:pointer}
+.love-card p{margin:0 0 14px;font-size:15px;line-height:1.85;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.love-card button{flex:0 0 auto;border:0;border-radius:999px;padding:13px 36px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f43f5e,#e84e1b);cursor:pointer}
+@media(max-width:760px){
+ .love-pop{background:transparent;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .love-card{pointer-events:auto;max-width:520px;max-height:46dvh;padding:14px 18px 16px;border-radius:18px}
+ .love-card .heart{font-size:24px}
+ .love-card h3{margin:2px 0 6px;font-size:18px}
+ .love-card p{font-size:15px;line-height:1.7;text-align:left}
+ .love-card button{width:100%;padding:13px 20px}
+}
 .public-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#e84e1b;color:#fff;font-size:13px;font-weight:900;letter-spacing:1px}
 .love-strip{max-width:1320px;margin:0 auto;padding:0 20px 10px}
 .love-strip-in{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1px solid #f3b8c6;border-radius:999px;padding:7px 16px;color:#9f1239;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center}
@@ -610,23 +618,27 @@ gestureEl.addEventListener("touchend",function(e){
 })();
 
 </script>
-<div class="love-pop" id="lovePop" role="dialog" aria-modal="true" aria-label="公益網站公告" hidden>
+<div class="love-pop" id="lovePop" role="dialog" aria-modal="false" aria-label="公益網站公告" hidden>
   <div class="love-card">
     <div class="heart" aria-hidden="true">❤</div>
     <h3>用好味道，傳遞一份溫暖</h3>
-    <p>用好味道，傳遞一份溫暖<br><br>這是一個分享料理的公益網站。<br>我們整理了大家用得到的食譜配方，裡面也有畚旦阿北做菜三十多年用過的私房配方，希望讓更多人煮出一桌好菜。<br><br>如果這裡幫上了你的忙，請把這份心意傳下去：<br>捐一點小額善款給您信任的慈善單位，或身邊需要幫助的人，<br><b>善款不是捐給我們，本站不收捐款。</b><br>也把網站分享給親朋好友。<br><br>一點心意不嫌少，一次分享，也可能讓需要的人多一份溫暖。❤️</p>
+    <p>這是一個分享料理的公益網站。<br>我們整理了大家用得到的食譜配方，裡面也有畚旦阿北做菜三十多年用過的私房配方，希望讓更多人煮出一桌好菜。<br><br>如果這裡幫上了你的忙，請把這份心意傳下去：<br>捐一點小額善款給您信任的慈善單位，或身邊需要幫助的人，<br><b>善款不是捐給我們，本站不收捐款。</b><br>也把網站分享給親朋好友。<br><br>一點心意不嫌少，一次分享，也可能讓需要的人多一份溫暖。❤️</p>
     <button type="button" id="loveClose">知道了，謝謝</button>
   </div>
 </div>
 <script>
 (function(){
- var pop=document.getElementById("lovePop");
+ var pop=document.getElementById("lovePop"),shown=false;
  function close(){pop.hidden=true}
  document.getElementById("loveClose").addEventListener("click",close);
  pop.addEventListener("click",function(e){if(e.target===pop)close()});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
- if(/[?&]v=\d+/.test(location.search))return;
- setTimeout(function(){pop.hidden=false;document.getElementById("loveClose").focus({preventScroll:true})},600);
+ /* 公告等全螢幕入口處理完才顯示，避免兩層疊住；分享影片不顯示 */
+ window.__showLovePop=function(){
+  if(shown||/[?&]v=\d+/.test(location.search))return;
+  shown=true;
+  setTimeout(function(){pop.hidden=false;if(window.innerWidth>760)document.getElementById("loveClose").focus({preventScroll:true})},600);
+ };
 })();
 </script>
 
@@ -637,8 +649,9 @@ gestureEl.addEventListener("touchend",function(e){
 #fsEnter h2,#fsExit h2{font-size:32px;margin:0 0 10px;color:#3a2415}
 #fsEnter p,#fsExit p{color:#7a5a44;font-size:16px;line-height:1.7;margin:0 0 22px}
 #fsEnter button,#fsExit button{border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f59e0b,#e84e1b);box-shadow:0 16px 32px -12px rgba(232,78,27,.7);cursor:pointer}
+#fsEnter button.fs-skip{display:block;margin:14px auto 0;padding:12px 26px;font-size:16px;color:#9a4a12;background:#fff;border:2px solid #f2c49b;box-shadow:none}
 </style>
-<div id="fsEnter" hidden><div><h2>畚旦阿北的廚藝站</h2><p>❤ 用好味道，傳遞一份溫暖<br>點一下進入全螢幕</p><button type="button" id="fsEnterBtn">進入全螢幕</button></div></div>
+<div id="fsEnter" hidden><div><h2>畚旦阿北的廚藝站</h2><p>❤ 用好味道，傳遞一份溫暖<br>點一下進入全螢幕</p><button type="button" id="fsEnterBtn">進入全螢幕</button><button type="button" id="fsSkipBtn" class="fs-skip">不用全螢幕，直接看</button></div></div>
 <div id="fsExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="fsAgainBtn">重新進入全螢幕</button></div></div>
 <script>
 /* All pages: open -> fullscreen (browser needs one tap); exit fullscreen -> close page.
@@ -648,11 +661,12 @@ gestureEl.addEventListener("touchend",function(e){
  var enter=document.getElementById("fsEnter"),exit=document.getElementById("fsExit");
  var oldEnter=document.getElementById("kioskEnter"),oldExit=document.getElementById("kioskExit");
  if(oldEnter)oldEnter.hidden=true; if(oldExit)oldExit.hidden=true;
- if(/[?&]admin\b/.test(location.search))return;
+ function resolved(){if(window.__showLovePop)window.__showLovePop()}
+ if(/[?&]admin\b/.test(location.search)){resolved();return}
  var el=document.documentElement;
  var req=el.requestFullscreen||el.webkitRequestFullscreen;
- if(!req)return; /* e.g. iPhone Safari: no page fullscreen, do not trap the visitor */
- var armed=false,navigating=false,lastFs=null;
+ if(!req){resolved();return} /* e.g. iPhone Safari: no page fullscreen, do not trap the visitor */
+ var armed=false,navigating=false,lastFs=null,skipped=false;
  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
  function go(){
    try{
@@ -660,8 +674,9 @@ gestureEl.addEventListener("touchend",function(e){
      if(r&&r.catch)r.catch(function(){if(!fsEl())enter.hidden=false});
    }catch(e){enter.hidden=false}
  }
- document.getElementById("fsEnterBtn").addEventListener("click",function(){enter.hidden=true;go()});
- document.getElementById("fsAgainBtn").addEventListener("click",function(){exit.hidden=true;go()});
+ document.getElementById("fsEnterBtn").addEventListener("click",function(){skipped=false;enter.hidden=true;go()});
+ document.getElementById("fsSkipBtn").addEventListener("click",function(){skipped=true;armed=false;enter.hidden=true;exit.hidden=true;resolved()});
+ document.getElementById("fsAgainBtn").addEventListener("click",function(){skipped=false;exit.hidden=true;go()});
  document.addEventListener("click",function(e){
    var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
    if(!a)return;
@@ -678,10 +693,12 @@ gestureEl.addEventListener("touchend",function(e){
    var cur=fsEl();
    if(cur){
      lastFs=cur;
-     if(cur===el)armed=true;
+     if(cur===el&&!skipped)armed=true;
      enter.hidden=true;exit.hidden=true;
+     if(cur===el)resolved();
      return;
    }
+   if(skipped){lastFs=null;return}
    if(navigating||!armed){lastFs=null;return}
    if(lastFs&&lastFs!==el){
      /* leaving video-player fullscreen: back to page fullscreen, do not close */
