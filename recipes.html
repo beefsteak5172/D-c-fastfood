@@ -1113,5 +1113,41 @@ if(sm&&!document.getElementById('sideHelp')){
 })();
 </script>
 <!-- /helpToolsV1 -->
+<!-- mobileUxV1: hide quick-scroll arrows on mobile, 16px body text, collapse homepage Q&A/safety -->
+<style id="mobileUxV1Style">
+@media(max-width:760px){.quickScroll{display:none!important}}
+@media(max-width:600px){
+ p,li{font-size:16px!important;line-height:1.7!important}
+ input,select,textarea{font-size:16px!important}
+ .ht-panel,.box,.qa-box,.safety-box,.donate-box{font-size:16px;line-height:1.7}
+}
+.qa-box p,.safety-box ul,.donate-box p{text-align:left}
+.collapse-body{max-height:3.4em;overflow:hidden}
+.collapse-body.expanded{max-height:none;overflow:visible}
+.collapse-toggle{display:inline-flex;align-items:center;gap:4px;margin:8px 0 4px;border:1.5px solid #f3c9a5;background:#fff;border-radius:999px;padding:7px 16px;font-size:15px;font-weight:900;color:#c2410c;cursor:pointer}
+.collapse-toggle:active{transform:scale(.97)}
+</style>
+<script id="mobileUxV1Script">
+(function(){
+ function addCollapse(box,body){
+  if(!box||!body||box.querySelector('.collapse-toggle'))return;
+  body.classList.add('collapse-body');
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='collapse-toggle';btn.textContent='看全部 ⌄';
+  btn.setAttribute('aria-expanded','false');
+  body.insertAdjacentElement('afterend',btn);
+  btn.addEventListener('click',function(){
+   var open=body.classList.toggle('expanded');
+   btn.textContent=open?'收起 ⌃':'看全部 ⌄';
+   btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+ }
+ var qa=document.querySelector('.qa-box');
+ if(qa)addCollapse(qa,qa.querySelector('p'));
+ var safety=document.querySelector('.safety-box');
+ if(safety)addCollapse(safety,safety.querySelector('ul'));
+})();
+</script>
+<!-- /mobileUxV1 -->
 </body>
 </html>
