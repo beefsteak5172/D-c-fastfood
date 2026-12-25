@@ -184,6 +184,13 @@ main{background:#fff}
 .donate-box{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:16px;padding:20px 22px;color:#5b4632;text-align:center;font-size:15px;line-height:1.9}
 .donate-box h3{margin:0 0 6px;font-size:18px;color:#be123c}
 .donate-box p{margin:0}
+.love-pop{position:fixed;inset:0;z-index:300;background:rgba(40,20,10,.45);display:grid;place-items:center;padding:20px}
+.love-pop[hidden]{display:none}
+.love-card{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:20px;max-width:380px;width:100%;padding:26px 24px;text-align:center;color:#5b4632;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+.love-card .heart{font-size:40px;line-height:1}
+.love-card h3{margin:8px 0 8px;font-size:20px;color:#be123c}
+.love-card p{margin:0 0 18px;font-size:15px;line-height:1.9}
+.love-card button{border:0;border-radius:999px;padding:13px 36px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f43f5e,#e84e1b);cursor:pointer}
 </style>
 </head>
 <body>
@@ -496,6 +503,26 @@ gestureEl.addEventListener("touchend",function(e){
  document.addEventListener("fullscreenchange",onChange);
  document.addEventListener("webkitfullscreenchange",onChange);
  go(); /* best effort; most browsers still need the tap above */
+})();
+</script>
+<div class="love-pop" id="lovePop" role="dialog" aria-modal="true" aria-label="愛心小額捐款" hidden>
+  <div class="love-card">
+    <div class="heart" aria-hidden="true">❤</div>
+    <h3>愛心小額捐款</h3>
+    <p>如果你覺得我們不錯，我們會繼續努力。<br>請把你對我們的愛護化為愛心，小額捐款給有需要的人，幫助我們維持這個網站。謝謝你的愛心！</p>
+    <button type="button" id="loveClose">知道了，謝謝</button>
+  </div>
+</div>
+<script>
+(function(){
+ var KEY="loveDonatePopSeenV1",pop=document.getElementById("lovePop");
+ function seen(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
+ function mark(){try{localStorage.setItem(KEY,"1")}catch(e){}}
+ function close(){pop.hidden=true}
+ document.getElementById("loveClose").addEventListener("click",close);
+ pop.addEventListener("click",function(e){if(e.target===pop)close()});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
+ if(!seen())setTimeout(function(){mark();pop.hidden=false;document.getElementById("loveClose").focus({preventScroll:true})},600);
 })();
 </script>
 </body>
