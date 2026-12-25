@@ -126,6 +126,10 @@ main{background:#fff}
 .card{border-radius:14px;box-shadow:0 4px 16px rgba(90,50,20,.14)}
 .card .cat{background:#fff3e0;color:#bf360c}
 .card .rank{top:10px;right:10px;white-space:nowrap}@media(max-width:640px){.card .rank{top:7px;right:7px}}
+.cat-head{max-width:1320px;margin:0 auto;padding:10px 20px 2px;font-weight:900;font-size:15px;color:var(--brand)}
+.chips{flex-wrap:wrap!important;overflow:visible!important}
+.chips button .n{background:var(--chip);color:var(--brand);font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:7px;opacity:1}
+.chips button.active .n{background:#fff;color:var(--brand)}
 </style>
 </head>
 <body>
@@ -134,20 +138,20 @@ main{background:#fff}
     <div class="brand">
       <span class="playmark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
       <h1>畚旦阿北的廚藝站</h1>
-      <p>1724 支直式影片，點一下全螢幕播放</p>
+      <p id="brandCount">直式影片，點一下全螢幕播放</p>
     </div>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e84e1b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="搜尋菜名，例如：巴斯克" aria-label="搜尋影片">
     </label>
   </div>
-  <nav class="chips" id="menu" aria-label="影片分類"></nav>
+  <div class="cat-head">影片分類（點分類看該類全部）</div><nav class="chips" id="menu" aria-label="影片分類"></nav>
 </header>
 <main>
   <p class="countline" id="countline"></p>
   <section class="grid" id="grid" aria-live="polite"></section>
 </main>
-<footer class="site"><span class="name">無名牛排</span>　台北市南港區南港路一段 57 號<br>947 支影片都在這裡，點一下全螢幕播放，上滑看下一支。</footer>
+<footer class="site"><span class="name">無名牛排</span>　台北市南港區南港路一段 57 號<br><span id="footCount"></span> 支影片都在這裡，點一下全螢幕播放，上滑看下一支。</footer>
 
 <p style="text-align:center;color:#6b5a4a;font-size:14px;margin:6px 0">訪客計數 <img alt="訪客計數" src="https://hits.sh/beefsteak5172.github.io/D-c-fastfood/recipes.svg?label=%E4%BA%BA%E6%AC%A1&color=e84e1b" style="vertical-align:middle"></p><footer class="site-foot">© 畚旦阿北的廚藝站 · <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">beefsteak5172.github.io/D-c-fastfood/recipes.html</a><br>影片與配方未經同意禁止轉載、複製或下載再上傳</footer>
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="影片播放器" hidden>
@@ -203,7 +207,7 @@ function playUrl(r){
 }
 function renderMenu(){
  menuEl.innerHTML=CATS.map(function(c){
-  return '<button type="button" data-cat="'+c.id+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'">'+c.name+'<span class="n">'+countFor(c.id)+'</span></button>';
+  return '<button type="button" data-cat="'+c.id+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'">'+c.name+'<span class="n">'+countFor(c.id)+' 支</span></button>';
  }).join("");
 }
 function renderGrid(){
@@ -224,6 +228,7 @@ menuEl.addEventListener("click",function(e){
  state.cat=b.getAttribute("data-cat");render();window.scrollTo(0,0);
 });
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();renderGrid()});
+document.getElementById("brandCount").textContent=DATA.length+" 支直式影片，點一下全螢幕播放";var fc=document.getElementById("footCount");if(fc)fc.textContent=DATA.length;
 render();
 
 /* Shorts player: Drive/YouTube iframe autoplay, cover underneath, never a black screen */
