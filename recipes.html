@@ -255,13 +255,10 @@ main{background:#fff}
   <div class="love-strip" aria-label="公益網站愛心小額捐款"><div class="love-strip-in"><span>❤ <b>公益網站</b> · 用好味道，傳遞一份溫暖</span><span>分享料理與畚旦阿北三十多年私房配方；善款捐給慈善單位，不是捐給我們，本站不收捐款</span></div></div>
   <div class="qa-strip"><a class="qa-strip-in" href="signup.html" style="background:linear-gradient(135deg,#e84e1b,#ff7a3d);border-color:#e84e1b;color:#fff"><span>🍲 <b style="color:#fff">熱食接力</b> · 2027 年開始每天發放，大家輪流值班</span><span>不收捐款、不收物資</span><span class="qa-go" style="background:#fff;color:#e84e1b">我要報名 →</span></a></div>
   <div class="qa-strip"><a class="qa-strip-in" href="qa.html"><span>💬 <b>Q&amp;A 討論區</b> · 配方看不懂、想創業、有問題？</span><span>在這裡提出來，專業師傅幫忙解答</span><span class="qa-go">去提問 →</span></a></div>
-  <div id="wallNav" hidden><div class="cat-head">影片分類</div><nav class="chips" id="menu" aria-label="影片分類"></nav></div>
 </header>
 <main>
   <section id="home">
-    <div class="hero"><h2>今天想做什麼菜？</h2><p>點分類看影片，每支都有完整克數與作法，點一下全螢幕播放。</p></div>
-    <h3 class="sec-title">影片分類 <small>點圖片進該類影片牆</small></h3>
-    <section class="catgrid" id="catgrid" aria-label="影片分類"></section>
+    <div class="hero"><h2>今天想做什麼菜？</h2><p>從螢幕左邊滑出分類選單，或直接搜尋；每支都有完整克數與作法，點一下全螢幕播放。</p></div>
     <div id="favSec" hidden><h3 class="sec-title">我的收藏 <small id="favCount"></small></h3>
     <section class="grid" id="favgrid" aria-label="我的收藏"></section></div>
     <h3 class="sec-title">精選影片 <small>先看這幾支</small></h3>
@@ -348,7 +345,7 @@ var CATS=[
   {id:"小吃・點心",name:"小吃點心"}
 ];
 var state={cat:"all",q:"",view:"home",limit:60};
-var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid");
+var gridEl=document.getElementById("grid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
 function visible(){return DATA.filter(function(r){return (state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
@@ -359,6 +356,7 @@ function playUrl(r){
  return m?"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1":"";
 }
 function renderMenu(){
+ var menuEl=document.getElementById("sideCats");if(!menuEl)return;
  menuEl.innerHTML=CATS.map(function(c){
   return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==="all"?"全部":c.id)+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'"><span class="cname">'+c.name+'</span><span class="n">'+countFor(c.id)+' 支</span></button>';
  }).join("");
@@ -387,10 +385,6 @@ function cardHtml(r,i,attr){
 }
 var featuredList=[],favList=[];
 function renderHome(){
-  document.getElementById("catgrid").innerHTML=CATS.map(function(c){
-    var first=c.id==="all"?DATA[0]:DATA.filter(function(r){return r.c===c.id})[0];
-    return '<button type="button" class="cattile" data-cat="'+c.id+'" aria-label="看'+c.name+'"><img draggable="false" src="'+(first?first.img:"")+'" alt="" loading="lazy" decoding="async"><span class="shade"></span><span class="cn">'+c.name+'</span><span class="cc">'+countFor(c.id)+' 支影片</span><span class="go">›</span></button>';
-  }).join("");
   featuredList=[];
   CATS.slice(1).forEach(function(c){var f=DATA.filter(function(r){return r.c===c.id})[0];if(f&&featuredList.length<12)featuredList.push(f)});
   document.getElementById("featured").innerHTML=featuredList.map(function(r,i){return cardHtml(r,i,"data-fi")}).join("");
@@ -416,18 +410,17 @@ function render(){
   var home=state.view==="home";
   document.getElementById("home").hidden=!home;
   document.getElementById("wall").hidden=home;
-  document.getElementById("wallNav").hidden=home;
   renderMenu();
   if(home)renderHome();else renderGrid();
 }
 function goWall(cat){state.cat=cat;state.view="wall";state.limit=60;render();window.scrollTo(0,0)}
 function goHome(){state.view="home";state.q="";document.getElementById("q").value="";render();window.scrollTo(0,0)}
-document.getElementById("catgrid").addEventListener("click",function(e){var b=e.target.closest("button[data-cat]");if(b)goWall(b.getAttribute("data-cat"))});
 document.getElementById("backHome").addEventListener("click",goHome);
 document.querySelector(".brand").addEventListener("click",goHome);
 document.getElementById("loadMore").addEventListener("click",function(){state.limit+=60;renderGrid()});
-menuEl.addEventListener("click",function(e){
- var b=e.target.closest("button[data-cat]");if(!b)return;
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button[data-cat]"):null;if(!b)return;
+ var sm=document.getElementById("sideMenu");if(sm)sm.classList.remove("open");
  goWall(b.getAttribute("data-cat"));
 });
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();state.limit=60;if(state.q){state.view="wall";render()}else if(state.view==="wall")renderGrid()});
@@ -703,23 +696,36 @@ gestureEl.addEventListener("touchend",function(e){
 <!-- sideMenuV1 -->
 <style>
 #sideEdge{position:fixed;left:0;top:0;width:14px;height:100%;height:100dvh;z-index:180;background:transparent;border:0}
-#sideMenu{position:fixed;left:0;top:50%;z-index:181;transform:translate(-105%,-50%);transition:transform .32s ease;background:rgba(255,250,243,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;box-shadow:none;border-radius:0 22px 22px 0;padding:18px 14px 18px 18px;display:flex;flex-direction:column;gap:8px;min-width:168px}
+#sideMenu{position:fixed;left:0;top:50%;z-index:181;width:min(94vw,620px);max-height:94dvh;overflow-y:auto;transform:translate(-105%,-50%);transition:transform .32s ease;background:rgba(255,250,243,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;box-shadow:none;border-radius:0 22px 22px 0;padding:18px;display:flex;flex-direction:column;gap:10px}
 #sideMenu.open{transform:translate(0,-50%)}
 #sideMenu a,#sideMenu button{display:flex;align-items:center;gap:10px;padding:12px 14px;border:0;border-radius:999px;background:transparent;color:#5b2b12;text-decoration:none;font:700 16px/1.2 system-ui,"Noto Sans TC",sans-serif;text-align:left;cursor:pointer;white-space:nowrap}
+#sideMenu .sideLinks{display:flex;flex-wrap:wrap;gap:4px}
+#sideMenu .sideCatTitle{font:900 15px/1.3 system-ui,"Noto Sans TC",sans-serif;color:#e84e1b;padding:8px 14px 0}
+#sideCats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#sideCats button{flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:16px;background:rgba(255,255,255,.62);white-space:normal}
+#sideCats button .cname{font-weight:900}
+#sideCats button .n{font-size:12px;font-weight:700;opacity:.68}
+#sideCats button.active{background:#e84e1b;color:#fff}
+@media(max-width:480px){#sideCats button{padding:10px 8px;font-size:14px}}
 #sideMenu a:hover,#sideMenu button:hover,#sideMenu a:active{background:rgba(232,78,27,.14)}
 #sideMenu .sideTitle{font:900 15px/1.3 system-ui,"Noto Sans TC",sans-serif;color:#e84e1b;padding:2px 14px 6px;white-space:nowrap}
 </style>
 <div id="sideEdge" aria-hidden="true"></div>
 <nav id="sideMenu" aria-label="側邊選單">
 <div class="sideTitle">畚旦阿北的廚藝站</div>
+<div class="sideLinks">
 <a href="recipes.html">🍳 食譜影片</a>
 <a href="qa.html">💬 Q&amp;A 討論區</a>
 <a href="signup.html">🍲 熱食接力報名</a>
 <button type="button" id="sideFs">⛶ 全螢幕</button>
+</div>
+<div class="sideCatTitle">影片分類</div>
+<div id="sideCats" aria-label="影片分類"></div>
 </nav>
 <script>
 (function(){
  var edge=document.getElementById('sideEdge'),menu=document.getElementById('sideMenu'),timer=null;
+ if(window.renderMenu)renderMenu();
  function open(){clearTimeout(timer);menu.classList.add('open')}
  function close(){clearTimeout(timer);timer=setTimeout(function(){menu.classList.remove('open')},180)}
  edge.addEventListener('mouseenter',open);edge.addEventListener('click',open);
