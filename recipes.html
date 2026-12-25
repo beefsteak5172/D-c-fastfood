@@ -883,5 +883,66 @@ gestureEl.addEventListener("touchend",function(e){
 })();
 </script>
 <!-- /promoBarV2 -->
+
+<!-- catCollapseV1: video categories auto-collapse on entry / entering wall; tap title to expand, selecting a category collapses again -->
+<style>
+.catCollapseHide{display:none!important}
+.catToggle{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.catToggle .catArr{font-weight:900;opacity:.75;margin-left:6px}
+.catToggle .catHint{font-family:"Noto Sans TC",system-ui,sans-serif;font-size:13px;color:var(--faint,#9a7b68);font-weight:700;margin-left:8px}
+#wallNav .cat-head.catToggle{display:flex;align-items:center;gap:2px;padding-top:12px;padding-bottom:8px}
+@media(max-width:640px){#wallNav .cat-head.catToggle{padding-left:12px;padding-right:12px}}
+</style>
+<script>
+(function(){
+ function setupToggle(titleEl,bodyEl,hintText){
+   if(!titleEl||!bodyEl)return null;
+   titleEl.classList.add('catToggle');
+   titleEl.setAttribute('role','button');
+   titleEl.setAttribute('tabindex','0');
+   var hint=document.createElement('span');hint.className='catHint';hint.textContent=hintText;
+   var arr=document.createElement('span');arr.className='catArr';arr.setAttribute('aria-hidden','true');
+   titleEl.appendChild(hint);titleEl.appendChild(arr);
+   function set(open){
+     bodyEl.classList.toggle('catCollapseHide',!open);
+     titleEl.setAttribute('aria-expanded',open?'true':'false');
+     arr.textContent=open?'⌃':'⌄';
+     hint.textContent=open?'點一下收起':hintText;
+   }
+   function toggle(){set(bodyEl.classList.contains('catCollapseHide'))}
+   titleEl.addEventListener('click',toggle);
+   titleEl.addEventListener('keydown',function(e){
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
+   });
+   set(false); /* auto-collapsed on entry */
+   return {set:set,body:bodyEl};
+ }
+ /* Wall category chips (the grid in the screenshot) */
+ var wallNav=document.getElementById('wallNav');
+ var wall=setupToggle(wallNav?wallNav.querySelector('.cat-head'):null,
+                      document.getElementById('menu'),'點一下展開分類');
+ if(wall){
+   /* Selecting a category collapses the chips again */
+   wall.body.addEventListener('click',function(e){
+     if(e.target.closest('button[data-cat]'))wall.set(false);
+   });
+   /* Every time the wall nav appears (enter wall / search), start collapsed */
+   if(wallNav&&window.MutationObserver){
+     new MutationObserver(function(){
+       if(!wallNav.hidden)wall.set(false);
+     }).observe(wallNav,{attributes:true,attributeFilter:['hidden']});
+   }
+ }
+ /* Home category image tiles */
+ var catgrid=document.getElementById('catgrid');
+ var home=setupToggle(catgrid?catgrid.previousElementSibling:null,catgrid,'點一下展開分類');
+ if(home){
+   home.body.addEventListener('click',function(e){
+     if(e.target.closest('button[data-cat]'))home.set(false);
+   });
+ }
+})();
+</script>
+<!-- /catCollapseV1 -->
 </body>
 </html>
