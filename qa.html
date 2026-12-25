@@ -145,7 +145,35 @@ footer a{font-weight:700;text-decoration:none}
       <li><b>健康問題先看警示：</b>過敏原與特殊體質請先看首頁「使用前請先看」；身體不適或醫療問題請諮詢醫師或營養師，討論區的回答不能代替專業醫療建議。</li>
       <li><b>回答僅供參考：</b>配方克數與作法難免有誤差，第一次請先小量試做、邊做邊試味，成功後再放大份量。</li>
       <li><b>尊重版權：</b>本站影片僅供線上觀看，請不要下載、錄製或轉載影片內容。</li>
+      <li><b>看到推銷請檢舉：</b>如果看到推銷、廣告或任何商業行為，請用下面的檢舉方式告訴我們，一起阻止壞事發生。</li>
     </ul>
+  </section>
+
+  <h3 class="sec-title">🚨 檢舉方式：請大家做一件好事</h3>
+  <section class="box" style="border-color:#f3b8c6;background:#fff7f8">
+    <p style="margin:0 0 10px;color:#5b4632;font-size:15.5px"><b>請大家做一件好事，阻止一件將要發生的壞事。</b><br>如果在討論區看到<b>推銷、打廣告、賣東西、拉客人、叫人加 LINE／加好友、貼 QR Code 或外部連結</b>，或是任何商業行為，請向我們檢舉、告訴我們。<br><b>檢舉不只是保護你自己，也是保護別人</b>，不要讓其他朋友被騙、被推銷。</p>
+    <ol>
+      <li><b>先不要理他：</b>不要點連結、不要掃 QR Code、不要加 LINE、不要付款，也不要留下電話或個人資料。</li>
+      <li><b>記下內容：</b>記下對方寫了什麼、大約什麼時間看到的；可以自己截圖保存證據，但不要把個人資料貼出來。</li>
+      <li><b>用文字檢舉：</b>在討論區用文字寫「<b>【檢舉】</b>」開頭，寫清楚看到的推銷或商業行為內容，我們看到就會處理、清除。</li>
+      <li><b>也可以先整理檢舉文字：</b>用下面表格整理好，複製起來，提問／檢舉開放後直接貼上。</li>
+    </ol>
+    <label class="f" for="rtype">檢舉類別</label>
+    <select id="rtype">
+      <option>推銷／打廣告</option>
+      <option>賣東西／商業行為</option>
+      <option>叫人加 LINE／加好友</option>
+      <option>貼 QR Code／外部連結</option>
+      <option>其他違規</option>
+    </select>
+    <label class="f" for="rbody">你看到的內容（寫了什麼、大約什麼時間）</label>
+    <textarea id="rbody" placeholder="例如：今天下午有人留言賣課程，叫大家加 LINE 私下聯絡。"></textarea>
+    <div class="btnrow">
+      <button type="button" class="btn" id="reportBtn">整理成檢舉文字</button>
+      <button type="button" class="btn ghost" id="reportCopyBtn" hidden>複製檢舉文字</button>
+    </div>
+    <div id="rout" aria-live="polite" style="white-space:pre-wrap;background:#fff;border:1.5px dashed #f3b8c6;border-radius:14px;padding:16px 18px;font-size:15px;color:#5b4632;margin-top:18px;display:none"></div>
+    <p style="margin:14px 0 0;color:#5b4632;font-size:14.5px">謝謝你願意站出來。你的檢舉，可能就阻止了下一位朋友受騙。❤️</p>
   </section>
 
   <h3 class="sec-title">邀請專業師傅一起幫忙</h3>
@@ -173,6 +201,20 @@ footer a{font-weight:700;text-decoration:none}
     copyBtn.hidden=false;
     copyBtn.textContent="複製提問文字";
     out.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  var rout=document.getElementById("rout"),reportCopyBtn=document.getElementById("reportCopyBtn");
+  document.getElementById("reportBtn").addEventListener("click",function(){
+    var type=val("rtype"),body=val("rbody");
+    if(!body){rout.style.display="block";rout.textContent="請先寫你看到的推銷或商業行為內容，我們才知道要處理哪一則喔。";reportCopyBtn.hidden=true;return}
+    rout.textContent=["【檢舉】"+type,"",body,"","請幫忙處理，謝謝。保護自己，也保護別人。"].join("\n");
+    rout.style.display="block";reportCopyBtn.hidden=false;reportCopyBtn.textContent="複製檢舉文字";
+    rout.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  reportCopyBtn.addEventListener("click",function(){
+    var text=rout.textContent;
+    function done(){reportCopyBtn.textContent="已複製 ✓"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){reportCopyBtn.textContent="請長按上方文字複製"})}
+    else reportCopyBtn.textContent="請長按上方文字複製";
   });
   copyBtn.addEventListener("click",function(){
     var text=out.textContent;
