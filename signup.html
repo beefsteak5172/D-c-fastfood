@@ -323,5 +323,76 @@ $("shareBtn").onclick=function(){
   else{prompt("複製這個連結分享：",data.url)}
 };
 </script>
+
+<!-- FS-KIOSK-ALL-PAGES -->
+<style id="fsKioskStyle">
+#fsEnter,#fsExit{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#fff8ef,#ffe3c8);display:grid;place-items:center;text-align:center;padding:24px;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+#fsEnter[hidden],#fsExit[hidden]{display:none}
+#fsEnter h2,#fsExit h2{font-size:32px;margin:0 0 10px;color:#3a2415}
+#fsEnter p,#fsExit p{color:#7a5a44;font-size:16px;line-height:1.7;margin:0 0 22px}
+#fsEnter button,#fsExit button{border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f59e0b,#e84e1b);box-shadow:0 16px 32px -12px rgba(232,78,27,.7);cursor:pointer}
+</style>
+<div id="fsEnter" hidden><div><h2>畚旦阿北的廚藝站</h2><p>❤ 用好味道，傳遞一份溫暖<br>點一下進入全螢幕</p><button type="button" id="fsEnterBtn">進入全螢幕</button></div></div>
+<div id="fsExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="fsAgainBtn">重新進入全螢幕</button></div></div>
+<script>
+/* All pages: open -> fullscreen (browser needs one tap); exit fullscreen -> close page.
+   Internal .html navigation does not close. Video-player fullscreen exit restores page
+   fullscreen instead of closing. ?admin bypasses for maintenance. */
+(function(){
+ var enter=document.getElementById("fsEnter"),exit=document.getElementById("fsExit");
+ var oldEnter=document.getElementById("kioskEnter"),oldExit=document.getElementById("kioskExit");
+ if(oldEnter)oldEnter.hidden=true; if(oldExit)oldExit.hidden=true;
+ if(/[?&]admin\b/.test(location.search))return;
+ var el=document.documentElement;
+ var req=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!req)return; /* e.g. iPhone Safari: no page fullscreen, do not trap the visitor */
+ var armed=false,navigating=false,lastFs=null;
+ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+ function go(){
+   try{
+     var r=req.call(el);
+     if(r&&r.catch)r.catch(function(){if(!fsEl())enter.hidden=false});
+   }catch(e){enter.hidden=false}
+ }
+ document.getElementById("fsEnterBtn").addEventListener("click",function(){enter.hidden=true;go()});
+ document.getElementById("fsAgainBtn").addEventListener("click",function(){exit.hidden=true;go()});
+ document.addEventListener("click",function(e){
+   var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+   if(!a)return;
+   try{
+     var u=new URL(a.href,location.href);
+     if(u.origin===location.origin&&/\.html$/i.test(u.pathname)&&u.pathname!==location.pathname){
+       navigating=true;
+       try{sessionStorage.setItem("fsNav","1")}catch(_){}
+     }
+   }catch(_){}
+ },true);
+ window.addEventListener("beforeunload",function(){navigating=true});
+ function onChange(){
+   var cur=fsEl();
+   if(cur){
+     lastFs=cur;
+     if(cur===el)armed=true;
+     enter.hidden=true;exit.hidden=true;
+     return;
+   }
+   if(navigating||!armed){lastFs=null;return}
+   if(lastFs&&lastFs!==el){
+     /* leaving video-player fullscreen: back to page fullscreen, do not close */
+     lastFs=null;go();
+     setTimeout(function(){if(!fsEl()&&!navigating)enter.hidden=false},350);
+     return;
+   }
+   armed=false;lastFs=null;
+   exit.hidden=false;
+   try{window.open("","_self");window.close()}catch(e){}
+ }
+ document.addEventListener("fullscreenchange",onChange);
+ document.addEventListener("webkitfullscreenchange",onChange);
+ enter.hidden=false;
+ go(); /* best effort; most browsers still need the tap above */
+})();
+</script>
+<!-- /FS-KIOSK-ALL-PAGES -->
 </body>
 </html>
