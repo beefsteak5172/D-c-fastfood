@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="畚旦主廚的廚藝站">
 <meta property="og:title" content="熱食接力報名｜畚旦主廚的廚藝站">
-<meta property="og:description" content="2027 年開始，每天晚上發放熱食。大家輪流值班，不收捐款、不收物資。歡迎報名主煮／幫手／候補。">
+<meta property="og:description" content="籌備中，暫定 2027 年 3 月 1 號開始，每天晚上發放熱食。大家輪流值班，不收捐款、不收物資。歡迎報名主煮／幫手／候補。">
 <meta property="og:url" content="https://beefsteak5172.github.io/D-c-fastfood/signup.html">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1qaoS5dfOfrA02i62c5vazc9_QEj2Lw6D&sz=w1200">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="熱食接力活動報名：2027 年開始每天發放，大家輪流值班，不收捐款、不收物資。">
+<meta name="description" content="熱食接力活動報名：籌備中，暫定 2027 年 3 月 1 號開始每天發放，大家輪流值班，不收捐款、不收物資。">
 <title>熱食接力報名｜畚旦主廚的廚藝站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,7 @@ th{color:var(--muted);font-size:13px}
   <section class="hero">
     <h1>🍲 熱食接力</h1>
     <p class="big">用好味道，傳遞一份溫暖。大家輪流值班，每天晚上發放一份熱食。</p>
-    <p><b>籌備中，預計 2027 年開始，每天發放。</b>晚上 9 點開始準備，10 點發放。</p>
+    <p><b>籌備中，暫定 2027 年 3 月 1 號開始，每天發放。</b>晚上 9 點開始準備，10 點發放。</p>
     <div class="sharebar">
       <a class="btn" href="#signupForm">我要報名</a>
       <button class="btn ghost" type="button" id="shareBtn">分享這個活動</button>
@@ -94,7 +94,7 @@ th{color:var(--muted);font-size:13px}
     <h2>活動說明</h2>
     <div class="grid">
       <div class="info"><b>地點</b>無名牛排<br>台北市南港區南港路一段 57 號<br>（店家提供場地）</div>
-      <div class="info"><b>時間</b>2027 年開始，每天發放<br>晚上 9 點開始準備<br>晚上 10 點發放</div>
+      <div class="info"><b>時間</b>籌備中，暫定 2027 年 3 月 1 號開始，每天發放<br>晚上 9 點開始準備<br>晚上 10 點發放</div>
       <div class="info"><b>對象</b>經濟困難、失業、獨居長輩、無家者及其他需要幫助的人</div>
       <div class="info"><b>餐點例如</b>牛肉粥、炒飯、海鮮麵、麵線、三明治<br>預設每天 20 份，可依實際狀況調整</div>
     </div>
@@ -125,9 +125,9 @@ th{color:var(--muted);font-size:13px}
       <label for="contact">聯絡電話或 LINE <span class="hint">（不公開，只用於排班聯絡）</span></label>
       <input type="text" id="contact" maxlength="60" autocomplete="tel" placeholder="手機號碼或 LINE ID" required>
 
-      <label for="dateInput">可值班的日期 <span class="hint">（2027 年起，可選多天，選好按「加入日期」）</span></label>
+      <label for="dateInput">可值班的日期 <span class="hint">（2027 年 3 月 1 號起，可選多天，選好按「加入日期」）</span></label>
       <div class="row">
-        <input type="date" id="dateInput" min="2027-01-01">
+        <input type="date" id="dateInput" min="2027-03-01">
         <button class="btn ghost" type="button" id="addDate" style="flex:0 0 auto">加入日期</button>
       </div>
       <div class="chips" id="dateChips" aria-live="polite"></div>
@@ -167,7 +167,7 @@ th{color:var(--muted);font-size:13px}
     <div class="row" style="align-items:end">
       <div>
         <label for="monthInput">查看月份班表</label>
-        <input type="month" id="monthInput" min="2027-01">
+        <input type="month" id="monthInput" min="2027-03">
       </div>
       <button class="btn ghost" type="button" id="reloadRoster" style="flex:0 0 auto">重新整理名單</button>
     </div>
@@ -182,7 +182,7 @@ th{color:var(--muted);font-size:13px}
     <label for="cancelContact">聯絡電話或 LINE</label>
     <input type="text" id="cancelContact" maxlength="60">
     <label for="cancelDate">要取消的日期 <span class="hint">（刪除全部個資時不用填）</span></label>
-    <input type="date" id="cancelDate" min="2027-01-01">
+    <input type="date" id="cancelDate" min="2027-03-01">
     <div class="sharebar">
       <button class="btn ghost" type="button" id="cancelBtn">取消這一天</button>
       <button class="btn ghost" type="button" id="deleteBtn">刪除我的全部個資</button>
@@ -217,7 +217,7 @@ function renderChips(){
 $("addDate").onclick=function(){
   var v=$("dateInput").value;
   if(!v){showMsg("formMsg","請先選一個日期。","err");return}
-  if(v<"2027-01-01"){showMsg("formMsg","活動預計 2027 年開始，請選 2027 年以後的日期。","err");return}
+  if(v<"2027-03-01"){showMsg("formMsg","活動籌備中，暫定 2027 年 3 月 1 號開始，請選 2027 年 3 月 1 號以後的日期。","err");return}
   if(dates.indexOf(v)>=0){showMsg("formMsg","這個日期已經加入了。","err");return}
   if(dates.length>=31){showMsg("formMsg","一次最多選 31 天。","err");return}
   dates.push(v);dates.sort();renderChips();
@@ -279,7 +279,7 @@ function loadRoster(){
 
 function renderSchedule(){
   var m=$("monthInput").value;
-  if(!m){var now=new Date();m=(now.getFullYear()<2027?"2027-01":now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"));$("monthInput").value=m}
+  if(!m){var now=new Date();m=(now.getFullYear()<2027?"2027-03":now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"));$("monthInput").value=m}
   var y=Number(m.slice(0,4)), mo=Number(m.slice(5,7));
   var days=new Date(y,mo,0).getDate();
   var byDate={};
@@ -316,7 +316,7 @@ $("cancelBtn").onclick=function(){cancelAction("cancel")};
 $("deleteBtn").onclick=function(){cancelAction("deleteAll")};
 
 $("shareBtn").onclick=function(){
-  var data={title:"熱食接力報名｜畚旦主廚的廚藝站",text:"2027 年開始每天發放熱食，大家輪流值班，不收捐款、不收物資。歡迎報名主煮／幫手／候補。",url:"https://beefsteak5172.github.io/D-c-fastfood/signup.html"};
+  var data={title:"熱食接力報名｜畚旦主廚的廚藝站",text:"籌備中，暫定 2027 年 3 月 1 號開始每天發放熱食，大家輪流值班，不收捐款、不收物資。歡迎報名主煮／幫手／候補。",url:"https://beefsteak5172.github.io/D-c-fastfood/signup.html"};
   if(navigator.share){navigator.share(data).catch(function(){})}
   else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){alert("連結已複製，可以貼給親朋好友。")})}
   else{prompt("複製這個連結分享：",data.url)}

@@ -17,7 +17,7 @@
  */
 
 var SHEET_NAME = '熱食接力報名資料';
-var START_DATE = '2027-01-01';
+var START_DATE = '2027-03-01';
 var ROLES = ['主煮', '幫手', '候補'];
 
 // ---------- 工具 ----------
@@ -153,7 +153,7 @@ function signup_(body) {
   if (!body.agreeRules || !body.agreeContact) return jsonOut_({ ok: false, error: '兩個同意勾選都要勾' });
   if (!dates.length || dates.length > 31) return jsonOut_({ ok: false, error: '請選 1 到 31 天可值班日期' });
   for (var i = 0; i < dates.length; i++) {
-    if (!validDate_(String(dates[i]))) return jsonOut_({ ok: false, error: '日期不正確，活動預計 2027 年開始' });
+    if (!validDate_(String(dates[i]))) return jsonOut_({ ok: false, error: '日期不正確，活動籌備中，暫定 2027 年 3 月 1 號開始' });
   }
   // 推銷／連結擋下（暱稱與餐點不該出現）
   if (/https?:\/\/|www\.|qr\s*code|加\s*(line|賴|好友)/i.test(nickname + ' ' + meal)) {
