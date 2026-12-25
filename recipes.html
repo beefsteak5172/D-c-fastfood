@@ -944,5 +944,161 @@ gestureEl.addEventListener("touchend",function(e){
 })();
 </script>
 <!-- /catCollapseV1 -->
+<!-- helpToolsV1: fridge / rescue / cheap menu / startup / aid / elder -->
+<style>
+#helpTools{max-width:1320px;margin:6px auto 4px;padding:0 20px}
+#helpTools .ht-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#helpTools h3{font-size:22px;margin:14px 0 4px}
+#helpTools .ht-sub{color:#7a5c44;font-size:14px}
+.ht-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.ht-grid button{min-height:74px;border:1.5px solid #f2c49b;border-radius:18px;background:linear-gradient(135deg,#fff,#fff3e0);color:#5b2b12;font-weight:900;font-size:18px;padding:12px 8px;line-height:1.35}
+.ht-grid button small{display:block;font-weight:700;font-size:13px;color:#a06a45;margin-top:3px}
+.ht-grid button.on{background:linear-gradient(135deg,#ff7a3d,#e84e1b);color:#fff;border-color:#e84e1b}
+.ht-grid button.on small{color:#ffe8d6}
+.ht-panel{border:1.5px solid #f3d9bd;border-radius:18px;background:#fff;padding:18px 20px;margin:0 0 18px;line-height:1.85;font-size:16px;color:#4a3421}
+.ht-panel h4{margin:2px 0 8px;font-size:20px;color:#b34700}
+.ht-panel p{margin:6px 0}
+.ht-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ht-chips button{border:1.5px solid #f2c49b;background:#fff8ef;border-radius:999px;padding:10px 18px;font-weight:900;font-size:16px;color:#5b2b12;min-height:46px}
+.ht-chips button.on{background:#e84e1b;color:#fff;border-color:#e84e1b}
+.ht-btn{display:inline-block;border:0;border-radius:999px;padding:13px 30px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff7a3d,#e84e1b);text-decoration:none;margin:8px 8px 4px 0;cursor:pointer}
+.ht-btn.ghost{background:#fff;color:#b34700;border:1.5px solid #f2c49b}
+.ht-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.ht-note{background:#fff3e0;border-radius:12px;padding:10px 14px;font-size:14px}
+.ht-panel ul{margin:6px 0;padding-left:22px}
+.ht-panel li{margin:4px 0}
+.ht-formula{background:#fff8ef;border:1.5px dashed #f2c49b;border-radius:12px;padding:12px 16px;font-weight:800;margin:10px 0}
+@media(max-width:640px){#helpTools{padding:0 12px}.ht-grid{grid-template-columns:repeat(2,1fr)}.ht-grid button{font-size:16px;min-height:68px}.ht-panel{padding:14px;font-size:15px}}
+html.elder{font-size:20px}
+html.elder body{font-size:19px}
+html.elder .ht-grid button,html.elder .ht-chips button{font-size:21px;min-height:64px}
+html.elder .ht-panel{font-size:20px;line-height:2}
+html.elder .sec-title{font-size:26px}
+html.elder .card .ct{font-size:20px}
+html.elder .search input{font-size:20px;min-height:56px}
+html.elder .chips button{font-size:19px;min-height:56px}
+#printFav{display:none}
+@media print{body>*{display:none!important}#printFav{display:block!important;font-family:"Noto Sans TC",sans-serif;color:#000;padding:20px}#printFav h2{font-size:28px}#printFav li{font-size:22px;line-height:2}}
+</style>
+<script>
+(function(){
+var home=document.getElementById('home');if(!home||document.getElementById('helpTools'))return;
+var sec=document.createElement('section');sec.id='helpTools';sec.setAttribute('aria-label','生活幫手');
+sec.innerHTML=
+'<div class="ht-head"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、想開小店、需要幫助，都在這裡</span></div>'
++'<div class="ht-grid" role="tablist">'
++'<button type="button" data-ht="fridge">🧊 冰箱有什麼<small>點食材，找能煮的影片</small></button>'
++'<button type="button" data-ht="rescue">🆘 料理失敗急救<small>太鹹、太油、肉太柴</small></button>'
++'<button type="button" data-ht="cheap">💰 省錢家常菜單<small>約 100 元煮兩人份</small></button>'
++'<button type="button" data-ht="startup">🏪 小店開業指南<small>成本、定價、保本</small></button>'
++'<button type="button" data-ht="aid">🤲 惜食與求助資訊<small>食物銀行、1957 專線</small></button>'
++'<button type="button" data-ht="elder">👵 長輩友善模式<small>大字、大按鈕、可列印</small></button>'
++'</div><div id="htPanel"></div>';
+var hero=home.querySelector('.hero');
+if(hero&&hero.nextSibling)home.insertBefore(sec,hero.nextSibling);else home.appendChild(sec);
+var panel=document.getElementById('htPanel'),cur='';
+var ING=[['蛋',['蛋']],['高麗菜',['高麗菜','包菜']],['白飯',['飯','粥']],['麵條',['麵','河粉','米粉','冬粉']],['馬鈴薯',['馬鈴薯','薯']],['番茄',['番茄','蕃茄']],['豆腐',['豆腐','豆干','豆皮']],['雞肉',['雞']],['豬肉',['豬','五花','排骨','絞肉','獅子頭','肉丸']],['牛肉',['牛']],['魚',['魚']],['蝦',['蝦']],['青菜',['青菜','菠菜','空心菜','地瓜葉','白菜','青江','芥藍']],['洋蔥',['洋蔥']],['紅蘿蔔',['紅蘿蔔','胡蘿蔔','蘿蔔']],['菇類',['菇']],['牛奶',['牛奶','鮮奶','奶酪','奶油']],['起司',['起司','乳酪','芝士']],['麵粉',['餅','麵包','饅頭','包子','餃','蛋糕']],['地瓜',['地瓜','番薯']],['南瓜',['南瓜']],['茄子',['茄子']],['玉米',['玉米']],['火腿培根',['火腿','培根','香腸']],['鮪魚',['鮪魚']],['海鮮',['海鮮','蛤','蚵','牡蠣','花枝','魷魚','透抽']],['水果',['蘋果','香蕉','檸檬','草莓','芒果','鳳梨']],['巧克力',['巧克力','可可']]];
+var sel={},fridgeList=[];
+function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var VIEWS={
+fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱有什麼、能煮什麼？</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
+rescue:function(){var items=[
+['太鹹','先加水或無鹽高湯稀釋，再補一點糖和酸（檸檬汁／醋）平衡；湯類可加馬鈴薯塊一起煮吸鹽，起鍋前撈掉。不要只加糖硬蓋，會又鹹又甜。'],
+['太淡','鹽分次加、邊加邊試；加一點醬油、魚露或味噌補鮮味；起鍋前滴幾滴香油或檸檬汁，味道會立體很多。'],
+['太油','湯面浮油用湯匙撇掉，或放冰塊在湯匙背面吸油；炒菜太油先盛出多餘油再調味；加酸（醋、檸檬）和大量青菜一起吃最解膩。'],
+['太辣','加糖、加酸、加椰奶／牛奶／優格降辣；配白飯、麵包一起吃。不要一直加水，味道會散掉。'],
+['太酸','一點一點加糖平衡，或加奶油、鮮奶油圓潤酸味；湯太酸可加水和少量鹽重新調。'],
+['太甜','加鹽一小撮、加酸（檸檬／醋）、加水稀釋；甜湯加無糖茶或牛奶也可以。'],
+['肉太柴','切片逆紋切薄，回鍋用醬汁小火煨 5–10 分鐘吸汁；或剁碎做炒飯、肉燥、包餃子，不要再大火久煮。'],
+['湯太稀／醬太稀','開大火收汁；或太白粉加冷水調成粉水，邊攪邊慢慢加，煮到透明濃稠就停。'],
+['炒青菜出水','先把菜撈起，鍋中湯汁大火收濃再倒回拌勻；下次熱鍋快炒、鹽最後放、不要蓋鍋蓋悶。'],
+['蛋糕塌陷／沒發','切塊當布丁蛋糕吃，或做成蛋糕球、提拉米蘇底層；下次蛋白打到濕性發泡、拌合輕手、烤箱先預熱不要中途開門。'],
+['麵煮太軟黏','沖冷水瀝乾，拌一點油防黏，改做炒麵或涼麵；下次水滾再下、比包裝時間少 1 分鐘先試吃。'],
+['燒焦了','焦黑部分切掉不要吃；整鍋有焦苦味就換鍋、只取上面未焦部分重新調味。嚴重燒焦或食材變質，直接丟棄不要救，健康最重要。'],
+['蛋腥味重','加薑汁、蔥花、胡椒或一點米酒去腥；蛋液先過篩、不要煮太老，腥味會少很多。'],
+['飯煮太濕黏','攤開吹涼做炒飯最適合；或加水煮成粥。飯太硬就灑一點水、蓋蓋小火悶 5 分鐘。']];
+return '<div class="ht-panel"><h4>🆘 料理失敗急救</h4><p>煮壞先別丟，多數都救得回來。原則：<b>分次調整、邊加邊試</b>，一次不要下太多。</p><ul>'+items.map(function(x){return '<li><b>'+x[0]+'：</b>'+x[1]+'</li>'}).join('')+'</ul><p class="ht-note">還是不行？去 <a href="qa.html">Q&amp;A 討論區</a> 提問，寫清楚做了什麼、哪一步出問題，師傅們比較好幫你。</p></div>'},
+cheap:function(){var menus=[
+['蛋炒飯＋青菜蛋花湯','白飯、蛋 2 顆、青菜一把、蔥','先炒蛋再下飯，青菜一半炒飯一半煮湯，一菜兩用。'],
+['番茄蛋麵','麵條、番茄 2 顆、蛋 2 顆、青菜','番茄先炒出汁再加水煮麵，湯頭不用高湯也夠味。'],
+['地瓜粥＋煎蛋＋燙青菜','地瓜、白米、蛋、當季青菜','地瓜甜又飽足，青菜燙好淋醬油膏和蒜末。'],
+['豆腐味噌湯＋白飯＋涼拌小黃瓜','嫩豆腐、味噌、海帶芽、小黃瓜','豆腐和蛋是便宜蛋白質，味噌最後放不要久煮。'],
+['高麗菜炒冬粉','高麗菜半顆、冬粉、紅蘿蔔、蛋或肉絲少量','高麗菜量大便宜，冬粉吸湯汁，一鍋就飽。'],
+['馬鈴薯燉雞（少量雞肉版）','馬鈴薯、紅蘿蔔、洋蔥、雞腿 1 支','肉少菜多，醬汁拌飯，小孩長輩都好入口。']];
+return '<div class="ht-panel"><h4>💰 省錢家常菜單（約 100 元、兩人份）</h4><p class="ht-note">價格以 2026-12-25 台北傳統市場概估，地區、季節不同會差很多，請以你家附近市場為準。訣竅：買當季、市場收攤前撿便宜、蛋／豆腐／地瓜／高麗菜最划算、一鍋煮省瓦斯、剩菜隔天變炒飯。</p><ul>'+menus.map(function(m){return '<li><b>'+m[0]+'</b><br>買：'+m[1]+'<br>'+m[2]+'</li>'}).join('')+'</ul><p>想看作法，點上面搜尋框打菜名，或用「🧊 冰箱有什麼」點你買到的食材找影片。</p></div>'},
+startup:function(){return '<div class="ht-panel"><h4>🏪 小店開業指南</h4>'
++'<p><b>先算清楚，再開店。</b>很多小店不是東西不好吃，是成本沒算、賣越多虧越多。</p>'
++'<div class="ht-formula">單份成本 ＝ 食材（含耗損）＋ 包材 ＋ 瓦斯水電分攤<br>建議售價 ＝ 單份成本 ÷ 目標食材成本率（例如成本 45 元、想壓在 35%，售價約 129 元）<br>每月保本份數 ＝ 每月固定費用（房租＋薪資＋水電）÷（售價 － 單份變動成本）</div>'
++'<ul><li><b>菜單先少而精：</b>先賣 5–8 道你最穩的，備料少、耗損低、品質穩，再慢慢加。</li>'
++'<li><b>每天記帳：</b>營收、進貨、報損、客單價每天記，月底才知道真賺假賺。本站有免費小店帳本，在 <a href="signup.html">熱食接力報名頁</a> 領取，存在你自己的 Google 雲端。</li>'
++'<li><b>備料看可用率：</b>去皮去骨後剩多少要算進成本，不要用買入重量算。</li>'
++'<li><b>衛生與法規：</b>食品業者登記、衛生管理、標示與稅務規定各縣市不同，開店前先向當地衛生局／區公所確認，不要聽人家說。</li>'
++'<li><b>先小量試賣：</b>用市集、預訂、外帶先測口味和份量，客人回購再租店面，風險小很多。</li>'
++'<li><b>常見的坑：</b>房租佔營收太高、菜單太長備料報廢、沒算自己的薪資、促銷打折沒先算毛利。</li></ul>'
++'<p class="ht-note">有開店問題歡迎到 <a href="qa.html">Q&amp;A 討論區</a> 提問。以上是經驗分享，不取代會計、法規專業意見。</p></div>'},
+aid:function(){return '<div class="ht-panel"><h4>🤲 惜食與求助資訊</h4>'
++'<p>手頭緊、吃飯有困難，不用不好意思，先打電話問清楚再出門，免得白跑。</p><ul>'
++'<li><b>1957 福利諮詢專線：</b>免付費，每日上午 8 點到晚上 10 點、全年無休，社工協助急難救助、食物與福利轉介。</li>'
++'<li><b>各縣市實（食）物銀行：</b>政府窗口與申請電話在衛福部頁面 <a href="https://dep.mohw.gov.tw/DOSAASW/cp-569-61374-103.html" target="_blank" rel="noopener">各縣市實(食)物銀行捐贈及申請窗口</a>。</li>'
++'<li><b>台灣食物銀行：</b><a href="https://good119.org.tw/activity/free-meals" target="_blank" rel="noopener">免費供餐資訊</a>，供餐地點時間會變動，出發前先確認。</li>'
++'<li><b>里長／區公所／社福中心：</b>最知道你家附近的供餐點和待用餐店家，直接去問最快。</li>'
++'<li><b>本站熱食接力：</b>籌備中，暫定 2027 年 3 月 1 號開始每天發放（無名牛排，台北市南港區南港路一段 57 號，晚上 10 點發放），不收捐款、不收物資。想當志工或看最新消息到 <a href="signup.html">熱食接力頁</a>。</li></ul>'
++'<p class="ht-note">資料查核日期：2026-12-25。開放時間、資格與地點可能變動，請先電話確認。緊急狀況請打 110／119。</p></div>'},
+elder:function(){var on=document.documentElement.classList.contains('elder');return '<div class="ht-panel"><h4>👵 長輩友善模式</h4><p>字變大、按鈕變大，比較好按。收藏的菜可以列印成紙本，照著煮不用一直看手機。</p>'
++'<button type="button" class="ht-btn" id="htElderToggle">'+(on?'關閉長輩模式':'開啟長輩模式（大字）')+'</button>'
++'<button type="button" class="ht-btn ghost" id="htPrintFav">🖨 列印我的收藏清單</button>'
++'<ul><li>看到喜歡的菜，點卡片左上角愛心 ❤ 收藏起來。</li><li>收藏會存在這支手機／電腦裡，不用註冊。</li><li>列印前先確認印表機有紙，印出來就是大字清單。</li></ul></div>'}
+};
+function fridgeRender(){
+ var keys=Object.keys(sel).filter(function(k){return sel[k]});
+ var box=document.getElementById('htResult');if(!box)return;
+ if(!keys.length){box.innerHTML='<p>還沒選食材，先點上面你有的東西。</p>';return}
+ var scored=[];
+ DATA.forEach(function(r){var hit=0;keys.forEach(function(k){var ing=ING.filter(function(x){return x[0]===k})[0];if(ing&&ing[1].some(function(w){return r.t.indexOf(w)>-1}))hit++});if(hit)scored.push({r:r,hit:hit})});
+ scored.sort(function(a,b){return b.hit-a.hit});
+ var seen={},list=[];
+ scored.forEach(function(x){if(!seen[x.r.t]&&list.length<24){seen[x.r.t]=1;list.push(x.r)}});
+ fridgeList=list;
+ box.innerHTML='<p><b>用「'+keys.join('、')+'」找到 '+list.length+' 道</b>（符合越多食材排越前面），點一下全螢幕播放：</p>'
+ +(list.length?'<div class="ht-cards grid" id="htCards">'+list.map(function(r,i){return cardHtml(r,i,'data-hti')}).join('')+'</div>':'<p>這幾樣湊不出本站菜名，換一樣試試，或去 Q&amp;A 問師傅。</p>');
+ var cards=document.getElementById('htCards');
+ if(cards)cards.addEventListener('click',function(e){var f=e.target.closest('[data-favidx]');if(f){e.stopPropagation();toggleFav(DATA[parseInt(f.getAttribute('data-favidx'),10)]);fridgeRender();return}var b=e.target.closest('button[data-hti]');if(b)openPlayer(parseInt(b.getAttribute('data-hti'),10),b,fridgeList)});
+}
+function openView(name){
+ cur=(cur===name)?'':name;
+ sec.querySelectorAll('[data-ht]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ht')===cur)});
+ if(!cur){panel.innerHTML='';return}
+ panel.innerHTML=VIEWS[cur]();
+ if(cur==='fridge'){
+   panel.querySelector('#htIng').addEventListener('click',function(e){var b=e.target.closest('button[data-ing]');if(!b)return;var k=b.getAttribute('data-ing');sel[k]=!sel[k];b.classList.toggle('on',!!sel[k]);b.setAttribute('aria-pressed',!!sel[k]);fridgeRender()});
+   panel.querySelector('#htClear').addEventListener('click',function(){sel={};openView('fridge');cur='';openView('fridge')});
+   fridgeRender();
+ }
+ if(cur==='elder'){
+   panel.querySelector('#htElderToggle').addEventListener('click',function(){var on=document.documentElement.classList.toggle('elder');try{localStorage.setItem('beidan_elder',on?'1':'')}catch(e){}cur='';openView('elder')});
+   panel.querySelector('#htPrintFav').addEventListener('click',function(){
+     var favs=(typeof loadFavs==='function')?loadFavs():[];
+     var names=favs.map(function(k){return k.split('|')[0]});
+     var pf=document.getElementById('printFav');
+     if(!pf){pf=document.createElement('div');pf.id='printFav';document.body.appendChild(pf)}
+     pf.innerHTML='<h2>畚旦阿北的廚藝站｜我的收藏</h2>'+(names.length?'<ol>'+names.map(function(n){return '<li>'+esc2(n)+'</li>'}).join('')+'</ol>':'<p style="font-size:22px">還沒有收藏。看到喜歡的菜，點卡片左上角愛心收藏，再回來列印。</p>')+'<p>網站：beefsteak5172.github.io/D-c-fastfood/recipes.html</p>';
+     window.print();
+   });
+ }
+ panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+sec.querySelector('.ht-grid').addEventListener('click',function(e){var b=e.target.closest('button[data-ht]');if(b)openView(b.getAttribute('data-ht'))});
+try{if(localStorage.getItem('beidan_elder')==='1')document.documentElement.classList.add('elder')}catch(e){}
+/* side menu entry */
+var sm=document.getElementById('sideMenu');
+if(sm&&!document.getElementById('sideHelp')){
+ var a=document.createElement('button');a.type='button';a.id='sideHelp';a.textContent='🧰 生活幫手';
+ var catT=sm.querySelector('.sideCatTitle');
+ if(catT)sm.insertBefore(a,catT);else sm.appendChild(a);
+ a.addEventListener('click',function(){sm.classList.remove('open');if(typeof goHome==='function')goHome();setTimeout(function(){sec.scrollIntoView({behavior:'smooth'})},60)});
+}
+})();
+</script>
+<!-- /helpToolsV1 -->
 </body>
 </html>
