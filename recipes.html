@@ -113,6 +113,17 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 .stage::before{content:none}
 .p-end{display:none!important}
 }
+/* Desktop only (complement of the mobile portrait query above, so phones
+   are unchanged): the grown black bar was covering the burned-in subtitle's
+   lower half. Narrow the iframe slightly and shift it up so the video (and
+   subtitle) sits higher while the Drive toolbar/progress stay at the iframe
+   bottom; move the black bar down 8px. Subtitle ends well above the grown
+   bar, and the grown bar still covers the Drive progress line. */
+@media(orientation:landscape),(min-width:1025px){
+.stage iframe{left:3%;width:94%;top:-116px}
+.p-blackbar{bottom:-8px;height:42px;height:3.9cqh}
+.player:not(.chrome) .p-blackbar{height:70px;height:6.5cqh}
+}
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
