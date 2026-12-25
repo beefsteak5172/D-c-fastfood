@@ -833,5 +833,55 @@ gestureEl.addEventListener("touchend",function(e){
 })();
 </script>
 <!-- /quickScrollV1 -->
+
+<!-- promoBarV2: three announcements collapse on entry into one row of titles; tap a title to expand, tap again to collapse -->
+<style>
+.promoBar{max-width:1320px;margin:0 auto;padding:0 20px 10px;display:flex;gap:8px}
+.promoBar button{flex:1 1 0;min-width:0;min-height:38px;border-radius:999px;padding:7px 10px;font:900 14px/1.3 "Noto Sans TC",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.promoBar button .arr{font-weight:900;opacity:.75;margin-left:4px}
+.promoBar .pb-love{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;color:#9f1239}
+.promoBar .pb-meal{background:linear-gradient(135deg,#e84e1b,#ff7a3d);border:1.5px solid #e84e1b;color:#fff}
+.promoBar .pb-qa{background:linear-gradient(135deg,#fff3e0,#ffe8d6);border:1.5px solid #f2c49b;color:#b34700}
+.promoBar button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px rgba(56,34,15,.28)}
+.promoHide{display:none!important}
+@media(max-width:640px){.promoBar{padding:0 12px 8px;gap:6px}.promoBar button{font-size:13px;padding:7px 4px;min-height:36px}}
+</style>
+<script>
+(function(){
+ var head=document.querySelector('header.topbar');
+ if(!head)return;
+ var strips=[head.querySelector('.love-strip')].concat([].slice.call(head.querySelectorAll('.qa-strip')));
+ strips=strips.filter(Boolean);
+ if(strips.length!==3)return;
+ var labels=[['pb-love','❤ 公益網站'],['pb-meal','🍲 熱食接力'],['pb-qa','💬 Q&A 討論區']];
+ var bar=document.createElement('div');
+ bar.className='promoBar';
+ bar.setAttribute('aria-label','公告');
+ var btns=labels.map(function(lb,i){
+   var b=document.createElement('button');
+   b.type='button';b.className=lb[0];b.setAttribute('aria-expanded','false');
+   b.innerHTML=lb[1]+'<span class="arr" aria-hidden="true">⌄</span>';
+   b.addEventListener('click',function(){
+     var willOpen=strips[i].classList.contains('promoHide');
+     strips.forEach(function(st,j){
+       st.classList.add('promoHide');
+       btns[j].setAttribute('aria-expanded','false');
+       btns[j].querySelector('.arr').textContent='⌄';
+     });
+     if(willOpen){
+       strips[i].classList.remove('promoHide');
+       b.setAttribute('aria-expanded','true');
+       b.querySelector('.arr').textContent='⌃';
+     }
+   });
+   bar.appendChild(b);
+   return b;
+ });
+ head.insertBefore(bar,strips[0]);
+ /* Entry state: all three announcements auto-collapsed; tap a title to read it. */
+ strips.forEach(function(st){st.classList.add('promoHide')});
+})();
+</script>
+<!-- /promoBarV2 -->
 </body>
 </html>
