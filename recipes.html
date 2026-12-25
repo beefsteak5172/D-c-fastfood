@@ -121,11 +121,14 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    bottom; move the black bar down 8px. Subtitle ends well above the grown
    bar, and the grown bar still covers the Drive progress line. */
 @media(orientation:landscape),(min-width:1025px){
-.stage iframe{left:3%;width:94%;top:-116px;top:calc(-116px - 4cqh)}
-/* Bar stays at the grown height permanently so the Drive progress line
-   never reappears on tap; subtitle ends above it thanks to the lift. */
-.p-blackbar{bottom:-8px;height:112px;height:11cqh}
-.player:not(.chrome) .p-blackbar{height:112px;height:11cqh}
+/* Narrower iframe lifts the whole video so the burned-in subtitle ends
+   well above the black bar; the bar is tall enough to fully cover the
+   Drive progress line + toolbar area at the iframe bottom. */
+.stage iframe{left:8%;width:84%;top:-116px;top:calc(-116px - 4cqh)}
+.p-blackbar{bottom:-8px;height:162px;height:15cqh}
+.player:not(.chrome) .p-blackbar{height:162px;height:15cqh}
+/* Brand pill was covering the subtitle on desktop; remove it. */
+.p-end{display:none!important}
 }
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
