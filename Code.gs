@@ -1,0 +1,238 @@
+/**
+ * 畚旦主廚的廚藝站「熱食接力」報名後端（Google Apps Script + Google 試算表）
+ *
+ * 一次性部署步驟（站長做一次就好）：
+ * 1. 開 https://script.google.com → 新增專案 → 把這整份貼進去存檔（檔名 Code.gs）。
+ * 2. 執行一次 setup()（自動建立試算表「熱食接力報名資料」，第一次要按授權）。
+ * 3. 右上「部署」→「新增部署作業」→ 類型選「網頁應用程式」→
+ *    執行身分選「我」、存取權選「所有人」→ 部署 → 複製網頁應用程式網址（.../exec）。
+ * 4. 把網址填進 signup.html 裡的 SIGNUP_API_URL，重新推上 GitHub，報名就活了。
+ *
+ * 管理者審核：打開試算表「signups」工作表，在「公開核准」欄打勾（TRUE），
+ *   該筆才會出現在網頁名單。聯絡方式永遠不會回傳到網頁。
+ * 累積人數：以聯絡方式去重計算，同一人重複報名不重複計算；名單不清空。
+ * 取消／刪除個資：報名者用暱稱＋聯絡方式在 signup.html 自行取消或刪除全部資料。
+ * 防垃圾：蜜罐欄位、填表時間檢查、同一聯絡方式 20 秒限送一次、欄位長度與格式驗證。
+ * 防試算表公式注入：所有寫入文字若以 = + - @ 開頭，自動加單引號前綴。
+ */
+
+var SHEET_NAME = '熱食接力報名資料';
+var START_DATE = '2027-01-01';
+var ROLES = ['主煮', '幫手', '候補'];
+
+// ---------- 工具 ----------
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+function cleanText_(s, maxLen) {
+  s = String(s == null ? '' : s).replace(/<[^>]*>/g, '').trim();
+  if (s.length > maxLen) s = s.slice(0, maxLen);
+  return s;
+}
+// 防公式注入：= + - @ 開頭加單引號
+function safeCell_(s) {
+  s = String(s == null ? '' : s);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
+}
+function normContact_(s) {
+  return cleanText_(s, 60).toLowerCase().replace(/[\s\-()]/g, '');
+}
+function validDate_(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  if (s < START_DATE) return false;
+  var p = s.split('-');
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return d.getFullYear() === Number(p[0]) && d.getMonth() === Number(p[1]) - 1 && d.getDate() === Number(p[2]);
+}
+function uid_() {
+  return Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+}
+
+// ---------- 試算表 ----------
+var HEADERS = ['id', '報名時間', '暱稱', '聯絡方式(不公開)', '日期', '角色', '預計餐點', '預計份數', '公開核准', '狀態'];
+function getBook_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SIGNUP_SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (e) { /* fallthrough */ }
+  }
+  var book = SpreadsheetApp.create(SHEET_NAME);
+  props.setProperty('SIGNUP_SHEET_ID', book.getId());
+  return book;
+}
+function getSheet_() {
+  var book = getBook_();
+  var sh = book.getSheetByName('signups');
+  if (!sh) {
+    sh = book.insertSheet('signups');
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+    // 公開核准欄（I）設為核取方塊
+    sh.getRange('I2:I1000').insertCheckboxes();
+  }
+  return sh;
+}
+
+// ---------- 一次性設定 ----------
+function setup() {
+  var sh = getSheet_();
+  Logger.log('試算表已建立：' + getBook_().getUrl());
+  Logger.log('工作表 signups 已就緒，公開核准欄打勾後才會公開到網頁。');
+  return sh.getName();
+}
+
+// ---------- 讀取公開名單（永遠不回傳聯絡方式） ----------
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) || 'list';
+    if (action !== 'list') return jsonOut_({ ok: false, error: '未知操作' });
+    var sh = getSheet_();
+    var values = sh.getDataRange().getValues();
+    var roster = [];
+    var people = {}; // 累積人數：聯絡方式去重（取消者不計）
+    for (var i = 1; i < values.length; i++) {
+      var r = values[i];
+      var status = String(r[9] || 'active');
+      if (status === 'cancelled' || status === 'deleted') continue;
+      var contactKey = normContact_(r[3]);
+      if (contactKey) people[contactKey] = true;
+      var approved = (r[8] === true || String(r[8]).toUpperCase() === 'TRUE');
+      if (!approved) continue;
+      var dateStr = r[4] instanceof Date
+        ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
+        : String(r[4]);
+      roster.push({
+        nickname: String(r[2]),
+        date: dateStr,
+        role: String(r[5]),
+        meal: String(r[6]),
+        portions: Number(r[7]) || 20
+      });
+    }
+    roster.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    return jsonOut_({ ok: true, count: Object.keys(people).length, roster: roster });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: '讀取失敗，請稍後再試' });
+  }
+}
+
+// ---------- 送出：報名 / 取消 / 刪除個資 ----------
+function doPost(e) {
+  try {
+    var body = {};
+    try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {
+      return jsonOut_({ ok: false, error: '資料格式錯誤' });
+    }
+    if (body.action === 'signup') return signup_(body);
+    if (body.action === 'cancel') return cancel_(body, false);
+    if (body.action === 'deleteAll') return cancel_(body, true);
+    return jsonOut_({ ok: false, error: '未知操作' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: '處理失敗，請稍後再試' });
+  }
+}
+
+function signup_(body) {
+  // 防垃圾：蜜罐 + 填太快
+  if (body.website) return jsonOut_({ ok: true }); // 機器人，假裝成功不寫入
+  if (body.elapsedMs != null && Number(body.elapsedMs) < 3000) {
+    return jsonOut_({ ok: false, error: '送出太快了，請確認內容後再送一次' });
+  }
+  var nickname = cleanText_(body.nickname, 30);
+  var contact = cleanText_(body.contact, 60);
+  var role = cleanText_(body.role, 10);
+  var meal = cleanText_(body.meal, 60);
+  var portions = Number(body.portions);
+  var dates = Array.isArray(body.dates) ? body.dates : [];
+
+  if (!nickname || !contact || !meal) return jsonOut_({ ok: false, error: '暱稱、聯絡方式、預計餐點都要填' });
+  if (ROLES.indexOf(role) < 0) return jsonOut_({ ok: false, error: '角色請選主煮／幫手／候補' });
+  if (!(portions >= 1 && portions <= 200)) return jsonOut_({ ok: false, error: '預計份數請填 1 到 200' });
+  if (!body.agreeRules || !body.agreeContact) return jsonOut_({ ok: false, error: '兩個同意勾選都要勾' });
+  if (!dates.length || dates.length > 31) return jsonOut_({ ok: false, error: '請選 1 到 31 天可值班日期' });
+  for (var i = 0; i < dates.length; i++) {
+    if (!validDate_(String(dates[i]))) return jsonOut_({ ok: false, error: '日期不正確，活動預計 2027 年開始' });
+  }
+  // 推銷／連結擋下（暱稱與餐點不該出現）
+  if (/https?:\/\/|www\.|qr\s*code|加\s*(line|賴|好友)/i.test(nickname + ' ' + meal)) {
+    return jsonOut_({ ok: false, error: '暱稱和餐點請勿放連結或推銷內容' });
+  }
+  // 同一聯絡方式 20 秒限送一次
+  var cache = CacheService.getScriptCache();
+  var key = 'signup_' + Utilities.base64EncodeWebSafe(normContact_(contact)).slice(0, 40);
+  if (cache.get(key)) return jsonOut_({ ok: false, error: '剛送出過，請等 20 秒再試' });
+  cache.put(key, '1', 20);
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = getSheet_();
+    var values = sh.getDataRange().getValues();
+    var existing = {}; // 同人同日同角色不重複寫
+    for (var r = 1; r < values.length; r++) {
+      if (String(values[r][9] || 'active') !== 'active') continue;
+      var dStr = values[r][4] instanceof Date
+        ? Utilities.formatDate(values[r][4], 'Asia/Taipei', 'yyyy-MM-dd')
+        : String(values[r][4]);
+      existing[normContact_(values[r][3]) + '|' + dStr + '|' + String(values[r][5])] = true;
+    }
+    var now = new Date();
+    var added = 0;
+    dates.forEach(function (d) {
+      d = String(d);
+      if (existing[normContact_(contact) + '|' + d + '|' + role]) return;
+      sh.appendRow([
+        uid_(), now, safeCell_(nickname), safeCell_(contact), d,
+        role, safeCell_(meal), portions, false, 'active'
+      ]);
+      added++;
+    });
+    if (!added) return jsonOut_({ ok: false, error: '這些日期你已經報名過了，不用重複送' });
+    return jsonOut_({ ok: true, added: added });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function cancel_(body, deleteAll) {
+  var nickname = cleanText_(body.nickname, 30);
+  var contact = normContact_(body.contact);
+  var date = String(body.date || '');
+  if (!nickname || !contact) return jsonOut_({ ok: false, error: '請填暱稱和聯絡方式' });
+  if (!deleteAll && !validDate_(date)) return jsonOut_({ ok: false, error: '請選要取消的日期' });
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = getSheet_();
+    var values = sh.getDataRange().getValues();
+    var changed = 0;
+    for (var i = 1; i < values.length; i++) {
+      var r = values[i];
+      if (String(r[9] || 'active') !== 'active') continue;
+      if (normContact_(r[3]) !== contact) continue;
+      if (String(r[2]) !== nickname) continue;
+      var dStr = r[4] instanceof Date
+        ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
+        : String(r[4]);
+      if (!deleteAll && dStr !== date) continue;
+      if (deleteAll) {
+        // 刪除個資：清空暱稱與聯絡方式，標記 deleted
+        sh.getRange(i + 1, 3).setValue('');
+        sh.getRange(i + 1, 4).setValue('');
+        sh.getRange(i + 1, 9).setValue(false);
+        sh.getRange(i + 1, 10).setValue('deleted');
+      } else {
+        sh.getRange(i + 1, 9).setValue(false);
+        sh.getRange(i + 1, 10).setValue('cancelled');
+      }
+      changed++;
+    }
+    if (!changed) return jsonOut_({ ok: false, error: '找不到符合的報名，請確認暱稱和聯絡方式與報名時相同' });
+    return jsonOut_({ ok: true, changed: changed });
+  } finally {
+    lock.releaseLock();
+  }
+}
