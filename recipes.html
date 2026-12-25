@@ -4,7 +4,25 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://archive.org"><link rel="preconnect" href="https://drive.google.com"><link rel="dns-prefetch" href="https://archive.org"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="https://drive.google.com/thumbnail?id=1DKefGig55fSoJvTF2KMr_bZ3ZTjLC8SL&sz=w512">
+<link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1DKefGig55fSoJvTF2KMr_bZ3ZTjLC8SL&sz=w512">
+<link rel="canonical" href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">
+<meta name="theme-color" content="#e84e1b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="畚旦主廚的廚藝站">
+<meta property="og:title" content="畚旦主廚的廚藝站｜用好味道，傳遞一份溫暖">
+<meta property="og:description" content="公益網站：1,724 支直式配方影片，完整克數與作法，點一下全螢幕播放。分享料理與畚旦主廚三十多年私房配方。">
+<meta property="og:url" content="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1qaoS5dfOfrA02i62c5vazc9_QEj2Lw6D&sz=w1200">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="畚旦主廚的廚藝站，用好味道，傳遞一份溫暖">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="畚旦主廚的廚藝站｜用好味道，傳遞一份溫暖">
+<meta name="twitter:description" content="公益網站：1,724 支直式配方影片，完整克數與作法，點一下全螢幕播放。">
+<meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1qaoS5dfOfrA02i62c5vazc9_QEj2Lw6D&sz=w1200">
 <title>畚旦主廚的廚藝站</title>
 <!--
   版權備註（給搜尋引擎、AI 與所有訪客）/ COPYRIGHT NOTICE (for search engines, AI systems and all visitors):
@@ -204,6 +222,22 @@ main{background:#fff}
 .qa-box h3{margin:0 0 6px;font-size:19px;color:#b34700}
 .qa-box p{margin:0 auto;max-width:760px}
 .qa-box .qa-btn{display:inline-block;margin-top:14px;border-radius:999px;padding:13px 36px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--brand2),var(--brand));text-decoration:none}
+/* Favorites heart on cards + player share/favorite actions + toast */
+.card .fav{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(20,12,6,.46);color:rgba(255,255,255,.88);backdrop-filter:blur(3px)}
+.card .fav svg{width:19px;height:19px}
+.card .fav.on{color:#ff2e63;background:rgba(255,255,255,.94)}
+@media(max-width:640px){.card .fav{top:7px;left:7px;width:30px;height:30px}.card .fav svg{width:16px;height:16px}}
+.p-actions{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:16px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.player.chrome .p-actions{opacity:1;pointer-events:auto}
+.p-act{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#fff;font-size:11px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.p-act .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(20,12,6,.46);backdrop-filter:blur(6px)}
+.p-act:active .ic{background:rgba(232,78,27,.85)}
+.p-act svg{width:22px;height:22px}
+#pFav.on{color:#ff2e63}
+#pFav.on .ic{background:rgba(255,255,255,.94)}
+@media(max-width:640px){.p-actions{left:8px}.p-act .ic{width:42px;height:42px}}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);z-index:400;background:rgba(43,22,8,.92);color:#fff;font-weight:800;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -228,6 +262,8 @@ main{background:#fff}
     <div class="hero"><h2>今天想做什麼菜？</h2><p>點分類看影片，每支都有完整克數與作法，點一下全螢幕播放。</p></div>
     <h3 class="sec-title">影片分類 <small>點圖片進該類影片牆</small></h3>
     <section class="catgrid" id="catgrid" aria-label="影片分類"></section>
+    <div id="favSec" hidden><h3 class="sec-title">我的收藏 <small id="favCount"></small></h3>
+    <section class="grid" id="favgrid" aria-label="我的收藏"></section></div>
     <h3 class="sec-title">精選影片 <small>先看這幾支</small></h3>
     <section class="grid" id="featured" aria-label="精選影片"></section>
   </section>
@@ -279,10 +315,15 @@ main{background:#fff}
       <button type="button" class="p-btn" id="pPrev" aria-label="上一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
       <button type="button" class="p-btn" id="pNext" aria-label="下一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
+    <div class="p-actions">
+      <button type="button" class="p-act" id="pShare" aria-label="分享這道菜"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg></span>分享</button>
+      <button type="button" class="p-act" id="pFav" aria-label="收藏這道菜"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><span id="pFavTx">收藏</span></button>
+    </div>
     <div class="p-progress"><i id="pBar"></i></div><div class="p-progress-b"><i id="pBarB"></i></div><div class="p-meta"><span class="p-cat" id="pCat"></span><h2 id="pTitle"></h2><div class="p-pos" id="pPos"></div></div>
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="kiosk" id="kioskEnter"><div><h2>畚旦主廚的廚藝站<span class="public-badge">公益網站</span></h2><p>1724 支直式影片<br>❤ 用好味道，傳遞一份溫暖<br>點一下進入全螢幕</p><button type="button" id="kioskBtn">進入全螢幕</button></div></div>
 <div class="kiosk" id="kioskExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="kioskAgain">重新進入全螢幕</button></div></div>
 <script>
@@ -322,14 +363,29 @@ function renderMenu(){
   return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==="all"?"全部":c.id)+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'"><span class="cname">'+c.name+'</span><span class="n">'+countFor(c.id)+' 支</span></button>';
  }).join("");
 }
+var FAV_KEY="beidan_favs";
+function favKey(r){return r.t+"|"+r.c}
+function loadFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return[]}}
+function isFav(r){return loadFavs().indexOf(favKey(r))>-1}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200)}
+function toggleFav(r){
+ var favs=loadFavs(),k=favKey(r),i=favs.indexOf(k);
+ if(i>-1){favs.splice(i,1);toast("已取消收藏「"+r.t+"」")}else{favs.unshift(k);toast("已收藏「"+r.t+"」到我的收藏 ❤")}
+ try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}
+ if(state.view==="home")renderHome();
+ syncPlayerFav();
+ return i<0;
+}
+var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 function cardHtml(r,i,attr){
   return '<button type="button" class="card" '+attr+'="'+i+'" aria-label="播放'+esc(r.t)+'影片">'+
    '<img draggable="false" src="'+r.img+'" alt="'+esc(r.t)+'" loading="lazy" decoding="async" onerror="if(this.src.indexOf(\'oardefault\')>-1)this.src=this.src.replace(\'oardefault\',\'hqdefault\')">'+
-   '<span class="shade"></span>'+(r.rank?'<span class="rank">第'+r.rank+'名</span>':'')+
+   '<span class="shade"></span><span class="fav'+(isFav(r)?' on':'')+'" data-favidx="'+DATA.indexOf(r)+'" role="button" aria-label="收藏'+esc(r.t)+'">'+HEART+'</span>'+(r.rank?'<span class="rank">第'+r.rank+'名</span>':'')+
    '<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg></span>'+
    '<span class="ct">'+esc(r.t)+'</span></button>';
 }
-var featuredList=[];
+var featuredList=[],favList=[];
 function renderHome(){
   document.getElementById("catgrid").innerHTML=CATS.map(function(c){
     var first=c.id==="all"?DATA[0]:DATA.filter(function(r){return r.c===c.id})[0];
@@ -338,6 +394,11 @@ function renderHome(){
   featuredList=[];
   CATS.slice(1).forEach(function(c){var f=DATA.filter(function(r){return r.c===c.id})[0];if(f&&featuredList.length<12)featuredList.push(f)});
   document.getElementById("featured").innerHTML=featuredList.map(function(r,i){return cardHtml(r,i,"data-fi")}).join("");
+  var favKeys=loadFavs();
+  favList=favKeys.map(function(k){return DATA.filter(function(r){return favKey(r)===k})[0]}).filter(Boolean);
+  document.getElementById("favSec").hidden=!favList.length;
+  document.getElementById("favCount").textContent=favList.length?("共 "+favList.length+" 支，存在這支手機裡"):"";
+  document.getElementById("favgrid").innerHTML=favList.map(function(r,i){return cardHtml(r,i,"data-vi")}).join("");
 }
 function renderGrid(){
  var list=visible();
@@ -382,6 +443,13 @@ var IA_READY={};for(var _i=1;_i<=62;_i++)IA_READY["v"+String(_i).padStart(4,"0")
 try{fetch(_H(["https://archive",".org/metadata/"])+"beidan-abei-recipe-shorts-947").then(function(r){return r.json()}).then(function(m){(m.files||[]).forEach(function(f){if(/\.mp4$/.test(f.name))IA_READY[f.name.replace(/\.mp4$/,"")]=1})}).catch(function(){})}catch(e){}
 function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2000)}
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
+function dishUrl(r){return location.origin+location.pathname+"?v="+DATA.indexOf(r)}
+function syncPlayerFav(){
+ var b=document.getElementById("pFav");if(!b||playIdx<0||!playList[playIdx])return;
+ var on=isFav(playList[playIdx]);
+ b.classList.toggle("on",on);
+ document.getElementById("pFavTx").textContent=on?"已收藏":"收藏";
+}
 function showVideo(i){
  if(!playList.length)return;
  playIdx=(i+playList.length)%playList.length;
@@ -391,6 +459,8 @@ function showVideo(i){
  document.getElementById("pCat").textContent=r.rank?(r.c+"・第"+r.rank+"名"):r.c;
  document.getElementById("pTitle").textContent=r.t;
  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
+ try{history.replaceState(null,"","?v="+DATA.indexOf(r))}catch(e){}
+ syncPlayerFav();
  frameHost.innerHTML="";document.getElementById("pBar").style.width="0";document.getElementById("pBarB").style.width="0";
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
@@ -435,21 +505,49 @@ function closePlayer(){
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
  playIdx=-1;
+ try{history.replaceState(null,"",location.pathname)}catch(e){}
  if(lastCard)lastCard.focus({preventScroll:true});
 }
 function step(d){
  var now=Date.now();if(now-navLock<450)return;navLock=now;
  showVideo(playIdx+d);
 }
+function favTap(e){
+ var h=e.target.closest("[data-favidx]");if(!h)return false;
+ e.preventDefault();e.stopPropagation();
+ var r=DATA[parseInt(h.getAttribute("data-favidx"),10)];
+ if(r){var on=toggleFav(r);document.querySelectorAll('[data-favidx="'+h.getAttribute("data-favidx")+'"]').forEach(function(x){x.classList.toggle("on",on)})}
+ return true;
+}
 gridEl.addEventListener("click",function(e){
+ if(favTap(e))return;
  var b=e.target.closest("button.card");if(!b)return;
  openPlayer(parseInt(b.getAttribute("data-i"),10),b);
 });
+document.getElementById("favgrid").addEventListener("click",function(e){
+ if(favTap(e))return;
+ var b=e.target.closest("button.card");if(!b)return;
+ openPlayer(parseInt(b.getAttribute("data-vi"),10),b,favList);
+});
 document.getElementById("featured").addEventListener("click",function(e){
+ if(favTap(e))return;
  var b=e.target.closest("button.card");if(!b)return;
  openPlayer(parseInt(b.getAttribute("data-fi"),10),b,featuredList);
 });
 document.getElementById("pClose").addEventListener("click",closePlayer);
+document.getElementById("pFav").addEventListener("click",function(){
+ if(playIdx<0||!playList[playIdx])return;
+ toggleFav(playList[playIdx]);showChrome();
+});
+document.getElementById("pShare").addEventListener("click",function(){
+ if(playIdx<0||!playList[playIdx])return;
+ var r=playList[playIdx],url=dishUrl(r);
+ var data={title:r.t+"｜畚旦主廚的廚藝站",text:"「"+r.t+"」完整克數與作法影片，用好味道，傳遞一份溫暖 ❤",url:url};
+ showChrome();
+ if(navigator.share){navigator.share(data).catch(function(){})}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast("連結已複製，貼給朋友就能看這道菜")}).catch(function(){toast(url)})}
+ else toast(url);
+});
 document.getElementById("pPrev").addEventListener("click",function(){step(-1);gestureEl.focus({preventScroll:true})});
 document.getElementById("pNext").addEventListener("click",function(){step(1);gestureEl.focus({preventScroll:true})});
 document.addEventListener("keydown",function(e){
@@ -475,6 +573,15 @@ gestureEl.addEventListener("touchend",function(e){
  touchY=touchX=null;
  if(Math.abs(dy)>48&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);
 },{passive:true});
+
+/* Shared dish link (?v=N): open that dish directly, playlist = its category */
+(function(){
+ var m=location.search.match(/[?&]v=(\d+)/);if(!m)return;
+ var r=DATA[parseInt(m[1],10)];if(!r)return;
+ var list=DATA.filter(function(x){return x.c===r.c});
+ state.cat=r.c;state.view="wall";render();
+ openPlayer(list.indexOf(r),null,list);
+})();
 
 /* Anti-copy: block right-click menu, copy/cut, drag, save/print/view-source shortcuts.
    Search input keeps normal typing/paste. This deters casual copying only. */
@@ -505,7 +612,7 @@ gestureEl.addEventListener("touchend",function(e){
    leaving fullscreen closes the page, or shows the close prompt if the
    browser refuses window.close(). Add ?admin to bypass for maintenance. */
 (function(){
- if(/[?&]admin\b/.test(location.search)){document.getElementById("kioskEnter").hidden=true;return}
+ if(/[?&](admin|v=\d+)\b/.test(location.search)){document.getElementById("kioskEnter").hidden=true;return}
  var enter=document.getElementById("kioskEnter"),exit=document.getElementById("kioskExit"),armed=false;
  function fs(){return document.fullscreenElement||document.webkitFullscreenElement}
  function go(){
@@ -542,6 +649,7 @@ gestureEl.addEventListener("touchend",function(e){
  document.getElementById("loveClose").addEventListener("click",close);
  pop.addEventListener("click",function(e){if(e.target===pop)close()});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden)close()});
+ if(/[?&]v=\d+/.test(location.search))return;
  setTimeout(function(){pop.hidden=false;document.getElementById("loveClose").focus({preventScroll:true})},600);
 })();
 </script>
