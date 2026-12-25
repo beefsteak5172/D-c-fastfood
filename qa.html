@@ -57,7 +57,25 @@ textarea{resize:vertical;min-height:84px}
 .chef p{margin:0}
 footer{max-width:960px;margin:0 auto;padding:30px 20px 40px;color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
 footer a{font-weight:700;text-decoration:none}
-@media(max-width:640px){.hero h2{font-size:25px}.brand h1{font-size:17px}main{padding:20px 14px 6px}.box,.card{padding:18px}}
+.post{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 10px 24px -16px rgba(160,90,40,.45)}
+.post.hot{border-color:#f2a65a;background:#fffaf3}
+.post .meta{font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;background:#fff1e6;color:#b23c00;font-weight:900;font-size:12.5px}
+.badge.hotb{background:var(--brand);color:#fff}
+.post h4{margin:6px 0 4px;font-size:17.5px}
+.post .body{white-space:pre-wrap;color:#5b4632;font-size:15px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:900;color:var(--brand);cursor:pointer}
+.acts button.report{color:#b91c1c;border-color:#f3b8c6}
+.replies{margin:14px 0 0 14px;border-left:3px solid var(--line);padding-left:14px}
+.reply{padding:10px 0;border-bottom:1px dashed var(--line)}
+.reply:last-child{border-bottom:0}
+.reply .body{font-size:14.5px}
+.replyform{margin-top:12px;display:none}
+.replyform textarea{min-height:64px}
+#qaStatus{font-size:14.5px;color:var(--muted);margin:10px 0}
+#qaMsg{font-size:15px;font-weight:900;color:#b23c00;margin-top:12px;white-space:pre-wrap}
+@media(max-width:640px){.hero h2{font-size:25px}.brand h1{font-size:17px}main{padding:20px 14px 6px}.box,.card{padding:18px}.replies{margin-left:4px;padding-left:10px}}
 </style>
 </head>
 <body>
@@ -99,6 +117,31 @@ footer a{font-weight:700;text-decoration:none}
     </div>
   </section>
 
+  <h3 class="sec-title">💬 討論區（提問與回答）</h3>
+  <section class="box">
+    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">直接在下面提問，專業師傅與熱心朋友會在這裡回答。只能用文字，<b>不能貼連結、QR Code，不能留 LINE 或電話，不能推銷</b>，系統會自動擋下。看到推銷請按「檢舉」，檢舉滿 3 次自動下架。熱門問題會置頂。討論只保留 3 天，每 3 天清空一次。</p>
+    <label class="f" for="pname">你的稱呼（可不填）</label>
+    <input type="text" id="pname" maxlength="20" placeholder="例如：想開早餐店的阿明">
+    <label class="f" for="pcat">問題類別</label>
+    <select id="pcat">
+      <option>配方問題</option>
+      <option>創業問題</option>
+      <option>弱勢與生活料理</option>
+      <option>其他問題</option>
+    </select>
+    <label class="f" for="ptitle">菜名或主題</label>
+    <input type="text" id="ptitle" maxlength="80" placeholder="例如：巴斯克乳酪蛋糕烤出來塌陷">
+    <label class="f" for="pbody">你的問題</label>
+    <textarea id="pbody" maxlength="1000" placeholder="寫清楚做到哪一步、材料各多少克、溫度時間、失敗狀況，師傅比較好回答。"></textarea>
+    <div class="btnrow">
+      <button type="button" class="btn" id="postBtn">送出提問</button>
+      <button type="button" class="btn ghost" id="refreshBtn">重新整理討論</button>
+    </div>
+    <div id="qaMsg" aria-live="polite"></div>
+  </section>
+  <div id="qaStatus">討論載入中…</div>
+  <div id="qaList"></div>
+
   <h3 class="sec-title">怎麼問，比較容易得到回答？</h3>
   <section class="box">
     <ol>
@@ -112,7 +155,7 @@ footer a{font-weight:700;text-decoration:none}
 
   <h3 class="sec-title">先把問題整理好</h3>
   <section class="box">
-    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">討論區的提問功能正在籌備中。先用下面的表格把問題整理好，按「整理成提問文字」複製起來，提問開放後直接貼上就可以，也方便師傅們看懂你的問題。提問只能用文字，不能貼 QR Code、外部連結，也不能留 LINE 或聯絡方式。提問後記得 <b>3 天內回來看回答</b>，討論區每 3 天清空一次，過了就看不到了。</p>
+    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">問題比較長的時候，可以先用下面的表格整理好，再貼到上面討論區提問，師傅們比較看得懂。提問只能用文字，不能貼 QR Code、外部連結，也不能留 LINE 或聯絡方式。提問後記得 <b>3 天內回來看回答</b>，討論區每 3 天清空一次，過了就看不到了。</p>
     <label class="f" for="qcat">問題類別</label>
     <select id="qcat">
       <option>配方問題</option>
@@ -186,6 +229,101 @@ footer a{font-weight:700;text-decoration:none}
   © 畚旦主廚的廚藝站 · <a href="recipes.html">回配方影片首頁</a><br>
   影片與配方版權所有，僅供本站線上觀看；未經書面同意，禁止以任何方式下載、錄製、複製、轉載或再上傳，未經授權下載屬侵權違法
 </footer>
+<script>
+/* Q&A 後端網址：部署 qa-backend.gs 後，把網頁應用程式網址（.../exec）填在這裡 */
+var QA_API_URL = "";
+(function(){
+  var listEl=document.getElementById("qaList"),statusEl=document.getElementById("qaStatus"),msgEl=document.getElementById("qaMsg");
+  var clientId=localStorage.getItem("qaClientId");
+  if(!clientId){clientId="c"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("qaClientId",clientId)}
+  var BLOCK=[/https?:\/\//i,/www\./i,/\b[a-z0-9-]+\.(com|net|org|tw|io|me|cc|xyz|top|shop|store|link|site|online)\b/i,/line\s*(id)?\s*[:：@]/i,/加\s*(我)?\s*(line|賴|好友)/i,/賴\s*(id)?\s*[:：@]/i,/qr\s*code/i,/掃\s*(碼|qr)/i,/私訊我/,/私下聯絡/,/加好友/,/0\d{2,3}[- ]?\d{3,4}[- ]?\d{3,4}/,/09\d{8}/,/團購|下單|訂購|限時優惠|特價中|代理加盟|招募代理|保證獲利|投資報酬|博弈|娛樂城|貸款|借錢|刷單|兼職賺錢|在家賺錢|免費領取|點擊連結|點我頭像|看我主頁/];
+  function blocked(t){for(var i=0;i<BLOCK.length;i++)if(BLOCK[i].test(t))return true;return false}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function ago(ts){var m=Math.floor((Date.now()-ts)/60000);if(m<1)return"剛剛";if(m<60)return m+" 分鐘前";var h=Math.floor(m/60);if(h<24)return h+" 小時前";return Math.floor(h/24)+" 天前"}
+  function api(data){
+    var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])});
+    fd.append("client",clientId);
+    return fetch(QA_API_URL,{method:"POST",body:fd}).then(function(r){return r.json()});
+  }
+  function acts(id,isPost){
+    return '<div class="acts">'
+      +'<button type="button" data-like="'+id+'">❤ 有幫助</button>'
+      +(isPost?'<button type="button" data-reply-toggle="'+id+'">回答這個問題</button>':'')
+      +'<button type="button" class="report" data-report="'+id+'">🚨 檢舉</button></div>';
+  }
+  function render(posts){
+    if(!posts.length){statusEl.textContent="目前還沒有討論，歡迎第一個提問！";listEl.innerHTML="";return}
+    statusEl.textContent="共 "+posts.length+" 則討論（熱門置頂，其餘新到舊；只保留 3 天）";
+    listEl.innerHTML=posts.map(function(p){
+      var reps=(p.replies||[]).map(function(r){
+        return '<div class="reply"><div class="meta"><b>'+esc(r.name)+'</b><span>'+ago(r.ts)+'</span>'
+          +(r.likes?'<span>❤ '+r.likes+'</span>':'')+'</div>'
+          +'<p class="body">'+esc(r.body)+'</p>'+acts(r.id,false)+'</div>';
+      }).join("");
+      return '<article class="post'+(p.hot?' hot':'')+'">'
+        +'<div class="meta">'+(p.hot?'<span class="badge hotb">🔥 熱門置頂</span>':'')
+        +'<span class="badge">'+esc(p.cat)+'</span><b>'+esc(p.name)+'</b><span>'+ago(p.ts)+'</span>'
+        +(p.likes?'<span>❤ '+p.likes+'</span>':'')+'<span>回答 '+(p.replies?p.replies.length:0)+'</span></div>'
+        +'<h4>'+esc(p.title)+'</h4><p class="body">'+esc(p.body)+'</p>'
+        +acts(p.id,true)
+        +(reps?'<div class="replies">'+reps+'</div>':'')
+        +'<div class="replyform" id="rf-'+p.id+'">'
+        +'<label class="f">你的稱呼（可不填）</label><input type="text" maxlength="20" id="rn-'+p.id+'" placeholder="例如：做烘焙十年的師傅">'
+        +'<label class="f">你的回答</label><textarea maxlength="1000" id="rb-'+p.id+'" placeholder="用文字回答就好，不能貼連結、LINE 或推銷。"></textarea>'
+        +'<div class="btnrow"><button type="button" class="btn" data-reply-send="'+p.id+'">送出回答</button></div></div>'
+        +'</article>';
+    }).join("");
+  }
+  function load(){
+    if(!QA_API_URL){statusEl.textContent="討論區後端部署中，提問功能即將開放。先用下面的表格把問題整理好。";return}
+    statusEl.textContent="討論載入中…";
+    fetch(QA_API_URL).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.ok)render(d.posts||[]);else statusEl.textContent="討論載入失敗，請重新整理。";
+    }).catch(function(){statusEl.textContent="討論載入失敗，請檢查網路後重新整理。"});
+  }
+  function send(data,okMsg){
+    if(!QA_API_URL){msgEl.textContent="討論區後端部署中，提問功能即將開放。";return Promise.resolve()}
+    msgEl.textContent="送出中…";
+    return api(data).then(function(d){
+      msgEl.textContent=(d&&d.ok)?(d.message||okMsg):((d&&d.error)||"送出失敗，請稍後再試。");
+      if(d&&d.ok)load();
+    }).catch(function(){msgEl.textContent="送出失敗，請檢查網路後再試。"});
+  }
+  document.getElementById("postBtn").addEventListener("click",function(){
+    var name=document.getElementById("pname").value.trim(),
+        cat=document.getElementById("pcat").value,
+        title=document.getElementById("ptitle").value.trim(),
+        body=document.getElementById("pbody").value.trim();
+    if(!title||!body){msgEl.textContent="請填菜名或主題，和你的問題。";return}
+    if(blocked(name+" "+title+" "+body)){msgEl.textContent="內容含有連結、LINE、電話或推銷字眼，討論區只能用文字討論喔。";return}
+    send({action:"post",name:name,cat:cat,title:title,body:body},"提問送出了！記得 3 天內回來看回答。").then(function(){
+      document.getElementById("ptitle").value="";document.getElementById("pbody").value="";
+    });
+  });
+  document.getElementById("refreshBtn").addEventListener("click",load);
+  listEl.addEventListener("click",function(ev){
+    var t=ev.target;
+    if(t.dataset.like){send({action:"like",targetId:t.dataset.like},"謝謝你的鼓勵 ❤")}
+    else if(t.dataset.report){
+      if(confirm("檢舉這則內容？檢舉滿 3 次會自動下架。保護自己，也保護別人。"))
+        send({action:"report",targetId:t.dataset.report,reason:"客人檢舉"},"謝謝你的檢舉，保護自己也保護別人。");
+    }
+    else if(t.dataset.replyToggle){
+      var f=document.getElementById("rf-"+t.dataset.replyToggle);
+      f.style.display=(f.style.display==="block")?"none":"block";
+    }
+    else if(t.dataset.replySend){
+      var id=t.dataset.replySend,
+          name=document.getElementById("rn-"+id).value.trim(),
+          body=document.getElementById("rb-"+id).value.trim();
+      if(!body){msgEl.textContent="請填你的回答。";return}
+      if(blocked(name+" "+body)){msgEl.textContent="內容含有連結、LINE、電話或推銷字眼，討論區只能用文字討論喔。";return}
+      send({action:"reply",postId:id,name:name,body:body},"回答送出了，謝謝師傅幫忙 ❤");
+    }
+  });
+  load();
+})();
+</script>
 <script>
 (function(){
   var out=document.getElementById("out"),copyBtn=document.getElementById("copyBtn");
