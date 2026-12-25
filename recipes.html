@@ -95,7 +95,11 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    (previous version covered the subtitle's lower half on phones). */
 .stage{overflow:visible;transform:translate(-50%,-45.5%)}
 .stage iframe{top:-384px;height:calc(100% + 560px)}
-.p-blackbar{bottom:-245px;height:334px;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box}
+.p-blackbar{bottom:-245px;height:334px;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box;transition:transform .3s ease}
+/* Drive progress line sits just above the brand bar and cannot be styled
+   cross-origin. Chrome shows for 2s on open/tap (showChrome), then the bar
+   slides up 30px to cover the progress line; tapping slides it back down. */
+.player:not(.chrome) .p-blackbar{transform:translateY(-30px)}
 .p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
 .stage::before{content:none}
