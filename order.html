@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小吃店點餐＋簡單記帳｜畚旦阿北免費贈送</title>
-<meta name="description" content="小吃店點餐頁，傳統點菜單樣子；客人手機掃桌號 QR 點餐，老闆用手機或桌機掃描槍記帳。免登入、不用 Google、不用 LINE。完全免費，禁止販售。">
+<meta name="description" content="小吃店點餐頁，傳統點菜單樣子；客人手機掃桌號 QR 點餐，老闆用手機或桌機掃描槍記帳，多人同桌可自動合單。免登入、不用 Google、不用 LINE。完全免費，禁止販售。">
 <meta name="author" content="畚旦阿北的廚藝站">
 <meta name="copyright" content="畚旦阿北免費贈送｜禁止販售、禁止倒賣、禁止移除署名後冒充原作">
 <meta name="rights" content="免費使用與分享官方連結；禁止販售、倒賣或移除署名冒充原作。官方網址：https://beefsteak5172.github.io/D-c-fastfood/order.html">
@@ -47,6 +47,31 @@ a{color:#8e241c;font-weight:700}
 .scanbox{background:#fff;border:2px solid #b03a2e;border-radius:10px;padding:12px;margin-top:14px}
 .scanbox label{margin-top:0;font-size:19px}
 .scanmsg{color:#8e241c;font-weight:700;line-height:1.6;margin:8px 0 0}
+.flash{background:#e7f3ec;border:2px solid #1f6b52;color:#14532d;border-radius:10px;padding:13px 14px;line-height:1.7;font-size:18px;font-weight:900;margin-top:14px}
+.mergebox{background:#fff7e8;border:3px solid #b03a2e;border-radius:12px;padding:14px;margin-top:16px}
+.mergebox>h2{margin-top:0}
+.mergegroup{background:#fff;border:2px solid #e0c084;border-radius:12px;padding:14px;margin-top:12px}
+.mergegroup h3{margin:0 0 8px;font-size:23px;color:#8e241c;line-height:1.4}
+.mergegroup .codes{font-weight:900;line-height:1.7;margin-bottom:8px}
+.pending-order{border-top:1px dashed #c9a86a;padding:10px 0;line-height:1.6}
+.pending-order button{width:auto;font-size:15px;padding:8px 14px;margin:6px 0 0}
+.merge-actions button{margin-top:10px}
+.warning{background:#fff1f2;border:3px solid #b91c1c;color:#7f1d1d;border-radius:12px;padding:14px;line-height:1.7;font-size:17px;margin-top:14px}
+.warning b{font-size:19px}
+.oknote{background:#e7f3ec;border:1.5px solid #1f6b52;color:#14532d;border-radius:10px;padding:10px 12px;line-height:1.6;margin-top:14px;font-weight:700}
+.idle-overlay{position:fixed;inset:0;background:rgba(43,33,24,.72);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.idle-overlay[hidden]{display:none!important}
+.idle-card{background:#fffaf0;border:3px double #b03a2e;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.idle-card h2{border:0;margin:0 0 10px;font-size:28px}
+.idle-count{font-size:54px;font-weight:900;color:#8e241c;line-height:1.1}
+.table-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.table-qr-card{background:#fff;border:2px solid #e0c084;border-radius:12px;padding:14px;text-align:center}
+.table-qr-card img{width:min(72vw,260px);border:8px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.table-qr-card .big{margin:8px 0}
+.btnlink{display:block;width:100%;font-size:18px;font-weight:900;padding:13px;border:2px solid #b03a2e;border-radius:10px;background:#fff;color:#8e241c;margin-top:10px;text-decoration:none;text-align:center}
+.ticket .qr-sheet{text-align:center;page-break-after:always}
+.ticket .qr-sheet:last-child{page-break-after:auto}
+.ticket .qr-sheet img{width:320px;max-width:90%}
 .official-note{max-width:560px;margin:0 auto;padding:14px 14px 0}
 .official-note .box{background:#8e241c;color:#fff;border-radius:10px;padding:14px 16px;line-height:1.7;font-size:17px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .official-note a{color:#fff;text-decoration:underline;word-break:break-all}
@@ -2470,6 +2495,233 @@ function printTicketHtml(html){
   window.print();
   setTimeout(done,1000);
 }
+var MERGE_KEY="order_merge_groups";
+function tableKeyOf(o){return String((o&&o.t)||"").trim()}
+function tableLabel(key){return key?("桌號 "+key):"未填桌號"}
+function validOrder(o){return !!(o&&o.i&&Array.isArray(o.it)&&typeof o.total==="number")}
+function loadMergeGroups(){
+  var raw=load(MERGE_KEY,[]),groups=[],byKey={},seen={};
+  if(!Array.isArray(raw))return [];
+  raw.forEach(function(g){
+    if(!g||!Array.isArray(g.orders))return;
+    var key=String(g.table||"").trim(),orders=[];
+    g.orders.forEach(function(o){
+      if(validOrder(o)&&!seen[o.i]){seen[o.i]=true;orders.push(o)}
+    });
+    if(!orders.length)return;
+    if(byKey[key]){byKey[key].orders=byKey[key].orders.concat(orders)}
+    else{var group={table:key,orders:orders,createdAt:g.createdAt||Date.now(),updatedAt:g.updatedAt||Date.now()};byKey[key]=group;groups.push(group)}
+  });
+  return groups;
+}
+function saveMergeGroups(groups){
+  var clean=(groups||[]).filter(function(g){return g&&Array.isArray(g.orders)&&g.orders.length});
+  save(MERGE_KEY,clean);
+  return clean;
+}
+function findMergeGroup(groups,key){
+  for(var i=0;i<groups.length;i++)if(groups[i].table===key)return groups[i];
+  return null;
+}
+function pendingGroupForOrder(id,groups){
+  groups=groups||loadMergeGroups();
+  for(var i=0;i<groups.length;i++){
+    if(groups[i].orders.some(function(o){return o.i===id}))return groups[i];
+  }
+  return null;
+}
+function isRecorded(id){return load("order_orders",[]).some(function(o){return o.i===id})}
+function addToMerge(o){
+  if(!validOrder(o))return {status:"invalid"};
+  if(isRecorded(o.i))return {status:"recorded"};
+  var groups=loadMergeGroups(),pending=pendingGroupForOrder(o.i,groups);
+  if(pending)return {status:"already",group:pending,groups:groups};
+  var key=tableKeyOf(o),group=findMergeGroup(groups,key);
+  if(!group){group={table:key,orders:[],createdAt:Date.now(),updatedAt:Date.now()};groups.push(group)}
+  group.orders.push(JSON.parse(JSON.stringify(o)));
+  group.updatedAt=Date.now();
+  saveMergeGroups(groups);
+  return {status:"added",group:group,groups:groups};
+}
+function handleScannedOrder(o){
+  if(!validOrder(o))return {status:"invalid"};
+  if(isRecorded(o.i))return {status:"recorded"};
+  var groups=loadMergeGroups(),pending=pendingGroupForOrder(o.i,groups);
+  if(pending)return {status:"already",group:pending,groups:groups};
+  if(priceCheckOrder(o).hasDiff)return {status:"confirm",groups:groups,priceDiff:true};
+  if(!findMergeGroup(groups,tableKeyOf(o)))return {status:"confirm",groups:groups};
+  return addToMerge(o);
+}
+function removeFromMerge(key,id){
+  var groups=loadMergeGroups(),removed=null;
+  groups.forEach(function(g){
+    if(g.table!==key)return;
+    g.orders=g.orders.filter(function(o){
+      if(o.i===id){removed=o;return false}
+      return true;
+    });
+    g.updatedAt=Date.now();
+  });
+  groups=saveMergeGroups(groups);
+  return {removed:removed,group:findMergeGroup(groups,key),groups:groups};
+}
+function cancelMergeGroup(key){
+  var groups=loadMergeGroups(),group=findMergeGroup(groups,key);
+  groups=saveMergeGroups(groups.filter(function(g){return g.table!==key}));
+  return {group:group,groups:groups};
+}
+function completeMergeGroup(key){
+  var groups=loadMergeGroups(),group=findMergeGroup(groups,key);
+  if(!group)return {list:[],added:[],total:0,groups:groups};
+  var list=group.orders.slice(),orders=load("order_orders",[]),seen={},added=[];
+  orders.forEach(function(o){seen[o.i]=true});
+  list.forEach(function(o){
+    if(seen[o.i])return;
+    var rec=JSON.parse(JSON.stringify(o));
+    rec.day=today();
+    orders.push(rec);added.push(rec);seen[o.i]=true;
+  });
+  save("order_orders",orders);
+  groups=saveMergeGroups(groups.filter(function(g){return g.table!==key}));
+  return {list:list,added:added,total:mergeOrders(list).total,groups:groups};
+}
+function backupData(){
+  return {store:load("order_store",""),menu:load("order_menu",""),orders:load("order_orders",[]),mergeGroups:loadMergeGroups(),exportedAt:new Date().toISOString()};
+}
+function restoreBackupData(d){
+  if(!d||typeof d!=="object")throw new Error("bad backup");
+  store=d.store||"";
+  menuText=d.menu||menuText;
+  save("order_store",store);
+  save("order_menu",menuText);
+  save("order_orders",Array.isArray(d.orders)?d.orders:[]);
+  if(Array.isArray(d.mergeGroups))saveMergeGroups(d.mergeGroups);
+  return d;
+}
+function setFlash(msg){try{sessionStorage.setItem("order_flash",msg||"")}catch(e){}}
+function takeFlash(){
+  try{var msg=sessionStorage.getItem("order_flash")||"";sessionStorage.removeItem("order_flash");return msg}catch(e){return ""}
+}
+function goOwnerMerge(msg){
+  setFlash(msg);
+  location.href=base()+"#merge";
+}
+function mergeGroupsHtml(groups){
+  var html='<section class="mergebox" id="mergeBox" aria-label="同桌合單中"><h2>同桌合單中</h2>';
+  if(!groups.length){
+    return html+'<div class="note">還沒有合單。多人同桌時，第一張訂單按「開始同桌合單」，之後同桌其他人的訂單用掃描槍掃，會自動加進來。</div></section>';
+  }
+  html+=groups.map(function(g,gi){
+    var m=mergeOrders(g.orders);
+    return '<div class="mergegroup"><h3>'+esc(tableLabel(g.table))+'合單中｜'+g.orders.length+' 張｜總額 '+money(m.total)+'</h3>'+
+    '<div class="codes">認證碼：'+esc(m.codes.join("、")||"無")+'</div>'+
+    m.items.map(function(x){return '<div class="row"><span class="nm">'+esc(x[0])+' × '+x[2]+'</span><span class="pr">'+money(x[1]*x[2])+'</span></div>'}).join("")+
+    '<div class="total">合單總額 '+money(m.total)+'</div>'+
+    g.orders.map(function(o){
+      return '<div class="pending-order"><b>認證碼 '+esc(o.c||"")+'</b>｜'+money(o.total)+'<br>'+
+      (o.it||[]).map(function(x){return esc(x[0])+"×"+x[2]}).join("、")+
+      '<br><button type="button" data-merge-remove="'+gi+'" data-order-id="'+esc(o.i)+'">移除這張</button></div>';
+    }).join("")+
+    '<div class="merge-actions"><button type="button" data-merge-complete="'+gi+'">合單記帳並列印</button>'+
+    '<button type="button" class="alt" data-merge-print="'+gi+'">只列印合單</button>'+
+    '<button type="button" class="alt" data-merge-cancel="'+gi+'">取消這桌合單</button></div></div>';
+  }).join("");
+  return html+'</section>';
+}
+var DEFAULT_MENU_TEXT="滷肉飯 35\n雞肉飯 45\n乾麵 40\n貢丸湯 30\n燙青菜 35\n滷蛋 15\n紅茶 20";
+function parseMenuText(text){
+  var dishes=[];
+  String(text||"").split(/\n/).forEach(function(line){
+    var mm=line.trim().match(/^(.+?)[\s,，]+(\d+)$/);
+    if(mm)dishes.push([mm[1].trim(),+mm[2]]);
+  });
+  return dishes;
+}
+function currentMenuDishes(){return parseMenuText(load("order_menu",DEFAULT_MENU_TEXT))}
+function priceCheckOrder(o){
+  var dishes=currentMenuDishes(),prices={},diffs=[],currentTotal=0,guestItemsTotal=0,unknown=0;
+  dishes.forEach(function(d){if(!(d[0] in prices))prices[d[0]]=Number(d[1])});
+  (o.it||[]).forEach(function(x){
+    var name=String(x[0]),guestPrice=Number(x[1]),qty=Number(x[2]||0);
+    guestItemsTotal+=guestPrice*qty;
+    if(name in prices){
+      currentTotal+=prices[name]*qty;
+      if(prices[name]!==guestPrice)diffs.push({name:name,qty:qty,guestPrice:guestPrice,currentPrice:prices[name],unknown:false});
+    }else{
+      unknown++;
+      diffs.push({name:name,qty:qty,guestPrice:guestPrice,currentPrice:null,unknown:true});
+    }
+  });
+  if(Number(o.total)!==guestItemsTotal){
+    diffs.push({name:"訂單總額",qty:1,guestPrice:Number(o.total),currentPrice:guestItemsTotal,unknown:false,totalMismatch:true});
+  }
+  return {hasDiff:diffs.length>0,diffs:diffs,guestTotal:Number(o.total||0),currentTotal:currentTotal,unknown:unknown};
+}
+function priceWarningHtml(check){
+  if(!check.hasDiff)return '<div class="oknote">價格與目前菜單一致。</div>';
+  return '<div class="warning"><b>⚠ 菜單可能已更新，請老闆確認金額</b><br>'+
+  '客人訂單總額：<b>'+money(check.guestTotal)+'</b><br>'+
+  '目前菜單總額：<b>'+money(check.currentTotal)+'</b>'+(check.unknown?"（目前菜單沒有的菜未計入）":"")+'<br>'+
+  check.diffs.map(function(d){
+    if(d.totalMismatch)return '訂單總額 '+money(d.guestPrice)+'，品項加總 '+money(d.currentPrice);
+    if(d.unknown)return esc(d.name)+' × '+d.qty+'：客人 '+money(d.guestPrice)+'／份，目前菜單沒有這道菜';
+    return esc(d.name)+' × '+d.qty+'：客人 '+money(d.guestPrice)+'／份，目前 '+money(d.currentPrice)+'／份';
+  }).join("<br>")+
+  '<br>下面按鈕會照<b>客人總額 '+money(check.guestTotal)+'</b>記帳或合單，不會默默改金額。若要照新價格，請客人重新掃新桌號 QR 點餐。</div>';
+}
+function parseTables(text){
+  var seen={},tables=[];
+  String(text||"").split(/[,，、\n]+/).forEach(function(part){
+    var table=part.trim();
+    if(table&&!seen[table]){seen[table]=true;tables.push(table)}
+  });
+  return tables.length?tables:[""];
+}
+function buildTableQrs(storeName,dishes,tables){
+  return tables.map(function(table){
+    return {table:table,url:base()+"?m="+b64e({s:storeName,d:dishes})+(table?"&t="+encodeURIComponent(table):"")};
+  });
+}
+function safeFilePart(s){return String(s||"未填桌號").replace(/[\\/:*?"<>|]/g,"-")}
+function tableQrBatchHtml(list){
+  return '<div id="tableQrBatch"><div class="note">已產生 '+list.length+' 張桌號 QR。每張都可以單獨列印或下載存圖；改菜名或價格後，要重做、重印 QR。</div>'+
+  (list.length>1?'<button type="button" id="printAllTableQr">列印全部桌號 QR</button>':"")+
+  '<div class="table-qr-grid">'+list.map(function(item,i){
+    return '<div class="table-qr-card"><img alt="'+esc(tableLabel(item.table))+' QR" src="'+item.img+'">'+
+    '<p class="big"><b>'+esc(item.store||"小吃店")+'｜'+esc(tableLabel(item.table))+'</b><br>請掃 QR 點餐<br>'+
+    '<span style="font-size:14px;line-height:1.6">'+BRAND_LINE+'<br>官方網址：'+OFFICIAL_URL+'</span></p>'+
+    '<button type="button" data-print-table-qr="'+i+'">列印這張桌號 QR</button>'+
+    '<a class="btnlink" href="'+item.img+'" download="桌號-'+esc(safeFilePart(item.table))+'-QR.png">下載存圖</a></div>';
+  }).join("")+'</div></div>';
+}
+function qrSheetHtml(item){
+  return '<div class="ticket qr-sheet"><h1>'+esc(item.store||"小吃店")+'</h1>'+
+  '<div class="tmeta">'+esc(tableLabel(item.table))+'<br>請掃 QR 點餐</div>'+
+  '<img alt="'+esc(tableLabel(item.table))+' QR" src="'+item.img+'">'+ticketFooter()+'</div>';
+}
+function makeIdleGuard(onWarn,onCancel,warnMs,cancelSeconds,tickMs){
+  var warnTimer=null,cancelTimer=null,left=cancelSeconds;
+  function clearTimers(){
+    if(warnTimer)clearTimeout(warnTimer);
+    if(cancelTimer)clearInterval(cancelTimer);
+    warnTimer=null;cancelTimer=null;
+  }
+  function warn(){
+    left=cancelSeconds;
+    onWarn(left);
+    cancelTimer=setInterval(function(){
+      left--;
+      if(left<=0){clearTimers();onCancel()}
+      else onWarn(left);
+    },tickMs||1000);
+  }
+  function reset(){
+    clearTimers();
+    warnTimer=setTimeout(warn,warnMs);
+  }
+  return {reset:reset,stop:clearTimers};
+}
+var lastTableQrs=[];
 function normalizeScan(text){
   return String(text||"").replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})
     .replace(/\u3000/g," ").replace(/[\u2010-\u2015\u2212]/g,"-").replace(/\s+/g,"").trim();
@@ -2483,28 +2735,44 @@ function parseScanOrder(text){
 }
 if(params.get("m")&&!isMobile){app.innerHTML='<div class="paper"><h1>請用手機掃桌號 QR</h1><p class="sub">客人點餐請用手機或平板</p><p class="big">請用手機掃桌上的 QR 點餐。店家記帳可以用手機，也可以裝在桌機加掃描槍。</p></div>';return}
 function downloadBackup(auto){
-  var data={store:load("order_store",""),menu:load("order_menu",""),orders:load("order_orders",[]),exportedAt:new Date().toISOString()};
+  var data=backupData();
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   a.download="點餐記帳備份-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
   save("order_last_backup",today());
 }
 function autoBackup(){
   var orders=load("order_orders",[]),last=load("order_last_backup","");
-  var old=orders.some(function(o){return o.day<today()});
+  var old=orders.some(function(o){return o.day<today()})||loadMergeGroups().some(function(g){return today(new Date(g.createdAt||Date.now()))<today()});
   if(old&&last<today()){try{downloadBackup(true)}catch(e){}}
 }
 /* 客人點餐 */
 if(params.get("m")){
   var menu;try{menu=b64d(params.get("m"))}catch(e){app.innerHTML='<div class="paper"><h1>菜單讀不到</h1><p class="big">請重新掃桌上的 QR。</p></div>';return}
   var table=params.get("t")||"",qty=menu.d.map(function(){return 0});
+  var idleGuard=makeIdleGuard(function(left){
+    var overlay=document.getElementById("idleOverlay"),count=document.getElementById("idleCountText"),big=document.getElementById("idleCountBig");
+    if(overlay)overlay.hidden=false;
+    if(count)count.textContent=left;
+    if(big)big.textContent=left;
+  },function(){
+    qty=menu.d.map(function(){return 0});
+    render();
+    idleGuard.reset();
+  },60000,10);
   function render(){
     var total=0,rows=menu.d.map(function(d,i){total+=d[1]*qty[i];
       return '<div class="row"><span class="nm">'+esc(d[0])+'</span><span class="pr">'+money(d[1])+'</span><span class="qty"><button data-i="'+i+'" data-v="-1">−</button><b>'+qty[i]+'</b><button data-i="'+i+'" data-v="1">＋</button></span></div>'}).join("");
     app.innerHTML='<div class="paper"><h1>'+esc(menu.s||"小吃店")+'</h1><p class="sub">點菜單'+(table?"｜桌號 "+esc(table):"")+'</p>'+rows+
     '<div class="total">總共 '+money(total)+'</div><button id="go" '+(total?"":"disabled")+'>點好了，產生訂單 QR</button>'+
-    '<div class="note">點好後會出現訂單 QR 和 4 位認證碼，請給老闆掃描確認。收錢前老闆會再核對。</div></div>';
-    app.querySelectorAll(".qty button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;qty[i]=Math.max(0,Math.min(99,qty[i]+ +b.dataset.v));render()}});
+    '<div class="note">點好後會出現訂單 QR 和 4 位認證碼，請給老闆掃描確認。收錢前老闆會再核對。</div></div>'+
+    '<div class="idle-overlay" id="idleOverlay" hidden><div class="idle-card"><h2>還在點餐嗎？</h2><p class="big"><span id="idleCountText">10</span> 秒後取消</p><div class="idle-count" id="idleCountBig">10</div><button id="idleContinue" type="button">還在點餐，繼續</button></div></div>';
+    app.querySelectorAll(".qty button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;qty[i]=Math.max(0,Math.min(99,qty[i]+ +b.dataset.v));render();idleGuard.reset()}});
+    document.getElementById("idleContinue").onclick=function(){
+      document.getElementById("idleOverlay").hidden=true;
+      idleGuard.reset();
+    };
     document.getElementById("go").onclick=function(){
+      idleGuard.stop();
       var items=[];menu.d.forEach(function(d,i){if(qty[i])items.push([d[0],d[1],qty[i]])});
       var code=String(Math.floor(1000+Math.random()*9000));
       var order={i:Date.now().toString(36)+Math.random().toString(36).slice(2,8),c:code,s:menu.s||"",t:table,it:items,total:total,ts:Date.now()};
@@ -2516,65 +2784,106 @@ if(params.get("m")){
       '<div class="note">請把這個畫面給老闆掃描。老闆確認認證碼一樣，才算點餐完成。</div></div>';
     };
   }
-  render();return;
+  render();idleGuard.reset();return;
 }
 /* 老闆確認收單 */
 if(params.get("o")){
   var o;try{o=b64d(params.get("o"))}catch(e){app.innerHTML='<div class="paper"><h1>訂單讀不到</h1><p class="big">請客人重新產生訂單 QR。</p></div>';return}
   var orders=load("order_orders",[]),done=orders.some(function(x){return x.i===o.i});
+  var groups=loadMergeGroups(),pending=pendingGroupForOrder(o.i,groups),existing=findMergeGroup(groups,tableKeyOf(o));
+  var priceCheck=priceCheckOrder(o),amountSuffix=priceCheck.hasDiff?("（照客人總額 "+money(o.total)+"）"):"";
+  var actionHtml="";
+  if(done){
+    actionHtml='<div class="note">這張單已經記過了，不會重複記帳。需要紙單可以按下面補印。</div>';
+  }else if(pending){
+    actionHtml='<div class="note">這張單已經加入'+esc(tableLabel(pending.table))+'合單，不會重複加。回店家頁就能看合單、繼續掃下一位，或按「合單記帳並列印」。</div>'+
+    '<button id="goMerge">回店家頁看合單</button>';
+  }else if(existing){
+    actionHtml='<button id="joinMerge">加入'+esc(tableLabel(existing.table))+'合單'+esc(amountSuffix)+'</button>'+
+    '<button class="alt" id="rec">單獨記帳'+esc(amountSuffix)+'</button>';
+  }else{
+    actionHtml='<button id="startMerge">開始同桌合單'+esc(amountSuffix)+'</button>'+
+    '<button class="alt" id="rec">單獨記帳'+esc(amountSuffix)+'</button>';
+  }
   app.innerHTML='<div class="paper"><h1>確認收單</h1><p class="sub">'+esc(o.s||"")+(o.t?"｜桌號 "+esc(o.t):"")+'</p>'+
   o.it.map(function(x){return '<div class="row"><span class="nm">'+esc(x[0])+' × '+x[2]+'</span><span class="pr">'+money(x[1]*x[2])+'</span></div>'}).join("")+
   '<div class="total">總共 '+money(o.total)+'</div><p class="sub">客人畫面上的認證碼應該是</p><div class="code">'+esc(o.c)+'</div>'+
-  (done?'<div class="note">這張單已經記過了，不會重複記帳。需要紙單可以按下面補印。</div>':'<button id="rec">認證碼一樣，記帳</button>')+
+  priceWarningHtml(priceCheck)+
+  actionHtml+
   '<button class="alt" id="printOrder">列印這張單</button>'+
   '<button class="alt" id="home">回店家頁</button></div>';
   document.getElementById("printOrder").onclick=function(){printTicketHtml(orderTicketHtml(o))};
   document.getElementById("home").onclick=function(){location.href=base()};
+  var goMerge=document.getElementById("goMerge");
+  if(goMerge)goMerge.onclick=function(){goOwnerMerge("這張單已在"+tableLabel(pending.table)+"合單裡，請掃下一位同桌客人，或按合單記帳並列印。")};
+  var mergeBtn=document.getElementById("startMerge")||document.getElementById("joinMerge");
+  if(mergeBtn)mergeBtn.onclick=function(){
+    var wasExisting=!!existing,result=addToMerge(o);
+    if(result.status==="recorded"){alert("這張單已經記過了。");location.href=base();return}
+    var g=result.group,m=mergeOrders(g.orders);
+    goOwnerMerge((wasExisting?"已加入":"已開始")+tableLabel(g.table)+"合單，目前 "+g.orders.length+" 張，總額 "+money(m.total)+"。請用掃描槍掃下一位同桌客人的訂單 QR，會自動加入；都掃完再按「合單記帳並列印」。");
+  };
   var rec=document.getElementById("rec");
   if(rec)rec.onclick=function(){
     var list=load("order_orders",[]);
     if(list.some(function(x){return x.i===o.i})){alert("這張單已經記過了。");location.href=base();return}
+    if(pendingGroupForOrder(o.i)){alert("這張單已經在合單裡，請回店家頁完成合單。");goOwnerMerge("這張單已在合單裡，請完成合單記帳。");return}
     o.day=today();list.push(o);save("order_orders",list);alert("記帳完成："+money(o.total));location.href=base();
   };
   return;
 }
 /* 店家頁 */
 autoBackup();
-var store=load("order_store",""),menuText=load("order_menu","滷肉飯 35\n雞肉飯 45\n乾麵 40\n貢丸湯 30\n燙青菜 35\n滷蛋 15\n紅茶 20");
-function owner(qrHtml){
-  var orders=load("order_orders",[]),t=today(),m=t.slice(0,7);
+var store=load("order_store",""),menuText=load("order_menu",DEFAULT_MENU_TEXT);
+function owner(qrHtml,flashMsg,focusMerge){
+  var orders=load("order_orders",[]),t=today(),m=t.slice(0,7),groups=loadMergeGroups();
   var daySum=orders.filter(function(o){return o.day===t}).reduce(function(a,o){return a+o.total},0);
   var monSum=orders.filter(function(o){return (o.day||"").slice(0,7)===m}).reduce(function(a,o){return a+o.total},0);
   var recent=orders.slice(-30).reverse();
   app.innerHTML='<div class="paper"><h1>小吃店點餐</h1><p class="sub">傳統點菜單｜免登入、不用 Google、不用 LINE</p>'+
+  '<div class="note"><b>多人合單三步：</b>1. 第一張按「開始同桌合單」。2. 同桌其他人逐張掃描，會自動加入。3. 按「合單記帳並列印」。</div>'+
+  (flashMsg?'<div class="flash" id="flashMsg">'+esc(flashMsg)+'</div>':"")+
+  mergeGroupsHtml(groups)+
+  '<div class="scanbox"><label for="scan">掃描槍掃客人的訂單 QR</label><input id="scan" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="先點這裡，再用掃描槍掃訂單 QR"><p class="scanmsg" id="scanmsg">'+(groups.length?"已有合單的桌號，掃描後會自動加入該桌合單，不用再按記帳。":"桌機請先點這個框，再掃客人畫面上的訂單 QR；也可以貼上訂單網址後按 Enter。手機也可以用相機掃。")+'</p></div>'+
+  '<h2>記帳</h2><div class="stat"><div>今天<b>'+money(daySum)+'</b></div><div>本月<b>'+money(monSum)+'</b></div></div>'+
+  '<div class="note">合單完成前，待合單金額不會計入今天／本月營業額；按「合單記帳並列印」後才一次記入。同一張單只會記一次。帳和待合單存在這台記帳裝置的瀏覽器裡，請固定用同一台（手機或桌機）、同一個瀏覽器，不要用 LINE 裡面開。手機和桌機不會自動同步，兩邊都記帳會分成兩份。</div>'+
+  '<h2>菜單與桌號 QR</h2>'+
   '<label>店名</label><input id="store" value="'+esc(store)+'" placeholder="例如：阿明小吃">'+
   '<label>菜單（一行一道：菜名 價格）</label><textarea id="menu">'+esc(menuText)+'</textarea>'+
-  '<label>桌號</label><input id="table" placeholder="例如：1">'+
+  '<label>桌號（可多個，逗號分開）</label><input id="table" placeholder="例如：1,2,3,外帶">'+
+  '<div class="note">只做一桌就填一個桌號；多桌可一次填 1,2,3,外帶，會一次產生全部桌號 QR。</div>'+
   '<button id="make">存菜單，做桌號 QR</button>'+(qrHtml||"")+
-  '<h2>記帳</h2><div class="stat"><div>今天<b>'+money(daySum)+'</b></div><div>本月<b>'+money(monSum)+'</b></div></div>'+
-  '<div class="scanbox"><label for="scan">掃描槍掃客人的訂單 QR</label><input id="scan" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="先點這裡，再用掃描槍掃訂單 QR"><p class="scanmsg" id="scanmsg">桌機請先點這個框，再掃客人畫面上的訂單 QR；也可以貼上訂單網址後按 Enter。手機也可以用相機掃。</p></div>'+
-  '<div class="note">客人點好後，用手機相機或桌機掃描槍掃他畫面上的訂單 QR，核對 4 位認證碼一樣，再按「記帳」。同一張單只會記一次。帳存在這台記帳裝置的瀏覽器裡，請固定用同一台（手機或桌機）、同一個瀏覽器，不要用 LINE 裡面開。手機和桌機不會自動同步，兩邊都記帳會分成兩份。</div>'+
   '<button class="alt" id="bk">下載備份</button><label>還原備份</label><input type="file" id="rs" accept=".json,application/json">'+
-  '<h2>最近訂單</h2><div class="note">多人同桌時，每位客人各產生一張訂單 QR，老闆先逐張掃描記帳；記完在下面勾選同桌的單，再按「列印勾選訂單（同桌可合併）」，會合併成一張票，相同菜名同價格數量會加在一起。廚房要逐張出單，就在確認收單頁按「列印這張單」，或在下面按每張的「列印這張」。最近訂單只顯示 30 張。</div>'+
+  '<h2>最近訂單</h2><div class="note">最近訂單只顯示 30 張。下面的勾選合併列印是備用；平常多人同桌請用上面的合單流程。廚房要逐張出單，就在確認收單頁按「列印這張單」，或在下面按每張的「列印這張」。</div>'+
   (recent.length?'<button class="alt" id="printPicked">列印勾選訂單（同桌可合併）</button>'+recent.map(function(o){
     return '<div class="order"><label class="pick"><input type="checkbox" data-pick="'+esc(o.i)+'">勾選合併</label><b>'+esc(o.day||"")+'</b>'+(o.t?"｜桌號 "+esc(o.t):"")+'｜<b>'+money(o.total)+'</b>'+(o.c?"｜認證碼 "+esc(o.c):"")+'<br>'+
     o.it.map(function(x){return esc(x[0])+"×"+x[2]}).join("、")+'<br><button data-print="'+esc(o.i)+'">列印這張</button><button data-del="'+esc(o.i)+'">刪掉這張（記錯時）</button></div>'}).join(""):'<p class="big">還沒有訂單。</p>')+
   '</div>';
   document.getElementById("make").onclick=function(){
     store=document.getElementById("store").value.trim();menuText=document.getElementById("menu").value;
-    var table=document.getElementById("table").value.trim();
-    var dishes=[];menuText.split(/\n/).forEach(function(line){
-      var mm=line.trim().match(/^(.+?)[\s,，]+(\d+)$/);if(mm)dishes.push([mm[1].trim(),+mm[2]]);
-    });
+    var tables=parseTables(document.getElementById("table").value);
+    var dishes=parseMenuText(menuText);
     if(!dishes.length){alert("菜單看不懂。請一行一道，例如：滷肉飯 35");return}
     if(dishes.length>30){alert("菜單先限 30 道，QR 才掃得到。");return}
+    if(tables.length>50){alert("一次先做 50 張桌號 QR，分批做比較不會卡。");return}
     save("order_store",store);save("order_menu",menuText);
-    var url=base()+"?m="+b64e({s:store,d:dishes})+(table?"&t="+encodeURIComponent(table):"");
-    owner('<div class="qrbox print-area"><img alt="桌號 QR" src="'+qrImg(url)+'"><p class="big"><b>'+esc(store||"小吃店")+(table?"｜桌號 "+esc(table):"")+'</b><br>請掃 QR 點餐<br><span style="font-size:15px;line-height:1.6">畚旦阿北免費贈送｜禁止販售<br>官方網址：https://beefsteak5172.github.io/D-c-fastfood/order.html</span><br><span class="no-print">桌機可按下面按鈕直接列印；手機可長按 QR 圖存起來再列印，貼在桌上。<br>改菜名或價格後，要重做、重印 QR。</span></p><button class="no-print" id="printQr" type="button">列印桌號 QR</button></div>');
-    window.scrollTo(0,0);
+    lastTableQrs=buildTableQrs(store,dishes,tables).map(function(item){
+      item.store=store;
+      item.img=qrImg(item.url);
+      return item;
+    });
+    owner(tableQrBatchHtml(lastTableQrs));
+    var batch=document.getElementById("tableQrBatch");
+    if(batch&&batch.scrollIntoView)batch.scrollIntoView({block:"start"});
   };
-  var printBtn=document.getElementById("printQr");
-  if(printBtn)printBtn.onclick=function(){window.print()};
+  app.querySelectorAll("[data-print-table-qr]").forEach(function(b){b.onclick=function(){
+    var item=lastTableQrs[Number(b.dataset.printTableQr)];
+    if(item)printTicketHtml(qrSheetHtml(item));
+  }});
+  var printAllTableQr=document.getElementById("printAllTableQr");
+  if(printAllTableQr)printAllTableQr.onclick=function(){
+    if(lastTableQrs.length)printTicketHtml(lastTableQrs.map(qrSheetHtml).join(""));
+  };
   var scan=document.getElementById("scan"),scanmsg=document.getElementById("scanmsg"),composing=false;
   if(scan){
     scan.addEventListener("compositionstart",function(){composing=true});
@@ -2584,14 +2893,64 @@ function owner(qrHtml){
       ev.preventDefault();
       var v=parseScanOrder(scan.value);
       if(!v){scanmsg.textContent="這不是訂單 QR，或訂單讀不到。請掃客人點好後畫面上的訂單 QR，不要掃桌號 QR。你的帳沒有被清掉。";scan.select();return}
-      location.href=base()+"?o="+encodeURIComponent(v);
+      var scanned;
+      try{scanned=b64d(v)}catch(e){scanmsg.textContent="這張訂單讀不到，請客人重新產生訂單 QR。你的帳沒有被清掉。";scan.select();return}
+      var result=handleScannedOrder(scanned);
+      if(result.status==="confirm"){location.href=base()+"?o="+encodeURIComponent(v);return}
+      if(result.status==="recorded"){
+        scanmsg.textContent="這張單已經記過了，不會重複記帳。請掃下一位客人。";
+        scan.value="";scan.focus();return;
+      }
+      if(result.status==="already"){
+        var ag=result.group,am=mergeOrders(ag.orders);
+        owner("","這張單已經加入"+tableLabel(ag.table)+"合單，不會重複加。目前 "+ag.orders.length+" 張，總額 "+money(am.total)+"。請掃下一位同桌客人，或按合單記帳並列印。",true);
+        return;
+      }
+      if(result.status==="added"){
+        var g=result.group,mm=mergeOrders(g.orders);
+        owner("","已自動加入"+tableLabel(g.table)+"合單，目前 "+g.orders.length+" 張，總額 "+money(mm.total)+"。請掃下一位同桌客人，或按合單記帳並列印。",true);
+        return;
+      }
+      scanmsg.textContent="這張訂單讀不到，請客人重新產生訂單 QR。你的帳沒有被清掉。";scan.select();
     });
-    if(!isMobile)setTimeout(function(){scan.focus()},50);
+    if(focusMerge||location.hash==="#merge"){
+      setTimeout(function(){
+        var box=document.getElementById("mergeBox");
+        if(box&&box.scrollIntoView)box.scrollIntoView({block:"start"});
+        scan.focus();
+      },50);
+    }else if(!isMobile){
+      setTimeout(function(){scan.focus()},50);
+    }
   }
+  app.querySelectorAll("[data-merge-remove]").forEach(function(b){b.onclick=function(){
+    var g=loadMergeGroups()[Number(b.dataset.mergeRemove)];
+    if(!g)return;
+    var result=removeFromMerge(g.table,b.dataset.orderId);
+    owner("",result.removed?("已從"+tableLabel(g.table)+"合單移除一張。"):"這張待合單已經不在了。",true);
+  }});
+  app.querySelectorAll("[data-merge-print]").forEach(function(b){b.onclick=function(){
+    var g=loadMergeGroups()[Number(b.dataset.mergePrint)];
+    if(g)printTicketHtml(mergedTicketHtml(g.orders));
+  }});
+  app.querySelectorAll("[data-merge-cancel]").forEach(function(b){b.onclick=function(){
+    var g=loadMergeGroups()[Number(b.dataset.mergeCancel)];
+    if(!g)return;
+    if(!confirm("確定取消"+tableLabel(g.table)+"合單？這 "+g.orders.length+" 張不會記帳。"))return;
+    cancelMergeGroup(g.table);
+    owner("","已取消"+tableLabel(g.table)+"合單，沒有記帳。",true);
+  }});
+  app.querySelectorAll("[data-merge-complete]").forEach(function(b){b.onclick=function(){
+    var g=loadMergeGroups()[Number(b.dataset.mergeComplete)];
+    if(!g)return;
+    var list=g.orders.slice(),done=completeMergeGroup(g.table);
+    owner("",tableLabel(g.table)+"合單記帳完成："+list.length+" 張，總額 "+money(done.total)+"。",true);
+    printTicketHtml(mergedTicketHtml(list));
+  }});
   document.getElementById("bk").onclick=function(){downloadBackup(false);alert("備份已下載，請存好這個檔案。")};
   document.getElementById("rs").onchange=function(ev){
     var f=ev.target.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){try{var d=JSON.parse(r.result);store=d.store||"";menuText=d.menu||menuText;save("order_store",store);save("order_menu",menuText);save("order_orders",d.orders||[]);alert("還原完成。");owner()}catch(e){alert("這個備份檔讀不到。")}};
+    r.onload=function(){try{var d=JSON.parse(r.result);restoreBackupData(d);alert("還原完成。");owner("","備份已還原，待合單也一起回來了。",true)}catch(e){alert("這個備份檔讀不到。")}};
     r.readAsText(f);
   };
   app.querySelectorAll("[data-print]").forEach(function(b){b.onclick=function(){
@@ -2611,6 +2970,6 @@ function owner(qrHtml){
     save("order_orders",load("order_orders",[]).filter(function(o){return o.i!==b.dataset.del}));owner();
   }});
 }
-owner();
+owner("",takeFlash(),location.hash==="#merge");
 })();
 </script></body></html>
