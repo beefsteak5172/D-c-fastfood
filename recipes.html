@@ -1005,12 +1005,12 @@ html.elder .chips button{font-size:19px;min-height:56px}
 var home=document.getElementById('home');if(!home||document.getElementById('helpTools'))return;
 var sec=document.createElement('section');sec.id='helpTools';sec.setAttribute('aria-label','生活幫手');
 sec.innerHTML=
-'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、想開小店、需要幫助，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
+'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、開店風險、需要幫助，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
 +'<button type="button" data-ht="fridge">🧊 冰箱有什麼<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理失敗急救<small>太鹹、太油、肉太柴</small></button>'
 +'<button type="button" data-ht="cheap">💰 省錢家常菜單<small>約 100 元煮兩人份</small></button>'
-+'<button type="button" data-ht="startup">🏪 小店開業指南<small>成本、定價、保本</small></button>'
++'<button type="button" data-ht="startup">⚠️ 開店前先算風險<small>不要輕易開店</small></button>'
 +'<button type="button" data-ht="aid">🤲 惜食與求助資訊<small>食物銀行、1957 專線</small></button>'
 +'<button type="button" data-ht="elder">👵 長輩友善模式<small>大字、大按鈕、可列印</small></button>'
 +'</div><div id="htPanel"></div></div>';
@@ -1056,11 +1056,11 @@ cheap:function(){var menus=[
 ['高麗菜炒冬粉','高麗菜半顆、冬粉、紅蘿蔔、蛋或肉絲少量','高麗菜量大便宜，冬粉吸湯汁，一鍋就飽。'],
 ['馬鈴薯燉雞（少量雞肉版）','馬鈴薯、紅蘿蔔、洋蔥、雞腿 1 支','肉少菜多，醬汁拌飯，小孩長輩都好入口。']];
 return '<div class="ht-panel"><h4>💰 省錢家常菜單（約 100 元、兩人份）</h4><p class="ht-note">價格以 2026-12-25 台北傳統市場概估，地區、季節不同會差很多，請以你家附近市場為準。訣竅：買當季、市場收攤前撿便宜、蛋／豆腐／地瓜／高麗菜最划算、一鍋煮省瓦斯、剩菜隔天變炒飯。</p><ul>'+menus.map(function(m){return '<li><b>'+m[0]+'</b><br>買：'+m[1]+'<br>'+m[2]+'</li>'}).join('')+'</ul><p>想看作法，點上面搜尋框打菜名，或用「🧊 冰箱有什麼」點你買到的食材找影片。</p></div>'},
-startup:function(){return '<div class="ht-panel"><h4>🏪 小店開業指南</h4>'
-+'<p><b>先算清楚，再開店。</b>很多小店不是東西不好吃，是成本沒算、賣越多虧越多。</p>'
+startup:function(){return '<div class="ht-panel"><h4>⚠️ 開店前先算風險</h4>'
++'<p><b>不要輕易開店，開店風險很高。</b>房租、薪資、進貨每天都要付，客人卻不一定每天來。成本、保本份數和現金流沒算清楚，就不要租店面、不要借錢開；很多小店不是東西不好吃，是成本沒算、賣越多虧越多，最後連老本都賠掉。</p>'
 +'<div class="ht-formula">單份成本 ＝ 食材（含耗損）＋ 包材 ＋ 瓦斯水電分攤<br>建議售價 ＝ 單份成本 ÷ 目標食材成本率（例如成本 45 元、想壓在 35%，售價約 129 元）<br>每月保本份數 ＝ 每月固定費用（房租＋薪資＋水電）÷（售價 － 單份變動成本）</div>'
 +'<ul><li><b>菜單先少而精：</b>先賣 5–8 道你最穩的，備料少、耗損低、品質穩，再慢慢加。</li>'
-+'<li><b>每天記帳：</b>營收、進貨、報損、客單價每天記，月底才知道真賺假賺。開店前先算清楚風險，不要只看營業額；本站小店工具先暫停推廣，明天再決定，先用紙本或試算表把數字記清楚。</li>'
++'<li><b>每天記帳：</b>營收、進貨、報損、客單價每天記，月底才知道真賺假賺。不要只看營業額，先用紙本或試算表把數字記清楚；至少留幾個月房租、薪資和進貨的現金，沒客人時才撐得住。</li>'
 +'<li><b>備料看可用率：</b>去皮去骨後剩多少要算進成本，不要用買入重量算。</li>'
 +'<li><b>衛生與法規：</b>食品業者登記、衛生管理、標示與稅務規定各縣市不同，開店前先向當地衛生局／區公所確認，不要聽人家說。</li>'
 +'<li><b>先小量試賣：</b>用市集、預訂、外帶先測口味和份量，客人回購再租店面，風險小很多。</li>'
