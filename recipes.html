@@ -130,6 +130,18 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 /* Brand pill was covering the subtitle on desktop; remove it. */
 .p-end{display:none!important}
 }
+
+/* Drive player native controls: no covering bar, clicks reach the iframe
+   so Drive shows its toolbar on tap and auto-hides it. Swipe stays on
+   the left/right edge strips only. */
+.stage{overflow:hidden;transform:translate(-50%,-50%)}
+.stage iframe{left:0;width:100%;top:0;height:100%;pointer-events:auto}
+.p-blackbar{display:none!important}
+.p-end{display:none!important}
+.gesture{pointer-events:none}
+.gesture::before,.gesture::after{content:"";position:absolute;top:0;bottom:0;width:16%;pointer-events:auto}
+.gesture::before{left:0}
+.gesture::after{right:0}
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
