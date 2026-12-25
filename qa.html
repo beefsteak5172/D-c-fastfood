@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Q&amp;A 討論區｜畚旦主廚的廚藝站</title>
+<meta name="copyright" content="© 畚旦主廚的廚藝站. All rights reserved. 影片僅供本站線上觀看，禁止以任何方式下載、複製、轉載，未經授權下載屬侵權違法。">
+<meta name="author" content="畚旦主廚的廚藝站">
+<meta name="robots" content="noai, noimageai">
+<meta name="description" content="畚旦主廚的廚藝站 Q&A 討論區：配方看不懂、想創業、弱勢團體與生活料理問題，都可以在這裡提出來，由專業師傅與熱心朋友幫忙解答。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--panel:#fff;--ink:#38220f;--muted:#7a5c44;--faint:#a07c5c;--brand:#e84e1b;--brand2:#ff7a3d;--line:#f3d9bd;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.85}
+a{color:var(--brand)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,248,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .playmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand2),var(--brand));flex:0 0 auto}
+.brand h1{font-family:"Noto Serif TC",serif;font-size:20px;margin:0;font-weight:900;white-space:nowrap}
+.public-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#e84e1b;color:#fff;font-size:13px;font-weight:900;letter-spacing:1px}
+.back{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:900;color:var(--brand);text-decoration:none;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:26px 20px 10px}
+.hero{text-align:center;padding:14px 0 6px}
+.hero .icon{font-size:46px;line-height:1}
+.hero h2{font-family:"Noto Serif TC",serif;font-size:30px;margin:10px 0 8px;font-weight:900}
+.hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:680px}
+.notice{background:#fff7ed;border:1.5px solid #f2c49b;border-radius:16px;padding:18px 22px;color:#5b4632;font-size:15px;margin:24px 0 6px}
+.notice b{color:#8a3a00}
+.sec-title{font-family:"Noto Serif TC",serif;font-size:22px;margin:34px 0 14px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 24px -16px rgba(160,90,40,.45)}
+.card .ci{font-size:30px;line-height:1}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 10px 24px -16px rgba(160,90,40,.45)}
+.box ul,.box ol{margin:0;padding-left:22px;color:#5b4632;font-size:15px}
+.box li{margin:6px 0}
+.box b{color:#8a3a00}
+label.f{display:block;font-weight:900;font-size:14.5px;margin:16px 0 6px}
+label.f:first-child{margin-top:0}
+select,input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
+select:focus,input[type=text]:focus,textarea:focus{border-color:var(--brand)}
+textarea{resize:vertical;min-height:84px}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:13px 32px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--brand2),var(--brand));cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+#out{white-space:pre-wrap;background:#fff8ef;border:1.5px dashed #f2c49b;border-radius:14px;padding:16px 18px;font-size:15px;color:#5b4632;margin-top:18px;display:none}
+.chef{background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1.5px solid #f3b8c6;border-radius:18px;padding:22px 24px;text-align:center;color:#5b4632;font-size:15.5px}
+.chef h3{margin:0 0 6px;font-size:19px;color:#be123c}
+.chef p{margin:0}
+footer{max-width:960px;margin:0 auto;padding:30px 20px 40px;color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
+footer a{font-weight:700;text-decoration:none}
+@media(max-width:640px){.hero h2{font-size:25px}.brand h1{font-size:17px}main{padding:20px 14px 6px}.box,.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="recipes.html">
+      <span class="playmark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      <h1>畚旦主廚的廚藝站<span class="public-badge">公益網站</span></h1>
+    </a>
+    <a class="back" href="recipes.html">← 回配方影片</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="icon" aria-hidden="true">💬</div>
+    <h2>Q&amp;A 討論區</h2>
+    <p>有任何問題，都可以在這裡提出來。<br>配方看不懂、想創業不知道從哪裡開始、生活料理有困難，<br>請專業師傅與熱心的朋友一起幫忙解答。</p>
+  </section>
+
+  <div class="notice">
+    <b>先跟大家說聲抱歉：</b>畚旦主廚每天忙著做網站、整理配方，<b>沒有辦法一一回答每個問題</b>，還請大家見諒。所以我們開了這個討論區，請專業師傅與有經驗的朋友一起幫忙回答，讓需要幫助的人都能得到解答，也把這份溫暖傳下去。❤️<br><b>討論區每 3 天清空一次：</b>問題與回答只保留 3 天，3 天後全部清除、不再保留。重要的回答請在 3 天內看完，或自己截圖保存，清空後無法補發喔。</div>
+
+  <h3 class="sec-title">哪些問題可以在這裡問？</h3>
+  <section class="cards">
+    <div class="card">
+      <div class="ci" aria-hidden="true">🍳</div>
+      <h3>配方問題</h3>
+      <p>影片裡的配方有看不懂的地方、材料買不到想找替代、克數溫度搞不清楚、做出來失敗不知道原因，都可以提出來問。</p>
+    </div>
+    <div class="card">
+      <div class="ci" aria-hidden="true">🏪</div>
+      <h3>創業問題</h3>
+      <p>想開小吃店、早餐店、攤位，不知道要準備什麼設備、菜單怎麼定、成本怎麼算、份量怎麼抓，歡迎提出來討論。</p>
+    </div>
+    <div class="card">
+      <div class="ci" aria-hidden="true">🤝</div>
+      <h3>弱勢與生活料理</h3>
+      <p>弱勢團體、照顧家人、預算有限，想用簡單便宜的食材煮出一桌好菜，或是需要大量供餐的經驗分享，都歡迎提出來。</p>
+    </div>
+  </section>
+
+  <h3 class="sec-title">怎麼問，比較容易得到回答？</h3>
+  <section class="box">
+    <ol>
+      <li><b>寫清楚菜名或主題：</b>例如「巴斯克乳酪蛋糕烤出來塌陷」。</li>
+      <li><b>說你做到哪一步：</b>用了什麼材料、各多少克、溫度時間多少。</li>
+      <li><b>描述失敗的狀況：</b>太鹹、太乾、不凝固、烤焦……越具體越好。</li>
+      <li><b>創業問題請寫條件：</b>預算大約多少、想賣什麼、有什麼設備、預計賣幾份。</li>
+      <li><b>不要留個人資料：</b>電話、地址、身分證字號請不要寫在問題裡。</li>
+    </ol>
+  </section>
+
+  <h3 class="sec-title">先把問題整理好</h3>
+  <section class="box">
+    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">討論區的提問功能正在籌備中。先用下面的表格把問題整理好，按「整理成提問文字」複製起來，提問開放後直接貼上就可以，也方便師傅們看懂你的問題。提問後記得 <b>3 天內回來看回答</b>，討論區每 3 天清空一次，過了就看不到了。</p>
+    <label class="f" for="qcat">問題類別</label>
+    <select id="qcat">
+      <option>配方問題</option>
+      <option>創業問題</option>
+      <option>弱勢與生活料理</option>
+      <option>其他問題</option>
+    </select>
+    <label class="f" for="qtitle">菜名或主題</label>
+    <input type="text" id="qtitle" placeholder="例如：巴斯克乳酪蛋糕烤出來塌陷">
+    <label class="f" for="qbody">你的問題（做到哪一步、材料克數、失敗狀況）</label>
+    <textarea id="qbody" placeholder="例如：照影片 218 度烤 45 分鐘，出爐後中間塌下去，口感濕濕的。奶油乳酪用了 900 克，雞蛋 5 顆。"></textarea>
+    <label class="f" for="qcond">你的條件（設備、預算、份量，可不填）</label>
+    <input type="text" id="qcond" placeholder="例如：家用烤箱、預算有限、想做 20 份販售">
+    <div class="btnrow">
+      <button type="button" class="btn" id="makeBtn">整理成提問文字</button>
+      <button type="button" class="btn ghost" id="copyBtn" hidden>複製提問文字</button>
+    </div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <h3 class="sec-title">討論區規則</h3>
+  <section class="box">
+    <ul>
+      <li><b>每 3 天清空一次：</b>討論區的問題與回答只保留 3 天，每 3 天全部清空，讓版面保持乾淨、問題保持新鮮。重要的回答請在 3 天內看完或截圖保存，清空後不保留、無法補發；還沒得到回答的問題，清空後可以再重新提出。</li>
+      <li><b>互相尊重：</b>大家都是來學習和幫忙的，請禮貌提問、耐心回答，不吵架、不酸言酸語。</li>
+      <li><b>不廣告、不賣東西：</b>請不要在討論區推銷商品、拉人加入其他群組或張貼不明連結。</li>
+      <li><b>不留個人資料：</b>電話、地址、帳號等個人資料請不要公開寫出來，保護自己也保護別人。</li>
+      <li><b>健康問題先看警示：</b>過敏原與特殊體質請先看首頁「使用前請先看」；身體不適或醫療問題請諮詢醫師或營養師，討論區的回答不能代替專業醫療建議。</li>
+      <li><b>回答僅供參考：</b>配方克數與作法難免有誤差，第一次請先小量試做、邊做邊試味，成功後再放大份量。</li>
+      <li><b>尊重版權：</b>本站影片僅供線上觀看，請不要下載、錄製或轉載影片內容。</li>
+    </ul>
+  </section>
+
+  <h3 class="sec-title">邀請專業師傅一起幫忙</h3>
+  <section class="chef">
+    <h3>❤ 師傅們，謝謝你們</h3>
+    <p>如果你是專業師傅，或是有多年做菜、開店經驗的朋友，<br>歡迎在討論區幫忙回答問題。<br>你的一句經驗，可能就幫一個想創業的人少走很多冤枉路，<br>也可能讓一個家庭多一桌好菜。用好味道，傳遞一份溫暖。</p>
+  </section>
+</main>
+<footer>
+  © 畚旦主廚的廚藝站 · <a href="recipes.html">回配方影片首頁</a><br>
+  影片與配方版權所有，僅供本站線上觀看；未經書面同意，禁止以任何方式下載、錄製、複製、轉載或再上傳，未經授權下載屬侵權違法
+</footer>
+<script>
+(function(){
+  var out=document.getElementById("out"),copyBtn=document.getElementById("copyBtn");
+  function val(id){return document.getElementById(id).value.trim()}
+  document.getElementById("makeBtn").addEventListener("click",function(){
+    var cat=val("qcat"),title=val("qtitle"),body=val("qbody"),cond=val("qcond");
+    if(!title&&!body){out.style.display="block";out.textContent="請先填菜名或主題，和你的問題，師傅才看得懂喔。";copyBtn.hidden=true;return}
+    var lines=["【"+cat+"】"+(title||"（未填主題）"),"",body||"（未填問題內容）"];
+    if(cond)lines.push("","我的條件："+cond);
+    lines.push("","謝謝師傅們幫忙解答！");
+    out.textContent=lines.join("\n");
+    out.style.display="block";
+    copyBtn.hidden=false;
+    copyBtn.textContent="複製提問文字";
+    out.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  copyBtn.addEventListener("click",function(){
+    var text=out.textContent;
+    function done(){copyBtn.textContent="已複製 ✓"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(e){copyBtn.textContent="請長按上方文字複製"}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>

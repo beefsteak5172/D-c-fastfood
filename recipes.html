@@ -195,6 +195,15 @@ main{background:#fff}
 .love-strip{max-width:1320px;margin:0 auto;padding:0 20px 10px}
 .love-strip-in{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#fff1f2,#fff7ed);border:1px solid #f3b8c6;border-radius:999px;padding:7px 16px;color:#9f1239;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center}
 .love-strip-in b{color:#be123c}
+.qa-strip{max-width:1320px;margin:0 auto;padding:0 20px 12px}
+.qa-strip-in{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#fff3e0,#ffe8d6);border:1.5px solid #f2c49b;border-radius:999px;padding:9px 18px;color:#8a3a00;font-size:14px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none}
+.qa-strip-in b{color:#b34700}
+.qa-strip-in .qa-go{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:900;white-space:nowrap}
+.qa{max-width:1320px;margin:18px auto 4px;padding:0 20px}
+.qa-box{background:linear-gradient(135deg,#fff3e0,#fff8ef);border:1.5px solid #f2c49b;border-radius:16px;padding:22px 24px;color:#5b4632;text-align:center;font-size:15px;line-height:1.9}
+.qa-box h3{margin:0 0 6px;font-size:19px;color:#b34700}
+.qa-box p{margin:0 auto;max-width:760px}
+.qa-box .qa-btn{display:inline-block;margin-top:14px;border-radius:999px;padding:13px 36px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--brand2),var(--brand));text-decoration:none}
 </style>
 </head>
 <body>
@@ -211,6 +220,7 @@ main{background:#fff}
     </label>
   </div>
   <div class="love-strip" aria-label="公益網站愛心小額捐款"><div class="love-strip-in"><span>❤ <b>公益網站</b> · 用好味道，傳遞一份溫暖</span><span>分享料理與畚旦主廚三十多年私房配方；善款捐給慈善單位，不是捐給我們，本站不收捐款</span></div></div>
+  <div class="qa-strip"><a class="qa-strip-in" href="qa.html"><span>💬 <b>Q&amp;A 討論區</b> · 配方看不懂、想創業、有問題？</span><span>在這裡提出來，專業師傅幫忙解答</span><span class="qa-go">去提問 →</span></a></div>
   <div id="wallNav" hidden><div class="cat-head">影片分類</div><nav class="chips" id="menu" aria-label="影片分類"></nav></div>
 </header>
 <main>
@@ -228,6 +238,13 @@ main{background:#fff}
     <button type="button" class="loadmore" id="loadMore" hidden>載入更多</button>
   </section>
 </main>
+<section class="qa" aria-label="Q&A 討論區">
+  <div class="qa-box">
+    <h3>💬 Q&amp;A 討論區</h3>
+    <p>有任何問題，都可以在這裡提出來：配方看不懂、想創業不知道從哪裡開始、弱勢團體與生活料理有困難，請專業師傅與熱心的朋友一起幫忙解答。<br>畚旦主廚每天忙著做網站、整理配方，沒有辦法一一回答每個問題，還請大家見諒，也歡迎師傅們一起來幫忙。❤️<br><b>討論區每 3 天清空一次</b>，問題與回答只保留 3 天，重要的回答請在 3 天內看完或截圖保存。</p>
+    <a class="qa-btn" href="qa.html">去 Q&amp;A 討論區提問</a>
+  </div>
+</section>
 <section class="safety" aria-label="使用前警示">
   <div class="safety-box">
     <h3>⚠ 使用前請先看</h3>
