@@ -103,11 +103,12 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    iframe shift, brand bar and subtitle gap scale proportionally on any
    phone size/aspect instead of being fixed pixels for one device. */
 .stage iframe{top:-384px;top:-98.5cqw;height:calc(100% + 560px);height:calc(100% + 143.6cqw)}
-.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease}
+.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease;transform:translateY(-35px);transform:translateY(-9cqw)}
 /* Drive progress line sits just above the brand bar and cannot be styled
-   cross-origin. Chrome shows for 2s on open/tap (showChrome), then the bar
-   slides up to cover the progress line; tapping slides it back down. */
-.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-30px);transform:translateY(-7.7cqw)}
+   cross-origin. The bar stays raised permanently (not only after the 2s
+   chrome timer) so the progress line never reappears on tap; the burned-in
+   subtitle still ends above the raised bar. */
+.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-35px);transform:translateY(-9cqw)}
 .p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-size:clamp(14px,4.4cqw,20px);font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
 .stage::before{content:none}
@@ -121,8 +122,10 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    bar, and the grown bar still covers the Drive progress line. */
 @media(orientation:landscape),(min-width:1025px){
 .stage iframe{left:3%;width:94%;top:-116px}
-.p-blackbar{bottom:-8px;height:42px;height:3.9cqh}
-.player:not(.chrome) .p-blackbar{height:70px;height:6.5cqh}
+/* Bar stays at the grown height permanently so the Drive progress line
+   never reappears on tap; subtitle ends above it thanks to the lift. */
+.p-blackbar{bottom:-8px;height:76px;height:7cqh}
+.player:not(.chrome) .p-blackbar{height:76px;height:7cqh}
 }
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
