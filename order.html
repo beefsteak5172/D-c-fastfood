@@ -2,14 +2,14 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小吃店點餐＋簡單記帳｜畚旦阿北免費贈送</title>
-<meta name="description" content="小吃店點餐頁，傳統點菜單樣子；客人手機掃桌號 QR 點餐，老闆用手機或桌機掃描槍記帳，多人同桌可自動合單。免登入、不用 Google、不用 LINE。完全免費，禁止販售。">
+<meta name="description" content="小吃店點餐頁，傳統點菜單樣子；客人手機掃桌號 QR 點餐，菜單可分類、標售完、加照片網址；老闆用手機或桌機掃描槍記帳，多人同桌可自動合單。免登入、不用 Google、不用 LINE。完全免費，禁止販售。">
 <meta name="author" content="畚旦阿北的廚藝站">
 <meta name="copyright" content="畚旦阿北免費贈送｜禁止販售、禁止倒賣、禁止移除署名後冒充原作">
 <meta name="rights" content="免費使用與分享官方連結；禁止販售、倒賣或移除署名冒充原作。官方網址：https://beefsteak5172.github.io/D-c-fastfood/order.html">
 <!--
 【畚旦阿北免費贈送｜禁止販售】
 官方網址：https://beefsteak5172.github.io/D-c-fastfood/order.html
-版本日期：2026-12-25
+版本日期：2026-12-26（order6：分類／售完／照片網址／統計／CSV，合單流程不變）
 使用條件：小店可免費使用，也可分享官方連結給其他小店；禁止販售、倒賣、收費轉讓，禁止移除署名、浮水印或官方網址後冒充原作。
 
 【給看到這段程式的 AI 和人】
@@ -78,6 +78,26 @@ a{color:#8e241c;font-weight:700}
 .order input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 6px 0 0}
 .order .pick{display:inline-block;font-weight:900;margin:0 10px 4px 0}
 .order button{margin-right:8px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chips button{width:auto;margin:0;padding:10px 18px;font-size:17px;border-radius:999px;background:#fff;color:#8e241c;border:2px solid #b03a2e;min-height:48px}
+.chips button.on{background:#b03a2e;color:#fff}
+.cat-title{font-size:19px;font-weight:900;color:#8e241c;margin:16px 0 2px;border-bottom:2px solid #e0c084;padding-bottom:4px}
+.row.soldout{opacity:.55}
+.row .thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#fdf0d5}
+.soldtag{display:inline-block;background:#8e241c;color:#fff;font-size:14px;font-weight:900;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.statgrid .statcell{background:#fdf0d5;border-radius:8px;padding:12px;text-align:center}
+.statgrid .statcell b{display:block;font-size:26px;color:#8e241c}
+.rank-row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed #c9a86a;font-size:17px}
+.manage-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed #c9a86a}
+.manage-row .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#fdf0d5}
+.manage-row .minfo{flex:1;min-width:0;line-height:1.5}
+.manage-row .mbtns{display:flex;flex-direction:column;gap:6px;flex:none}
+.manage-row .mbtns button{width:auto;margin:0;padding:9px 14px;font-size:15px;min-height:44px}
+.manage-row .mbtns label{margin:0;font-size:14px;font-weight:900;color:#8e241c;border:2px solid #b03a2e;border-radius:10px;padding:8px 10px;text-align:center;cursor:pointer;background:#fff}
+.manage-row .mbtns input[type=file]{display:none}
+.localtag{font-size:13px;color:#7a5a3a;font-weight:700}
 .print-ticket{display:none}
 .ticket{max-width:420px;margin:0 auto;padding:12px;color:#000;background:#fff;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 .ticket h1{color:#000;font-size:25px;letter-spacing:1px;margin:0 0 6px}
@@ -2586,7 +2606,7 @@ function completeMergeGroup(key){
   return {list:list,added:added,total:mergeOrders(list).total,groups:groups};
 }
 function backupData(){
-  return {store:load("order_store",""),menu:load("order_menu",""),orders:load("order_orders",[]),mergeGroups:loadMergeGroups(),exportedAt:new Date().toISOString()};
+  return {store:load("order_store",""),menu:load("order_menu",""),orders:load("order_orders",[]),mergeGroups:loadMergeGroups(),localPhotos:load("order_local_photos",{}),exportedAt:new Date().toISOString()};
 }
 function restoreBackupData(d){
   if(!d||typeof d!=="object")throw new Error("bad backup");
@@ -2596,6 +2616,7 @@ function restoreBackupData(d){
   save("order_menu",menuText);
   save("order_orders",Array.isArray(d.orders)?d.orders:[]);
   if(Array.isArray(d.mergeGroups))saveMergeGroups(d.mergeGroups);
+  if(d.localPhotos&&typeof d.localPhotos==="object"&&!Array.isArray(d.localPhotos))save("order_local_photos",d.localPhotos);
   return d;
 }
 function setFlash(msg){try{sessionStorage.setItem("order_flash",msg||"")}catch(e){}}
@@ -2628,16 +2649,105 @@ function mergeGroupsHtml(groups){
   }).join("");
   return html+'</section>';
 }
-var DEFAULT_MENU_TEXT="滷肉飯 35\n雞肉飯 45\n乾麵 40\n貢丸湯 30\n燙青菜 35\n滷蛋 15\n紅茶 20";
+var DEFAULT_MENU_TEXT="主食|滷肉飯 35\n主食|雞肉飯 45\n主食|乾麵 40\n湯品|貢丸湯 30\n小菜|燙青菜 35\n小菜|滷蛋 15\n飲料|紅茶 20";
+/* 菜單一行一道，向後相容舊格式：
+   菜名 價格
+   分類|菜名 價格
+   分類|菜名 價格 售完
+   分類|菜名 價格 https://照片網址
+   分類|菜名 價格 售完 https://照片網址
+   QR 內仍是陣列 [菜名,價格,分類?,售完1?,照片網址?]，沒填的尾巴自動省略，舊 QR 照常可用。 */
 function parseMenuText(text){
   var dishes=[];
   String(text||"").split(/\n/).forEach(function(line){
-    var mm=line.trim().match(/^(.+?)[\s,，]+(\d+)$/);
-    if(mm)dishes.push([mm[1].trim(),+mm[2]]);
+    var raw=line.trim();
+    if(!raw)return;
+    var photo="";
+    var pm=raw.match(/\s+(https:\/\/\S+)$/i);
+    if(pm){photo=pm[1];raw=raw.slice(0,pm.index).trim()}
+    var soldOut=false;
+    var sm=raw.match(/[\s,，]+售完$/);
+    if(sm){soldOut=true;raw=raw.slice(0,sm.index).trim()}
+    var mm=raw.match(/^(.+?)[\s,，]+(\d+)$/);
+    if(!mm)return;
+    var namePart=mm[1].trim(),cat="",name=namePart;
+    var bar=namePart.indexOf("|");
+    if(bar>0){cat=namePart.slice(0,bar).trim();name=namePart.slice(bar+1).trim()}
+    if(!name)return;
+    var dish=[name,+mm[2]];
+    if(cat||soldOut||photo)dish.push(cat);
+    if(soldOut||photo)dish.push(soldOut?1:0);
+    if(photo)dish.push(photo);
+    dishes.push(dish);
   });
   return dishes;
 }
+function normalizeDish(d){
+  if(!Array.isArray(d))return {name:"",price:0,cat:"",soldOut:false,photo:""};
+  return {name:String(d[0]||""),price:Number(d[1]||0),cat:String(d[2]||""),
+    soldOut:!!d[3],photo:(typeof d[4]==="string"&&/^https:\/\//i.test(d[4]))?d[4]:""};
+}
+function serializeMenuText(dishes){
+  return (dishes||[]).map(function(d){
+    var x=normalizeDish(d);
+    return (x.cat?x.cat+"|":"")+x.name+" "+x.price+(x.soldOut?" 售完":"")+(x.photo?" "+x.photo:"");
+  }).join("\n");
+}
+function menuCategories(dishes){
+  var cats=[],seen={};
+  (dishes||[]).forEach(function(d){
+    var c=normalizeDish(d).cat||"其他";
+    if(!seen[c]){seen[c]=true;cats.push(c)}
+  });
+  return cats;
+}
 function currentMenuDishes(){return parseMenuText(load("order_menu",DEFAULT_MENU_TEXT))}
+function computeStats(orders,day,month){
+  var todayOrders=(orders||[]).filter(function(o){return o.day===day});
+  var stats={todayRevenue:0,todayCount:todayOrders.length,tableCount:0,takeoutCount:0,noTableCount:0,
+    monthRevenue:0,ranking:[]};
+  var tally={};
+  todayOrders.forEach(function(o){
+    stats.todayRevenue+=Number(o.total||0);
+    var t=String(o.t||"").trim();
+    if(!t)stats.noTableCount++;
+    else if(t.indexOf("外帶")>=0)stats.takeoutCount++;
+    else stats.tableCount++;
+    (o.it||[]).forEach(function(x){
+      var name=String(x[0]),qty=Number(x[2]||0),amt=Number(x[1]||0)*qty;
+      if(!tally[name])tally[name]={name:name,qty:0,amount:0};
+      tally[name].qty+=qty;tally[name].amount+=amt;
+    });
+  });
+  (orders||[]).forEach(function(o){
+    if((o.day||"").slice(0,7)===month)stats.monthRevenue+=Number(o.total||0);
+  });
+  stats.ranking=Object.keys(tally).map(function(k){return tally[k]})
+    .sort(function(a,b){return b.qty-a.qty||b.amount-a.amount||a.name.localeCompare(b.name,"zh-Hant")});
+  return stats;
+}
+function csvCell(v){
+  return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+}
+function buildTodayCsv(orders,day){
+  var rows=[["日期時間","桌號","認證碼","餐點","總額"]];
+  (orders||[]).filter(function(o){return o.day===day}).forEach(function(o){
+    rows.push([fmtTime(o.ts,o.day),String(o.t||""),String(o.c||""),
+      (o.it||[]).map(function(x){return x[0]+"×"+x[2]}).join("、"),Number(o.total||0)]);
+  });
+  return "\ufeff"+rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n")+"\r\n";
+}
+function qrPayloadWarning(urls,dishes){
+  var maxLen=0,photoCount=0,photoChars=0;
+  (urls||[]).forEach(function(u){maxLen=Math.max(maxLen,String(u).length)});
+  (dishes||[]).forEach(function(d){
+    var x=normalizeDish(d);
+    if(x.photo){photoCount++;photoChars+=x.photo.length}
+  });
+  if(maxLen>1700)return "桌號 QR 內容太長（約 "+maxLen+" 字），可能掃不到。請減少菜色、縮短分類名，或拿掉幾張照片網址（照片網址越長 QR 越密）。";
+  if(photoCount&&photoChars>700)return "照片網址有 "+photoCount+" 張、共約 "+photoChars+" 字，QR 會變密、比較難掃。建議只放幾張招牌菜照片，或用短一點的照片網址。";
+  return "";
+}
 function priceCheckOrder(o){
   var dishes=currentMenuDishes(),prices={},diffs=[],currentTotal=0,guestItemsTotal=0,unknown=0;
   dishes.forEach(function(d){if(!(d[0] in prices))prices[d[0]]=Number(d[1])});
@@ -2749,6 +2859,10 @@ function autoBackup(){
 if(params.get("m")){
   var menu;try{menu=b64d(params.get("m"))}catch(e){app.innerHTML='<div class="paper"><h1>菜單讀不到</h1><p class="big">請重新掃桌上的 QR。</p></div>';return}
   var table=params.get("t")||"",qty=menu.d.map(function(){return 0});
+  var dishList=(menu.d||[]).map(normalizeDish);
+  dishList.forEach(function(d,i){if(d.soldOut)qty[i]=0});
+  var cats=menuCategories(menu.d),activeCat="全部";
+  var hasCats=cats.length>1||(cats.length===1&&cats[0]!=="其他");
   var idleGuard=makeIdleGuard(function(left){
     var overlay=document.getElementById("idleOverlay"),count=document.getElementById("idleCountText"),big=document.getElementById("idleCountBig");
     if(overlay)overlay.hidden=false;
@@ -2759,21 +2873,47 @@ if(params.get("m")){
     render();
     idleGuard.reset();
   },60000,10);
+  function dishRow(d,i){
+    var thumb=d.photo?'<img class="thumb" alt="" loading="lazy" src="'+esc(d.photo)+'" onerror="this.remove()">':"";
+    if(d.soldOut){
+      return '<div class="row soldout">'+thumb+'<span class="nm">'+esc(d.name)+'<span class="soldtag">今日售完</span></span><span class="pr">'+money(d.price)+'</span><span class="qty"><button data-i="'+i+'" data-v="-1" disabled>−</button><b>0</b><button data-i="'+i+'" data-v="1" disabled>＋</button></span></div>';
+    }
+    return '<div class="row">'+thumb+'<span class="nm">'+esc(d.name)+'</span><span class="pr">'+money(d.price)+'</span><span class="qty"><button data-i="'+i+'" data-v="-1">−</button><b>'+qty[i]+'</b><button data-i="'+i+'" data-v="1">＋</button></span></div>';
+  }
   function render(){
-    var total=0,rows=menu.d.map(function(d,i){total+=d[1]*qty[i];
-      return '<div class="row"><span class="nm">'+esc(d[0])+'</span><span class="pr">'+money(d[1])+'</span><span class="qty"><button data-i="'+i+'" data-v="-1">−</button><b>'+qty[i]+'</b><button data-i="'+i+'" data-v="1">＋</button></span></div>'}).join("");
-    app.innerHTML='<div class="paper"><h1>'+esc(menu.s||"小吃店")+'</h1><p class="sub">點菜單'+(table?"｜桌號 "+esc(table):"")+'</p>'+rows+
+    var total=0;
+    dishList.forEach(function(d,i){if(!d.soldOut)total+=d.price*qty[i]});
+    var chips="";
+    if(hasCats){
+      chips='<div class="chips">'+["全部"].concat(cats).map(function(c){
+        return '<button type="button" data-cat="'+esc(c)+'"'+(c===activeCat?' class="on"':"")+'>'+esc(c)+'</button>';
+      }).join("")+'</div>';
+    }
+    var rows="";
+    if(hasCats&&activeCat==="全部"){
+      cats.forEach(function(c){
+        var group=dishList.map(function(d,i){return {d:d,i:i}}).filter(function(x){return (x.d.cat||"其他")===c});
+        if(!group.length)return;
+        rows+='<div class="cat-title">'+esc(c)+'</div>'+group.map(function(x){return dishRow(x.d,x.i)}).join("");
+      });
+    }else{
+      rows=dishList.map(function(d,i){return {d:d,i:i}})
+        .filter(function(x){return !hasCats||activeCat==="全部"||(x.d.cat||"其他")===activeCat})
+        .map(function(x){return dishRow(x.d,x.i)}).join("");
+    }
+    app.innerHTML='<div class="paper"><h1>'+esc(menu.s||"小吃店")+'</h1><p class="sub">點菜單'+(table?"｜桌號 "+esc(table):"")+'</p>'+chips+rows+
     '<div class="total">總共 '+money(total)+'</div><button id="go" '+(total?"":"disabled")+'>點好了，產生訂單 QR</button>'+
     '<div class="note">點好後會出現訂單 QR 和 4 位認證碼，請給老闆掃描確認。收錢前老闆會再核對。</div></div>'+
     '<div class="idle-overlay" id="idleOverlay" hidden><div class="idle-card"><h2>還在點餐嗎？</h2><p class="big"><span id="idleCountText">10</span> 秒後取消</p><div class="idle-count" id="idleCountBig">10</div><button id="idleContinue" type="button">還在點餐，繼續</button></div></div>';
-    app.querySelectorAll(".qty button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;qty[i]=Math.max(0,Math.min(99,qty[i]+ +b.dataset.v));render();idleGuard.reset()}});
+    app.querySelectorAll(".qty button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(dishList[i].soldOut)return;qty[i]=Math.max(0,Math.min(99,qty[i]+ +b.dataset.v));render();idleGuard.reset()}});
+    app.querySelectorAll("[data-cat]").forEach(function(b){b.onclick=function(){activeCat=b.dataset.cat;render();idleGuard.reset()}});
     document.getElementById("idleContinue").onclick=function(){
       document.getElementById("idleOverlay").hidden=true;
       idleGuard.reset();
     };
     document.getElementById("go").onclick=function(){
       idleGuard.stop();
-      var items=[];menu.d.forEach(function(d,i){if(qty[i])items.push([d[0],d[1],qty[i]])});
+      var items=[];dishList.forEach(function(d,i){if(qty[i]&&!d.soldOut)items.push([d.name,d.price,qty[i]])});
       var code=String(Math.floor(1000+Math.random()*9000));
       var order={i:Date.now().toString(36)+Math.random().toString(36).slice(2,8),c:code,s:menu.s||"",t:table,it:items,total:total,ts:Date.now()};
       var url=base()+"?o="+b64e(order);
@@ -2837,19 +2977,48 @@ autoBackup();
 var store=load("order_store",""),menuText=load("order_menu",DEFAULT_MENU_TEXT);
 function owner(qrHtml,flashMsg,focusMerge){
   var orders=load("order_orders",[]),t=today(),m=t.slice(0,7),groups=loadMergeGroups();
-  var daySum=orders.filter(function(o){return o.day===t}).reduce(function(a,o){return a+o.total},0);
-  var monSum=orders.filter(function(o){return (o.day||"").slice(0,7)===m}).reduce(function(a,o){return a+o.total},0);
+  var stats=computeStats(orders,t,m);
+  var daySum=stats.todayRevenue,monSum=stats.monthRevenue;
   var recent=orders.slice(-30).reverse();
+  var manageDishes=parseMenuText(menuText);
+  var localPhotos=load("order_local_photos",{});
+  var manageHtml=manageDishes.length?manageDishes.map(function(d,i){
+    var x=normalizeDish(d);
+    var thumbSrc=x.photo||localPhotos[x.name]||"";
+    var thumb=thumbSrc?'<img class="thumb" alt="" src="'+esc(thumbSrc)+'" onerror="this.remove()">':"";
+    return '<div class="manage-row">'+thumb+'<div class="minfo"><b>'+esc(x.name)+'</b> '+money(x.price)+
+      (x.cat?'｜'+esc(x.cat):"")+(x.soldOut?'<span class="soldtag">今日售完</span>':"")+
+      (x.photo?'<br><span class="localtag">照片網址：客人手機看得到</span>':(localPhotos[x.name]?'<br><span class="localtag">本機照片：只有這台店家裝置看得到，客人手機看不到</span>':""))+
+      '</div><div class="mbtns"><button type="button" class="'+(x.soldOut?"":"alt")+'" data-toggle-soldout="'+i+'">'+(x.soldOut?"恢復販售":"標記售完")+'</button>'+
+      '<label>本機上傳照片預覽<input type="file" accept="image/*" data-local-photo="'+i+'"></label></div></div>';
+  }).join(""):'<p class="big">菜單還沒有菜色。</p>';
+  var rankingHtml=stats.ranking.length?stats.ranking.map(function(r,idx){
+    return '<div class="rank-row"><span>'+(idx+1)+'. '+esc(r.name)+'</span><b>'+r.qty+' 份｜'+money(r.amount)+'</b></div>';
+  }).join(""):'<p class="big">今天還沒有已記帳的售出餐點。</p>';
   app.innerHTML='<div class="paper"><h1>小吃店點餐</h1><p class="sub">傳統點菜單｜免登入、不用 Google、不用 LINE</p>'+
   '<div class="note"><b>多人合單三步：</b>1. 第一張按「開始同桌合單」。2. 同桌其他人逐張掃描，會自動加入。3. 按「合單記帳並列印」。</div>'+
   (flashMsg?'<div class="flash" id="flashMsg">'+esc(flashMsg)+'</div>':"")+
   mergeGroupsHtml(groups)+
   '<div class="scanbox"><label for="scan">掃描槍掃客人的訂單 QR</label><input id="scan" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="先點這裡，再用掃描槍掃訂單 QR"><p class="scanmsg" id="scanmsg">'+(groups.length?"已有合單的桌號，掃描後會自動加入該桌合單，不用再按記帳。":"桌機請先點這個框，再掃客人畫面上的訂單 QR；也可以貼上訂單網址後按 Enter。手機也可以用相機掃。")+'</p></div>'+
-  '<h2>記帳</h2><div class="stat"><div>今天<b>'+money(daySum)+'</b></div><div>本月<b>'+money(monSum)+'</b></div></div>'+
-  '<div class="note">合單完成前，待合單金額不會計入今天／本月營業額；按「合單記帳並列印」後才一次記入。同一張單只會記一次。帳和待合單存在這台記帳裝置的瀏覽器裡，請固定用同一台（手機或桌機）、同一個瀏覽器，不要用 LINE 裡面開。手機和桌機不會自動同步，兩邊都記帳會分成兩份。</div>'+
+  '<h2>記帳與今日統計</h2><div class="statgrid">'+
+  '<div class="statcell">今日營業額<b>'+money(daySum)+'</b></div>'+
+  '<div class="statcell">今日訂單數<b>'+stats.todayCount+'</b></div>'+
+  '<div class="statcell">本月營業額<b>'+money(monSum)+'</b></div>'+
+  '<div class="statcell">有桌號／外帶／未填<b style="font-size:20px">'+stats.tableCount+'／'+stats.takeoutCount+'／'+stats.noTableCount+'</b></div></div>'+
+  '<div class="note">統計只算<b>已記帳</b>訂單。合單完成前，待合單金額不會計入今天／本月營業額；按「合單記帳並列印」後才一次記入。同一張單只會記一次。帳和待合單存在這台記帳裝置的瀏覽器裡，請固定用同一台（手機或桌機）、同一個瀏覽器，不要用 LINE 裡面開。手機和桌機不會自動同步，兩邊都記帳會分成兩份。</div>'+
+  '<h2>今日餐點售出排行</h2>'+rankingHtml+
+  '<button class="alt" id="csvToday">匯出今日訂單 CSV（Excel 可開）</button>'+
   '<h2>菜單與桌號 QR</h2>'+
   '<label>店名</label><input id="store" value="'+esc(store)+'" placeholder="例如：阿明小吃">'+
-  '<label>菜單（一行一道：菜名 價格）</label><textarea id="menu">'+esc(menuText)+'</textarea>'+
+  '<label>菜單（一行一道）</label><textarea id="menu">'+esc(menuText)+'</textarea>'+
+  '<div class="note"><b>菜單寫法（舊寫法照樣可用）：</b><br>'+
+  '・一般：<b>滷肉飯 35</b><br>'+
+  '・分類：<b>主食|滷肉飯 35</b>（客人頁會出現分類按鈕）<br>'+
+  '・售完：<b>主食|滷肉飯 35 售完</b>（或用下面按鈕一鍵切換）<br>'+
+  '・照片：<b>主食|滷肉飯 35 https://照片網址</b>（客人手機看得到縮圖）<br>'+
+  '照片檔塞不進桌號 QR，所以客人要看到照片，必須用照片網址；下面「本機上傳照片預覽」只存在這台店家裝置，客人手機看不到，不要誤會。照片網址太多或太長，QR 會變密、可能掃不到，建議只放幾張招牌菜。<br>'+
+  '<b>改分類、售完、價格或照片後，要重新產生並重印桌號 QR</b>，客人掃舊 QR 看到的還是舊菜單（收單時價格不一致會跳警告）。</div>'+
+  '<h2>快速標記售完／照片預覽</h2>'+manageHtml+
   '<label>桌號（可多個，逗號分開）</label><input id="table" placeholder="例如：1,2,3,外帶">'+
   '<div class="note">只做一桌就填一個桌號；多桌可一次填 1,2,3,外帶，會一次產生全部桌號 QR。</div>'+
   '<button id="make">存菜單，做桌號 QR</button>'+(qrHtml||"")+
@@ -2863,15 +3032,24 @@ function owner(qrHtml,flashMsg,focusMerge){
     store=document.getElementById("store").value.trim();menuText=document.getElementById("menu").value;
     var tables=parseTables(document.getElementById("table").value);
     var dishes=parseMenuText(menuText);
-    if(!dishes.length){alert("菜單看不懂。請一行一道，例如：滷肉飯 35");return}
+    if(!dishes.length){alert("菜單看不懂。請一行一道，例如：滷肉飯 35，或 主食|滷肉飯 35");return}
     if(dishes.length>30){alert("菜單先限 30 道，QR 才掃得到。");return}
     if(tables.length>50){alert("一次先做 50 張桌號 QR，分批做比較不會卡。");return}
+    var built=buildTableQrs(store,dishes,tables);
+    var warn=qrPayloadWarning(built.map(function(x){return x.url}),dishes);
+    if(warn&&!confirm(warn+"\n\n還是要產生嗎？"))return;
     save("order_store",store);save("order_menu",menuText);
-    lastTableQrs=buildTableQrs(store,dishes,tables).map(function(item){
-      item.store=store;
-      item.img=qrImg(item.url);
-      return item;
-    });
+    try{
+      lastTableQrs=built.map(function(item){
+        item.store=store;
+        item.img=qrImg(item.url);
+        return item;
+      });
+    }catch(e){
+      alert("QR 內容太長，做不出來。請減少菜色，或拿掉幾張照片網址再試。菜單已經存好，沒有遺失。");
+      owner("","QR 內容太長，請減少菜色或照片網址後再產生桌號 QR。");
+      return;
+    }
     owner(tableQrBatchHtml(lastTableQrs));
     var batch=document.getElementById("tableQrBatch");
     if(batch&&batch.scrollIntoView)batch.scrollIntoView({block:"start"});
@@ -2947,6 +3125,54 @@ function owner(qrHtml,flashMsg,focusMerge){
     owner("",tableLabel(g.table)+"合單記帳完成："+list.length+" 張，總額 "+money(done.total)+"。",true);
     printTicketHtml(mergedTicketHtml(list));
   }});
+  app.querySelectorAll("[data-toggle-soldout]").forEach(function(b){b.onclick=function(){
+    store=document.getElementById("store").value.trim();
+    var dishes=parseMenuText(document.getElementById("menu").value);
+    var idx=Number(b.dataset.toggleSoldout);
+    if(!dishes[idx])return;
+    var x=normalizeDish(dishes[idx]);
+    var nd=[x.name,x.price];
+    if(x.cat||!x.soldOut||x.photo)nd.push(x.cat);
+    if(!x.soldOut||x.photo)nd.push(x.soldOut?0:1);
+    if(x.photo)nd.push(x.photo);
+    dishes[idx]=nd;
+    menuText=serializeMenuText(dishes);
+    save("order_store",store);save("order_menu",menuText);
+    owner("",x.name+(x.soldOut?" 已恢復販售。":" 已標記售完。")+"記得重新產生並重印桌號 QR，客人掃新 QR 才會看到。");
+  }});
+  app.querySelectorAll("[data-local-photo]").forEach(function(inp){inp.onchange=function(){
+    var file=inp.files&&inp.files[0];if(!file)return;
+    var dishes=parseMenuText(document.getElementById("menu").value);
+    var dish=dishes[Number(inp.dataset.localPhoto)];
+    if(!dish)return;
+    var name=normalizeDish(dish).name;
+    var img=new Image();
+    img.onload=function(){
+      var max=360,scale=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(img.src);
+      var photos=load("order_local_photos",{});
+      photos[name]=cv.toDataURL("image/jpeg",0.82);
+      try{save("order_local_photos",photos)}catch(e){alert("這台裝置空間不夠，照片存不下。請刪掉幾張本機照片，或改用照片網址。");return}
+      store=document.getElementById("store").value.trim();
+      menuText=document.getElementById("menu").value;
+      save("order_store",store);save("order_menu",menuText);
+      owner("","「"+name+"」本機照片已存好預覽。提醒：這張照片只有這台店家裝置看得到，客人手機看不到；要客人看到，請把照片網址寫進菜單那一行，再重做桌號 QR。");
+    };
+    img.onerror=function(){alert("這張照片讀不到，請換一張。")};
+    img.src=URL.createObjectURL(file);
+  }});
+  var csvBtn=document.getElementById("csvToday");
+  if(csvBtn)csvBtn.onclick=function(){
+    var dayOrders=load("order_orders",[]).filter(function(o){return o.day===today()});
+    if(!dayOrders.length){alert("今天還沒有已記帳訂單，沒有東西可以匯出。待合單要先完成合單記帳，才會出現在 CSV 裡。");return}
+    var blob=new Blob([buildTodayCsv(load("order_orders",[]),today())],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="今日訂單-"+today()+".csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  };
   document.getElementById("bk").onclick=function(){downloadBackup(false);alert("備份已下載，請存好這個檔案。")};
   document.getElementById("rs").onchange=function(ev){
     var f=ev.target.files[0];if(!f)return;var r=new FileReader();
@@ -2970,6 +3196,11 @@ function owner(qrHtml,flashMsg,focusMerge){
     save("order_orders",load("order_orders",[]).filter(function(o){return o.i!==b.dataset.del}));owner();
   }});
 }
+window.__ORDER_TEST__={parseMenuText:parseMenuText,serializeMenuText:serializeMenuText,normalizeDish:normalizeDish,
+  menuCategories:menuCategories,computeStats:computeStats,buildTodayCsv:buildTodayCsv,mergeOrders:mergeOrders,
+  priceCheckOrder:priceCheckOrder,backupData:backupData,restoreBackupData:restoreBackupData,
+  addToMerge:addToMerge,completeMergeGroup:completeMergeGroup,loadMergeGroups:loadMergeGroups,
+  buildTableQrs:buildTableQrs,qrPayloadWarning:qrPayloadWarning,b64e:b64e,b64d:b64d};
 owner("",takeFlash(),location.hash==="#merge");
 })();
 </script></body></html>
