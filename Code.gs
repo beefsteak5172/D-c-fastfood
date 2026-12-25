@@ -108,7 +108,7 @@ function doGet(e) {
         date: dateStr,
         role: String(r[5]),
         meal: String(r[6]),
-        portions: Number(r[7]) || 20
+        portions: Number(r[7]) || 100
       });
     }
     roster.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
@@ -149,7 +149,7 @@ function signup_(body) {
 
   if (!nickname || !contact || !meal) return jsonOut_({ ok: false, error: '暱稱、聯絡方式、預計餐點都要填' });
   if (ROLES.indexOf(role) < 0) return jsonOut_({ ok: false, error: '角色請選主煮／幫手／候補' });
-  if (!(portions >= 1 && portions <= 200)) return jsonOut_({ ok: false, error: '預計份數請填 1 到 200' });
+  if (!(portions >= 1 && portions <= 500)) return jsonOut_({ ok: false, error: '預計份數請填 1 到 500' });
   if (!body.agreeRules || !body.agreeContact) return jsonOut_({ ok: false, error: '兩個同意勾選都要勾' });
   if (!dates.length || dates.length > 31) return jsonOut_({ ok: false, error: '請選 1 到 31 天可值班日期' });
   for (var i = 0; i < dates.length; i++) {

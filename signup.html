@@ -96,7 +96,7 @@ th{color:var(--muted);font-size:13px}
       <div class="info"><b>地點</b>無名牛排<br>台北市南港區南港路一段 57 號<br>（店家提供場地）</div>
       <div class="info"><b>時間</b>籌備中，暫定 2027 年 3 月 1 號開始，每天發放<br>晚上 9 點開始準備<br>晚上 10 點發放</div>
       <div class="info"><b>對象</b>經濟困難、失業、獨居長輩、無家者及其他需要幫助的人</div>
-      <div class="info"><b>餐點例如</b>牛肉粥、炒飯、海鮮麵、麵線、三明治<br>預設每天 20 份，可依實際狀況調整</div>
+      <div class="info"><b>餐點例如</b>牛肉粥、炒飯、海鮮麵、麵線、三明治<br>預設每天 100 份，可依實際狀況調整</div>
     </div>
   </section>
 
@@ -110,7 +110,7 @@ th{color:var(--muted);font-size:13px}
       <li>領餐不查證件、不問隱私、不拍臉。</li>
       <li>不能藉活動推銷、拉客或宣傳政治、宗教。</li>
       <li>臨時不能來，至少前一天通知，由候補接手。</li>
-      <li>預設每天 20 份，可依實際狀況調整。</li>
+      <li>預設每天 100 份，可依實際狀況調整。</li>
     </ol>
   </section>
 
@@ -143,7 +143,7 @@ th{color:var(--muted);font-size:13px}
         </div>
         <div>
           <label for="portions">預計份數</label>
-          <input type="number" id="portions" min="1" max="200" value="20" required>
+          <input type="number" id="portions" min="1" max="500" value="100" required>
         </div>
       </div>
 
@@ -239,7 +239,7 @@ $("signupForm").addEventListener("submit",function(ev){
   if($("website").value){return} // honeypot
   if(!nickname||!contact||!meal){showMsg("formMsg","暱稱、聯絡方式、預計餐點都要填。","err");return}
   if(!dates.length){showMsg("formMsg","請至少選一天可值班的日期，並按「加入日期」。","err");return}
-  if(!(portions>=1&&portions<=200)){showMsg("formMsg","預計份數請填 1 到 200。","err");return}
+  if(!(portions>=1&&portions<=500)){showMsg("formMsg","預計份數請填 1 到 500。","err");return}
   if(!$("agreeRules").checked||!$("agreeContact").checked){showMsg("formMsg","兩個同意勾選都要勾，才能送出。","err");return}
   if(!SIGNUP_API_URL){showMsg("formMsg","報名系統部署中，目前還不能送出。開放後歡迎大家一起來！","err");return}
   var btn=$("submitBtn");btn.disabled=true;btn.textContent="送出中…";
