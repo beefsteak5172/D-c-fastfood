@@ -37,11 +37,36 @@ main{position:relative;z-index:1}.top{display:flex;gap:8px;flex-wrap:wrap;align-
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
 ol.steps{padding-left:22px}ol.steps li{margin:8px 0}.ok{color:var(--g);font-weight:700}.warn{background:#fff3c4;padding:10px;border-radius:6px}
 textarea{width:100%;font:13px/1.5 monospace;padding:9px;border:1px solid var(--line);border-radius:6px}
+
+.tut h3{margin:0 0 6px;font-size:21px}.tut .go{font-size:18px;padding:14px 18px;width:100%}
+.stage{border:2px solid var(--g);border-radius:12px;overflow:hidden;background:#fff;margin:10px 0}
+.mockbar{background:#e7f0ea;padding:8px 12px;font-size:13px;color:#33544a;display:flex;gap:8px;align-items:center}
+.mockbar i{width:11px;height:11px;border-radius:50%;background:#c9d8d0;display:inline-block}
+.mock{min-height:230px;padding:18px;position:relative;background:linear-gradient(#fff,#f6faf7)}
+.scene{display:none}.scene.on{display:block;animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mock .bar{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;font-size:15px}
+.mock .win{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+.mock code{display:block;background:#17302a;color:#d9f2e4;border-radius:8px;padding:12px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-all}
+.hl{background:#ffe082!important;outline:3px solid #f2a900;border-radius:6px;padding:2px 8px;font-weight:900;color:#17302a;position:relative}
+.tap{display:inline-block;margin-left:8px;background:var(--r);color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.mock .fakebtn{display:inline-block;background:var(--g);color:#fff;border-radius:6px;padding:10px 16px;font-weight:700;margin:6px 4px 6px 0}
+.mock .field{border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0;background:#fff;word-break:break-all}
+#tutCap{font-size:19px;font-weight:800;line-height:1.55;margin:10px 2px}
+#tutCap small{display:block;font-size:15px;font-weight:400;color:#4b665d}
+.tutctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tutctl button{flex:1;min-width:92px}
+.tutprog{height:10px;background:#dce8e0;border-radius:99px;overflow:hidden;margin:10px 0}
+#tutBar{height:100%;width:16.6%;background:var(--g);transition:width .4s ease}
+#tutDots{text-align:center;letter-spacing:6px;font-size:18px;color:var(--g)}
+ol.tutlist{padding-left:24px}ol.tutlist li{margin:7px 0}
+@media(prefers-reduced-motion:reduce){.scene.on,.tap{animation:none}}
 @media(max-width:600px){nav button{font-size:14px;padding:10px 1px}.ing{grid-template-columns:1.4fr 1fr 1fr 1fr .8fr auto}}
 </style></head><body><main>
 <div class="top"><a href="ledger.html">📒 小店帳本</a><a href="recipes.html">🍳 食譜影片</a><button id="fs" type="button">⛶ 全螢幕</button></div>
 <h1>小店成本帳本（網頁版）</h1><p><b>完全免費。</b>手機填數字就好，不用在格子裡點。沒連試算表時資料只存在這台手機或電腦；連上後存進<b>你自己的</b> Google 試算表，我們看不到你的帳。</p>
 <p id="syncState" class="warn">尚未連接 Google 試算表：清除瀏覽器資料或換手機，紀錄會不見。請到「連試算表」頁籤設定，或每週下載備份。</p>
+<p><button class="main" id="goTut" type="button" style="width:100%;font-size:19px;padding:15px">▶ 看「連試算表 3 分鐘」動畫示範（照著做）</button></p>
 <div id="demo">現在看到的是<b>虛構範例</b>，在這裡改的內容不會保存。<button class="main" id="start">開始記自己的帳</button></div>
 <nav><button data-t="day" class="on">每日記帳</button><button data-t="fix">固定費用</button><button data-t="dish">菜色成本</button><button data-t="sheet">連試算表</button><button data-t="bak">備份</button></nav>
 
@@ -72,6 +97,36 @@ textarea{width:100%;font:13px/1.5 monospace;padding:9px;border:1px solid var(--l
 
 
 <section id="sheet" hidden><h2>連接你自己的 Google 試算表</h2>
+
+<div class="card tut" id="tut">
+<h3>▶ 連試算表 3 分鐘動畫示範</h3>
+<p>第一次設定約 <b>3 分鐘</b>，只做一次，之後只要填數字。先把動畫看一遍，再照下面 6 步慢慢做；<b>用電腦比較好按</b>，手機也可以。你的帳只進你自己的試算表，我們看不到。</p>
+<div class="stage">
+<div class="mockbar"><i></i><i></i><i></i><span id="tutUrl">docs.google.com 試算表</span></div>
+<div class="mock" id="tutMock">
+<div class="scene on"><div class="win"><b>小店帳本範本</b><p>這是正本，不要直接改；先建立你自己的副本。</p><span class="fakebtn hl">建立副本</span><span class="tap">點這裡</span><p><small>點完會多一份「小店帳本範本 的副本」，之後都在副本裡做。</small></p></div></div>
+<div class="scene"><div class="bar"><span>檔案</span><span>編輯</span><span>查看</span><span class="hl">擴充功能</span><span class="tap">點這裡</span></div><div class="win">下拉選單裡點：<span class="hl">Apps Script</span><p><small>會另外開一個程式頁面，不用怕，照下一步貼上就好。</small></p></div></div>
+<div class="scene"><p>先回本頁下方按 <span class="hl">複製後端程式</span><span class="tap">點這裡</span></p><div class="win"><b>Apps Script</b><code>把原本內容全部刪掉
+再貼上剛複製的程式</code></div></div>
+<div class="scene"><div class="win"><b>改密碼（最重要）</b><code>var TOKEN = '<span class="hl">改成你自己的密碼</span>';</code><p>至少 8 個字，自己記得住、別人猜不到。<b>不要用範例值，不要告訴別人。</b></p></div></div>
+<div class="scene"><div class="bar"><span class="hl">部署</span><span class="tap">點這裡</span><span>→ 新增部署作業 → 網頁應用程式</span></div><div class="win"><div class="field">執行身分：<b>我</b></div><div class="field">誰可以存取：<b>所有人</b></div><span class="fakebtn hl">部署</span><p><small>Google 跳出授權就照畫面按允許；這是授權給你自己的程式。</small></p></div></div>
+<div class="scene"><div class="win"><b>回到本頁下方貼上</b><div class="field">/exec 網址：https://script.google.com/macros/s/…/exec</div><div class="field">密碼：••••••••（和第 4 步同一組）</div><span class="fakebtn hl">上傳到我的試算表</span><span class="tap">點這裡</span><p class="ok">看到「已上傳到你的試算表」就完成了！</p></div></div>
+</div></div>
+<div id="tutCap" aria-live="polite"></div>
+<div class="tutprog"><div id="tutBar"></div></div>
+<div id="tutDots" aria-hidden="true"></div>
+<div class="tutctl"><button id="tutPrev" type="button">◀ 上一步</button><button id="tutPlay" class="main" type="button">⏸ 暫停</button><button id="tutNext" type="button">下一步 ▶</button></div>
+<h3 style="margin-top:18px">照著做清單（約 3 分鐘）</h3>
+<ol class="tutlist">
+<li><b>第 1 步（約 30 秒）</b>：按下面「免費領取帳本」連結，登入 Google，按「建立副本」。</li>
+<li><b>第 2 步（約 20 秒）</b>：在你的副本上方點「擴充功能 → Apps Script」。</li>
+<li><b>第 3 步（約 40 秒）</b>：回本頁按「複製後端程式」，貼到 Apps Script，取代原本內容。</li>
+<li><b>第 4 步（約 20 秒）</b>：把 TOKEN 改成你自己的密碼（至少 8 個字）。</li>
+<li><b>第 5 步（約 60 秒）</b>：點「部署 → 新增部署作業 → 網頁應用程式」，執行身分選「我」、誰可以存取選「所有人」，按部署並完成授權。</li>
+<li><b>第 6 步（約 30 秒）</b>：複製 /exec 網址貼到本頁下方，再填同一組密碼，按「上傳到我的試算表」。</li>
+</ol>
+<p class="warn"><b>卡住先看這裡：</b>找不到「擴充功能」→ 你可能還在正本，請先建立副本；授權跳警告 → 這是你自己的程式，照畫面繼續；上傳失敗 → 多半是密碼兩邊不一樣，或「誰可以存取」沒選「所有人」。</p>
+</div>
 <div class="card"><p><b>為什麼要連？</b>連上後，這頁填的每日記帳、固定費用、菜色成本會存進你自己的試算表（自動建立「每日記帳_網頁／固定費用_網頁／菜色成本_網頁」三頁），清除瀏覽器暫存、換手機都不怕。每家店用自己的副本與自己的密碼，<b>我們看不到你的帳</b>，也不會要求匯款或 Google 密碼。</p>
 <p><a href="https://docs.google.com/spreadsheets/d/1vj9vuAKWBiJHsKw6c-_SlL05YpZSk0hUnyNWtr98D24/copy" target="_blank" rel="noopener"><b>① 先免費領取帳本並按「建立副本」→</b></a></p>
 <ol class="steps">
@@ -193,6 +248,35 @@ $('openSheet').onclick=()=>{saveCfg();if(!/^https:\/\/docs\.google\.com\/spreads
 $('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 document.addEventListener('contextmenu',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
 document.addEventListener('dragstart',e=>e.preventDefault());
+
+
+// ---- 連試算表 3 分鐘動畫示範 ----
+const TUT=[
+['第 1 步／共 6 步：先建立你的副本','按下方領取連結，登入 Google，按「建立副本」。正本不要改。','docs.google.com 試算表'],
+['第 2 步／共 6 步：打開 Apps Script','在你的副本上方點「擴充功能 → Apps Script」。','你的試算表副本'],
+['第 3 步／共 6 步：貼上後端程式','回本頁按「複製後端程式」，貼到 Apps Script，取代原本內容。','script.google.com Apps Script'],
+['第 4 步／共 6 步：改成你的密碼','把 TOKEN 改成你自己的密碼，至少 8 個字，不要告訴別人。','script.google.com Apps Script'],
+['第 5 步／共 6 步：部署成網頁應用程式','部署 → 新增部署作業 → 網頁應用程式；執行身分選「我」，誰可以存取選「所有人」，完成授權。','script.google.com 部署'],
+['第 6 步／共 6 步：貼回本頁就完成','複製 /exec 網址貼到下方，再填同一組密碼，按「上傳到我的試算表」。','回到本頁：連試算表']];
+let tutI=0,tutTimer=null;
+function tutShow(i){tutI=(i+TUT.length)%TUT.length;
+document.querySelectorAll('#tutMock .scene').forEach((el,k)=>el.classList.toggle('on',k===tutI));
+$('tutCap').innerHTML=TUT[tutI][0]+'<small>'+TUT[tutI][1]+'</small>';
+$('tutUrl').textContent=TUT[tutI][2];
+$('tutBar').style.width=((tutI+1)/TUT.length*100)+'%';
+$('tutDots').textContent=TUT.map((_,k)=>k===tutI?'●':'○').join('');}
+function tutPlay(){if(tutTimer)return;$('tutPlay').textContent='⏸ 暫停';
+tutTimer=setInterval(()=>tutShow(tutI+1),3800);}
+function tutPause(){$('tutPlay').textContent='▶ 播放動畫';clearInterval(tutTimer);tutTimer=null;}
+$('tutPlay').onclick=()=>tutTimer?tutPause():tutPlay();
+$('tutPrev').onclick=()=>{tutPause();tutShow(tutI-1)};
+$('tutNext').onclick=()=>{tutPause();tutShow(tutI+1)};
+function openSheetTab(){document.querySelector('nav button[data-t="sheet"]').click();
+setTimeout(()=>$('tut').scrollIntoView({behavior:'smooth',block:'start'}),60);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tutPlay();}
+$('goTut').onclick=openSheetTab;
+tutShow(0);
+if(location.hash==='#sheet'||location.hash==='#tut')openSheetTab();
 
 $('month').value=today.slice(0,7);$('date').value=today;$('month').oninput=month;all();
 </script></body></html>
