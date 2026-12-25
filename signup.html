@@ -434,5 +434,76 @@ $("shareBtn").onclick=function(){
  });
 })();
 </script>
+
+<!-- quickScrollV1 -->
+<style>
+.quickScroll{position:fixed;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:10px;opacity:.42;transition:opacity .25s ease}
+.quickScroll.left{left:max(18px,env(safe-area-inset-left))}
+.quickScroll.right{right:max(18px,env(safe-area-inset-right))}
+.quickScroll.show,.quickScroll:hover,.quickScroll:focus-within{opacity:1}
+.quickScroll button{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(43,22,8,.58);color:#fff;font:900 22px/1 system-ui,sans-serif;box-shadow:0 8px 22px rgba(43,22,8,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.quickScroll button:hover{background:rgba(232,78,27,.88)}
+.quickScroll button:active{transform:scale(.94);background:#e84e1b}
+@media(max-width:640px){.quickScroll.left{left:16px}.quickScroll.right{right:16px}.quickScroll button{width:42px;height:42px;font-size:20px}}
+</style>
+<div class="quickScroll left" aria-label="左側快速捲動">
+<button type="button" data-qdir="-1" aria-label="快速往上" title="點一下快速往上，長按連續往上，連點兩下回最上面">▲</button>
+<button type="button" data-qdir="1" aria-label="快速往下" title="點一下快速往下，長按連續往下，連點兩下到最下面">▼</button>
+</div>
+<div class="quickScroll right" aria-label="右側快速捲動">
+<button type="button" data-qdir="-1" aria-label="快速往上" title="點一下快速往上，長按連續往上，連點兩下回最上面">▲</button>
+<button type="button" data-qdir="1" aria-label="快速往下" title="點一下快速往下，長按連續往下，連點兩下到最下面">▼</button>
+</div>
+<script>
+(function(){
+ var groups=[].slice.call(document.querySelectorAll('.quickScroll'));
+ var hideTimer=null,raf=null,holdTimer=null,held=false,lastTap={};
+ function show(){
+   groups.forEach(function(g){g.classList.add('show')});
+   clearTimeout(hideTimer);
+   hideTimer=setTimeout(function(){groups.forEach(function(g){g.classList.remove('show')})},2600);
+ }
+ function stopHold(){
+   clearTimeout(holdTimer);holdTimer=null;
+   if(raf)cancelAnimationFrame(raf);raf=null;
+ }
+ function startHold(dir){
+   held=true;
+   var step=Math.max(20,window.innerHeight*0.045);
+   function tick(){window.scrollBy(0,dir*step);raf=requestAnimationFrame(tick)}
+   tick();
+ }
+ window.addEventListener('scroll',show,{passive:true});
+ document.addEventListener('mousemove',function(e){
+   if(e.clientX<76||e.clientX>window.innerWidth-76)show();
+ },{passive:true});
+ document.querySelectorAll('.quickScroll button').forEach(function(btn){
+   var dir=Number(btn.getAttribute('data-qdir'));
+   btn.addEventListener('pointerdown',function(e){
+     e.preventDefault();show();held=false;stopHold();
+     try{btn.setPointerCapture(e.pointerId)}catch(_){}
+     holdTimer=setTimeout(function(){startHold(dir)},360);
+   });
+   ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
+     btn.addEventListener(ev,function(){stopHold();show()});
+   });
+   btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+   btn.addEventListener('click',function(e){
+     e.preventDefault();show();
+     if(held){held=false;return}
+     var now=Date.now(),key=String(dir);
+     if(lastTap[key]&&now-lastTap[key]<420){
+       lastTap[key]=0;
+       window.scrollTo({top:dir<0?0:document.documentElement.scrollHeight,behavior:'smooth'});
+     }else{
+       lastTap[key]=now;
+       window.scrollBy({top:dir*Math.round(window.innerHeight*0.92),behavior:'smooth'});
+     }
+   });
+ });
+ show();
+})();
+</script>
+<!-- /quickScrollV1 -->
 </body>
 </html>
