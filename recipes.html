@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://archive.org"><link rel="preconnect" href="https://drive.google.com"><link rel="dns-prefetch" href="https://archive.org"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>畚旦主廚的廚藝站</title>
@@ -379,7 +379,7 @@ function showVideo(i){
    f.src=playUrl(r);f.title=r.t;
    f.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture");
    f.setAttribute("allowfullscreen","");f.setAttribute("referrerpolicy","no-referrer");f.setAttribute("draggable","false");
-   f.addEventListener("load",function(){clearTimeout(readyTimer);readyTimer=setTimeout(function(){stageEl.classList.add("ready")},600)});
+   f.addEventListener("load",function(){stageEl.classList.add("ready")});clearTimeout(readyTimer);readyTimer=setTimeout(function(){stageEl.classList.add("ready")},900);
    frameHost.appendChild(f);
  }
  if(r.ia&&IA_READY[r.ia]){
@@ -394,7 +394,7 @@ function showVideo(i){
    frameHost.appendChild(v);
    v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});v.addEventListener("playing",function(){setTimeout(function(){if(!v.paused)v.muted=false},300)},{once:true});
    clearTimeout(readyTimer);
-   readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},7000);
+   v.addEventListener("canplay",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},4000);
  }else iframeFallback();
 }
 function openPlayer(i,card,list){
