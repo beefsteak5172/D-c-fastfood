@@ -216,16 +216,6 @@ main{background:#fff}
 .qa-strip-in{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#fff3e0,#ffe8d6);border:1.5px solid #f2c49b;border-radius:999px;padding:9px 18px;color:#8a3a00;font-size:14px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none}
 .qa-strip-in b{color:#b34700}
 .qa-strip-in .qa-go{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:900;white-space:nowrap}
-/* Three promo strips: auto-collapse on entry so mobile header stays usable */
-.promo-area{max-width:1320px;margin:0 auto;padding:0 20px 8px}
-.promo-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid #f3c9a5;background:linear-gradient(135deg,#fff1f2,#fff3e0);color:#9a3412;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:900;line-height:1.35;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.promo-toggle>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.promo-toggle .promo-state{flex:0 0 auto;background:#e84e1b;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
-.promo-strips{overflow:hidden;max-height:340px;opacity:1;transform:translateY(0);transition:max-height .45s ease,opacity .3s ease,transform .45s ease,margin .45s ease;margin-top:8px}
-.promo-strips .love-strip,.promo-strips .qa-strip{max-width:none;padding-left:0;padding-right:0}
-.promo-strips .qa-strip:last-child{padding-bottom:2px}
-.promo-area.collapsed .promo-strips{max-height:0;opacity:0;transform:translateY(-8px);margin-top:0;pointer-events:none}
-@media(max-width:760px){.promo-area{padding:0 12px 6px}.promo-toggle{padding:7px 10px;font-size:12.5px;gap:6px}.promo-strips{max-height:520px}.promo-area.collapsed .promo-strips{max-height:0}}
 .qa{max-width:1320px;margin:18px auto 4px;padding:0 20px}
 .qa-box{background:linear-gradient(135deg,#fff3e0,#fff8ef);border:1.5px solid #f2c49b;border-radius:16px;padding:22px 24px;color:#5b4632;text-align:center;font-size:15px;line-height:1.9}
 .qa-box h3{margin:0 0 6px;font-size:19px;color:#b34700}
@@ -262,14 +252,9 @@ main{background:#fff}
       <input id="q" type="search" placeholder="搜尋菜名，例如：巴斯克" aria-label="搜尋影片">
     </label>
   </div>
-  <div class="promo-area" id="promoArea">
-    <button type="button" class="promo-toggle" id="promoToggle" aria-expanded="true" aria-controls="promoStrips"><span>❤ 公益網站 · 🍲 熱食接力 · 💬 Q&amp;A 討論區</span><span class="promo-state" id="promoState">收合 ▲</span></button>
-    <div class="promo-strips" id="promoStrips">
   <div class="love-strip" aria-label="公益網站愛心小額捐款"><div class="love-strip-in"><span>❤ <b>公益網站</b> · 用好味道，傳遞一份溫暖</span><span>分享料理與畚旦阿北三十多年私房配方；善款捐給慈善單位，不是捐給我們，本站不收捐款</span></div></div>
   <div class="qa-strip"><a class="qa-strip-in" href="signup.html" style="background:linear-gradient(135deg,#e84e1b,#ff7a3d);border-color:#e84e1b;color:#fff"><span>🍲 <b style="color:#fff">熱食接力</b> · 2027 年開始每天發放，大家輪流值班</span><span>不收捐款、不收物資</span><span class="qa-go" style="background:#fff;color:#e84e1b">我要報名 →</span></a></div>
   <div class="qa-strip"><a class="qa-strip-in" href="qa.html"><span>💬 <b>Q&amp;A 討論區</b> · 配方看不懂、想創業、有問題？</span><span>在這裡提出來，專業師傅幫忙解答</span><span class="qa-go">去提問 →</span></a></div>
-    </div>
-  </div>
   <div id="wallNav" hidden><div class="cat-head">影片分類</div><nav class="chips" id="menu" aria-label="影片分類"></nav></div>
 </header>
 <main>
@@ -848,33 +833,5 @@ gestureEl.addEventListener("touchend",function(e){
 })();
 </script>
 <!-- /quickScrollV1 -->
-<script>
-/* Promo strips auto-collapse: show briefly on entry, then fold to one slim bar */
-(function(){
- var area=document.getElementById('promoArea'),btn=document.getElementById('promoToggle'),state=document.getElementById('promoState');
- if(!area||!btn)return;
- var timer=null;
- function setCollapsed(collapsed){
-   area.classList.toggle('collapsed',collapsed);
-   btn.setAttribute('aria-expanded',collapsed?'false':'true');
-   if(state)state.textContent=collapsed?'展開 ▼':'收合 ▲';
- }
- function scheduleCollapse(ms){
-   clearTimeout(timer);
-   timer=setTimeout(function(){setCollapsed(true)},ms);
- }
- btn.addEventListener('click',function(){
-   var willCollapse=!area.classList.contains('collapsed');
-   setCollapsed(willCollapse);
-   if(!willCollapse)scheduleCollapse(8000);else clearTimeout(timer);
- });
- /* Enter site: collapse right away after a brief glimpse; also fold on scroll */
- scheduleCollapse(1200);
- var scrolled=false;
- window.addEventListener('scroll',function(){
-   if(!scrolled&&window.scrollY>40){scrolled=true;setCollapsed(true);clearTimeout(timer)}
- },{passive:true});
-})();
-</script>
 </body>
 </html>
