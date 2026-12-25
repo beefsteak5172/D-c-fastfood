@@ -61,6 +61,13 @@ textarea{width:100%;font:13px/1.5 monospace;padding:9px;border:1px solid var(--l
 #tutDots{text-align:center;letter-spacing:6px;font-size:18px;color:var(--g)}
 ol.tutlist{padding-left:24px}ol.tutlist li{margin:7px 0}
 @media(prefers-reduced-motion:reduce){.scene.on,.tap{animation:none}}
+
+#agreeBox{position:fixed;inset:0;background:rgba(10,30,24,.72);z-index:99;display:grid;place-items:center;padding:14px}
+#agreeBox[hidden]{display:none!important}
+.agreeCard{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.agreeCard h2{border:0;margin-top:0}.agreeCard ol{padding-left:24px}.agreeCard li{margin:8px 0}
+.agreeBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.agreeBtns button{flex:1;min-width:140px;padding:15px;font-size:18px}
+#agreeYes:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){nav button{font-size:14px;padding:10px 1px}.ing{grid-template-columns:1.4fr 1fr 1fr 1fr .8fr auto}}
 </style></head><body><main>
 <div class="top"><a href="ledger.html">📒 小店帳本</a><a href="recipes.html">🍳 食譜影片</a><button id="fs" type="button">⛶ 全螢幕</button></div>
@@ -157,8 +164,31 @@ ol.tutlist{padding-left:24px}ol.tutlist li{margin:7px 0}
 <section id="bak" hidden><h2>備份</h2><p>清除瀏覽器資料或換手機，紀錄會不見。建議每週下載一次備份。</p>
 <p><button id="exp">下載備份</button> <button id="csv">下載 Excel 可開的 CSV</button></p>
 <label>還原備份<input type="file" id="imp" accept=".json"></label></section>
-<footer><small>© 畚旦阿北的廚藝站｜小店帳本免費公益贈送，禁止販售、禁止收費轉讓、禁止移除署名冒充原作；可免費分享本頁原連結。經營參考，不是報稅帳冊。</small></footer>
-</main><script>
+<footer><small>© 畚旦阿北的廚藝站｜小店帳本免費公益贈送，禁止販售、禁止收費轉讓、禁止移除署名冒充原作；可免費分享本頁原連結。經營參考，不是報稅帳冊。</small> <button id="showAgree" type="button">查看使用同意協議書</button></footer>
+</main>
+<div id="agreeBox" role="dialog" aria-modal="true" aria-labelledby="agreeTitle" hidden>
+<div class="agreeCard">
+<h2 id="agreeTitle">小店帳本使用同意協議書</h2>
+<p>歡迎使用畚旦阿北免費贈送的小店帳本。開始前請先看完，按「同意使用」才進入記帳。</p>
+<ol>
+<li><b>完全免費、公益贈送：</b>本站不收費、不收捐款、不要求匯款，也不會向你索取 Google 密碼。</li>
+<li><b>禁止販售倒賣：</b>可以免費分享本頁原連結並保留署名；禁止販售、收費轉讓、移除署名冒充原作，或複製改寫後拿去賣。</li>
+<li><b>你的帳只有你看得到：</b>資料存在你的瀏覽器，或你自己連接的 Google 試算表；本站與作者看不到、也不保管你的帳。</li>
+<li><b>自己保管鑰匙：</b>/exec 網址與你設的密碼等於帳本鑰匙，不要貼給別人、不要公開；外流請立刻改密碼並重新部署。</li>
+<li><b>自己備份：</b>未連試算表時，清除瀏覽器資料或換手機紀錄會不見；請連接試算表或每週下載備份。</li>
+<li><b>經營參考、不是報稅帳冊：</b>損益、成本率、保本金額與稅額都是估算，實際稅務與法規請以國稅局、衛生局或會計師為準；填錯數字結果就會錯，請自己核對。</li>
+<li><b>不保證不中斷：</b>免費工具可能因 Google 服務、網路或瀏覽器問題暫時不能用；重要紀錄請另外備份，作者不負賠償責任。</li>
+<li><b>正本不外流：</b>範本正本只供檢視，請建立自己的副本使用，不要把供應商、進價、配方等機密放進要分享的範本。</li>
+</ol>
+<label style="font-size:17px"><input type="checkbox" id="agreeCheck" style="width:auto;transform:scale(1.4);margin-right:8px">我已看完並同意以上協議</label>
+<div class="agreeBtns">
+<button id="agreeNo" type="button">不同意，離開</button>
+<button id="agreeYes" class="main" type="button" disabled>同意使用</button>
+</div>
+<p id="agreeMsg" role="status"></p>
+<small>© 畚旦阿北的廚藝站｜協議版本 2026-12-25。之後協議有重要修改，會再請你重新同意。</small>
+</div></div>
+<script>
 const KEY='shopCost1',$=id=>document.getElementById(id),n=v=>Math.max(0,+v||0);
 const money=v=>(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -288,6 +318,19 @@ $('dayGoSetup').onclick=openSheetTab;
 syncState();
 tutShow(0);
 if(location.hash==='#sheet'||location.hash==='#tut')openSheetTab();
+
+
+// ---- 使用同意協議書 ----
+const AGREE_KEY='shopCostAgree20261225';
+function showAgree(){$('agreeBox').hidden=false;$('agreeCheck').checked=false;$('agreeYes').disabled=true;$('agreeMsg').textContent='';document.body.style.overflow='hidden';}
+function hideAgree(){$('agreeBox').hidden=true;document.body.style.overflow='';}
+$('agreeCheck').onchange=()=>{$('agreeYes').disabled=!$('agreeCheck').checked};
+$('agreeYes').onclick=()=>{try{localStorage.setItem(AGREE_KEY,new Date().toISOString())}catch(e){}
+hideAgree();if(location.hash==='#sheet'||location.hash==='#tut')openSheetTab();};
+$('agreeNo').onclick=()=>{$('agreeMsg').textContent='未同意就先不使用，正在回小店帳本專頁…';setTimeout(()=>location.href='ledger.html',700);};
+$('showAgree').onclick=showAgree;
+let agreed=false;try{agreed=!!localStorage.getItem(AGREE_KEY)}catch(e){}
+if(!agreed)showAgree();
 
 $('month').value=today.slice(0,7);$('date').value=today;$('month').oninput=month;all();
 </script></body></html>
