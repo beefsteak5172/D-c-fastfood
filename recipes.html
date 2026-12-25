@@ -81,10 +81,15 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 .player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
-.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;z-index:6}.p-progress-b{top:auto;bottom:0;height:5px}.p-progress-x{background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55);container-type:size}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;z-index:6}.p-progress-b{top:auto;bottom:0;height:5px}.p-progress-x{background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
 .stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;object-position:50% 50%;transition:opacity .45s ease}
 .stage iframe{position:absolute;left:0;top:-104px;display:block;width:100%;height:calc(100% + 160px);border:0;opacity:0;transition:opacity .45s ease;background:transparent;pointer-events:none}
-.p-blackbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:#000;z-index:2;pointer-events:none}.p-blackbar .brandbar-text{display:none}
+.p-blackbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:#000;z-index:2;pointer-events:none;transition:height .3s ease,transform .3s ease}.p-blackbar .brandbar-text{display:none}
+/* Desktop: Drive progress line sits just above the 34px black bar and cannot
+   be styled cross-origin. Chrome shows for 2s on open/tap (showChrome), then
+   the bar grows upward to cover the progress line; tapping shrinks it back.
+   Height scales with viewport height so short windows keep subtitles clear. */
+.player:not(.chrome) .p-blackbar{height:68px;height:clamp(58px,8.5dvh,76px)}
 /* Mobile portrait: stage is shorter than the screen, so the Drive toolbar
    pushed 56px below the stage lands in the visible margin under it.
    Push it 186px below the stage (off-screen) and extend the black bar
@@ -94,13 +99,16 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
    the bar moved down so the burned-in subtitle sits fully above the bar
    (previous version covered the subtitle's lower half on phones). */
 .stage{overflow:visible;transform:translate(-50%,-45.5%)}
-.stage iframe{top:-384px;height:calc(100% + 560px)}
-.p-blackbar{bottom:-245px;height:334px;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box;transition:transform .3s ease}
+/* All offsets are in cqw (1% of stage width), tuned at 390px wide, so the
+   iframe shift, brand bar and subtitle gap scale proportionally on any
+   phone size/aspect instead of being fixed pixels for one device. */
+.stage iframe{top:-384px;top:-98.5cqw;height:calc(100% + 560px);height:calc(100% + 143.6cqw)}
+.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease}
 /* Drive progress line sits just above the brand bar and cannot be styled
    cross-origin. Chrome shows for 2s on open/tap (showChrome), then the bar
-   slides up 30px to cover the progress line; tapping slides it back down. */
-.player:not(.chrome) .p-blackbar{transform:translateY(-30px)}
-.p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+   slides up to cover the progress line; tapping slides it back down. */
+.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-30px);transform:translateY(-7.7cqw)}
+.p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-size:clamp(14px,4.4cqw,20px);font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
 .stage::before{content:none}
 .p-end{display:none!important}
