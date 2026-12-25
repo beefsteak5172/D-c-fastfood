@@ -81,67 +81,9 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 .player{position:fixed;inset:0;z-index:100;background:#1a0f08;display:none;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .player.open{display:block}
 .player .backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
-.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55);container-type:size}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{display:none!important;position:absolute;left:0;right:0;top:0;height:4px;z-index:6}.p-progress-b{top:auto;bottom:0;height:5px}.p-progress-x{background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));height:min(100vh,calc(100vw*16/9));height:min(100dvh,calc(100vw*16/9));background:#000;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25);z-index:6}.p-progress i{display:block;height:100%;width:0;background:#e84e1b}
 .stage .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;object-position:50% 50%;transition:opacity .45s ease}
-.stage iframe{position:absolute;left:0;top:-104px;display:block;width:100%;height:calc(100% + 160px);border:0;opacity:0;transition:opacity .45s ease;background:transparent;pointer-events:none}
-.p-blackbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:#000;z-index:2;pointer-events:none;transition:height .3s ease,transform .3s ease}.p-blackbar .brandbar-text{display:none}
-/* Desktop: Drive progress line sits just above the 34px black bar and cannot
-   be styled cross-origin. Chrome shows for 2s on open/tap (showChrome), then
-   the bar grows upward to cover the progress line; tapping shrinks it back.
-   Height scales with viewport height so short windows keep subtitles clear. */
-.player:not(.chrome) .p-blackbar{height:68px;height:clamp(58px,8.5dvh,76px)}
-/* Mobile portrait: stage is shorter than the screen, so the Drive toolbar
-   pushed 56px below the stage lands in the visible margin under it.
-   Push it 186px below the stage (off-screen) and extend the black bar
-   over the margin; video shift stays 24px so subtitles/top label are unchanged. */
-@media(orientation:portrait) and (max-width:1024px){
-/* Brand black bar hides the Drive toolbar: video shifted further up and
-   the bar moved down so the burned-in subtitle sits fully above the bar
-   (previous version covered the subtitle's lower half on phones). */
-.stage{overflow:visible;transform:translate(-50%,-45.5%)}
-/* All offsets are in cqw (1% of stage width), tuned at 390px wide, so the
-   iframe shift, brand bar and subtitle gap scale proportionally on any
-   phone size/aspect instead of being fixed pixels for one device. */
-.stage iframe{top:-438px;top:-112.5cqw;height:calc(100% + 560px);height:calc(100% + 143.6cqw)}
-.p-blackbar{bottom:-245px;bottom:-62.8cqw;height:334px;height:85.6cqw;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;padding-top:6.7cqw;box-sizing:border-box;transition:transform .3s ease;transform:translateY(-90px);transform:translateY(-23cqw)}
-/* Drive progress line sits just above the brand bar and cannot be styled
-   cross-origin. The bar stays raised permanently (not only after the 2s
-   chrome timer) so the progress line never reappears on tap; the burned-in
-   subtitle still ends above the raised bar. */
-.player:not(.chrome) .p-blackbar{height:334px;height:85.6cqw;transform:translateY(-90px);transform:translateY(-23cqw)}
-.p-blackbar .brandbar-text{display:block;color:#fff;font-size:17px;font-size:clamp(14px,4.4cqw,20px);font-weight:900;letter-spacing:.06em;white-space:nowrap}
-.p-blackbar .brandbar-text b{color:#ffb38a;font-weight:900}
-.stage::before{content:none}
-.p-end{display:none!important}
-}
-/* Desktop only (complement of the mobile portrait query above, so phones
-   are unchanged): the grown black bar was covering the burned-in subtitle's
-   lower half. Narrow the iframe slightly and shift it up so the video (and
-   subtitle) sits higher while the Drive toolbar/progress stay at the iframe
-   bottom; move the black bar down 8px. Subtitle ends well above the grown
-   bar, and the grown bar still covers the Drive progress line. */
-@media(orientation:landscape),(min-width:1025px){
-/* Narrower iframe lifts the whole video so the burned-in subtitle ends
-   well above the black bar; the bar is tall enough to fully cover the
-   Drive progress line + toolbar area at the iframe bottom. */
-.stage iframe{left:8%;width:84%;top:-116px;top:calc(-116px - 4cqh)}
-.p-blackbar{bottom:-8px;height:162px;height:15cqh}
-.player:not(.chrome) .p-blackbar{height:162px;height:15cqh}
-/* Brand pill was covering the subtitle on desktop; remove it. */
-.p-end{display:none!important}
-}
-
-/* Drive player native controls: no covering bar, clicks reach the iframe
-   so Drive shows its toolbar on tap and auto-hides it. Swipe stays on
-   the left/right edge strips only. */
-.stage{overflow:hidden;transform:translate(-50%,-50%)}
-.stage iframe{left:0;width:100%;top:0;height:100%;pointer-events:auto}
-.p-blackbar{display:none!important}
-.p-end{display:none!important}
-.gesture{pointer-events:none}
-.gesture::before,.gesture::after{content:"";position:absolute;top:0;bottom:0;width:16%;pointer-events:auto}
-.gesture::before{left:0}
-.gesture::after{right:0}
+.stage iframe{position:absolute;left:-5%;top:-5%;display:block;width:110%;height:110%;border:0;opacity:0;transition:opacity .45s ease;background:transparent;pointer-events:none}
 .stage.ready iframe{opacity:1}
 .stage.ready .cover{opacity:0}
 .gesture{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
@@ -212,7 +154,7 @@ main{background:#fff}
   <img draggable="false" class="backdrop" id="pBackdrop" alt="" aria-hidden="true">
   <div class="stage" id="stage">
     <img draggable="false" class="cover" id="pCover" alt="">
-    <div id="pFrame"></div><div class="p-blackbar" aria-hidden="true"><span class="brandbar-text">畚旦阿北的廚藝站 <b>看全部配方</b></span></div>
+    <div id="pFrame"></div>
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
@@ -222,7 +164,7 @@ main{background:#fff}
       <button type="button" class="p-btn" id="pPrev" aria-label="上一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
       <button type="button" class="p-btn" id="pNext" aria-label="下一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
-    <div class="p-progress"><i id="pBar"></i></div><div class="p-progress p-progress-b"><i id="pBarB"></i></div><div class="p-meta"><span class="p-cat" id="pCat"></span><h2 id="pTitle"></h2><div class="p-pos" id="pPos"></div></div>
+    <div class="p-progress"><i id="pBar"></i></div><div class="p-meta"><span class="p-cat" id="pCat"></span><h2 id="pTitle"></h2><div class="p-pos" id="pPos"></div></div>
   </div>
 </div>
 
@@ -284,7 +226,7 @@ var playerEl=document.getElementById("player"),stageEl=document.getElementById("
     frameHost=document.getElementById("pFrame"),coverEl=document.getElementById("pCover"),
     backdropEl=document.getElementById("pBackdrop"),gestureEl=document.getElementById("gesture");
 var playList=[],playIdx=-1,lastCard=null,readyTimer=null,navLock=0,chromeTimer=null,endTimer=null;
-function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2000)}
+function showChrome(){playerEl.classList.add('chrome');clearTimeout(chromeTimer);chromeTimer=setTimeout(function(){playerEl.classList.remove('chrome')},2600)}
 function hideChrome(){clearTimeout(chromeTimer);playerEl.classList.remove('chrome')}
 function showVideo(i){
  if(!playList.length)return;
@@ -295,7 +237,7 @@ function showVideo(i){
  document.getElementById("pCat").textContent=r.rank?(r.c+"・第"+r.rank+"名"):r.c;
  document.getElementById("pTitle").textContent=r.t;
  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;
- frameHost.innerHTML="";document.getElementById("pBar").style.width="0";document.getElementById("pBarB").style.width="0";
+ frameHost.innerHTML="";document.getElementById("pBar").style.width="0";
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
  endTimer=setTimeout(function(){document.getElementById("pEnd").classList.add("show")},26000);
  function iframeFallback(){
@@ -308,15 +250,27 @@ function showVideo(i){
    f.addEventListener("load",function(){clearTimeout(readyTimer);readyTimer=setTimeout(function(){stageEl.classList.add("ready")},600)});
    frameHost.appendChild(f);
  }
- iframeFallback();
+ if(r.d){
+   var v=document.createElement("video");
+   v.src="https://drive.usercontent.google.com/download?id="+r.d+"&export=download&confirm=t";
+   v.autoplay=true;v.controls=false;v.setAttribute("controlsList","nodownload noremoteplayback");v.disablePictureInPicture=true;v.oncontextmenu=function(){return false};v.removeAttribute("controls");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
+   v.preload="auto";v.poster=r.img;
+   v.addEventListener("playing",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});
+   v.addEventListener("timeupdate",function(){if(v.duration){document.getElementById("pBar").style.width=(v.currentTime/v.duration*100)+"%";if(v.duration-v.currentTime<=4)document.getElementById("pEnd").classList.add("show")}});
+   v.addEventListener("ended",function(){v.currentTime=0;v.play().catch(function(){})});
+   v.addEventListener("error",iframeFallback);
+   frameHost.appendChild(v);
+   var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});
+   clearTimeout(readyTimer);
+   readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},12000);
+ }else iframeFallback();
 }
 function openPlayer(i,card){
  playList=visible();lastCard=card||null;
  playerEl.hidden=false;playerEl.classList.add("open");
  document.body.classList.add("player-open");document.documentElement.classList.add("player-open");
- showChrome();
+ hideChrome();
  showVideo(i);
- if(!document.fullscreenElement&&playerEl.requestFullscreen){var fr=playerEl.requestFullscreen();if(fr&&fr.catch)fr.catch(function(){var v=frameHost.querySelector("video");if(v&&v.webkitEnterFullscreen)try{v.webkitEnterFullscreen()}catch(e){}})}
  gestureEl.focus({preventScroll:true});
 }
 function closePlayer(){
@@ -344,7 +298,7 @@ document.addEventListener("keydown",function(e){
  else if(e.key==="ArrowDown"||e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();step(1)}
  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}
 });
-gestureEl.addEventListener("click",function(){showChrome();var v=frameHost.querySelector("video");if(v){if(v.muted)v.muted=false;if(v.paused)v.play().catch(function(){})}if(!document.fullscreenElement&&playerEl.requestFullscreen){var fr=playerEl.requestFullscreen();if(fr&&fr.catch)fr.catch(function(){})}});
+gestureEl.addEventListener("click",function(){var was=playerEl.classList.contains("chrome");showChrome();var v=frameHost.querySelector("video");if(v&&v.muted){v.muted=false;v.play().catch(function(){})}else if(v&&was){if(v.paused)v.play().catch(function(){});else v.pause()}});
 gestureEl.addEventListener("wheel",function(e){
  e.preventDefault();
  if(Math.abs(e.deltaY)<24)return;
