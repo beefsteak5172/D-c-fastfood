@@ -18,7 +18,7 @@
 <meta name="copyright" content="© 畚旦阿北的廚藝站">
 <meta name="rights" content="QR點餐免費公益工具，禁止販售、禁止收費轉讓、禁止移除署名後冒充原作">
 <meta name="robots" content="noai, noimageai">
-<meta name="description" content="免費 QR 點餐＋記帳：免登入、免設定，店家打菜名價格印桌號 QR，客人掃碼點餐，帳存在店家手機。完全免費，我們看不到你的訂單。">
+<meta name="description" content="免費 QR 點餐＋記帳：手機電腦同一個網頁，免登入、免設定，電腦打菜單列印、手機掃單記帳，菜單可掃 QR 傳到手機。完全免費，我們看不到你的訂單。">
 <title>免費 QR 點餐＋記帳（免設定版）｜畚旦阿北的廚藝站</title>
 <style>
 :root{--bg:#fff8ef;--ink:#38220f;--muted:#7a5c44;--brand:#e84e1b;--green:#1f6b52;--green2:#e7f3ec;--line:#f3d9bd}
@@ -68,7 +68,11 @@ input[type=text],input[type=number]{width:100%;font:inherit;font-size:18px;paddi
 video#scanVideo{width:100%;border-radius:16px;background:#000;display:none}
 .foot{color:var(--muted);font-size:14px;line-height:1.8;text-align:center;margin-top:24px}
 .hidden{display:none!important}
-@media(max-width:640px){.btn{width:100%}.dish{grid-template-columns:1fr 96px auto}.totals{grid-template-columns:1fr 1fr}.card{padding:18px 14px}}
+@media(max-width:640px){.btn{width:100%}.dish{grid-template-columns:1fr 96px auto}.totals{grid-template-columns:1fr 1fr}.card{padding:18px 14px}.topnav a{padding:8px 10px;margin:4px 4px 0 0}}
+@media(min-width:900px){.wrap{max-width:1080px;padding:20px 24px 72px}.hero{padding:36px 40px}.card{padding:28px 32px}.dish{grid-template-columns:1fr 160px auto}.qrgrid{grid-template-columns:repeat(3,1fr)}.totals{max-width:720px}.devicegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.devicegrid{display:grid;gap:12px;margin-top:12px}.devicebox{background:#fffdf9;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;line-height:1.8}.devicebox b{font-size:19px}
+.scanbox{background:var(--green2);border:2px dashed var(--green);border-radius:16px;padding:16px 18px;margin-top:16px}.scanbox input{font-size:20px;background:#fff}
+#importQrWrap{text-align:center;margin-top:14px}#importQrWrap canvas{width:min(420px,90vw);height:auto;image-rendering:pixelated;border:2px dashed #d9b48c;border-radius:18px;padding:10px;background:#fff}
 @media print{body{background:#fff}.watermark,.top,.hero,.noprint,footer{display:none!important}.wrap{max-width:none;padding:0}.card{border:0;padding:0}.qrcard{break-inside:avoid}}
 </style>
 </head>
@@ -2419,7 +2423,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function b64e(obj){var bytes=new TextEncoder().encode(JSON.stringify(obj));var bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function b64d(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(bytes))}
 function load(k,f){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?f:v}catch(e){return f}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert("手機空間不足，存不進去。請先備份，再刪掉舊訂單。")}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert("這台裝置空間不足，存不進去。請先備份，再刪掉舊訂單。")}}
 function baseUrl(){return location.origin+location.pathname}
 function drawQr(canvas,text){
   var qr=qrcode(0,"M");qr.addData(text,"Byte");qr.make();
@@ -2431,6 +2435,41 @@ function drawQr(canvas,text){
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function money(n){return "$"+Number(n||0).toLocaleString("zh-TW")}
 var params=new URLSearchParams(location.search);
+function normalizeScan(raw){
+  var t=String(raw||"").trim();
+  t=t.replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
+  t=t.replace(/\u3000/g," ").replace(/[：]/g,":").replace(/[／]/g,"/").replace(/[？]/g,"?").replace(/[＆]/g,"&").replace(/[＝]/g,"=");
+  return t.replace(/\s+/g,"");
+}
+function scanTarget(raw){
+  var t=normalizeScan(raw),m;
+  m=t.match(/[?&]o=([A-Za-z0-9\-_]+)/);if(m)return baseUrl()+"?o="+m[1];
+  m=t.match(/[?&]imp=([A-Za-z0-9\-_]+)/);if(m)return baseUrl()+"?imp="+m[1];
+  m=t.match(/[?&]m=([A-Za-z0-9\-_]+)(?:&t=([^&]+))?/);if(m)return baseUrl()+"?m="+m[1]+(m[2]?"&t="+m[2]:"");
+  if(/^[A-Za-z0-9\-_]{40,}$/.test(t))return baseUrl()+"?o="+t;
+  return "";
+}
+
+/* ---------- 菜單傳到手機：掃匯入 QR ---------- */
+if(params.get("imp")){
+  var imp;try{imp=b64d(params.get("imp"))}catch(e){imp=null}
+  if(!imp||!Array.isArray(imp.d)||!imp.d.length){app.innerHTML='<section class="card"><h2>這個菜單 QR 看不懂</h2><p>請回電腦重新產生「菜單傳到手機」QR，再掃一次。</p><p><a class="btn" href="'+esc(baseUrl())+'">回店家頁面</a></p></section>';return}
+  var impDishes=imp.d.filter(function(d){return Array.isArray(d)&&String(d[0]||"").trim()}).slice(0,30).map(function(d){return [String(d[0]).slice(0,20),Math.max(0,+d[1]||0)]});
+  app.innerHTML='<section class="hero"><span class="eyebrow">📲 菜單傳到手機</span><h1>'+esc(imp.s||"本店")+'</h1>'
+    +'<p class="lead">下面是電腦傳來的菜單，共 '+impDishes.length+' 道。確認沒錯，按「匯入這台裝置」。</p>'
+    +'<p><b>只會換掉這台裝置的菜單和桌號，不會刪訂單、不會改營業額。</b>手機和電腦的帳不會自動同步，請固定用一台記帳。</p></section>'
+    +'<section class="card"><h2>要匯入的菜單</h2>'
+    +impDishes.map(function(d){return '<div class="menurow"><div class="nm">'+esc(d[0])+'</div><div class="pr">'+money(d[1])+'</div></div>'}).join("")
+    +(imp.t?'<p class="note">桌號：'+esc(imp.t)+'</p>':"")
+    +'<button class="btn green" id="doImport" type="button">✅ 匯入這台裝置</button>'
+    +'<p><a class="btn ghost" href="'+esc(baseUrl())+'">不要匯入，回店家頁面</a></p></section>';
+  document.getElementById("doImport").onclick=function(){
+    if(!confirm("匯入會換掉這台裝置現在的菜單和桌號，訂單不會刪。確定嗎？"))return;
+    save("qrShop",{name:String(imp.s||"本店").slice(0,30),dishes:impDishes,tables:String(imp.t||"1,2,3,外帶")});
+    alert("菜單匯入好了。");location.href=baseUrl();
+  };
+  return;
+}
 
 /* ---------- 客人點餐 ---------- */
 if(params.get("m")){
@@ -2481,7 +2520,7 @@ if(params.get("o")){
     +order.items.map(function(it){return '<div class="menurow"><div class="nm">'+esc(it[0])+' × '+esc(it[2])+'</div><div class="pr">'+money(it[1]*it[2])+'</div></div>'}).join("")
     +'<div class="bigTotal">總金額 '+money(order.total)+'</div></div>'
     +(already?'<p class="warn"><b>這一張單已經記過了</b>，不會重複記帳。</p>'
-      :'<button class="btn green" id="confirmOrder" type="button">✅ 確認收單，記帳</button><p class="note">確認餐點和桌號沒錯再按。記帳存在這支手機的瀏覽器裡，請固定用同一支手機、同一個瀏覽器。</p>')
+      :'<button class="btn green" id="confirmOrder" type="button">✅ 確認收單，記帳</button><p class="note">確認餐點和桌號沒錯再按。記帳存在這台裝置的瀏覽器裡。手機和電腦的帳不會自動同步，請固定用一台裝置、同一個瀏覽器記帳。</p>')
     +'<p><a class="btn ghost" href="'+esc(baseUrl())+'">回店家頁面看今天營業額</a></p></section>';
   var btn=document.getElementById("confirmOrder");
   if(btn)btn.onclick=function(){
@@ -2513,8 +2552,11 @@ var needBackup=getOrders().length>0&&(!lastBackup||Date.now()-lastBackup>24*3600
 app.innerHTML=
 '<section class="hero"><span class="eyebrow">📱 公益免費贈送 · 完全免費 · 免登入免設定</span>'
 +'<h1>免費 QR 點餐＋記帳</h1>'
-+'<p class="lead">打店名、菜名、價格，按列印，印出桌號 QR 貼桌上。客人掃碼點餐，店家掃客人的訂單 QR 就記帳。</p>'
-+'<p>不用登入、不用 Google、不用部署。帳和菜單存在你這支手機的瀏覽器裡，我們看不到你的訂單，也不會要求匯款或帳號密碼。</p></section>'
++'<p class="lead">同一個網頁，手機和電腦都能開，不用做兩個版本。打店名、菜名、價格，按列印，印出桌號 QR 貼桌上。客人掃碼點餐，店家掃客人的訂單 QR 就記帳。</p>'
++'<p>不用登入、不用 Google、不用部署。帳和菜單存在你這台裝置的瀏覽器裡，我們看不到你的訂單，也不會要求匯款或帳號密碼。</p>'
++'<div class="devicegrid"><div class="devicebox"><b>🖥 電腦適合</b><br>螢幕大，打菜單、改價格、列印桌號 QR 最好操作；接掃描槍也能掃訂單記帳。</div>'
++'<div class="devicebox"><b>📱 手機適合</b><br>掃客人的訂單 QR、看今天營業額最方便。電腦打好的菜單，可掃「菜單傳到手機」QR 匯入。</div></div>'
++'<p class="warn"><b>手機和電腦的帳不會自動同步：</b>手機記的帳在手機，電腦記的帳在電腦。兩邊都能做全部功能，但請<b>固定用一台記帳</b>，不要兩邊輪流記。兩邊要自動同步，請用下方 Google 版。</p></section>'
 
 +'<section class="card noprint"><h2>💰 營業額</h2><div class="totals">'
 +'<div class="total">今天<b id="todayAmt">$0</b><span id="todayCnt"></span></div>'
@@ -2524,6 +2566,10 @@ app.innerHTML=
 +'<button class="btn green" id="scanBtn" type="button">📷 掃客人的訂單 QR</button>'
 +'<video id="scanVideo" playsinline></video>'
 +'<p class="note">掃不到時：用手機相機 App 直接掃客人的訂單 QR，也會打開確認頁面。同一張單只會記一次，重複掃不會重複記帳。</p>'
++'<div class="scanbox"><label for="gunInput">🔫 電腦掃描槍記帳</label>'
++'<input type="text" id="gunInput" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="先點這裡，再用掃描槍掃客人的訂單 QR">'
++'<p class="note">掃描槍掃完通常會自動按 Enter，本頁會自己打開訂單確認。中文輸入法下若掃出全形符號，本頁也會自動修正；掃不到時請切換英文輸入法再掃。也可以把訂單連結貼進來按 Enter。</p>'
++'<p class="note" id="gunNote"></p></div>'
 +'<div id="orderList"></div></section>'
 
 +'<section class="card noprint"><h2>① 設定菜單（最多 30 道）</h2>'
@@ -2534,20 +2580,22 @@ app.innerHTML=
 +'<label class="agree"><input type="checkbox" id="agree"><span>我了解這是完全免費的基本版工具：本站不收捐款、不處理線上付款、不保證服務不中斷；若日後停止提供，不能要求賠償。正式營業計算請自行核對，更多功能請尋找商業系統。禁止販售或收費轉讓本工具。</span></label>'
 +'<button class="btn" id="makeTables" type="button" disabled>② 產生桌號 QR</button>'
 +'<button class="btn green" id="printTables" type="button" disabled>🖨 列印桌號 QR</button>'
-+'<p class="warn"><b>重要，先看完：</b>帳和菜單存在這支手機的瀏覽器裡。清除瀏覽器資料、換手機、手機壞掉，<b>沒備份的帳會不見</b>。請固定用同一支手機、同一個瀏覽器，每天按「備份」。改了價格要重新印 QR，舊 QR 還是舊價格。菜越多 QR 越密，印出來先自己掃一次，掃不到就印大一點或減少菜色。客人點完要給店家掃訂單 QR，店家確認後才算點餐成功；假單靠桌號加現場確認。</p>'
++'<button class="btn ghost" id="menuToPhone" type="button">📲 菜單傳到手機（顯示 QR）</button>'
++'<div id="importQrWrap" class="hidden"><p class="warn"><b>用手機相機掃這個 QR</b>，手機會打開匯入頁，確認後菜單和桌號就進手機。只傳菜單，不傳訂單和營業額；手機原本的訂單不會被刪。</p><canvas id="importQr"></canvas><p class="note">菜越多 QR 越密，請把電腦畫面放大、手機靠近一點掃。掃不到就減少菜色、縮短菜名，或改用下方備份檔案傳。</p></div>'
++'<p class="warn"><b>重要，先看完：</b>帳和菜單存在這台裝置的瀏覽器裡。清除瀏覽器資料、換手機或電腦、裝置壞掉，<b>沒備份的帳會不見</b>。手機和電腦不會自動同步，請固定用一台裝置、同一個瀏覽器記帳，每天按「備份」。改了價格要重新印 QR，舊 QR 還是舊價格。菜越多 QR 越密，印出來先自己掃一次，掃不到就印大一點或減少菜色。客人點完要給店家掃訂單 QR，店家確認後才算點餐成功；假單靠桌號加現場確認。</p>'
 +'</section>'
 
 +'<section class="card" id="qrSection"><h2 class="noprint">桌號 QR（印出來貼桌上）</h2><div class="qrgrid" id="qrGrid"><p class="note noprint">還沒產生。設定好菜單，勾同意，按「產生桌號 QR」。</p></div></section>'
 
 +'<section class="card noprint"><h2>③ 備份與還原</h2>'
-+'<p>備份會下載一個檔案，存在手機或傳到自己的雲端／LINE 給自己都可以。換手機時，用新手機打開本頁，按「還原」選那個檔案，帳和菜單就回來。</p>'
++'<p>備份會下載一個檔案，存在裝置裡或傳到自己的雲端／LINE 給自己都可以。換手機或電腦時，在新裝置打開本頁，按「還原」選那個檔案，帳和菜單就回來。電腦菜單要傳到手機，優先用上面「菜單傳到手機」QR，不必傳檔案。</p>'
 +'<button class="btn green" id="backupBtn" type="button">💾 備份（存成檔案）</button>'
 +'<label class="btn ghost" for="restoreFile" style="cursor:pointer">📂 還原（開啟備份檔案）</label>'
 +'<input type="file" id="restoreFile" accept=".json,application/json" hidden>'
 +'<p class="note" id="backupNote">'+(lastBackup?"上次備份："+new Date(lastBackup).toLocaleString("zh-TW"):"還沒備份過。")+'</p></section>'
 
 +'<section class="card noprint"><h2>想長期記帳？（選用）</h2>'
-+'<p>上面免設定版的帳存在手機裡。想把帳存在自己的 Google 雲端、不怕換手機，可以另外用免費小店帳本。</p>'
++'<p>上面免設定版的帳存在記帳的那台裝置裡，手機和電腦不會自動同步。想把帳存在自己的 Google 雲端、不怕換手機，可以另外用免費小店帳本。</p>'
 +'<p><a class="btn ghost" href="ledger.html">想長期記帳：用 Google 帳本</a></p>'
 +'<p class="note"><b>兩邊資料不會自動同步</b>，要自己把數字填過去。也可以領 Google 表單版點餐模板（訂單進試算表）：<a href="https://docs.google.com/forms/d/1X1qHW4bYMQvYtYCJxU2VYQrxR2gvdYNH4GWf6y-bD_4/copy" target="_blank" rel="noopener">免費領取表單模板</a>。</p></section>';
 
@@ -2590,6 +2638,14 @@ makeBtn.onclick=function(){
   document.getElementById("qrSection").scrollIntoView({behavior:"smooth"});
 };
 printBtn.onclick=function(){window.print()};
+document.getElementById("menuToPhone").onclick=function(){
+  var dishes=shop.dishes.filter(function(d){return String(d[0]).trim()}).slice(0,30);
+  if(!dishes.length){alert("先填至少一道菜。");return}
+  var url=baseUrl()+"?imp="+b64e({s:shop.name||"本店",d:dishes,t:shop.tables||""});
+  var wrap=document.getElementById("importQrWrap");wrap.classList.remove("hidden");
+  try{drawQr(document.getElementById("importQr"),url)}catch(e){alert("菜單太長，QR 做不出來。請減少菜色或縮短菜名（最多 30 道）。");return}
+  wrap.scrollIntoView({behavior:"smooth"});
+};
 
 function renderOrders(){
   var orders=getOrders(),today=todayStr(),month=today.slice(0,7);
@@ -2639,6 +2695,38 @@ scanBtn.onclick=function(){
   }).catch(function(){alert("打不開相機。請允許相機權限，或用手機相機 App 直接掃訂單 QR。")});
 };
 
+/* 電腦掃描槍：鍵盤輸入模式，中文輸入法全形符號自動修正 */
+(function scannerGun(){
+  var input=document.getElementById("gunInput"),note=document.getElementById("gunNote"),composing=false;
+  function go(raw){
+    var target=scanTarget(raw);
+    if(target){note.textContent="掃到了，正在打開訂單…";location.href=target;return true}
+    if(String(raw||"").trim())note.textContent="這不是訂單 QR。請掃客人畫面上的訂單 QR，或切換英文輸入法再掃。";
+    return false;
+  }
+  input.addEventListener("compositionstart",function(){composing=true});
+  input.addEventListener("compositionend",function(){composing=false});
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!composing&&!e.isComposing){e.preventDefault();var v=input.value;input.value="";go(v)}
+  });
+  input.addEventListener("paste",function(){setTimeout(function(){var v=input.value;if(scanTarget(v)){input.value="";go(v)}},0)});
+  /* 沒點輸入框時，掃描槍快速輸入也接得住；一般打字不攔截 */
+  var buf="",last=0;
+  document.addEventListener("keydown",function(e){
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.isComposing||composing)return;
+    var now=Date.now();
+    if(now-last>120)buf="";
+    last=now;
+    if(e.key==="Enter"){
+      if(buf.length>=20&&go(buf))e.preventDefault();
+      buf="";return;
+    }
+    if(e.key&&e.key.length===1)buf+=e.key;
+    if(buf.length>3000)buf=buf.slice(-3000);
+  });
+})();
+
 document.getElementById("backupBtn").onclick=function(){
   var data={app:"abei-qr-order",version:1,exportedAt:new Date().toISOString(),shop:shop,orders:getOrders()};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -2653,7 +2741,7 @@ document.getElementById("restoreFile").onchange=function(){
   file.text().then(function(text){
     var data;try{data=JSON.parse(text)}catch(e){alert("這個檔案看不懂，請選備份檔案。");return}
     if(!data||data.app!=="abei-qr-order"||!Array.isArray(data.orders)){alert("這不是 QR 點餐備份檔案。");return}
-    if(!confirm("還原會蓋掉現在這支手機裡的菜單和訂單，確定嗎？"))return;
+    if(!confirm("還原會蓋掉現在這台裝置裡的菜單和訂單，確定嗎？"))return;
     if(data.shop&&Array.isArray(data.shop.dishes)){shop=data.shop;saveShop()}
     setOrders(data.orders);save("qrLastBackup",Date.now());
     alert("還原好了。");location.reload();
