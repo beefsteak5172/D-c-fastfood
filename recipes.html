@@ -747,9 +747,12 @@ gestureEl.addEventListener("touchend",function(e){
 #sideMenu.open{transform:translate(0,-50%)}
 #sideMenu a,#sideMenu button{display:flex;align-items:center;gap:10px;padding:12px 14px;border:0;border-radius:999px;background:transparent;color:#5b2b12;text-decoration:none;font:700 16px/1.2 system-ui,"Noto Sans TC",sans-serif;text-align:left;cursor:pointer;white-space:nowrap}
 #sideMenu a:hover,#sideMenu button:hover,#sideMenu a:active{background:rgba(232,78,27,.14)}
+#sideToggle{display:none}
+@media(max-width:900px){#sideToggle{display:grid;place-items:center;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(88px,calc(env(safe-area-inset-bottom) + 76px));z-index:183;width:58px;height:58px;border:3px solid #fff;border-radius:50%;background:#e84e1b;color:#fff;font:900 30px/1 system-ui,sans-serif;box-shadow:0 8px 24px rgba(43,22,8,.38);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#sideToggle:active{transform:scale(.94)}#sideToggle.open{background:#5b2b12}}
 #sideMenu .sideTitle{font:900 15px/1.3 system-ui,"Noto Sans TC",sans-serif;color:#e84e1b;padding:2px 14px 6px;white-space:nowrap}
 </style>
 <div id="sideEdge" aria-hidden="true"></div>
+<button type="button" id="sideToggle" aria-label="開啟側邊選單" aria-expanded="false" aria-controls="sideMenu">☰</button>
 <nav id="sideMenu" aria-label="側邊選單">
 <div class="sideTitle">畚旦阿北的廚藝站</div>
 <a href="recipes.html">🍳 食譜影片</a>
@@ -761,9 +764,10 @@ gestureEl.addEventListener("touchend",function(e){
 </nav>
 <script>
 (function(){
- var edge=document.getElementById('sideEdge'),menu=document.getElementById('sideMenu'),timer=null,peekTimer=null,peekTouched=false;
- function open(){clearTimeout(timer);menu.classList.add('open')}
- function close(){clearTimeout(timer);clearTimeout(peekTimer);timer=setTimeout(function(){menu.classList.remove('open')},180)}
+ var edge=document.getElementById('sideEdge'),menu=document.getElementById('sideMenu'),toggle=document.getElementById('sideToggle'),timer=null,peekTimer=null,peekTouched=false;
+ function syncToggle(){var on=menu.classList.contains('open');toggle.classList.toggle('open',on);toggle.textContent=on?'✕':'☰';toggle.setAttribute('aria-expanded',on);toggle.setAttribute('aria-label',on?'收起側邊選單':'開啟側邊選單')}
+ function open(){clearTimeout(timer);menu.classList.add('open');syncToggle()}
+ function close(){clearTimeout(timer);clearTimeout(peekTimer);timer=setTimeout(function(){menu.classList.remove('open');syncToggle()},180)}
  /* 手機版：進入全螢幕後側邊菜單先展開2秒再收，讓客人知道旁邊有東西；
     2秒內有點選/觸碰菜單就不強制收 */
  ['pointerdown','touchstart','click'].forEach(function(ev){menu.addEventListener(ev,function(){peekTouched=true;clearTimeout(peekTimer)},{passive:true})});
@@ -771,13 +775,14 @@ gestureEl.addEventListener("touchend",function(e){
    if(window.innerWidth>640)return;
    peekTouched=false;open();
    clearTimeout(peekTimer);
-   peekTimer=setTimeout(function(){if(!peekTouched)menu.classList.remove('open')},2000);
+   peekTimer=setTimeout(function(){if(!peekTouched){menu.classList.remove('open');syncToggle()}},2000);
  }
  ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
    document.addEventListener(ev,function(){
      if(document.fullscreenElement||document.webkitFullscreenElement)setTimeout(peekSideMenu,350);
    });
  });
+ toggle.addEventListener('click',function(e){e.stopPropagation();peekTouched=true;clearTimeout(peekTimer);if(menu.classList.contains('open')){menu.classList.remove('open');syncToggle()}else open()});
  edge.addEventListener('mouseenter',open);edge.addEventListener('click',open);
  menu.addEventListener('mouseenter',open);menu.addEventListener('mouseleave',close);
  document.addEventListener('mousemove',function(e){if(e.clientX<=14)open();else if(menu.classList.contains('open')&&e.clientX>menu.offsetWidth+24)close()});
@@ -795,7 +800,7 @@ gestureEl.addEventListener("touchend",function(e){
    sideCats.addEventListener('click',function(e){
      var b=e.target.closest('button[data-cat]');if(!b)return;
      if(typeof goWall==='function')goWall(b.getAttribute('data-cat'));
-     menu.classList.remove('open');
+     menu.classList.remove('open');syncToggle();
    });
  }
  document.getElementById('sideFs').addEventListener('click',function(){
