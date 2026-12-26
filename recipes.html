@@ -761,9 +761,23 @@ gestureEl.addEventListener("touchend",function(e){
 </nav>
 <script>
 (function(){
- var edge=document.getElementById('sideEdge'),menu=document.getElementById('sideMenu'),timer=null;
+ var edge=document.getElementById('sideEdge'),menu=document.getElementById('sideMenu'),timer=null,peekTimer=null,peekTouched=false;
  function open(){clearTimeout(timer);menu.classList.add('open')}
- function close(){clearTimeout(timer);timer=setTimeout(function(){menu.classList.remove('open')},180)}
+ function close(){clearTimeout(timer);clearTimeout(peekTimer);timer=setTimeout(function(){menu.classList.remove('open')},180)}
+ /* 手機版：進入全螢幕後側邊菜單先展開2秒再收，讓客人知道旁邊有東西；
+    2秒內有點選/觸碰菜單就不強制收 */
+ ['pointerdown','touchstart','click'].forEach(function(ev){menu.addEventListener(ev,function(){peekTouched=true;clearTimeout(peekTimer)},{passive:true})});
+ function peekSideMenu(){
+   if(window.innerWidth>640)return;
+   peekTouched=false;open();
+   clearTimeout(peekTimer);
+   peekTimer=setTimeout(function(){if(!peekTouched)menu.classList.remove('open')},2000);
+ }
+ ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
+   document.addEventListener(ev,function(){
+     if(document.fullscreenElement||document.webkitFullscreenElement)setTimeout(peekSideMenu,350);
+   });
+ });
  edge.addEventListener('mouseenter',open);edge.addEventListener('click',open);
  menu.addEventListener('mouseenter',open);menu.addEventListener('mouseleave',close);
  document.addEventListener('mousemove',function(e){if(e.clientX<=14)open();else if(menu.classList.contains('open')&&e.clientX>menu.offsetWidth+24)close()});
