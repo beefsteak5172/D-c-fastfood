@@ -1058,7 +1058,7 @@ aid:function(){return '<div class="ht-panel"><h4>🤲 惜食與求助資訊</h4>
 +'<li><b>里長／區公所／社福中心：</b>最知道你家附近的供餐點和待用餐店家，直接去問最快。</li>'
 +'<li><b>本站熱食接力：</b>籌備中，暫定 2027 年 3 月 1 號開始每天發放（無名牛排，台北市南港區南港路一段 57 號，晚上 10 點發放），不收捐款、不收物資。想當志工或看最新消息到 <a href="signup.html">熱食接力頁</a>。</li></ul>'
 +'<p class="ht-note">資料查核日期：2026-12-25。開放時間、資格與地點可能變動，請先電話確認。緊急狀況請打 110／119。</p></div>'},
-waste:function(){return '<div class="ht-panel"><h4>🥩 食材耗損計算</h4><p>買進來去皮、去骨、挑掉壞的，真正能用的剩多少，成本就照可用量算。填你自己秤到的數字最準。</p><div class="ht-form"><label>買進重量（克）<input id="wBuy" type="number" min="0" step="any" value="1000"></label><label>買進金額（元）<input id="wMoney" type="number" min="0" step="any" value="300"></label><label>處理後可用重量（克）<input id="wUse" type="number" min="0" step="any" value="700"></label><label>或耗損率（%，可不填）<input id="wRate" type="number" min="0" max="100" step="any" placeholder="例如 30"></label><label>每份用多少克<input id="wPortion" type="number" min="0" step="any" value="100"></label></div><button type="button" class="ht-btn" id="wCalc">計算耗損和成本</button><div class="ht-out" id="wOut"></div><p class="ht-note">算法：耗損率＝（買進－可用）÷買進；每100克實際成本＝買進金額÷可用重量×100。食材大小、處理方式不同，耗損差很多，這是照你填的數字算，不是標準值。</p></div>'},
+waste:function(){return '<div class="ht-panel"><h4>🥩 食材耗損計算</h4><p>先寫食材名稱，再填重量。買進來去皮、去骨、挑掉壞的，真正能用的剩多少，成本就照可用量算。填你自己秤到的數字最準。</p><div class="ht-form"><label>食材名稱（必填）<input id="wName" type="text" placeholder="例如：紅蘿蔔、菲力" autocomplete="off"></label><label>買進重量（克）<input id="wBuy" type="number" min="0" step="any" value="1000"></label><label>買進金額（元）<input id="wMoney" type="number" min="0" step="any" value="300"></label><label>處理後可用重量（克）<input id="wUse" type="number" min="0" step="any" value="700"></label><label>或耗損率（%，可不填）<input id="wRate" type="number" min="0" max="100" step="any" placeholder="例如 30"></label><label>每份用多少克<input id="wPortion" type="number" min="0" step="any" value="100"></label></div><button type="button" class="ht-btn" id="wCalc">計算耗損和成本</button><button type="button" class="ht-btn ghost" id="wAdd">加入清單保存</button><div class="ht-out" id="wOut"></div><h4 style="margin:18px 0 8px">我的耗損清單（存在這台手機／電腦）</h4><div id="wList"></div><button type="button" class="ht-btn ghost" id="wClearAll">清除全部清單</button><p class="ht-note">算法：耗損率＝（買進－可用）÷買進；每100克實際成本＝買進金額÷可用重量×100。食材大小、處理方式不同，耗損差很多，這是照你填的數字算，不是標準值。</p></div>'},
 unit:function(){var opts='<option value="g">克（g）</option><option value="kg">公斤（kg）</option><option value="twjin">台斤（600克）</option><option value="twliang">台兩（37.5克）</option><option value="cnjin">大陸斤（500克）</option><option value="cnliang">大陸兩（50克）</option><option value="lb">磅（lb）</option><option value="oz">盎司（oz）</option>';return '<div class="ht-panel"><h4>⚖️ 食材單位換算</h4><p><b>台灣一斤 600 克、大陸一斤 500 克，不一樣，不要混。</b>本站配方都標克數，照克秤最準。</p><div class="ht-form"><label>數量<input id="uVal" type="number" min="0" step="any" value="1"></label><label>從<select id="uFrom">'+opts+'</select></label><label>換成<select id="uTo">'+opts+'</select></label></div><button type="button" class="ht-btn" id="uCalc">換算</button><div class="ht-out" id="uOut"></div><p class="ht-note">對照：1台斤＝600克＝16台兩；1大陸斤＝500克＝10大陸兩；1公斤＝1000克；1磅約453.6克；1盎司約28.35克。</p></div>'},
 elder:function(){var on=document.documentElement.classList.contains('elder');return '<div class="ht-panel"><h4>👵 長輩友善模式</h4><p>字變大、按鈕變大，比較好按。收藏的菜可以列印成紙本，照著煮不用一直看手機。</p>'
 +'<button type="button" class="ht-btn" id="htElderToggle">'+(on?'關閉長輩模式':'開啟長輩模式（大字）')+'</button>'
@@ -1091,15 +1091,32 @@ function openView(name){
    fridgeRender();
  }
  if(cur==='waste'){
-   var wcalc=function(){
-     var buy=parseFloat(panel.querySelector('#wBuy').value)||0,money=parseFloat(panel.querySelector('#wMoney').value)||0,use=parseFloat(panel.querySelector('#wUse').value),rate=parseFloat(panel.querySelector('#wRate').value),portion=parseFloat(panel.querySelector('#wPortion').value)||0,out=panel.querySelector('#wOut');
-     if(buy<=0){out.innerHTML='請先填買進重量。';return}
-     if(!isNaN(rate)&&rate>=0&&rate<100&&panel.querySelector('#wRate').value!==''){use=buy*(1-rate/100)}
-     if(isNaN(use)||use<=0||use>buy){out.innerHTML='可用重量要大於 0、不能超過買進重量；或改填耗損率。';return}
-     var loss=buy-use,lossRate=loss/buy*100,useRate=use/buy*100,per100=money/use*100,perPortion=money/use*portion,portions=portion>0?use/portion:0;
-     out.innerHTML='買進 <b>'+buy.toFixed(0)+' 克</b>，可用 <b>'+use.toFixed(0)+' 克</b>，耗損 <b>'+loss.toFixed(0)+' 克</b><br>耗損率 <b>'+lossRate.toFixed(1)+'%</b>，可用率 <b>'+useRate.toFixed(1)+'%</b><br>每100克實際成本 <b>$'+per100.toFixed(1)+'</b>'+(portion>0?'<br>每份 '+portion.toFixed(0)+' 克成本 <b>$'+perPortion.toFixed(1)+'</b>，這批約可做 <b>'+portions.toFixed(1)+' 份</b>':'');
+   var wKey='beidan_waste_list',wLast=null;
+   var wLoad=function(){try{var a=JSON.parse(localStorage.getItem(wKey)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+   var wSave=function(a){try{localStorage.setItem(wKey,JSON.stringify(a))}catch(e){}};
+   var wFmt=function(x){return esc2(x.name)+'：買進 <b>'+x.buy.toFixed(0)+' 克</b>，'+esc2(x.name)+'可用 <b>'+x.use.toFixed(0)+' 克</b>，'+esc2(x.name)+'耗損 <b>'+x.loss.toFixed(0)+' 克</b><br>'+esc2(x.name)+'耗損率 <b>'+x.lossRate.toFixed(1)+'%</b>，'+esc2(x.name)+'可用率 <b>'+x.useRate.toFixed(1)+'%</b><br>'+esc2(x.name)+'每100克實際成本 <b>$'+x.per100.toFixed(1)+'</b>'+(x.portion>0?'<br>'+esc2(x.name)+'每份 '+x.portion.toFixed(0)+' 克成本 <b>$'+x.perPortion.toFixed(1)+'</b>，這批'+esc2(x.name)+'約可做 <b>'+x.portions.toFixed(1)+' 份</b>':'')};
+   var wRender=function(){
+     var a=wLoad(),box=panel.querySelector('#wList');
+     if(!a.length){box.innerHTML='<p class="ht-note">清單還沒有食材。上面填好名稱和數字，按「加入清單保存」。</p>';return}
+     box.innerHTML=a.map(function(x,i){return '<div class="ht-out" style="margin-top:8px"><b>'+esc2(x.name)+'</b><br>'+wFmt(x)+'<br><button type="button" class="ht-btn ghost" data-wdel="'+i+'">刪除這一項（'+esc2(x.name)+'）</button></div>'}).join('');
+     box.querySelectorAll('[data-wdel]').forEach(function(b){b.addEventListener('click',function(){var arr=wLoad();arr.splice(parseInt(b.getAttribute('data-wdel'),10),1);wSave(arr);wRender()})});
    };
-   panel.querySelector('#wCalc').addEventListener('click',wcalc);wcalc();
+   var wcalc=function(){
+     var name=(panel.querySelector('#wName').value||'').trim(),buy=parseFloat(panel.querySelector('#wBuy').value)||0,money=parseFloat(panel.querySelector('#wMoney').value)||0,use=parseFloat(panel.querySelector('#wUse').value),rate=parseFloat(panel.querySelector('#wRate').value),portion=parseFloat(panel.querySelector('#wPortion').value)||0,out=panel.querySelector('#wOut');
+     wLast=null;
+     if(!name){out.innerHTML='請先填食材名稱，例如紅蘿蔔或菲力。';panel.querySelector('#wName').focus();return null}
+     if(buy<=0){out.innerHTML=esc2(name)+'：請先填買進重量。';return null}
+     if(!isNaN(rate)&&rate>=0&&rate<100&&panel.querySelector('#wRate').value!==''){use=buy*(1-rate/100)}
+     if(isNaN(use)||use<=0||use>buy){out.innerHTML=esc2(name)+'：可用重量要大於 0、不能超過買進重量；或改填耗損率。';return null}
+     var loss=buy-use;
+     wLast={name:name,buy:buy,money:money,use:use,loss:loss,lossRate:loss/buy*100,useRate:use/buy*100,per100:money/use*100,portion:portion,perPortion:portion>0?money/use*portion:0,portions:portion>0?use/portion:0};
+     out.innerHTML=wFmt(wLast);
+     return wLast;
+   };
+   panel.querySelector('#wCalc').addEventListener('click',wcalc);
+   panel.querySelector('#wAdd').addEventListener('click',function(){var x=wcalc();if(!x)return;var a=wLoad();a.push(x);wSave(a);wRender();panel.querySelector('#wOut').innerHTML=wFmt(x)+'<br><b>已加入清單：'+esc2(x.name)+'</b>'});
+   panel.querySelector('#wClearAll').addEventListener('click',function(){if(confirm('確定清除全部耗損清單？')){wSave([]);wRender()}});
+   wRender();
  }
  if(cur==='unit'){
    var U={g:1,kg:1000,twjin:600,twliang:37.5,cnjin:500,cnliang:50,lb:453.59237,oz:28.349523125};
