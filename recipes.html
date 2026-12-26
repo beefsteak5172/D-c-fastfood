@@ -1128,7 +1128,7 @@ aid:function(){return '<div class="ht-panel"><h4>🤲 惜食與求助</h4>'
 +'<li><b>里長／區公所／社福中心：</b>最知道你家附近的供餐點和待用餐店家，直接去問最快。</li>'
 +'<li><b>本站熱食接力：</b>籌備中，暫定 2027 年 3 月 1 號開始每天發放（無名牛排，台北市南港區南港路一段 57 號，晚上 10 點發放），不收捐款、不收物資。想當志工或看最新消息到 <a href="signup.html">熱食接力頁</a>。</li></ul>'
 +'<p class="ht-note">資料查核日期：2026-12-25。開放時間、資格與地點可能變動，請先電話確認。緊急狀況請打 110／119。</p></div>'},
-waste:function(){return '<div class="ht-panel"><h4>🥩 物料評估表</h4><p class="ht-note">耗損＋加熱出成率</p><p><b>實測數據才可靠。</b>本站不給預設耗損率或出成率，請填你自己秤到的數字；灰字只是填寫範例，不是標準值。產地不同、處理方式不同，結果差很多，請分開記錄比較。</p><div class="ht-form"><label>產地／區域<select id="wOrigin"><option>台灣</option><option>美國</option><option>紐西蘭</option><option>澳洲</option><option value="其他">其他（自己填）</option></select></label><label id="wOriginOtherWrap" style="display:none">其他產地<input id="wOriginOther" type="text" placeholder="例如：日本、加拿大" autocomplete="off"></label><label>品名（必填）<input id="wName" type="text" placeholder="例如：菲力、紅蘿蔔" autocomplete="off"></label></div><h4 style="margin:16px 0 8px">第一區：有沒有耗損？耗損多少？</h4><div class="ht-form"><label>買進重量（克）<input id="wBuy" type="number" min="0" step="any" placeholder="範例：1000"></label><label>買進金額（元）<input id="wMoney" type="number" min="0" step="any" placeholder="範例：300"></label><label>處理後可用重量（克）<input id="wUse" type="number" min="0" step="any" placeholder="去皮去骨挑壞後，照實秤"></label></div><h4 style="margin:16px 0 8px">第二區：怎麼加熱處理？加熱後剩多少？</h4><div class="ht-form"><label>加熱方式<select id="wMethod"><option>不加熱</option><option>煎</option><option>烤</option><option>煮</option><option>炸</option><option>蒸</option><option>炒</option></select></label><label>加熱後重量（克）<input id="wHeat" type="number" min="0" step="any" placeholder="不加熱不用填，照實秤"></label><label>每份用多少克<input id="wPortion" type="number" min="0" step="any" value="100"></label></div><button type="button" class="ht-btn" id="wCalc">計算兩段耗損、出成率和成本</button><button type="button" class="ht-btn ghost" id="wAdd">加入評估清單保存</button><div class="ht-out" id="wOut"></div><h4 style="margin:18px 0 8px">我的物料評估清單（存在這台手機／電腦）</h4><p class="ht-note">清單依品名＋產地＋加熱方式分組，每項分兩段顯示：第一段耗損、第二段加熱出成率。</p><div id="wList"></div><button type="button" class="ht-btn ghost" id="wClearAll">清除全部清單</button><p class="ht-note">算法：第一段耗損率＝（買進－可用）÷買進；第二段加熱出成率＝加熱後÷可用；總出成率＝加熱後÷買進；每100克實際成本＝買進金額÷加熱後重量×100。</p></div>'},
+waste:function(){return '<div class="ht-panel"><h4>🥩 物料評估表</h4><p class="ht-note">填品名自動帶市價與1公斤試算；耗損與加熱出成率為參考值、實測為準，數字都可自己改。市價為農業部批發行情（元／公斤、未標產地），不是零售價。處理出成參考：番茄91%等常見食材表（Chefs Resources／US Foods 產銷出成表彙整）；番茄煮後78%（Phenol-Explorer 產率因子）；炒85–90%、煮／蒸92%、烤78%為蔬菜加熱參考區間。查不到市價或沒有參考值的食材不編造，請手填實測。</p><div class="ht-form"><label>產地／區域<select id="wOrigin"><option>台灣</option><option>美國</option><option>紐西蘭</option><option>澳洲</option><option value="其他">其他（自己填）</option></select></label><label id="wOriginOtherWrap" style="display:none">其他產地<input id="wOriginOther" type="text" placeholder="例如：日本、加拿大" autocomplete="off"></label><label>品名（必填）<input id="wName" type="text" placeholder="例如：台灣番茄、高麗菜" autocomplete="off"></label></div><div class="ht-out" id="wAuto"></div><h4 style="margin:16px 0 8px">第一區：有沒有耗損？耗損多少？</h4><div class="ht-form"><label>買進重量（克）<input id="wBuy" type="number" min="0" step="any" placeholder="範例：1000"></label><label>買進金額（元）<input id="wMoney" type="number" min="0" step="any" placeholder="範例：300"></label><label>處理後可用重量（克）<input id="wUse" type="number" min="0" step="any" placeholder="去皮去骨挑壞後，照實秤"></label></div><h4 style="margin:16px 0 8px">第二區：怎麼加熱處理？加熱後剩多少？</h4><div class="ht-form"><label>加熱方式<select id="wMethod"><option>炒</option><option>煮</option><option>不加熱</option><option>煎</option><option>烤</option><option>炸</option><option>蒸</option></select></label><label>加熱後重量（克）<input id="wHeat" type="number" min="0" step="any" placeholder="不加熱不用填，照實秤"></label><label>每份用多少克<input id="wPortion" type="number" min="0" step="any" value="100"></label></div><button type="button" class="ht-btn" id="wCalc">計算兩段耗損、出成率和成本</button><button type="button" class="ht-btn ghost" id="wAdd">加入評估清單保存</button><div class="ht-out" id="wOut"></div><h4 style="margin:18px 0 8px">我的物料評估清單（存在這台手機／電腦）</h4><p class="ht-note">清單依品名＋產地＋加熱方式分組，每項分兩段顯示：第一段耗損、第二段加熱出成率。</p><div id="wList"></div><button type="button" class="ht-btn ghost" id="wClearAll">清除全部清單</button><p class="ht-note">算法：第一段耗損率＝（買進－可用）÷買進；第二段加熱出成率＝加熱後÷可用；總出成率＝加熱後÷買進；每100克實際成本＝買進金額÷加熱後重量×100。</p></div>'},
 unit:function(){var opts='<option value="g">克（g）</option><option value="kg">公斤（kg）</option><option value="twjin">台斤（600克）</option><option value="twliang">台兩（37.5克）</option><option value="cnjin">大陸斤（500克）</option><option value="cnliang">大陸兩（50克）</option><option value="lb">磅（lb）</option><option value="oz">盎司（oz）</option>';return '<div class="ht-panel"><h4>⚖️ 單位換算表</h4><p><b>台灣一斤 600 克、大陸一斤 500 克，不一樣，不要混。</b>本站配方都標克數，照克秤最準。</p><div class="ht-form"><label>數量<input id="uVal" type="number" min="0" step="any" value="1"></label><label>從<select id="uFrom">'+opts+'</select></label><label>換成<select id="uTo">'+opts+'</select></label></div><button type="button" class="ht-btn" id="uCalc">換算</button><div class="ht-out" id="uOut"></div><p class="ht-note">對照：1台斤＝600克＝16台兩；1大陸斤＝500克＝10大陸兩；1公斤＝1000克；1磅約453.6克；1盎司約28.35克。</p></div>'},
 elder:function(){var on=document.documentElement.classList.contains('elder');return '<div class="ht-panel"><h4>👵 長輩大字版</h4><p>字變大、按鈕變大，比較好按。收藏的菜可以列印成紙本，照著煮不用一直看手機。</p>'
 +'<button type="button" class="ht-btn" id="htElderToggle">'+(on?'關閉長輩模式':'開啟長輩模式（大字）')+'</button>'
@@ -1242,7 +1242,72 @@ function openView(name){
    };
    panel.querySelector('#wOrigin').addEventListener('change',function(){panel.querySelector('#wOriginOtherWrap').style.display=this.value==='其他'?'':'none'});
    panel.querySelector('#wMethod').addEventListener('change',function(){var h=panel.querySelector('#wHeat');h.disabled=this.value==='不加熱';h.placeholder=this.value==='不加熱'?'不加熱不用填':'加熱後照實秤填'});
-   panel.querySelector('#wHeat').disabled=true;
+
+   var WREF={'番茄':91,'蕃茄':91,'高麗菜':79,'甘藍':79,'紅蘿蔔':82,'胡蘿蔔':82,'洋蔥':89,'馬鈴薯':81,'青花菜':61,'花椰菜':55,'芹菜':75,'小黃瓜':95,'胡瓜':95,'茄子':81,'香菇':97,'洋菇':97,'蘑菇':97,'菠菜':74,'櫛瓜':95,'蘋果':76,'香蕉':67,'酪梨':72,'鳳梨':52,'草莓':90};
+   var WQUERY={'高麗菜':'甘藍','紅蘿蔔':'胡蘿蔔','小黃瓜':'胡瓜','櫛瓜':'夏南瓜','蕃茄':'番茄'};
+   var wCsvPromise=null,wTimer=null,wSeq=0,wPrice=null;
+   var wEl=function(id){return panel.querySelector(id)};
+   var wParse=function(){
+     var raw=(wEl('#wName').value||'').trim(),origin=wEl('#wOrigin').value;
+     var m=raw.match(/^(台灣|臺灣|美國|紐西蘭|澳洲|日本|韓國|泰國|越南)(的|本地)?\s*(.+)$/);
+     if(m){var o=m[1]==='臺灣'?'台灣':m[1];if(['台灣','美國','紐西蘭','澳洲'].indexOf(o)>-1){wEl('#wOrigin').value=o;wEl('#wOriginOtherWrap').style.display='none'}else{wEl('#wOrigin').value='其他';wEl('#wOriginOtherWrap').style.display='';wEl('#wOriginOther').value=o}return m[3].trim()}
+     return raw;
+   };
+   var wRef=function(name){var best=null;Object.keys(WREF).forEach(function(k){if(name.indexOf(k)>-1&&(!best||k.length>best.length))best=k});return best?{key:best,yield:WREF[best]}:null};
+   var wHeatRef=function(name,method){
+     if(method==='不加熱')return[100,100];
+     if(name.indexOf('番茄')>-1||name.indexOf('蕃茄')>-1){if(method==='煮')return[78,78];if(method==='炒')return[85,90]}
+     if(method==='炒')return[85,90];
+     if(method==='煮'||method==='蒸')return[92,92];
+     if(method==='烤')return[78,78];
+     return null;
+   };
+   var wSetAuto=function(id,val){var e=wEl(id);if(e.dataset.manual==='1')return;e.value=val==null?'':val;e.dataset.auto='1'};
+   var wFetchPrice=function(q){
+     if(!wCsvPromise)wCsvPromise=fetch('https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx?FOTT=CSV&IsTransData=1&UnitId=037').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});
+     return wCsvPromise.then(function(t){
+       var lines=t.replace(/^\uFEFF/,'').split(/\r?\n/),byDate={};
+       for(var i=1;i<lines.length;i++){var c=lines[i].split(',');if(c.length<11||c[3].indexOf(q)<0)continue;var avg=parseFloat(c[9]),vol=parseFloat(c[10]);if(!(avg>0&&vol>0))continue;if(!byDate[c[0]])byDate[c[0]]={sum:0,vol:0,n:0};byDate[c[0]].sum+=avg*vol;byDate[c[0]].vol+=vol;byDate[c[0]].n++}
+       var dates=Object.keys(byDate).sort();if(!dates.length)return null;
+       var d=dates[dates.length-1],x=byDate[d];return{date:d,price:x.sum/x.vol,markets:x.n,vol:x.vol};
+     });
+   };
+   var wAutoRender=function(name,ref,price,msg){
+     var out=wEl('#wAuto');if(!name){out.innerHTML='';return}
+     var portion=parseFloat(wEl('#wPortion').value)||100;
+     var use=ref?1000*ref.yield/100:null;
+     var line=function(method){
+       var hr=use?wHeatRef(name,method):null;if(!hr)return method+'後：<b>無參考值，請實測填入</b>';
+       var lo=use*hr[0]/100,hi=use*hr[1]/100;
+       var cost=price?('，每100克實際成本 <b>$'+(price.price/hi*100).toFixed(1)+'–$'+(price.price/lo*100).toFixed(1)+'</b>，每份'+portion+'克 <b>$'+(price.price/hi*portion).toFixed(1)+'–$'+(price.price/lo*portion).toFixed(1)+'</b>'):'，成本待市價';
+       return method+'後剩 <b>'+Math.round(lo)+'–'+Math.round(hi)+' 克</b>（加熱出成'+hr[0]+'–'+hr[1]+'%參考）'+cost;
+     };
+     out.innerHTML='<b>'+esc2(name)+'｜1公斤自動試算</b><br>'
+       +(price?('市價 <b>$'+price.price.toFixed(1)+'／公斤</b>（'+esc2(price.date)+' 農業部批發行情，'+price.markets+'個市場加權平均，未標產地）<br>'):'市價：<b>'+esc2(msg||'查不到，請手填買進金額')+'</b><br>')
+       +(ref?('處理後可用 <b>'+Math.round(use)+' 克</b>（出成'+ref.yield+'%、耗損'+(100-ref.yield)+'%參考值，實測為準）<br>'+line('炒')+'<br>'+line('煮')):'耗損：<b>沒有可靠參考值，不亂給數字，請實測填處理後可用重量</b>');
+   };
+   var wAuto=function(){
+     var name=wParse(),seq=++wSeq;wPrice=null;
+     if(!name){wAutoRender('',null,null);return}
+     var ref=wRef(name),method=wEl('#wMethod').value;
+     wSetAuto('#wBuy',1000);
+     if(ref)wSetAuto('#wUse',Math.round(1000*ref.yield/100));else wSetAuto('#wUse',null);
+     var hr=ref?wHeatRef(name,method):null;
+     if(hr&&method!=='不加熱')wSetAuto('#wHeat',Math.round(1000*ref.yield/100*(hr[0]+hr[1])/200));else if(method!=='不加熱')wSetAuto('#wHeat',null);
+     wAutoRender(name,ref,null,'查詢農業部行情中…');
+     var q=WQUERY[name]||name;
+     wFetchPrice(q).then(function(price){
+       if(seq!==wSeq)return;wPrice=price;
+       if(price){wSetAuto('#wMoney',price.price.toFixed(1));wAutoRender(name,ref,price)}
+       else{wSetAuto('#wMoney',null);wAutoRender(name,ref,null,'農業部行情查不到「'+q+'」，不編造價格，請手填買進金額')}
+       if(typeof wcalc==='function'&&ref&&price)wcalc();
+     }).catch(function(){if(seq!==wSeq)return;wCsvPromise=null;wSetAuto('#wMoney',null);wAutoRender(name,ref,null,'農業部行情連不上，不編造價格，請手填買進金額')});
+   };
+   var wDebounce=function(){clearTimeout(wTimer);wTimer=setTimeout(wAuto,600)};
+   wEl('#wName').addEventListener('input',function(){['#wBuy','#wMoney','#wUse','#wHeat'].forEach(function(id){delete wEl(id).dataset.manual});wDebounce()});
+   wEl('#wOrigin').addEventListener('change',wDebounce);
+   wEl('#wMethod').addEventListener('change',function(){delete wEl('#wHeat').dataset.manual;wAuto()});
+   ['#wBuy','#wMoney','#wUse','#wHeat','#wPortion'].forEach(function(id){wEl(id).addEventListener('input',function(){this.dataset.manual='1';var name=wParse();wAutoRender(name,wRef(name),wPrice,wPrice?null:'市價待查詢或手填')})});
    var wcalc=function(){
      var origin=panel.querySelector('#wOrigin').value;
      if(origin==='其他')origin=(panel.querySelector('#wOriginOther').value||'').trim();
