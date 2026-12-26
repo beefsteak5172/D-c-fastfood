@@ -1011,6 +1011,7 @@ html.elder .sec-title{font-size:26px}
 html.elder .card .ct{font-size:20px}
 html.elder .search input{font-size:20px;min-height:56px}
 html.elder .chips button{font-size:19px;min-height:56px}
+.kt-sec{border-top:2px dashed #f2c49b;margin-top:18px;padding-top:14px}.kt-sec h4{margin:0 0 8px}.kt-ta{display:block;width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1.5px solid #f2c49b;border-radius:12px;font-size:17px;line-height:1.7;background:#fff}.kt-timer{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.kt-tbox{background:#fff;border:1.5px solid #f2c49b;border-radius:14px;padding:12px;text-align:center}.kt-clock{font-size:38px;font-weight:900;letter-spacing:1px}.kt-list{list-style:none;padding:0;line-height:2}.kt-list li{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #f2c49b;border-radius:10px;padding:6px 10px;margin:6px 0}.kt-list .done{text-decoration:line-through;opacity:.55}.kt-step{font-size:30px;line-height:1.7;font-weight:800;background:#fff;border:2px solid #e84e1b;border-radius:16px;padding:20px;min-height:120px}
 #printFav{display:none}
 @media print{body>*{display:none!important}#printFav{display:block!important;font-family:"Noto Sans TC",sans-serif;color:#000;padding:20px}#printFav h2{font-size:28px}#printFav li{font-size:22px;line-height:2}}
 </style>
@@ -1032,6 +1033,7 @@ sec.innerHTML=
 +'<button type="button" data-ht="unit">⚖️ 食材單位換算<small>台斤、大陸斤、克互換</small></button>'
 +'<button type="button" data-ht="season">🌱 產季與市價<small>四季盛產、進口、比價查詢</small></button>'
 +'<button type="button" data-ht="budget">🍽️ 預算配菜單<small>填預算幾菜幾湯，配3組選</small></button>'
+ +'<button type="button" data-ht="kitchen">⏱️ 廚房工具箱<small>份量縮放、計時、購物清單、替代食材</small></button>'
 +'</div><div id="htPanel"></div></div>';
 /* Home order: categories first, featured below them, help tools after featured */
 var featuredSec=document.getElementById('featured');
@@ -1153,6 +1155,15 @@ budget:function(){
  +'<button type="button" class="ht-btn ghost" id="bRegen" style="display:none">🔄 重新產生</button>'
  +'<div id="bOut"></div><div id="bSummary"></div>'
  +'<p class="ht-note">金額是照預算分配的<b>預估區間，僅供參考，以市場／店家市價為準</b>，季節、地區、份量不同差很多。忌口一定避開；其他條件太嚴湊不滿時，會放寬時間／難度／辣度並在菜單上註明。選定一組後可列印／另存 PDF 到手機，也可掃 QR 碼看整份菜單。</p></div>'}
+
+,kitchen:function(){return '<div class="ht-panel"><h4>⏱️ 廚房工具箱</h4><p>份量放大縮小、烹飪計時、購物清單、飲食篩選、替代食材、步驟模式，都在這裡。資料只存在這台手機／電腦。</p>'
++'<div class="kt-sec"><h4>1️⃣ 份量放大／縮小</h4><p>把材料一行一行貼進來，例如「麵粉 200克」「雞蛋 2個」「牛奶 100毫升」。只換算有單位的數字，溫度時間不會亂改。</p><div class="ht-form"><label>原本幾人份<input id="ktFrom" type="number" min="0.1" step="any" value="4"></label><label>要做幾人份<input id="ktTo" type="number" min="0.1" step="any" value="2"></label></div><textarea class="kt-ta" id="ktIng" placeholder="一行一樣材料，例如：&#10;麵粉 200克&#10;雞蛋 2個&#10;牛奶 100毫升&#10;糖 1/2杯"></textarea><button type="button" class="ht-btn" id="ktScale">換算份量</button><button type="button" class="ht-btn ghost" id="ktScaleShop">換算後加入購物清單</button><div class="ht-out" id="ktScaleOut"></div></div>'
++'<div class="kt-sec"><h4>2️⃣ 烹飪計時器（3 個同時用）</h4><div class="kt-timer" id="ktTimers"></div><p class="ht-note">時間到會響鈴＋震動（手機支援時）。請保持這個頁面開著，關掉頁面計時會停。</p></div>'
++'<div class="kt-sec"><h4>3️⃣ 購物清單</h4><div class="ht-form"><label>要買什麼<input id="ktShopIn" type="text" placeholder="例如：高麗菜 1顆" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktShopAdd">加入清單</button><button type="button" class="ht-btn ghost" id="ktShopCopy">複製清單</button><button type="button" class="ht-btn ghost" id="ktShopPrint">列印清單</button><button type="button" class="ht-btn ghost" id="ktShopClear">清除已買</button><ul class="kt-list" id="ktShopList"></ul></div>'
++'<div class="kt-sec"><h4>4️⃣ 飲食篩選找菜</h4><p><b>先講清楚：</b>本站影片只有菜名資料，這裡用菜名排除肉、海鮮、蛋、奶、麩質等字眼，只能當候選參考，<b>不能保證無過敏原</b>。過敏或特殊體質，點開影片確認材料再做。</p><div class="ht-form"><label>飲食需求<select id="ktDiet"><option value="nomeat">無肉無海鮮候選</option><option value="vegan">全素候選（再避蛋奶蜂蜜）</option><option value="nobeef">不吃牛肉</option><option value="nopork">不吃豬肉</option><option value="nosea">不吃海鮮</option><option value="noegg">不吃蛋</option><option value="nomilk">不吃奶</option><option value="nogluten">無麩質候選</option><option value="nospicy">不辣候選</option></select></label><label>想吃的食材（可空）<input id="ktDietQ" type="text" placeholder="例如：高麗菜、豆腐、菇" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktDietGo">篩選找菜</button><div id="ktDietOut"></div></div>'
++'<div class="kt-sec"><h4>5️⃣ 替代食材查詢</h4><div class="ht-form"><label>少了什麼<input id="ktSubIn" type="text" placeholder="例如：鮮奶、奶油、雞蛋、醬油、檸檬" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktSubGo">查替代方法</button><div class="ht-out" id="ktSubOut">常見替代都在這裡查，比例是家常做法參考，第一次先少量試。</div></div>'
++'<div class="kt-sec"><h4>6️⃣ 步驟模式（大字一步一步）</h4><p>把作法一行一步貼進來，按開始後大字顯示，按下一步。會盡量保持螢幕不睡著（瀏覽器支援時）。</p><textarea class="kt-ta" id="ktSteps" placeholder="一行一步，例如：&#10;材料洗好切好&#10;熱鍋下油&#10;下菜大火炒2分鐘&#10;調味起鍋"></textarea><button type="button" class="ht-btn" id="ktStepStart">開始步驟模式</button><div class="kt-step" id="ktStepBox" hidden></div><div id="ktStepBtns" hidden><button type="button" class="ht-btn ghost" id="ktStepPrev">← 上一步</button><button type="button" class="ht-btn" id="ktStepNext">下一步 →</button></div></div>'
++'</div>'}
 
 };
 function fridgeRender(){
@@ -1540,6 +1551,139 @@ function openView(name){
    ['bCuisine','bSpice','bTime','bDiff'].forEach(function(id){panel.querySelector('#'+id).addEventListener('change',genSets)});
    genSets();
  }
+
+  if(cur==='kitchen'){
+    var q=function(id){return panel.querySelector(id)};
+    /* serving scaler */
+    var scaleLines=function(){
+      var from=parseFloat(q('#ktFrom').value)||0,to=parseFloat(q('#ktTo').value)||0;
+      if(from<=0||to<=0)return null;
+      var ratio=to/from;
+      var units='克|公斤|g|kg|毫升|ml|公升|個|顆|粒|匙|大匙|小匙|茶匙|湯匙|杯|碗|片|條|根|把|包|罐|盒|斤|兩|磅|盎司';
+      var fmt=function(n){return (Math.round(n*100)/100).toString().replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1')};
+      return q('#ktIng').value.split(/\n/).map(function(line){
+        line=line.trim();if(!line)return '';
+        return line.replace(new RegExp('(?:(\\d+)\\s*/\\s*(\\d+)|(\\d+(?:\\.\\d+)?))(\\s*(?:'+units+'))','g'),function(m,a,b,n,u){return fmt((a?(+a/+b):parseFloat(n))*ratio)+u});
+      }).filter(Boolean);
+    };
+    q('#ktScale').addEventListener('click',function(){
+      var lines=scaleLines();
+      q('#ktScaleOut').innerHTML=lines&&lines.length?('<b>'+esc2(q('#ktFrom').value)+' 人份 → '+esc2(q('#ktTo').value)+' 人份：</b><br>'+lines.map(esc2).join('<br>')+'<br><span class="ht-note">鹽、辣、香料不要完全照比例放大，先下七成試味再補。</span>'):'請填人份和材料，一行一樣，數字後面要有單位（克、個、毫升、匙、杯）。';
+    });
+    /* shopping list */
+    var shopKey='beidan_shop_list';
+    var shopLoad=function(){try{var a=JSON.parse(localStorage.getItem(shopKey)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+    var shopSave=function(a){try{localStorage.setItem(shopKey,JSON.stringify(a))}catch(e){}};
+    var shopRender=function(){
+      var a=shopLoad(),box=q('#ktShopList');
+      box.innerHTML=a.length?a.map(function(x,i){return '<li><input type="checkbox" data-ktshop="'+i+'" '+(x.done?'checked':'')+' aria-label="已買"><span class="'+(x.done?'done':'')+'" style="flex:1">'+esc2(x.t)+'</span><button type="button" class="ht-btn ghost" data-ktshopdel="'+i+'">刪除</button></li>'}).join(''):'<li>清單是空的，上面打要買什麼加入。</li>';
+      box.querySelectorAll('[data-ktshop]').forEach(function(c){c.addEventListener('change',function(){var arr=shopLoad();arr[+c.getAttribute('data-ktshop')].done=c.checked;shopSave(arr);shopRender()})});
+      box.querySelectorAll('[data-ktshopdel]').forEach(function(b){b.addEventListener('click',function(){var arr=shopLoad();arr.splice(+b.getAttribute('data-ktshopdel'),1);shopSave(arr);shopRender()})});
+    };
+    var shopAdd=function(text){text=String(text||'').trim();if(!text)return;var a=shopLoad();a.unshift({t:text,done:false});shopSave(a);shopRender()};
+    q('#ktShopAdd').addEventListener('click',function(){shopAdd(q('#ktShopIn').value);q('#ktShopIn').value='';q('#ktShopIn').focus()});
+    q('#ktShopIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();q('#ktShopAdd').click()}});
+    q('#ktScaleShop').addEventListener('click',function(){var lines=scaleLines();if(!lines||!lines.length){q('#ktScaleOut').innerHTML='先填材料換算，再加入購物清單。';return}lines.slice().reverse().forEach(shopAdd);q('#ktScaleOut').innerHTML='<b>已加入購物清單 '+lines.length+' 項</b>，往下看清單打勾。'});
+    q('#ktShopClear').addEventListener('click',function(){shopSave(shopLoad().filter(function(x){return !x.done}));shopRender()});
+    q('#ktShopCopy').addEventListener('click',function(){
+      var txt=shopLoad().map(function(x){return (x.done?'✓ ':'□ ')+x.t}).join('\n');
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast('購物清單已複製')},function(){prompt('複製購物清單',txt)});
+      else prompt('複製購物清單',txt);
+    });
+    q('#ktShopPrint').addEventListener('click',function(){
+      var pf=document.getElementById('printFav');if(!pf){pf=document.createElement('div');pf.id='printFav';document.body.appendChild(pf)}
+      var a=shopLoad();
+      pf.innerHTML='<h2>畚旦阿北的廚藝站｜購物清單</h2>'+(a.length?'<ol>'+a.map(function(x){return '<li>'+(x.done?'✓ ':'□ ')+esc2(x.t)+'</li>'}).join('')+'</ol>':'<p style="font-size:22px">清單是空的。</p>');
+      window.print();
+    });
+    shopRender();
+    /* timers */
+    if(sec._ktTimers)sec._ktTimers.forEach(clearInterval);
+    sec._ktTimers=[];
+    var beep=function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.2;o.start();setTimeout(function(){o.stop();ctx.close()},900)}catch(e){}if(navigator.vibrate)navigator.vibrate([300,150,300])};
+    var tBox=q('#ktTimers');
+    tBox.innerHTML=[1,2,3].map(function(n){return '<div class="kt-tbox"><b>計時器 '+n+'</b><div class="kt-clock" id="ktClock'+n+'">00:00</div><div class="ht-form" style="grid-template-columns:1fr 1fr"><label>分鐘<input id="ktMin'+n+'" type="number" min="0" step="1" value="'+(n===1?5:n===2?10:15)+'"></label><label>秒<input id="ktSec'+n+'" type="number" min="0" max="59" step="1" value="0"></label></div><button type="button" class="ht-btn" data-kttimer="'+n+'">開始／暫停</button><button type="button" class="ht-btn ghost" data-ktreset="'+n+'">歸零</button></div>'}).join('');
+    [1,2,3].forEach(function(n){
+      var remain=0,iv=null;
+      var show=function(){var m=Math.floor(remain/60),ss=remain%60;q('#ktClock'+n).textContent=(m<10?'0':'')+m+':'+(ss<10?'0':'')+ss};
+      var stop=function(){if(iv){clearInterval(iv);sec._ktTimers=sec._ktTimers.filter(function(x){return x!==iv});iv=null}};
+      tBox.querySelector('[data-kttimer="'+n+'"]').addEventListener('click',function(){
+        if(iv){stop();return}
+        if(remain<=0)remain=(parseInt(q('#ktMin'+n).value,10)||0)*60+(parseInt(q('#ktSec'+n).value,10)||0);
+        if(remain<=0){toast('先填分鐘或秒');return}
+        show();
+        iv=setInterval(function(){remain--;show();if(remain<=0){stop();remain=0;show();beep();toast('⏰ 計時器 '+n+' 時間到了')}},1000);
+        sec._ktTimers.push(iv);
+      });
+      tBox.querySelector('[data-ktreset="'+n+'"]').addEventListener('click',function(){stop();remain=0;show()});
+      show();
+    });
+    /* diet filter by title */
+    var dietList=[];
+    var EX={
+      nomeat:['雞','鴨','鵝','豬','牛','羊','肉','排骨','五花','絞肉','火腿','培根','香腸','魚','蝦','蟹','蛤','蚵','牡蠣','海鮮','花枝','魷魚','透抽','鮭','鮪','鰻','干貝'],
+      vegan:['雞','鴨','鵝','豬','牛','羊','肉','排骨','五花','絞肉','火腿','培根','香腸','魚','蝦','蟹','蛤','蚵','牡蠣','海鮮','花枝','魷魚','透抽','鮭','鮪','鰻','干貝','蛋','奶','起司','乳酪','芝士','蜂蜜','奶油','優格'],
+      nobeef:['牛'],nopork:['豬','排骨','五花','火腿','培根','香腸'],
+      nosea:['魚','蝦','蟹','蛤','蚵','牡蠣','海鮮','花枝','魷魚','透抽','鮭','鮪','鰻','干貝'],
+      noegg:['蛋'],nomilk:['奶','起司','乳酪','芝士','優格','奶油'],
+      nogluten:['麵粉','麵包','蛋糕','餅','餃','麵','饅頭','包子','披薩','派','塔','酥','吐司'],
+      nospicy:['辣','麻婆','水煮','剁椒']
+    };
+    q('#ktDietGo').addEventListener('click',function(){
+      var ex=EX[q('#ktDiet').value]||[],kw=q('#ktDietQ').value.trim();
+      var terms=kw&&typeof relatedTerms==='function'?relatedTerms(kw):(kw?[kw]:[]);
+      var seen={};dietList=[];
+      DATA.forEach(function(r){
+        if(ex.some(function(w){return r.t.indexOf(w)>-1}))return;
+        if(terms.length&&!terms.some(function(w){return r.t.indexOf(w)>-1}))return;
+        if(seen[r.t])return;seen[r.t]=1;dietList.push(r);
+      });
+      var total=dietList.length;dietList=dietList.slice(0,24);
+      q('#ktDietOut').innerHTML='<p><b>找到 '+total+' 道候選</b>'+(total>24?'，先顯示 24 道，上面打食材縮小範圍':'')+'。菜名篩選僅供參考，過敏請點開確認材料。</p>'
+        +(dietList.length?'<div class="ht-cards grid" id="ktDietCards">'+dietList.map(function(r,i){return cardHtml(r,i,'data-ktdiet')}).join('')+'</div>':'<p>沒有符合的，換食材或放寬需求試試。</p>');
+      var cards=q('#ktDietCards');
+      if(cards)cards.addEventListener('click',function(e){var f=e.target.closest('[data-favidx]');if(f){e.stopPropagation();toggleFav(DATA[parseInt(f.getAttribute('data-favidx'),10)]);return}var b=e.target.closest('button[data-ktdiet]');if(b)openPlayer(parseInt(b.getAttribute('data-ktdiet'),10),b,dietList)});
+    });
+    /* substitutes */
+    var SUBS=[
+      ['鮮奶','牛奶','可用豆漿或燕麥奶等量替代，味道較淡；做蛋糕可加一點檸檬汁增加香氣。'],
+      ['奶油','可用等量植物油或椰子油；做餅乾酥度會差一點，先冷藏麵糰再烤。'],
+      ['雞蛋','蛋','做糕點可用香蕉泥半根或蘋果泥 60克代 1 顆蛋；炒菜可用豆腐碎增加口感。過敏者請確認其他材料。'],
+      ['醬油','可用鹽加一點糖和水調鹹甜，顏色較淡；或用味噌加水稀釋。'],
+      ['檸檬','可用白醋或米醋少量替代酸味，香氣不同，一次加一點試味。'],
+      ['鮮奶油','可用牛奶加一點奶油，或椰奶替代，濃稠度較低。'],
+      ['起司','乳酪','可用營養酵母增加鹹香（素食常用），或直接省略加一點鹽。'],
+      ['麵粉','無麩質做法可用米粉、玉米粉或地瓜粉，但比例和口感不同，第一次小量試。'],
+      ['糖','可用蜂蜜或黑糖等量，甜度和顏色不同；減糖先減三成試。'],
+      ['米酒','料酒','可用水加一點薑汁去腥，或直接省略。'],
+      ['太白粉','可用玉米粉或地瓜粉等量勾芡，地瓜粉較Q。'],
+      ['高湯','可用清水加香菇蒂、洋蔥、紅蘿蔔煮出簡單蔬菜湯底。'],
+      ['番茄醬','可用新鮮番茄炒軟加糖鹽，或番茄糊加水調。'],
+      ['美乃滋','可用優格加檸檬汁和鹽調，較清爽。'],
+      ['花生','可用芝麻或葵花籽替代香氣，過敏者先確認堅果類是否可吃。']
+    ];
+    q('#ktSubGo').addEventListener('click',function(){
+      var kw=q('#ktSubIn').value.trim();
+      var hits=SUBS.filter(function(x){return x.slice(0,-1).some(function(w){return kw&&(kw.indexOf(w)>-1||w.indexOf(kw)>-1)})});
+      q('#ktSubOut').innerHTML=hits.length?hits.map(function(x){return '<b>'+esc2(x[0])+'：</b>'+esc2(x[x.length-1])}).join('<br>'):'這個食材還沒收錄替代方法。先想它在菜裡的作用：鹹、酸、甜、濃稠還是香氣，找同作用的家常食材少量試，或到 Q&A 問師傅。';
+    });
+    /* step mode */
+    var steps=[],stepI=0,wake=null;
+    var showStep=function(){
+      var box=q('#ktStepBox');
+      box.hidden=false;q('#ktStepBtns').hidden=false;
+      box.innerHTML='<small>第 '+(stepI+1)+' / '+steps.length+' 步</small><br>'+esc2(steps[stepI]);
+    };
+    q('#ktStepStart').addEventListener('click',function(){
+      steps=q('#ktSteps').value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean);
+      if(!steps.length){toast('先一行一步貼上作法');return}
+      stepI=0;showStep();
+      if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){});
+      q('#ktStepBox').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    q('#ktStepPrev').addEventListener('click',function(){if(stepI>0){stepI--;showStep()}});
+    q('#ktStepNext').addEventListener('click',function(){if(stepI<steps.length-1){stepI++;showStep()}else{q('#ktStepBox').innerHTML='<b>做完了 🎉</b><br>試味、擺盤、上桌。';if(wake&&wake.release)wake.release()}});
+  }
 
  if(cur==='elder'){
    panel.querySelector('#htElderToggle').addEventListener('click',function(){var on=document.documentElement.classList.toggle('elder');try{localStorage.setItem('beidan_elder',on?'1':'')}catch(e){}cur='';openView('elder')});
