@@ -995,6 +995,7 @@ sec.innerHTML=
 +'<button type="button" data-ht="elder">👵 長輩友善模式<small>大字、大按鈕、可列印</small></button>'
 +'<button type="button" data-ht="waste">🥩 物料評估表<small>產地、處理、出成率、成本</small></button>'
 +'<button type="button" data-ht="unit">⚖️ 食材單位換算<small>台斤、大陸斤、克互換</small></button>'
++'<button type="button" data-ht="season">🌱 產季與市價<small>四季盛產、進口、比價查詢</small></button>'
 +'</div><div id="htPanel"></div></div>';
 /* Home order: categories first, featured below them, help tools after featured */
 var featuredSec=document.getElementById('featured');
@@ -1071,7 +1072,24 @@ unit:function(){var opts='<option value="g">克（g）</option><option value="kg
 elder:function(){var on=document.documentElement.classList.contains('elder');return '<div class="ht-panel"><h4>👵 長輩友善模式</h4><p>字變大、按鈕變大，比較好按。收藏的菜可以列印成紙本，照著煮不用一直看手機。</p>'
 +'<button type="button" class="ht-btn" id="htElderToggle">'+(on?'關閉長輩模式':'開啟長輩模式（大字）')+'</button>'
 +'<button type="button" class="ht-btn ghost" id="htPrintFav">🖨 列印我的收藏清單</button>'
-+'<ul><li>看到喜歡的菜，點卡片左上角愛心 ❤ 收藏起來。</li><li>收藏會存在這支手機／電腦裡，不用註冊。</li><li>列印前先確認印表機有紙，印出來就是大字清單。</li></ul></div>'}
++'<ul><li>看到喜歡的菜，點卡片左上角愛心 ❤ 收藏起來。</li><li>收藏會存在這支手機／電腦裡，不用註冊。</li><li>列印前先確認印表機有紙，印出來就是大字清單。</li></ul></div>'},season:function(){return '<div class="ht-panel"><h4>🌱 產季與市價</h4>'
++'<p><b>當季的通常比較便宜、比較好吃。</b>下面是台灣常見盛產食材，實際產季會因天氣和產地前後差幾週。</p>'
++'<p><b>🌸 春天（3–5月）：</b>高麗菜、青江菜、菠菜、芹菜、韭菜、春筍、蘆筍、洋蔥、馬鈴薯、草莓、枇杷、梅子、桑椹、鳳梨開始</p>'
++'<p><b>☀️ 夏天（6–8月）：</b>空心菜、地瓜葉、絲瓜、苦瓜、冬瓜、茄子、玉米、竹筍、芒果、荔枝、龍眼、鳳梨、西瓜、香蕉、火龍果、百香果、水蜜桃</p>'
++'<p><b>🍂 秋天（9–11月）：</b>茭白筍、芋頭、地瓜、南瓜、青花菜、花椰菜開始、柿子、柚子、文旦、梨子、蘋果（台灣）、葡萄、洛神</p>'
++'<p><b>❄️ 冬天（12–2月）：</b>高麗菜、大白菜、蘿蔔、青花菜、花椰菜、菠菜、茼蒿、芥菜、橘子、柳丁、椪柑、棗子、草莓、番茄</p>'
++'<h4 style="margin:16px 0 8px">✈️ 每個月常見進口食材（參考）</h4>'
++'<p>進口品全年都有，產季看產地國：<b>蘋果</b>（紐西蘭、美國、日本，秋冬多）、<b>葡萄</b>（美國、智利，夏秋）、<b>櫻桃</b>（美國、智利，6–8月與12–2月）、<b>奇異果</b>（紐西蘭，4–11月）、<b>酪梨</b>（紐西蘭、美國）、<b>牛肉</b>（美國、澳洲、紐西蘭，全年）、<b>鮭魚</b>（挪威、智利，全年）、<b>洋蔥、馬鈴薯、蒜頭</b>（缺貨時進口補）、<b>蘆筍、青花菜</b>（進口品全年可見）。進口價受匯率、運費影響大，買前先比價。</p>'
++'<h4 style="margin:16px 0 8px">🔍 打一個食材，幫你比價</h4>'
++'<div class="ht-form"><label>食材名稱<input id="sName" type="text" placeholder="例如：高麗菜、菲力、鮭魚、雞蛋" autocomplete="off"></label></div>'
++'<button type="button" class="ht-btn" id="sWholesale">查批發市場行情（農業部）</button>'
++'<div id="sLinks" style="margin-top:10px"></div><div class="ht-out" id="sOut"></div>'
++'<p class="ht-note">批發行情是農業部開放資料「農產品交易行情」的批發市場價格（元／公斤），不是超市零售價，零售通常比較高。近7天哪個最便宜：查到行情後會顯示最近交易日與前幾天平均，漲跌一眼看。網路電商價格以查詢當下為準，本站不編造價格。</p>'
++'<h4 style="margin:16px 0 8px">📅 今年 vs 去年同期</h4>'
++'<p>歷史行情請到下面兩個公開站查去年同月價格，再填進來算漲跌：<a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://ag.shuhao.idv.tw/content/ag/Default" target="_blank" rel="noopener">台灣農業市場行情資料庫</a>（資料來源都是農業部）。</p>'
++'<div class="ht-form"><label>目前價格（元／公斤）<input id="sNow" type="number" min="0" step="any" placeholder="查到的目前價"></label><label>去年同期價格（元／公斤）<input id="sLast" type="number" min="0" step="any" placeholder="查到的去年價"></label></div>'
++'<button type="button" class="ht-btn ghost" id="sCmp">算漲跌</button><div class="ht-out" id="sCmpOut"></div>'
++'</div>'}
 };
 function fridgeRender(){
  var keys=Object.keys(sel).filter(function(k){return sel[k]});
@@ -1149,6 +1167,50 @@ function openView(name){
      panel.querySelector('#uOut').innerHTML=v+' '+UN[f]+' ＝ <b>'+grams.toFixed(1)+' 克</b> ＝ <b>'+res.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' '+UN[t]+'</b>';
    };
    panel.querySelector('#uCalc').addEventListener('click',ucalc);ucalc();
+ }
+
+ if(cur==='season'){
+   var sName=panel.querySelector('#sName'),sOut=panel.querySelector('#sOut'),sLinks=panel.querySelector('#sLinks');
+   var renderLinks=function(){
+     var q=(sName.value||'').trim();if(!q){sLinks.innerHTML='';return}
+     var e=encodeURIComponent(q);
+     sLinks.innerHTML='<p><b>網路比價（價格以查詢當下為準）：</b></p>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q='+e+'">Google 購物比價</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://shopee.tw/search?keyword='+e+'">蝦皮搜尋</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://ecshweb.pchome.com.tw/search/v3.3/?q='+e+'">PChome 搜尋</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+e+'">momo 搜尋</a>';
+   };
+   sName.addEventListener('input',renderLinks);
+   panel.querySelector('#sWholesale').addEventListener('click',function(){
+     var q=(sName.value||'').trim();if(!q){sOut.innerHTML='先打食材名稱，例如高麗菜。';return}
+     renderLinks();sOut.innerHTML='查詢農業部批發行情中…';
+     fetch('https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx?FOTT=CSV&IsTransData=1&UnitId=037')
+     .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
+     .then(function(t){
+       var lines=t.replace(/^\uFEFF/,'').split(/\r?\n/),byDate={};
+       for(var i=1;i<lines.length;i++){var c=lines[i].split(',');if(c.length<11)continue;
+         if(c[3].indexOf(q)<0)continue;
+         var d=c[0],avg=parseFloat(c[9]),vol=parseFloat(c[10]);
+         if(!(avg>0&&vol>0))continue;
+         if(!byDate[d])byDate[d]={sum:0,vol:0,n:0};
+         byDate[d].sum+=avg*vol;byDate[d].vol+=vol;byDate[d].n++;}
+       var dates=Object.keys(byDate).sort();
+       if(!dates.length){sOut.innerHTML='批發行情裡查不到「'+esc2(q)+'」（可能品名寫法不同，試試甘藍、番石榴這類正式名），請用上面網路比價，或到 <a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a> 搜尋。';return}
+       var html='<b>「'+esc2(q)+'」批發行情（農業部開放資料，元／公斤）</b>';
+       dates.forEach(function(d){var x=byDate[d];html+='<br>'+esc2(d)+'：加權平均 <b>'+(x.sum/x.vol).toFixed(1)+' 元／公斤</b>（'+x.n+' 個市場報價，交易量 '+Math.round(x.vol).toLocaleString()+' 公斤）'});
+       if(dates.length>1){var a=byDate[dates[0]],b=byDate[dates[dates.length-1]],pa=a.sum/a.vol,pb=b.sum/b.vol;
+         html+='<br>近幾天比較：'+(pb>=pa?'漲':'跌')+' '+Math.abs((pb-pa)/pa*100).toFixed(1)+'%（'+pa.toFixed(1)+' → '+pb.toFixed(1)+' 元／公斤）';}
+       html+='<br><span class="ht-note">這是批發價不是零售價；休市日無新資料，顯示最近交易日。</span>';
+       sOut.innerHTML=html;
+     })
+     .catch(function(){sOut.innerHTML='農業部行情連不上（可能休市或網路擋下），請改用上面網路比價，或到 <a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://data.gov.tw/dataset/8066" target="_blank" rel="noopener">政府資料開放平臺「農產品交易行情」</a> 查詢。價格以查詢當下為準。';});
+   });
+   panel.querySelector('#sCmp').addEventListener('click',function(){
+     var now=parseFloat(panel.querySelector('#sNow').value),last=parseFloat(panel.querySelector('#sLast').value);
+     if(!(now>0&&last>0)){panel.querySelector('#sCmpOut').innerHTML='目前和去年價格都要填。';return}
+     var pct=(now-last)/last*100;
+     panel.querySelector('#sCmpOut').innerHTML='目前 '+now+' 元／公斤，去年同期 '+last+' 元／公斤：<b>'+(pct>=0?'漲':'跌')+' '+Math.abs(pct).toFixed(1)+'%</b>（差 '+(now-last).toFixed(1)+' 元）';
+   });
  }
 
  if(cur==='elder'){
