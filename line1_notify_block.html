@@ -89,6 +89,133 @@
 })();
 </script>
 <!-- /abei-button-fullscreen-consent-v1 -->
+
+
+<!-- abei-notice-collapse-v1 -->
+<style id="abei-notice-collapse-style">
+.abei-collapsed{display:none!important}
+.abei-info-btn{display:inline-flex;align-items:center;min-height:28px;margin:3px 4px 3px 0;padding:3px 10px;border:1px solid #d8c7b8;border-radius:999px;background:#fff8f1;color:#7a4a21;font:600 13px/1.3 system-ui,-apple-system,"Noto Sans TC",sans-serif;cursor:pointer;vertical-align:middle}
+.abei-info-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.abei-warn-back{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,6,.55)}
+.abei-warn-box{width:min(92vw,420px);max-height:82vh;overflow:auto;border-radius:18px;background:#fff;color:#24170d;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.35);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.abei-warn-box h2{margin:0 0 12px;font-size:21px}.abei-warn-msg{white-space:pre-wrap;line-height:1.65;font-size:16px}
+.abei-warn-ok{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:13px;background:#b45309;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+@media print{.abei-info-btn,.abei-warn-back{display:none!important}.abei-collapsed{display:block!important}}
+</style>
+<script id="abei-notice-collapse-script">
+(function(){
+"use strict";
+if(window.__abeiNoticeCollapseV1)return;window.__abeiNoticeCollapseV1=true;
+var queue=[],showing=false,lastWarn="",lastWarnAt=0;
+function warn(msg,focusEl){
+ msg=String(msg==null?"":msg).trim();if(!msg)return;
+ var now=Date.now();if(msg===lastWarn&&now-lastWarnAt<1200)return;lastWarn=msg;lastWarnAt=now;
+ queue.push({msg:msg,focusEl:focusEl||null});showNext();
+}
+function showNext(){
+ if(showing||!queue.length)return;showing=true;var item=queue.shift();
+ var back=document.createElement("div");back.className="abei-warn-back";back.setAttribute("role","alertdialog");back.setAttribute("aria-modal","true");
+ back.innerHTML='<div class="abei-warn-box"><h2>請注意</h2><div class="abei-warn-msg"></div><button type="button" class="abei-warn-ok">知道了</button></div>';
+ back.querySelector(".abei-warn-msg").textContent=item.msg;
+ document.body.appendChild(back);
+ var ok=back.querySelector(".abei-warn-ok");ok.focus();
+ function close(){back.remove();showing=false;if(item.focusEl&&item.focusEl.focus){try{item.focusEl.focus()}catch(e){}}showNext()}
+ ok.addEventListener("click",close);
+ back.addEventListener("click",function(e){if(e.target===back)close()});
+ back.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter")close()});
+}
+window.abeiWarn=warn;
+var nativeAlert=window.alert;
+window.alert=function(msg){warn(msg)};
+document.addEventListener("invalid",function(e){
+ var el=e.target;if(!el||!el.validationMessage)return;
+ e.preventDefault();
+ var label="";
+ if(el.id){var lab=document.querySelector('label[for="'+CSS.escape(el.id)+'"]');if(lab)label=lab.textContent.trim()}
+ if(!label)label=el.getAttribute("aria-label")||el.placeholder||el.name||"這個欄位";
+ warn(label+"："+el.validationMessage,el);
+},true);
+
+var nameRe=/(notice|announce|announcement|alert|warn|warning|hint|note|help|desc|description|intro|subtitle|disclaimer|terms|policy|explain|guide|tip|safety|donate|promo|banner|strip|muted|small|subtext|footnote|ht-note|ht-sub|pg-empty|pg-hold|pg-meta|pg-sub|empty|hold|meta)/i;
+var keepSel="#fsEnter,#fsExit,#kioskEnter,#kioskExit,.kiosk,header,nav,.topbar,.player,.p-bar,.card,.cattile,.menu-item,.dish,.post,.qa-item,.ht-cards,.catgrid,[data-abei-keep],.abei-info-btn,.abei-warn-back,script,style,template";
+function cleanText(el){return (el.innerText||el.textContent||"").replace(/\s+/g," ").trim()}
+function hasControls(el){return !!el.querySelector("input,select,textarea,button,video,iframe,table,form,canvas,img")}
+function isCandidate(el){
+ if(!el||el.nodeType!==1||el.dataset.abeiDone||el.closest(keepSel))return false;
+ var tag=el.tagName.toLowerCase();
+ if(["p","div","section","aside","footer","small","li"].indexOf(tag)<0)return false;
+ if(el.closest(".abei-collapsed"))return false;
+ var text=cleanText(el),len=text.length;
+ if(len<28||len>2500)return false;
+ var name=(el.className&&typeof el.className==="string"?el.className:"")+" "+(el.id||"");
+ var named=nameRe.test(name);
+ if(tag==="p"&&len<75&&!named)return false;
+ if(tag==="small"&&len<45&&!named)return false;
+ if((tag==="div"||tag==="section"||tag==="aside")&&!named){
+  if(len<110)return false;
+  if(/(^|\s)(grid|cards|sec|cols|split|in|story|item|row|list|menu|wall|stage|site|hero)(\s|$)/.test(name))return false;
+ }
+ if(tag==="li"&&len<90&&!named)return false;
+ if(hasControls(el))return false;
+ /* Do not collapse a container that is mostly navigation/link labels. */
+ var links=el.querySelectorAll("a");
+ if(links.length>3)return false;
+ return true;
+}
+function collapse(el){
+ if(!isCandidate(el))return false;
+ el.dataset.abeiDone="1";
+ var btn=document.createElement("button");
+ btn.type="button";btn.className="abei-info-btn";btn.textContent="說明";
+ btn.setAttribute("aria-expanded","false");
+ el.parentNode.insertBefore(btn,el);
+ el.classList.add("abei-collapsed");
+ var pinned=false;
+ function open(){el.classList.remove("abei-collapsed");btn.setAttribute("aria-expanded","true");btn.textContent="收起說明"}
+ function close(){if(pinned)return;el.classList.add("abei-collapsed");btn.setAttribute("aria-expanded","false");btn.textContent="說明"}
+ btn.addEventListener("click",function(e){e.preventDefault();pinned=!pinned;if(pinned)open();else{el.classList.add("abei-collapsed");btn.setAttribute("aria-expanded","false");btn.textContent="說明"}});
+ [btn,el].forEach(function(x){
+  x.addEventListener("mouseenter",open);
+  x.addEventListener("mouseleave",function(e){if(e.relatedTarget!==btn&&e.relatedTarget!==el&&!el.contains(e.relatedTarget))close()});
+  x.addEventListener("focusin",open);
+  x.addEventListener("focusout",function(e){if(e.relatedTarget!==btn&&!el.contains(e.relatedTarget))close()});
+ });
+ return true;
+}
+function process(root){
+ root=root||document.body;if(!root)return 0;
+ var nodes=[];
+ if(root.nodeType===1&&isCandidate(root))nodes.push(root);
+ if(root.querySelectorAll)nodes=nodes.concat(Array.prototype.slice.call(root.querySelectorAll("p,div,section,aside,footer,small,li")));
+ var count=0;
+ /* Deepest/longest explanations first; ancestors then contain a button and are skipped. */
+ nodes.sort(function(a,b){return cleanText(a).length-cleanText(b).length});
+ nodes.forEach(function(el){if(collapse(el))count++});
+ return count;
+}
+function checkErrors(root){
+ root=root||document.body;if(!root||!root.querySelectorAll)return;
+ root.querySelectorAll(".error,.err,.invalid-feedback,[role='alert']").forEach(function(el){
+  if(el.closest(".abei-warn-back"))return;
+  var text=cleanText(el);if(!text)return;
+  var style=window.getComputedStyle(el);
+  if(style.display==="none"||style.visibility==="hidden")return;
+  if(el.dataset.abeiWarned===text)return;
+  el.dataset.abeiWarned=text;el.classList.add("abei-collapsed");warn(text);
+ });
+}
+function run(){process(document.body);checkErrors(document.body)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+var timer=null;
+new MutationObserver(function(muts){
+ clearTimeout(timer);timer=setTimeout(function(){
+  muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){process(n);checkErrors(n)}})});
+  checkErrors(document.body);
+ },80);
+}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- /abei-notice-collapse-v1 -->
 </body> 前面，不用改其他程式碼 =====
      送出訂單時（客人按鈕＝使用者手勢）詢問「是否允許通知」；之後每 10 秒背景查自己這張單，
      店員在看板按「完成」→ 這裡跳全螢幕「餐點好了」＋通知＋震動＋提示音。
