@@ -988,6 +988,11 @@ gestureEl.addEventListener("touchend",function(e){
 .ht-panel ul{margin:6px 0;padding-left:22px}
 .ht-panel li{margin:4px 0}
 .ht-formula{background:#fff8ef;border:1.5px dashed #f2c49b;border-radius:12px;padding:12px 16px;font-weight:800;margin:10px 0}
+.ht-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.ht-form label{font-weight:800;font-size:15px}
+.ht-form input,.ht-form select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:12px;border:1.5px solid #f2c49b;border-radius:12px;font-size:17px;background:#fff}
+.ht-out{background:#fff;border:1.5px solid #f2c49b;border-radius:12px;padding:12px 16px;margin-top:12px;line-height:1.9}
+.ht-out b{color:#b34700}
 @media(max-width:640px){#helpTools{padding:0 12px}.ht-grid{grid-template-columns:repeat(2,1fr)}.ht-grid button{font-size:16px;min-height:68px}.ht-panel{padding:14px;font-size:15px}}
 html.elder{font-size:20px}
 html.elder body{font-size:19px}
@@ -1005,7 +1010,7 @@ html.elder .chips button{font-size:19px;min-height:56px}
 var home=document.getElementById('home');if(!home||document.getElementById('helpTools'))return;
 var sec=document.createElement('section');sec.id='helpTools';sec.setAttribute('aria-label','生活幫手');
 sec.innerHTML=
-'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、開店風險、需要幫助，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
+'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、耗損換算、需要幫助，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
 +'<button type="button" data-ht="fridge">🧊 冰箱有什麼<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理失敗急救<small>太鹹、太油、肉太柴</small></button>'
@@ -1013,6 +1018,8 @@ sec.innerHTML=
 +'<button type="button" data-ht="startup">⚠️ 開店前先算風險<small>不要輕易開店</small></button>'
 +'<button type="button" data-ht="aid">🤲 惜食與求助資訊<small>食物銀行、1957 專線</small></button>'
 +'<button type="button" data-ht="elder">👵 長輩友善模式<small>大字、大按鈕、可列印</small></button>'
++'<button type="button" data-ht="waste">🥩 食材耗損計算<small>可用率、實際成本</small></button>'
++'<button type="button" data-ht="unit">⚖️ 食材單位換算<small>台斤、大陸斤、克互換</small></button>'
 +'</div><div id="htPanel"></div></div>';
 var hero=home.querySelector('.hero');
 if(hero&&hero.nextSibling)home.insertBefore(sec,hero.nextSibling);else home.appendChild(sec);
@@ -1074,6 +1081,8 @@ aid:function(){return '<div class="ht-panel"><h4>🤲 惜食與求助資訊</h4>
 +'<li><b>里長／區公所／社福中心：</b>最知道你家附近的供餐點和待用餐店家，直接去問最快。</li>'
 +'<li><b>本站熱食接力：</b>籌備中，暫定 2027 年 3 月 1 號開始每天發放（無名牛排，台北市南港區南港路一段 57 號，晚上 10 點發放），不收捐款、不收物資。想當志工或看最新消息到 <a href="signup.html">熱食接力頁</a>。</li></ul>'
 +'<p class="ht-note">資料查核日期：2026-12-25。開放時間、資格與地點可能變動，請先電話確認。緊急狀況請打 110／119。</p></div>'},
+waste:function(){return '<div class="ht-panel"><h4>🥩 食材耗損計算</h4><p>買進來去皮、去骨、挑掉壞的，真正能用的剩多少，成本就照可用量算。填你自己秤到的數字最準。</p><div class="ht-form"><label>買進重量（克）<input id="wBuy" type="number" min="0" step="any" value="1000"></label><label>買進金額（元）<input id="wMoney" type="number" min="0" step="any" value="300"></label><label>處理後可用重量（克）<input id="wUse" type="number" min="0" step="any" value="700"></label><label>或耗損率（%，可不填）<input id="wRate" type="number" min="0" max="100" step="any" placeholder="例如 30"></label><label>每份用多少克<input id="wPortion" type="number" min="0" step="any" value="100"></label></div><button type="button" class="ht-btn" id="wCalc">計算耗損和成本</button><div class="ht-out" id="wOut"></div><p class="ht-note">算法：耗損率＝（買進－可用）÷買進；每100克實際成本＝買進金額÷可用重量×100。食材大小、處理方式不同，耗損差很多，這是照你填的數字算，不是標準值。</p></div>'},
+unit:function(){var opts='<option value="g">克（g）</option><option value="kg">公斤（kg）</option><option value="twjin">台斤（600克）</option><option value="twliang">台兩（37.5克）</option><option value="cnjin">大陸斤（500克）</option><option value="cnliang">大陸兩（50克）</option><option value="lb">磅（lb）</option><option value="oz">盎司（oz）</option>';return '<div class="ht-panel"><h4>⚖️ 食材單位換算</h4><p><b>台灣一斤 600 克、大陸一斤 500 克，不一樣，不要混。</b>本站配方都標克數，照克秤最準。</p><div class="ht-form"><label>數量<input id="uVal" type="number" min="0" step="any" value="1"></label><label>從<select id="uFrom">'+opts+'</select></label><label>換成<select id="uTo">'+opts+'</select></label></div><button type="button" class="ht-btn" id="uCalc">換算</button><div class="ht-out" id="uOut"></div><p class="ht-note">對照：1台斤＝600克＝16台兩；1大陸斤＝500克＝10大陸兩；1公斤＝1000克；1磅約453.6克；1盎司約28.35克。</p></div>'},
 elder:function(){var on=document.documentElement.classList.contains('elder');return '<div class="ht-panel"><h4>👵 長輩友善模式</h4><p>字變大、按鈕變大，比較好按。收藏的菜可以列印成紙本，照著煮不用一直看手機。</p>'
 +'<button type="button" class="ht-btn" id="htElderToggle">'+(on?'關閉長輩模式':'開啟長輩模式（大字）')+'</button>'
 +'<button type="button" class="ht-btn ghost" id="htPrintFav">🖨 列印我的收藏清單</button>'
@@ -1104,6 +1113,28 @@ function openView(name){
    panel.querySelector('#htClear').addEventListener('click',function(){sel={};openView('fridge');cur='';openView('fridge')});
    fridgeRender();
  }
+ if(cur==='waste'){
+   var wcalc=function(){
+     var buy=parseFloat(panel.querySelector('#wBuy').value)||0,money=parseFloat(panel.querySelector('#wMoney').value)||0,use=parseFloat(panel.querySelector('#wUse').value),rate=parseFloat(panel.querySelector('#wRate').value),portion=parseFloat(panel.querySelector('#wPortion').value)||0,out=panel.querySelector('#wOut');
+     if(buy<=0){out.innerHTML='請先填買進重量。';return}
+     if(!isNaN(rate)&&rate>=0&&rate<100&&panel.querySelector('#wRate').value!==''){use=buy*(1-rate/100)}
+     if(isNaN(use)||use<=0||use>buy){out.innerHTML='可用重量要大於 0、不能超過買進重量；或改填耗損率。';return}
+     var loss=buy-use,lossRate=loss/buy*100,useRate=use/buy*100,per100=money/use*100,perPortion=money/use*portion,portions=portion>0?use/portion:0;
+     out.innerHTML='買進 <b>'+buy.toFixed(0)+' 克</b>，可用 <b>'+use.toFixed(0)+' 克</b>，耗損 <b>'+loss.toFixed(0)+' 克</b><br>耗損率 <b>'+lossRate.toFixed(1)+'%</b>，可用率 <b>'+useRate.toFixed(1)+'%</b><br>每100克實際成本 <b>$'+per100.toFixed(1)+'</b>'+(portion>0?'<br>每份 '+portion.toFixed(0)+' 克成本 <b>$'+perPortion.toFixed(1)+'</b>，這批約可做 <b>'+portions.toFixed(1)+' 份</b>':'');
+   };
+   panel.querySelector('#wCalc').addEventListener('click',wcalc);wcalc();
+ }
+ if(cur==='unit'){
+   var U={g:1,kg:1000,twjin:600,twliang:37.5,cnjin:500,cnliang:50,lb:453.59237,oz:28.349523125};
+   var UN={g:'克',kg:'公斤',twjin:'台斤',twliang:'台兩',cnjin:'大陸斤',cnliang:'大陸兩',lb:'磅',oz:'盎司'};
+   panel.querySelector('#uFrom').value='twjin';panel.querySelector('#uTo').value='g';
+   var ucalc=function(){
+     var v=parseFloat(panel.querySelector('#uVal').value)||0,f=panel.querySelector('#uFrom').value,t=panel.querySelector('#uTo').value,grams=v*U[f],res=grams/U[t];
+     panel.querySelector('#uOut').innerHTML=v+' '+UN[f]+' ＝ <b>'+grams.toFixed(1)+' 克</b> ＝ <b>'+res.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' '+UN[t]+'</b>';
+   };
+   panel.querySelector('#uCalc').addEventListener('click',ucalc);ucalc();
+ }
+
  if(cur==='elder'){
    panel.querySelector('#htElderToggle').addEventListener('click',function(){var on=document.documentElement.classList.toggle('elder');try{localStorage.setItem('beidan_elder',on?'1':'')}catch(e){}cur='';openView('elder')});
    panel.querySelector('#htPrintFav').addEventListener('click',function(){
