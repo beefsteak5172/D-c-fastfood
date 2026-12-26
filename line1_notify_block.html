@@ -257,7 +257,7 @@ function ready(no,table){
   try{if(canN()&&Notification.permission==='granted')new Notification('🍽️ 餐點好了',{body:msg+'\n訂單 '+no})}catch(e){}
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch(e){}
   try{if(ac){ac.resume();[880,1100].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.3;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.27)})}}catch(e){}
-  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'無名牛排 LINE 點餐':'🍽️ 餐點好了！';if(n>20){clearInterval(titleT);document.title='無名牛排 LINE 點餐'}},800);
+  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'店家 LINE 點餐':'🍽️ 餐點好了！';if(n>20){clearInterval(titleT);document.title='店家 LINE 點餐'}},800);
   const d=document.createElement('div');
   d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:24px';
   d.innerHTML='<div style="background:#fff;border-radius:20px;box-sizing:border-box;max-width:360px;width:100%;padding:28px 20px;text-align:center"><div style="font-size:56px">🍽️</div><h2 style="margin:8px 0">餐點好了！</h2><div style="color:#78716c;line-height:1.7">'+msg+'<br>訂單 '+no+'</div><button style="box-sizing:border-box;margin-top:18px;width:100%;padding:14px;border:0;border-radius:10px;background:#b45309;color:#fff;font-weight:800;font-size:16px">知道了</button></div>';

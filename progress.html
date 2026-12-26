@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW"><head><!-- abei-force-fullscreen-v3-head --><style id="abeiFsLockStyle">html.abei-fs-locked body{visibility:hidden!important}html.abei-fs-locked #abeiFsGate{visibility:visible!important}</style><script>(function(){var el=document.documentElement;var req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&document.fullscreenEnabled!==false&&!(document.fullscreenElement||document.webkitFullscreenElement)){el.classList.add("abei-fs-locked")}})();</script><!-- /abei-force-fullscreen-v3-head --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>無名牛排 LINE 點餐</title>
+<title>店家 LINE 點餐</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>//---------------------------------------------------------------------
 //
@@ -2391,7 +2391,7 @@ img{-webkit-user-drag:none;user-drag:none}
 <script>
 const LIFF_ID='2013284427-V8m0euLN';
 const GAS='https://script.google.com/macros/s/AKfycbz7ticSCPFHAyB8QMoU27eKjbpQvxbAVBWuXazsC5_qVFS13-n1h3UjnB96TAa1pyiO/exec';
-const TAX=0.05, STORE='無名牛排', IMG='./img/';      // 菜單圖片放在 GitHub posline 的 img 資料夾，檔名與店裡後台相同
+const TAX=0.05, STORE='店家', IMG='./img/';      // 菜單圖片放在 GitHub posline 的 img 資料夾，檔名與店裡後台相同
 // 雲端菜單沒帶圖片檔名的品項（POS 圖片是內嵌的），用 storeItemId 對應 GitHub img 資料夾的檔名。POS 之後有送檔名就優先用 POS 的。
 const IMGMAP={"item-copy-1789341778592-424":"img_a94ee99cd4edfdd2021c2ad6b0bd93b3.jpg","set-2":"img_9a64da8cc79317bc3d64a6fe11fa83b6.jpg","set-3":"img_9a64da8cc79317bc3d64a6fe11fa83b6.jpg","set-5":"img_88238a00efb38284f39650024018ee66.jpg","item-copy-1771368418901-485":"img_88238a00efb38284f39650024018ee66.jpg","item-copy-1771372614585-309":"img_37241d8345a9a90f950f723fa1b5a845.jpg","item-copy-1771410805480-768":"img_37241d8345a9a90f950f723fa1b5a845.jpg","item-copy-1771376779973-220":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1791033653405-253":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790764468265-349":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790128853167-566":"img_68a842ba924937d2c3e1cad3f0b38b02.jpg","item-copy-1790555093040-214":"img_a94ee99cd4edfdd2021c2ad6b0bd93b3.jpg","item-copy-1780439490014-850":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1780446851637-403":"img_80f8f978b258fb28cbc3af8b431651c0.jpg","item-copy-1780450551245-280":"img_80f8f978b258fb28cbc3af8b431651c0.jpg","item-copy-1780447144486-519":"img_419a40b50c9dffb10968303e298b01f3.jpg","set-6":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1778105285644-291":"img_12d45878adae0533a46c8f1e2b3da3dd.jpg","item-copy-1771376907030-290":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1791174008754-412":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","set-7":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1788519519717-629":"img_f9a9f92ee1759af186db94cb2e74cd11.jpg","item-copy-1771377168596-851":"img_7df2c156589207f0f7454da4ad308777.jpg","set-16":"img_7df2c156589207f0f7454da4ad308777.jpg","item-copy-1771371986790-546":"img_fa27b3209f93c0e0594db055e29a8bb0.jpg","item-copy-1771372367011-798":"img_fa27b3209f93c0e0594db055e29a8bb0.jpg","set-8":"img_298af3dfd8a282559aef8a77342b4c46.jpg","set-9":"img_640f1eff6e8f0be7ac9555beb2e73bb0.jpg","set-10":"img_f8d915ba5700a7cc66aafb0fad489fe7.jpg","set-11":"img_f90f8061fb85fc892e56edebdff06ccb.jpg","set-12":"img_86422aa41e3ee671eef0203a394e18b6.jpg","set-13":"img_31fb48e046bca93170be20385cf7d5b8.jpg","new-1764137431776":"img_cef6889593bbf814a58696eb35a06251.jpg","item-copy-1771377929934-597":"img_7af893fdcf70ee1762d7d471d2bcf0d7.jpg","item-copy-1771378141619-171":"img_dbe6b5475a17c77b87666894d490cea8.jpg","new-1773366441434":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367110237":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367260040":"img_46433046d6f32e10da87536daff0add3.jpg","new-1773367480695":"img_46433046d6f32e10da87536daff0add3.jpg","item-copy-1773382668016-696":"img_ee3549c23262d75170a9253c7325e502.jpg","combo-1":"img_c704b8ad99da4f345c5e1540e7a5cff2.jpg","combo-2":"img_69210bbe93b160d328d8cda1f03a8795.jpg","combo-3":"img_9b0031ec00aa1872960f2bd4f550620a.jpg","combo-4":"img_01e7e383b752197056700c57649db7ab.jpg","item-copy-1771373955462-569":"img_5ee4dd0782d39d94c62d666e320f7030.jpg","item-copy-1771374818059-440":"img_828a7637850ce269eff505ad156db188.jpg","item-copy-1771399623743-676":"img_bbf93ca1cedce1b8e33085ce57e2a804.jpg","item-copy-1791251195531-709":"img_bbf93ca1cedce1b8e33085ce57e2a804.jpg","new-1764055833688":"img_c00859fbd7f194efea1958773812545c.jpg","new-1764113395532":"img_8134e726fbaeca81f9e17614d6d955a8.jpg","new-1764114004553":"img_55f071a8a37bd67cc6daa3269f60397f.jpg","new-1764139296065":"img_0e7a3784b5142c5d761e8ad5cd522a3b.jpg","new-1764142318844":"img_3842ee7cfd15a9133924f41ee0fe2110.jpg","new-1764143588229":"img_e1e52cab423aca5ec387e427e4f7f99b.jpg","new-1764147065700":"img_331547afc1faa8270492ccd74d46500c.jpg","new-1764150725254":"img_2b94479470d0b9212f35540c437fb9a5.jpg","new-1764302517995":"img_e50d7183e772413a31e77f5c3ca5c82f.jpg","new-1764306141529":"img_ccdc02a5019cbcc41a96da55a078d9db.jpg","new-1766012854402":"img_8bc1fc27b3fda2b5fc8a10bbcb21687a.jpg","new-1766018666497":"img_06ea7b2903aa31a07febf6f80058e165.jpg","dessert-choice-single":"img_476578a15d3fe3df1a7e7caae19a3e6b.jpg","dessert-choice-set":"img_d54629a590b6b458d5449221ede7c4c9.jpg","new-1764049861468":"img_73277649029733ae1c40d4120f8382f3.jpg","new-1764051965261":"img_922e360ab75e8868840e436edb6b23b0.jpg","new-1764136677788":"img_5f10efc36a4aa990cf4a23329ee96f55.jpg","new-1764141442929":"img_ee233511f363d6bd4f945debc92b575c.jpg","new-1764144341637":"img_330d5753690e413bd27d18f42255bbab.jpg","new-1764146546912":"img_5d98e1ab27b4e5e10bd8f352e66d3e52.jpg","new-1764147869003":"img_a8f596f2a0914bf0cdda96250feeb207.jpg","new-1764148684647":"img_c8fa77f7aa623678af7a96b8602df589.jpg","new-1764151297304":"img_5b80a1dd2bfcb861d6517eb071b3502b.jpg","new-1764161016739":"img_e876f90bb70f8ebf289610d6749a4c1b.jpg","new-1764161591153":"img_53d215c1580490882617773f9e5889d5.jpg","new-1764294334704":"img_8b142011cda7e3479f9a09afd28a8672.jpg","new-1764301388743":"img_1e465942d909c4cf259ae84c6bd59b27.jpg","new-1764301589550":"img_296a57c579850bd5d459cabe15b525b7.jpg","new-1765354088425":"img_edf355a69452ed85516ed5e0d5624f9d.jpg"};
 // 官方帳號加好友網址（v13 起外帶不再要求加好友，這個只留給「加入好友」按鈕備用）
@@ -3292,7 +3292,7 @@ const wasAcked=no=>{try{return(JSON.parse(localStorage.getItem('posline_acked')|
 let toastBox=null,ringing=false;
 function pendingToast(){
   let a=pendingLoad();
-  if(!a.length){if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='無名牛排 LINE 點餐';return}
+  if(!a.length){if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='店家 LINE 點餐';return}
   const x=a[0],pickupNo=String(x.no||'').split('-').pop();
   const msg=x.table?('桌 '+esc(x.table)+' 請取餐並買單。本店不收服務費，用完餐請幫忙回收餐具'):'您的餐點好了，請來取餐';
   const ref=x.table?('訂單 '+esc(x.no)):('取餐號 '+esc(pickupNo));
@@ -3306,7 +3306,7 @@ function pendingToast(){
     +'<button type="button" data-pickup-ack style="width:100%;padding:12px;border:0;border-radius:11px;background:#b45309;color:#fff;font-size:16px;font-weight:800">知道了</button>'
     +'<div style="font-size:11px;color:#78716c;text-align:center;margin-top:7px">按下「知道了」即可停止鈴聲</div>';
   const ack=toastBox.querySelector('[data-pickup-ack]');
-  ack.onclick=()=>{const now=pendingLoad();const gone=now.shift();if(gone)ackMark(gone.no);pendingSave(now);if(now.length){pendingToast()}else{if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='無名牛排 LINE 點餐';
+  ack.onclick=()=>{const now=pendingLoad();const gone=now.shift();if(gone)ackMark(gone.no);pendingSave(now);if(now.length){pendingToast()}else{if(toastBox)toastBox.remove();toastBox=null;stopRing();ringing=false;clearInterval(titleT);document.title='店家 LINE 點餐';
     if(!POSLINE_STANDALONE_PROGRESS&&!load().length&&!(S.cart&&S.cart.length))setTimeout(leaveKiosk,300)}};   // 按「知道了」後，沒有其他追蹤中的單、購物車也是空的 → 關閉網頁
 }
 function presentPending(sendSystem){
@@ -3319,7 +3319,7 @@ function presentPending(sendSystem){
   }
   pendingToast();
   if(!ringing){ringing=true;startRing()}
-  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'無名牛排 LINE 點餐':'🍽️ 餐點好了！'},800);
+  clearInterval(titleT);let n=0;titleT=setInterval(()=>{document.title=n++%2?'店家 LINE 點餐':'🍽️ 餐點好了！'},800);
 }
 async function ready(no,table){
   if(wasAcked(no))return;   // 已在進度頁按過「知道了」就不再響
