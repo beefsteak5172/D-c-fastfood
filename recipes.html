@@ -138,6 +138,27 @@ html.player-open,body.player-open{overflow:hidden;height:100%;overscroll-behavio
 @media(max-width:640px){.p-meta{left:68px;right:14px}.p-meta h2{font-size:17px}.p-meta .p-cat{display:none}.p-meta .p-pos{font-size:11px;margin-top:2px}.p-hint{display:none}.p-nav{right:8px}.p-btn{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+/* Text recipe cards (video in production) + recipe detail modal */
+.card .nv-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#e84e1b);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;padding:4px 10px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(232,78,27,.8)}
+.card .ct.nv-ct{display:block;-webkit-line-clamp:unset}
+.card .ct.nv-ct small{display:block;margin-top:3px;font-size:12px;font-weight:700;opacity:.92}
+@media(max-width:760px){.card .nv-badge{top:7px;left:7px;font-size:10px;padding:3px 8px}.card .ct.nv-ct small{font-size:11px}}
+.recipe-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:14px}
+.recipe-modal[hidden]{display:none}
+.rm-back{position:absolute;inset:0;background:rgba(26,15,8,.62);backdrop-filter:blur(3px)}
+.rm-sheet{position:relative;width:min(560px,100%);max-height:92dvh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 30px 70px -20px rgba(60,30,5,.55);-webkit-overflow-scrolling:touch}
+.rm-sheet>img{display:block;width:100%;height:min(38dvh,320px);object-fit:cover;object-position:50% 50%}
+.rm-close{position:absolute;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(26,15,8,.55);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(3px)}
+.rm-body{padding:18px 22px 26px}
+.rm-badge{display:inline-block;background:linear-gradient(135deg,#f59e0b,#e84e1b);color:#fff;font-size:12px;font-weight:900;padding:4px 11px;border-radius:999px}
+.rm-body h2{font-family:"Noto Serif TC",serif;font-size:28px;margin:10px 0 2px}
+.rm-cat{margin:0 0 6px;color:var(--muted);font-size:14px;font-weight:700}
+.rm-body h3{font-size:18px;margin:20px 0 8px;color:var(--brand)}
+.rm-body ul,.rm-body ol{margin:0;padding-left:22px;font-size:16px;line-height:1.85}
+.rm-body p{font-size:16px;line-height:1.85;margin:0}
+.rm-share{margin-top:24px;border:0;border-radius:999px;padding:13px 30px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;font-weight:900;font-size:15px}
+html.rm-open,body.rm-open{overflow:hidden}
+
 /* Kiosk fullscreen */
 .kiosk{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#fff8ef,#ffe3c8);display:grid;place-items:center;text-align:center;padding:24px}
 .kiosk[hidden]{display:none}
@@ -334,10 +355,32 @@ main{background:#fff}
   </div>
 </div>
 
+<div class="recipe-modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" hidden>
+ <div class="rm-back" data-rm-close></div>
+ <div class="rm-sheet">
+  <button type="button" class="rm-close" id="rmClose" aria-label="關閉材料與做法">×</button>
+  <img id="rmImg" src="" alt="" draggable="false">
+  <div class="rm-body">
+   <span class="rm-badge">影音製作中</span>
+   <h2 id="rmTitle"></h2>
+   <p class="rm-cat" id="rmCat"></p>
+   <h3>材料</h3>
+   <ul id="rmIng"></ul>
+   <h3>做法</h3>
+   <ol id="rmSteps"></ol>
+   <h3>完成判斷</h3>
+   <p id="rmDone"></p>
+   <h3>保存</h3>
+   <p id="rmStore"></p>
+   <button type="button" class="rm-share" id="rmShare">分享這道菜</button>
+  </div>
+ </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="kiosk" id="kioskEnter"><div><img src="https://drive.google.com/thumbnail?id=1HcR-sPmkLNF-l-7z5gWcD9rPo9sqbBOC&sz=w512" alt="畚旦阿北的廚藝站" draggable="false" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #ffb38a;margin-bottom:14px"><h2>畚旦阿北的廚藝站<span class="public-badge">公益網站</span></h2><p>3801 支直式影片<br>❤ 用好味道，傳遞一份溫暖<br>按按鈕就是同意全螢幕並進入</p><button type="button" id="kioskBtn">同意全螢幕並進入</button></div></div>
 <div class="kiosk" id="kioskExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="kioskAgain">同意全螢幕並重新進入</button></div></div>
-<script>var DATA=[];</script>
+<script>var DATA=[];var TEXT=[];</script>
 <script src="data/chunk-00.js?v=protect2"></script>
 <script src="data/chunk-01.js?v=protect2"></script>
 <script src="data/chunk-02.js?v=protect2"></script>
@@ -348,6 +391,7 @@ main{background:#fff}
 <script src="data/chunk-07.js?v=protect2"></script>
 <script src="data/chunk-08.js?v=protect2"></script>
 <script src="data/chunk-09.js?v=protect2"></script>
+<script src="data/chunk-text.js?v=rw1"></script>
 <script>
 var CATS=[
   {id:"all",name:"全部影片"},
@@ -366,12 +410,20 @@ var CATS=[
   {id:"甜點・烘焙",name:"甜點烘焙"},
   {id:"麵食・主食",name:"麵食主食"},
   {id:"湯品・飲品",name:"湯品飲品"},
-  {id:"小吃・點心",name:"小吃點心"}
+  {id:"小吃・點心",name:"小吃點心"},
+  {id:"人外有人",name:"人外有人",kind:"text"}
 ];
 var state={cat:"all",q:"",view:"home",limit:60};
 var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
+function catOf(id){return CATS.filter(function(c){return c.id===id})[0]}
+function countFor(id){
+ if(id==="all")return DATA.length;
+ var c=catOf(id);
+ if(c&&c.kind==="text")return TEXT.filter(function(r){return r.c===id}).length;
+ return DATA.filter(function(r){return r.c===id}).length;
+}
+function countUnit(id){var c=catOf(id);return (c&&c.kind==="text")?"道":"支"}
 var RELATED_SYNONYMS=[["高麗菜",["高麗菜","包菜"]],["包菜",["包菜","高麗菜"]],["甘藍",["高麗菜","包菜","甘藍"]],["番茄",["番茄","蕃茄"]],["蕃茄",["蕃茄","番茄"]],["紅蘿蔔",["紅蘿蔔","胡蘿蔔"]],["胡蘿蔔",["胡蘿蔔","紅蘿蔔"]],["馬鈴薯",["馬鈴薯","土豆"]],["土豆",["土豆","馬鈴薯"]],["地瓜",["地瓜","番薯"]],["番薯",["番薯","地瓜"]],["青花菜",["青花菜","西蘭花"]],["西蘭花",["西蘭花","青花菜"]],["小黃瓜",["小黃瓜","黃瓜"]],["黃瓜",["黃瓜","小黃瓜"]],["茄子",["茄子"]],["玉米",["玉米"]],["洋蔥",["洋蔥"]],["南瓜",["南瓜"]],["菇",["菇"]],["雞蛋",["雞蛋","蛋"]],["雞肉",["雞"]],["豬肉",["豬","排骨","五花"]],["牛肉",["牛肉","牛排","牛腩"]],["鮭魚",["鮭魚","三文魚"]],["三文魚",["三文魚","鮭魚"]]];
 function relatedTerms(q){
  q=String(q||"").trim();if(!q)return[];
@@ -397,10 +449,14 @@ function relatedRecipes(q){
 window.relatedRecipes=relatedRecipes;
 function visible(){
  if(state.q){
+   var textHits=TEXT.filter(function(r){return (r.t+" "+r.c+" "+(r.kw||"")).indexOf(state.q)>-1});
    var related=relatedRecipes(state.q);
-   if(related.length)return related;
+   var base=related.length?related:DATA.filter(function(r){return (r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1});
+   return textHits.concat(base);
  }
- return DATA.filter(function(r){return (state.q||state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)});
+ var cat=catOf(state.cat);
+ if(cat&&cat.kind==="text")return TEXT.filter(function(r){return r.c===state.cat});
+ return DATA.filter(function(r){return state.cat==="all"||r.c===state.cat});
 }
 var _H=function(a){return a.join("")};
 function playUrl(r){
@@ -411,7 +467,7 @@ function playUrl(r){
 function renderMenu(){
  document.querySelectorAll("#sideCats button[data-cat]").forEach(function(b){var on=b.getAttribute("data-cat")===state.cat;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)});
  menuEl.innerHTML=CATS.map(function(c){
-  return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==="all"?"全部":c.id)+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'"><span class="cname">'+c.name+'</span><span class="n">'+countFor(c.id)+' 支</span></button>';
+  return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==="all"?"全部":c.id)+'" class="'+(state.cat===c.id?"active":"")+'" aria-pressed="'+(state.cat===c.id)+'"><span class="cname">'+c.name+'</span><span class="n">'+countFor(c.id)+' '+countUnit(c.id)+'</span></button>';
  }).join("");
 }
 var FAV_KEY="beidan_favs";
@@ -430,6 +486,12 @@ function toggleFav(r){
 }
 var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 function cardHtml(r,i,attr){
+  if(r.nv){
+   return '<button type="button" class="card" '+attr+'="'+i+'" aria-label="看'+esc(r.t)+'材料與做法">'+
+    '<img draggable="false" src="'+r.img+'" alt="'+esc(r.t)+'" loading="lazy" decoding="async">'+
+    '<span class="shade"></span><span class="nv-badge">影音製作中</span>'+
+    '<span class="ct nv-ct">'+esc(r.t)+'<small>點卡看材料做法</small></span></button>';
+  }
   return '<button type="button" class="card" '+attr+'="'+i+'" aria-label="播放'+esc(r.t)+'影片">'+
    '<img draggable="false" src="'+r.img+'" alt="'+esc(r.t)+'" loading="lazy" decoding="async" onerror="if(this.src.indexOf(\'oardefault\')>-1)this.src=this.src.replace(\'oardefault\',\'hqdefault\')">'+
    '<span class="shade"></span><span class="fav'+(isFav(r)?' on':'')+'" data-favidx="'+DATA.indexOf(r)+'" role="button" aria-label="收藏'+esc(r.t)+'">'+HEART+'</span>'+(r.rank?'<span class="rank">第'+r.rank+'名</span>':'')+
@@ -439,11 +501,11 @@ function cardHtml(r,i,attr){
 var featuredList=[],favList=[];
 function renderHome(){
   document.getElementById("catgrid").innerHTML=CATS.map(function(c){
-    var first=c.id==="all"?DATA[0]:DATA.filter(function(r){return r.c===c.id})[0];
-    return '<button type="button" class="cattile" data-cat="'+c.id+'" aria-label="看'+c.name+'"><img draggable="false" src="'+(first?first.img:"")+'" alt="" loading="lazy" decoding="async"><span class="shade"></span><span class="cn">'+c.name+'</span><span class="cc">'+countFor(c.id)+' 支影片</span><span class="go">›</span></button>';
+    var first=c.id==="all"?DATA[0]:(c.kind==="text"?TEXT.filter(function(r){return r.c===c.id})[0]:DATA.filter(function(r){return r.c===c.id})[0]);
+    return '<button type="button" class="cattile" data-cat="'+c.id+'" aria-label="看'+c.name+'"><img draggable="false" src="'+(first?first.img:"")+'" alt="" loading="lazy" decoding="async"><span class="shade"></span><span class="cn">'+c.name+'</span><span class="cc">'+countFor(c.id)+(c.kind==="text"?' 道材料卡':' 支影片')+'</span><span class="go">›</span></button>';
   }).join("");
   featuredList=[];
-  CATS.slice(1).forEach(function(c){var f=DATA.filter(function(r){return r.c===c.id})[0];if(f&&featuredList.length<12)featuredList.push(f)});
+  CATS.slice(1).forEach(function(c){if(c.kind==="text")return;var f=DATA.filter(function(r){return r.c===c.id})[0];if(f&&featuredList.length<12)featuredList.push(f)});
   document.getElementById("featured").innerHTML=featuredList.map(function(r,i){return cardHtml(r,i,"data-fi")}).join("");
   var favKeys=loadFavs();
   favList=favKeys.map(function(k){return DATA.filter(function(r){return favKey(r)===k})[0]}).filter(Boolean);
@@ -455,18 +517,20 @@ function renderGrid(){
  var list=visible();
  var catName=(CATS.filter(function(c){return c.id===state.cat})[0]||{}).name||"全部影片";
  document.getElementById("wallTitle").textContent=state.q?"搜尋結果":catName;
- document.getElementById("countline").innerHTML="共 <b>"+list.length+"</b> 支"+(state.q?"，符合「"+esc(state.q)+"」":"")+"，點一下全螢幕播放，上滑下一支";
+ var isTextCat=!state.q&&catOf(state.cat)&&catOf(state.cat).kind==="text";
+ var unit=isTextCat?"道":(list.some(function(r){return r.nv})?"筆":"支");
+ document.getElementById("countline").innerHTML="共 <b>"+list.length+"</b> "+unit+(state.q?"，符合「"+esc(state.q)+"」":"")+(isTextCat?"，影音製作中，點卡看材料做法":"，點一下全螢幕播放，上滑下一支");
  var relatedTitle=document.getElementById("relatedTitle");
  if(relatedTitle){
    relatedTitle.hidden=!state.q;
-   relatedTitle.innerHTML=state.q?("🍳 「"+esc(state.q)+"」相關做法 <small>"+(list.length?("本站 "+list.length+" 支，點卡播放"):"暫無站內相關做法")+"</small>"):"";
+   relatedTitle.innerHTML=state.q?("🍳 「"+esc(state.q)+"」相關做法 <small>"+(list.length?("本站 "+list.length+" "+unit+"，點卡看做法"):"暫無站內相關做法")+"</small>"):"";
  }
  var shown=list.slice(0,state.limit);
- if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 3,801 支影片裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
+ if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 3,801 支影片與材料卡裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
  else gridEl.innerHTML=shown.map(function(r,i){return cardHtml(r,i,"data-i")}).join("");
  var lm=document.getElementById("loadMore");
  lm.hidden=list.length<=state.limit;
- lm.textContent="載入更多（已顯示 "+shown.length+" / "+list.length+" 支）";
+ lm.textContent="載入更多（已顯示 "+shown.length+" / "+list.length+" "+unit+"）";
 }
 function render(){
   var home=state.view==="home";
@@ -545,8 +609,44 @@ function showVideo(i){
    v.addEventListener("canplay",function(){clearTimeout(readyTimer);stageEl.classList.add("ready")});readyTimer=setTimeout(function(){if(v.readyState<3)iframeFallback()},4000);
  }else iframeFallback();
 }
+var recipeModalEl=document.getElementById("recipeModal"),rmLastCard=null,rmCurrent=null;
+function openRecipe(r,card){
+ rmCurrent=r;rmLastCard=card||null;
+ document.getElementById("rmImg").src=r.img;
+ document.getElementById("rmImg").alt=r.t;
+ document.getElementById("rmTitle").textContent=r.t;
+ document.getElementById("rmCat").textContent=r.c+"・影音製作中，先看材料與做法";
+ document.getElementById("rmIng").innerHTML=(r.ing||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+ document.getElementById("rmSteps").innerHTML=(r.steps||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+ document.getElementById("rmDone").textContent=r.done||"";
+ document.getElementById("rmStore").textContent=r.store||"";
+ recipeModalEl.hidden=false;
+ document.body.classList.add("rm-open");document.documentElement.classList.add("rm-open");
+ try{history.replaceState(null,"","?r="+r.id)}catch(e){}
+ recipeModalEl.querySelector(".rm-sheet").scrollTop=0;
+ document.getElementById("rmClose").focus({preventScroll:true});
+}
+function closeRecipe(){
+ recipeModalEl.hidden=true;rmCurrent=null;
+ document.body.classList.remove("rm-open");document.documentElement.classList.remove("rm-open");
+ try{history.replaceState(null,"",location.pathname)}catch(e){}
+ if(rmLastCard)rmLastCard.focus({preventScroll:true});
+}
+document.getElementById("rmClose").addEventListener("click",closeRecipe);
+recipeModalEl.querySelector("[data-rm-close]").addEventListener("click",closeRecipe);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!recipeModalEl.hidden){e.preventDefault();closeRecipe()}});
+document.getElementById("rmShare").addEventListener("click",function(){
+ if(!rmCurrent)return;
+ var url=location.origin+location.pathname+"?r="+rmCurrent.id;
+ var data={title:rmCurrent.t+"｜畚旦阿北的廚藝站",text:"「"+rmCurrent.t+"」材料與做法，用好味道，傳遞一份溫暖 ❤",url:url};
+ if(navigator.share){navigator.share(data).catch(function(){})}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast("連結已複製，貼給朋友就能看這道菜")}).catch(function(){toast(url)})}
+ else toast(url);
+});
 function openPlayer(i,card,list){
- playList=list||visible();lastCard=card||null;
+ var _list=list||visible(),_r=_list[i];
+ if(_r&&_r.nv){openRecipe(_r,card);return}
+ playList=_list.filter(function(x){return !x.nv});i=playList.indexOf(_r);lastCard=card||null;
  playerEl.hidden=false;playerEl.classList.add("open");
  try{var fs=playerEl.requestFullscreen?playerEl.requestFullscreen():playerEl.webkitRequestFullscreen&&playerEl.webkitRequestFullscreen();if(fs&&fs.catch)fs.catch(function(){});}catch(e){}
  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});}catch(e){}
@@ -637,6 +737,14 @@ gestureEl.addEventListener("touchend",function(e){
  var list=DATA.filter(function(x){return x.c===r.c});
  state.cat=r.c;state.view="wall";render();
  openPlayer(list.indexOf(r),null,list);
+})();
+
+/* Shared material-card link (?r=rw-0001): open that recipe detail directly */
+(function(){
+ var m=location.search.match(/[?&]r=([\w-]+)/);if(!m)return;
+ var r=TEXT.filter(function(x){return x.id===m[1]})[0];if(!r)return;
+ state.cat=r.c;state.view="wall";render();
+ openRecipe(r,null);
 })();
 
 /* Anti-copy: block right-click menu, copy/cut, drag, save/print/view-source shortcuts.
@@ -807,7 +915,7 @@ gestureEl.addEventListener("touchend",function(e){
  if(sideCats&&typeof CATS!=='undefined'){
    sideCats.innerHTML=CATS.map(function(c){
      var on=(typeof state!=='undefined'&&state.cat===c.id);
-     return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==='all'?'全部':c.id)+'" class="'+(on?'active':'')+'" aria-pressed="'+on+'"><span>'+c.name+'</span><span class="n">'+countFor(c.id)+' 支</span></button>';
+     return '<button type="button" data-cat="'+c.id+'" title="'+(c.id==='all'?'全部':c.id)+'" class="'+(on?'active':'')+'" aria-pressed="'+on+'"><span>'+c.name+'</span><span class="n">'+countFor(c.id)+' '+countUnit(c.id)+'</span></button>';
    }).join('');
    sideCats.addEventListener('click',function(e){
      var b=e.target.closest('button[data-cat]');if(!b)return;
