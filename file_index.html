@@ -50,4 +50,28 @@ section{scroll-margin-top:18px}section h3{margin:25px 0 10px;padding-bottom:6px;
 var q=document.getElementById('find'),items=[].slice.call(document.querySelectorAll('.item')),sections=[].slice.call(document.querySelectorAll('[data-section-role]')),count=document.getElementById('count'),role='all';function run(){var s=q.value.trim().toLowerCase(),n=0;items.forEach(function(x){var sec=x.closest('section'),roles=(sec&&sec.dataset.sectionRole||'').split(/\s+/),okRole=role==='all'||roles.indexOf(role)>=0,okText=!s||String(x.dataset.key).toLowerCase().indexOf(s)>=0;x.classList.toggle('hide',!(okRole&&okText));if(okRole&&okText)n++});sections.forEach(function(x){var has=[].some.call(x.querySelectorAll('.item'),function(i){return!i.classList.contains('hide')});x.classList.toggle('hide',!has)});count.textContent='目前顯示 '+n+' 個檔案入口'}q.addEventListener('input',run);document.getElementById('all').onclick=function(){q.value='';role='all';document.querySelectorAll('[data-role]').forEach(function(x){x.classList.toggle('on',x.dataset.role==='all')});run();q.focus()};document.querySelector('.roles').addEventListener('click',function(e){var b=e.target.closest('[data-role]');if(!b)return;role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(function(x){x.classList.toggle('on',x===b)});run()});
 function set(id,t,c){var e=document.getElementById(id);e.textContent=t;e.className=c||''}function get(a){return fetch(GAS+'?action='+a+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})}function loadStatus(){set('stPage','檔案總表');set('stConn','檢查中…');get('ping').then(function(r){set('stConn','正常','ok');set('stOrder',r.ordering===false?'已暫停':'開放中',r.ordering===false?'bad':'ok');set('stVer',r.moduleVersion||'已連線')}).catch(function(){set('stConn','連線失敗','bad');set('stOrder','無法讀取','bad')})}document.addEventListener('keydown',function(e){if(e.key==='Enter'&&gate.style.display!=='none')enter.click();if((e.key==='f'||e.key==='F')&&gate.style.display==='none'){isFs()?exitFs():fullscreen()}});run()})();
 </script><script src="fs-wake.js"></script><script src="posline-nav.js" data-base="./"></script>
+
+<!-- abei-all-fullscreen-v1 -->
+<script>
+(function(){
+ if(window.__abeiAllFs)return;window.__abeiAllFs=1;
+ var was=false,ended=false;
+ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+ function enter(){var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f&&!fsEl()){try{var p=f.call(el);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
+ function overlay(){
+  if(document.getElementById('abeiFsEnded'))return;
+  var d=document.createElement('div');d.id='abeiFsEnded';
+  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff7ed;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:system-ui,"Microsoft JhengHei",sans-serif;text-align:center;padding:24px';
+  d.innerHTML='<div style="font-size:30px;font-weight:900">已離開全屏</div><button id="abeiFsRe" style="font-size:24px;font-weight:800;padding:18px 34px;border:0;border-radius:16px;background:#b45309;color:#fff;cursor:pointer">重新進入全屏</button>';
+  document.body.appendChild(d);
+  document.getElementById('abeiFsRe').onclick=function(){ended=false;d.remove();enter()};
+ }
+ document.addEventListener('click',function(e){if(!ended&&!fsEl())enter()},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!ended&&!fsEl())enter()},true);
+ ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){
+   if(fsEl()){was=true;ended=false;var d=document.getElementById('abeiFsEnded');if(d)d.remove()}
+   else if(was){was=false;ended=true;overlay();try{window.close()}catch(e){}}
+ })});
+})();
+</script>
 </body></html>
