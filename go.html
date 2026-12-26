@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>客人點餐</title>
 <style>
-  html,body{margin:0;padding:0;height:100%;background:#fff;font-family:system-ui,"Microsoft JhengHei",sans-serif}
-  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  #fallback{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
-  #fallback a{display:block;background:#b45309;color:#fff;font-size:24px;font-weight:800;text-decoration:none;padding:22px 28px;border-radius:16px}
-  #fallback p{color:#57534e;font-size:16px;margin:16px 0 0}
+  html,body{margin:0;padding:0;height:100%;background:#fff7ed;font-family:system-ui,"Microsoft JhengHei",sans-serif;color:#1c1917}
+  #wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+  .card{background:#fff;border-radius:20px;padding:32px 28px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  h1{margin:0 0 8px;font-size:28px}
+  #info{color:#57534e;font-size:19px;font-weight:700;margin:0 0 24px}
+  #goBtn{display:block;width:100%;background:#b45309;color:#fff;font-size:26px;font-weight:800;border:0;padding:22px 28px;border-radius:16px;cursor:pointer}
+  #direct{display:block;margin-top:18px;color:#b45309;font-size:16px;font-weight:700}
+  p.note{color:#78716c;font-size:15px;margin:16px 0 0}
 </style>
 </head>
 <body>
-<iframe id="app" title="客人點餐" allow="autoplay; notifications; vibration"></iframe>
-<div id="fallback">
-  <div>
-    <a id="goBtn" href="#">開始點餐</a>
-    <p>點上方按鈕進入點餐畫面</p>
+<div id="wrap">
+  <div class="card">
+    <h1>客人點餐</h1>
+    <p id="info"></p>
+    <button id="goBtn" type="button">開始點餐</button>
+    <a id="direct" href="#">直接開啟點餐畫面</a>
+    <p class="note">按上方大按鈕進入點餐畫面</p>
   </div>
 </div>
 <script>
@@ -28,6 +33,14 @@
   var mode = (q.get('mode') || '').trim();
   var u = (q.get('u') || '').trim();
 
+  var info = document.getElementById('info');
+  var parts = [];
+  if (shop) parts.push('店家代號：' + shop);
+  if (table) parts.push('第 ' + table + ' 桌');
+  if (mode === 'takeout') parts.push('外帶');
+  if (mode === 'delivery') parts.push('外送');
+  info.textContent = parts.join('　');
+
   // 只接受 https 官方分享連結，避免被拿去轉址到別的網站
   var target = '';
   try {
@@ -35,19 +48,17 @@
     if (parsed.protocol === 'https:') target = parsed.href;
   } catch (e) {}
 
-  var frame = document.getElementById('app');
-  var fallback = document.getElementById('fallback');
   var goBtn = document.getElementById('goBtn');
+  var directLink = document.getElementById('direct');
 
   if (!target) {
-    frame.style.display = 'none';
-    fallback.style.display = 'flex';
     goBtn.textContent = '點餐連結不完整，請洽店家';
-    goBtn.removeAttribute('href');
+    goBtn.disabled = true;
+    directLink.style.display = 'none';
     return;
   }
 
-  // 直達連結也帶店家代號與桌號（不帶密碼），嵌入被擋時按鈕一樣直達該桌
+  // 直達連結也帶店家代號與桌號（不帶密碼）作備援
   var direct = new URL(target);
   if (shop) direct.searchParams.set('shop', shop);
   if (table) direct.searchParams.set('table', table);
@@ -57,33 +68,25 @@
   if (table) hash.set('table', table);
   if (mode) hash.set('mode', mode);
   direct.hash = hash.toString();
-  goBtn.href = direct.href;
+  directLink.href = direct.href;
 
   var origin = new URL(target).origin;
   var msg = { type: 'abei-guest-table', shop: shop, table: table, mode: mode };
-  var loaded = false;
 
-  function send() {
-    try { frame.contentWindow.postMessage(msg, origin); } catch (e) {}
-  }
-
-  frame.addEventListener('load', function () {
-    loaded = true;
-    // 載入後多次傳送，確保點餐系統聽得到店家與桌號
-    [0, 300, 800, 1500, 2500, 4000, 6000].forEach(function (ms) {
-      setTimeout(send, ms);
+  goBtn.addEventListener('click', function () {
+    var win = window.open(direct.href, '_blank');
+    if (!win) {
+      // 新視窗被擋就直接跳轉
+      location.href = direct.href;
+      return;
+    }
+    // 對新視窗多次傳送店家與桌號，確保點餐系統聽得到
+    [0, 500, 1000, 2000, 3000, 5000, 8000].forEach(function (ms) {
+      setTimeout(function () {
+        try { win.postMessage(msg, origin); } catch (e) {}
+      }, ms);
     });
   });
-
-  // 嵌入被擋（長時間沒載入完成）就顯示大按鈕直達
-  setTimeout(function () {
-    if (!loaded) {
-      frame.style.display = 'none';
-      fallback.style.display = 'flex';
-    }
-  }, 8000);
-
-  frame.src = direct.href;
 })();
 </script>
 </body>
