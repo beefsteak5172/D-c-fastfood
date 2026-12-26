@@ -1001,8 +1001,11 @@ sec.innerHTML=
 +'<button type="button" data-ht="waste">🥩 物料評估表<small>產地、處理、出成率、成本</small></button>'
 +'<button type="button" data-ht="unit">⚖️ 食材單位換算<small>台斤、大陸斤、克互換</small></button>'
 +'</div><div id="htPanel"></div></div>';
-var hero=home.querySelector('.hero');
-if(hero&&hero.nextSibling)home.insertBefore(sec,hero.nextSibling);else home.appendChild(sec);
+/* Home order: categories first, featured below them, help tools after featured */
+var featuredSec=document.getElementById('featured');
+if(featuredSec&&featuredSec.nextSibling)home.insertBefore(sec,featuredSec.nextSibling);
+else if(featuredSec)home.appendChild(sec);
+else home.appendChild(sec);
 var panel=document.getElementById('htPanel'),cur='';
 /* Auto-collapse on mobile entry so the six big buttons do not eat the screen;
    tap the title row to expand / collapse. Desktop starts expanded. */
