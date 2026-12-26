@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+# © 畚旦阿北的廚藝站 影片、文字、配方整理未經同意不得轉載
