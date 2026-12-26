@@ -270,7 +270,7 @@ main{background:#fff}
   <section id="home">
     <div class="hero"><h2>今天想做什麼菜？</h2><p>點分類看影片，每支都有完整克數與作法，點一下全螢幕播放。</p></div>
     <h3 class="sec-title">影片分類 <small>點圖片進該類影片牆</small></h3>
-    <section class="catgrid catCollapseHide" id="catgrid" aria-label="影片分類"></section>
+    <section class="catgrid" id="catgrid" aria-label="影片分類"></section>
     <div id="favSec" hidden><h3 class="sec-title">我的收藏 <small id="favCount"></small></h3>
     <section class="grid" id="favgrid" aria-label="我的收藏"></section></div>
     <h3 class="sec-title">精選影片 <small>先看這幾支</small></h3>
@@ -880,7 +880,7 @@ gestureEl.addEventListener("touchend",function(e){
 </script>
 <!-- /promoBarV2 -->
 
-<!-- catCollapseV1: video categories auto-collapse on entry / entering wall; tap title to expand, selecting a category collapses again -->
+<!-- catOpenV1: home categories expanded on entry; wall category chips auto-collapse, tap title to expand -->
 <style>
 .catCollapseHide{display:none!important}
 .catToggle{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -929,14 +929,9 @@ gestureEl.addEventListener("touchend",function(e){
      }).observe(wallNav,{attributes:true,attributeFilter:['hidden']});
    }
  }
- /* Home category image tiles */
+ /* Home category image tiles: expanded on entry, never auto-collapsed */
  var catgrid=document.getElementById('catgrid');
- var home=setupToggle(catgrid?catgrid.previousElementSibling:null,catgrid,'點一下展開分類');
- if(home){
-   home.body.addEventListener('click',function(e){
-     if(e.target.closest('button[data-cat]'))home.set(false);
-   });
- }
+ if(catgrid)catgrid.classList.remove('catCollapseHide');
 })();
 </script>
 <!-- /catCollapseV1 -->
