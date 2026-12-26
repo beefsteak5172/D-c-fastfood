@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>客人點餐</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#fff;font-family:system-ui,"Microsoft JhengHei",sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #fallback{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+  #fallback a{display:block;background:#b45309;color:#fff;font-size:24px;font-weight:800;text-decoration:none;padding:22px 28px;border-radius:16px}
+  #fallback p{color:#57534e;font-size:16px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<iframe id="app" title="客人點餐" allow="autoplay; notifications; vibration"></iframe>
+<div id="fallback">
+  <div>
+    <a id="goBtn" href="#">開始點餐</a>
+    <p>點上方按鈕進入點餐畫面</p>
+  </div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var shop = (q.get('shop') || '').trim();
+  var table = (q.get('table') || '').trim();
+  var mode = (q.get('mode') || '').trim();
+  var u = (q.get('u') || '').trim();
+
+  // 只接受 https 官方分享連結，避免被拿去轉址到別的網站
+  var target = '';
+  try {
+    var parsed = new URL(u);
+    if (parsed.protocol === 'https:') target = parsed.href;
+  } catch (e) {}
+
+  var frame = document.getElementById('app');
+  var fallback = document.getElementById('fallback');
+  var goBtn = document.getElementById('goBtn');
+
+  if (!target) {
+    frame.style.display = 'none';
+    fallback.style.display = 'flex';
+    goBtn.textContent = '點餐連結不完整，請洽店家';
+    goBtn.removeAttribute('href');
+    return;
+  }
+
+  // 直達連結也帶店家代號與桌號（不帶密碼），嵌入被擋時按鈕一樣直達該桌
+  var direct = new URL(target);
+  if (shop) direct.searchParams.set('shop', shop);
+  if (table) direct.searchParams.set('table', table);
+  if (mode) direct.searchParams.set('mode', mode);
+  var hash = new URLSearchParams();
+  if (shop) hash.set('shop', shop);
+  if (table) hash.set('table', table);
+  if (mode) hash.set('mode', mode);
+  direct.hash = hash.toString();
+  goBtn.href = direct.href;
+
+  var origin = new URL(target).origin;
+  var msg = { type: 'abei-guest-table', shop: shop, table: table, mode: mode };
+  var loaded = false;
+
+  function send() {
+    try { frame.contentWindow.postMessage(msg, origin); } catch (e) {}
+  }
+
+  frame.addEventListener('load', function () {
+    loaded = true;
+    // 載入後多次傳送，確保點餐系統聽得到店家與桌號
+    [0, 300, 800, 1500, 2500, 4000, 6000].forEach(function (ms) {
+      setTimeout(send, ms);
+    });
+  });
+
+  // 嵌入被擋（長時間沒載入完成）就顯示大按鈕直達
+  setTimeout(function () {
+    if (!loaded) {
+      frame.style.display = 'none';
+      fallback.style.display = 'flex';
+    }
+  }, 8000);
+
+  frame.src = direct.href;
+})();
+</script>
+</body>
+</html>
