@@ -360,7 +360,7 @@ var state={cat:"all",q:"",view:"home",limit:60};
 var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
-function visible(){return DATA.filter(function(r){return (state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
+function visible(){return DATA.filter(function(r){return (state.q||state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
 var _H=function(a){return a.join("")};
 function playUrl(r){
  if(r.d)return _H(["https://drive.","google",".com/file/d/"])+r.d+"/preview?autoplay=1";
@@ -1082,10 +1082,12 @@ elder:function(){var on=document.documentElement.classList.contains('elder');ret
 +'<h4 style="margin:16px 0 8px">✈️ 每個月常見進口食材（參考）</h4>'
 +'<p>進口品全年都有，產季看產地國：<b>蘋果</b>（紐西蘭、美國、日本，秋冬多）、<b>葡萄</b>（美國、智利，夏秋）、<b>櫻桃</b>（美國、智利，6–8月與12–2月）、<b>奇異果</b>（紐西蘭，4–11月）、<b>酪梨</b>（紐西蘭、美國）、<b>牛肉</b>（美國、澳洲、紐西蘭，全年）、<b>鮭魚</b>（挪威、智利，全年）、<b>洋蔥、馬鈴薯、蒜頭</b>（缺貨時進口補）、<b>蘆筍、青花菜</b>（進口品全年可見）。進口價受匯率、運費影響大，買前先比價。</p>'
 +'<h4 style="margin:16px 0 8px">🔍 打一個食材，幫你比價</h4>'
-+'<div class="ht-form"><label>食材名稱<input id="sName" type="text" placeholder="例如：高麗菜、菲力、鮭魚、雞蛋" autocomplete="off"></label></div>'
++'<p class="ht-note"><b>產地怎麼分：</b>同一種食材可能有台灣本地，也可能韓國、美國、日本等進口，價格和口感差很多。打食材後下面會列常見產地來源參考；選了產地，網路比價會自動加上產地關鍵字。批發行情資料本身沒有產地欄位，不能靠行情猜產地，購買時請看包裝或攤位標示。</p>'
++'<div class="ht-form"><label>食材名稱<input id="sName" type="text" placeholder="例如：番茄、高麗菜、菲力、鮭魚、雞蛋" autocomplete="off"></label><label>產地／進口區域<select id="sOrigin"><option value="">不限產地</option><option>台灣本地</option><option>韓國進口</option><option>美國進口</option><option>日本進口</option><option>紐西蘭進口</option><option>澳洲進口</option><option>泰國進口</option><option>越南進口</option><option>其他進口</option></select></label></div>'
++'<div class="ht-out" id="sOriginInfo"></div>'
 +'<button type="button" class="ht-btn" id="sWholesale">查批發市場行情（農業部）</button>'
 +'<div id="sLinks" style="margin-top:10px"></div><div class="ht-out" id="sOut"></div>'
-+'<p class="ht-note">批發行情是農業部開放資料「農產品交易行情」的批發市場價格（元／公斤），不是超市零售價，零售通常比較高。近7天哪個最便宜：查到行情後會顯示最近交易日與前幾天平均，漲跌一眼看。網路電商價格以查詢當下為準，本站不編造價格。</p>'
++'<p class="ht-note">批發行情是農業部開放資料「農產品交易行情」的批發市場價格（元／公斤），不是超市零售價，零售通常比較高。<b>行情未標產地</b>，同品名價格不能分台灣本地或哪一國進口，不可猜；產地選擇只用在網路比價搜尋，實際購買看標示。近7天哪個最便宜：查到行情後會顯示最近交易日與前幾天平均，漲跌一眼看。網路電商價格以查詢當下為準，本站不編造價格。</p>'
 +'<h4 style="margin:16px 0 8px">📅 今年 vs 去年同期</h4>'
 +'<p>歷史行情請到下面兩個公開站查去年同月價格，再填進來算漲跌：<a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://ag.shuhao.idv.tw/content/ag/Default" target="_blank" rel="noopener">台灣農業市場行情資料庫</a>（資料來源都是農業部）。</p>'
 +'<div class="ht-form"><label>目前價格（元／公斤）<input id="sNow" type="number" min="0" step="any" placeholder="查到的目前價"></label><label>去年同期價格（元／公斤）<input id="sLast" type="number" min="0" step="any" placeholder="查到的去年價"></label></div>'
@@ -1096,7 +1098,7 @@ budget:function(){
  var def={'雞肉':1,'蔬菜':1,'蛋豆':1,'湯品':1,'甜品':1};
  var avoids=['海鮮','牛肉','豬肉','蛋','奶','花生','香菜'];
  return '<div class="ht-panel"><h4>🍽️ 預算配菜單（像篩選一樣配菜）</h4>'
- +'<p>像找房子篩選一樣：選菜系、預算、人數、幾菜幾湯、想吃的類別、辣度、時間、難度、忌口，按下去配 <b>3 組菜單</b>讓你選。例：500 元、4 人、三菜一湯加一甜品。</p>'
+ +'<p>像找房子篩選一樣：選菜系、預算、人數、幾菜幾湯、想吃的類別、辣度、時間、難度、忌口，按下去配 <b>3 組菜單</b>讓你選。例：500 元、4 人、三菜一湯加一甜品。<b>配出來的菜全部是本站影片裡有的</b>，點「🔍 作法」就找得到那支影片。</p>'
  +'<div class="ht-form">'
  +'<label>菜系<select id="bCuisine"><option>不限</option><option>台菜</option><option>泰國菜</option><option>義大利菜</option><option>日式</option><option>韓式</option><option>中式</option><option>西式</option><option>素食</option></select></label>'
  +'<label>預算（元）<input id="bBudget" type="number" min="100" step="50" value="500"></label>'
@@ -1197,17 +1199,56 @@ function openView(name){
  }
 
  if(cur==='season'){
-   var sName=panel.querySelector('#sName'),sOut=panel.querySelector('#sOut'),sLinks=panel.querySelector('#sLinks');
+   var sName=panel.querySelector('#sName'),sOut=panel.querySelector('#sOut'),sLinks=panel.querySelector('#sLinks'),sOrigin=panel.querySelector('#sOrigin'),sOriginInfo=panel.querySelector('#sOriginInfo');
+   var ORIGINS=[
+    ['番茄','<b>番茄產地：</b>台灣本地冬到春盛產（冬天清單就有番茄），這時通常較便宜；市面也可能有進口番茄或進口番茄製品，來源國家依季節和通路變動。查行情時番茄價格未標產地，不能分本地或進口，買的時候看標示：標台灣就是本地，標進口國名就是進口。'],
+    ['蕃茄','<b>番茄產地：</b>台灣本地冬到春盛產，這時通常較便宜；市面也可能有進口番茄或進口番茄製品，來源國家依季節和通路變動。行情未標產地，買的時候看標示。'],
+    ['高麗菜','<b>高麗菜產地：</b>台灣本地冬春盛產為主；缺貨或價格高時，市面可能出現韓國等進口高麗菜。行情未標產地，購買看標示。'],
+    ['白菜','<b>白菜產地：</b>台灣本地冬天盛產；也常見韓國進口大白菜。行情未標產地，購買看標示。'],
+    ['蘋果','<b>蘋果產地：</b>台灣高山蘋果秋天少量；進口常見紐西蘭、美國、日本、智利、南非，產季看產地國。'],
+    ['葡萄','<b>葡萄產地：</b>台灣本地有產；進口常見美國、智利、秘魯、日本、韓國。'],
+    ['櫻桃','<b>櫻桃產地：</b>以進口為主，常見美國（夏）、智利（冬）。'],
+    ['奇異果','<b>奇異果產地：</b>以進口為主，常見紐西蘭，也可能有義大利等來源。'],
+    ['酪梨','<b>酪梨產地：</b>台灣本地夏秋有產；進口常見紐西蘭、美國、秘魯等。'],
+    ['牛肉','<b>牛肉產地：</b>進口常見美國、澳洲、紐西蘭，台灣本地牛肉量較少；不同產地價格差很多，比價請選產地。'],
+    ['菲力','<b>菲力產地：</b>牛肉進口常見美國、澳洲、紐西蘭；物料評估也請分產地記錄，不要混算。'],
+    ['鮭魚','<b>鮭魚產地：</b>以進口為主，常見挪威、智利。'],
+    ['洋蔥','<b>洋蔥產地：</b>台灣本地冬春有產；缺貨時進口補，來源國家依標示。'],
+    ['馬鈴薯','<b>馬鈴薯產地：</b>台灣本地冬春有產；也常見美國、澳洲等進口。'],
+    ['青花菜','<b>青花菜產地：</b>台灣本地冬天盛產；進口品全年可見，來源依標示。'],
+    ['蘆筍','<b>蘆筍產地：</b>台灣本地春夏有產；進口常見泰國、秘魯、墨西哥等。'],
+    ['草莓','<b>草莓產地：</b>台灣本地冬春盛產；進口常見日本、韓國、美國。'],
+    ['水蜜桃','<b>水蜜桃產地：</b>台灣本地夏天盛產；進口常見美國、日本。'],
+    ['梨','<b>梨產地：</b>台灣本地夏秋有產；進口常見韓國、日本、紐西蘭。'],
+    ['柑','<b>柑橘產地：</b>台灣本地冬天盛產（橘子、柳丁、椪柑）；進口常見美國、澳洲、南非。'],
+    ['柳丁','<b>柳丁產地：</b>台灣本地冬天盛產；進口來源依標示。'],
+    ['芒果','<b>芒果產地：</b>台灣本地夏天盛產；非產季可能有泰國、越南、菲律賓等進口。'],
+    ['鳳梨','<b>鳳梨產地：</b>台灣本地春夏盛產為主。'],
+    ['香蕉','<b>香蕉產地：</b>台灣本地全年有產為主。'],
+    ['菇','<b>菇類產地：</b>台灣本地有產；也常見韓國、日本進口菇類，購買看標示。'],
+    ['蒜','<b>蒜頭產地：</b>台灣本地春天有產；缺貨時進口補，來源國家依標示。'],
+    ['雞蛋','<b>雞蛋產地：</b>以台灣本地為主；缺蛋時可能進口補充，購買看標示。'],
+    ['豬肉','<b>豬肉產地：</b>台灣本地與進口（常見美國、加拿大、西班牙等）都有，購買看標示，價格不要混比。'],
+    ['雞肉','<b>雞肉產地：</b>台灣本地與進口（常見美國、泰國等）都有，購買看標示。']];
+   var originText=function(q){
+     for(var i=0;i<ORIGINS.length;i++){if(q.indexOf(ORIGINS[i][0])>-1)return ORIGINS[i][1]}
+     return '<b>產地參考：</b>台灣市場蔬果多數有本地供應，進口來源依品項和季節變動（常見韓國、美國、日本、紐西蘭、澳洲、泰國、越南等）。本站不編造即時進口量；行情未標產地，實際產地請看包裝或攤位標示。';
+   };
+   var renderOrigin=function(){
+     var q=(sName.value||'').trim(),o=sOrigin.value;
+     if(!q){sOriginInfo.innerHTML='<span class="ht-note">先打食材名稱，例如番茄，這裡會顯示常見產地來源；再選台灣本地或韓國／美國等進口，比價會帶產地關鍵字。</span>';return}
+     sOriginInfo.innerHTML=originText(q)+(o?'<br><b>你選的產地：'+esc2(o)+'</b>，下面網路比價會搜「'+esc2(q)+' '+esc2(o)+'」。':'<br><span class="ht-note">還沒選產地：比價先搜全部，選台灣本地或進口國會更準。</span>');
+   };
    var renderLinks=function(){
-     var q=(sName.value||'').trim();if(!q){sLinks.innerHTML='';return}
-     var e=encodeURIComponent(q);
+     var q=(sName.value||'').trim();renderOrigin();if(!q){sLinks.innerHTML='';return}
+     var e=encodeURIComponent(q+(sOrigin.value?' '+sOrigin.value:''));
      sLinks.innerHTML='<p><b>網路比價（價格以查詢當下為準）：</b></p>'
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q='+e+'">Google 購物比價</a>'
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://shopee.tw/search?keyword='+e+'">蝦皮搜尋</a>'
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://ecshweb.pchome.com.tw/search/v3.3/?q='+e+'">PChome 搜尋</a>'
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+e+'">momo 搜尋</a>';
    };
-   sName.addEventListener('input',renderLinks);
+   sName.addEventListener('input',renderLinks);sOrigin.addEventListener('change',renderLinks);renderOrigin();
    panel.querySelector('#sWholesale').addEventListener('click',function(){
      var q=(sName.value||'').trim();if(!q){sOut.innerHTML='先打食材名稱，例如高麗菜。';return}
      renderLinks();sOut.innerHTML='查詢農業部批發行情中…';
@@ -1227,7 +1268,7 @@ function openView(name){
        dates.forEach(function(d){var x=byDate[d];html+='<br>'+esc2(d)+'：加權平均 <b>'+(x.sum/x.vol).toFixed(1)+' 元／公斤</b>（'+x.n+' 個市場報價，交易量 '+Math.round(x.vol).toLocaleString()+' 公斤）'});
        if(dates.length>1){var a=byDate[dates[0]],b=byDate[dates[dates.length-1]],pa=a.sum/a.vol,pb=b.sum/b.vol;
          html+='<br>近幾天比較：'+(pb>=pa?'漲':'跌')+' '+Math.abs((pb-pa)/pa*100).toFixed(1)+'%（'+pa.toFixed(1)+' → '+pb.toFixed(1)+' 元／公斤）';}
-       html+='<br><span class="ht-note">這是批發價不是零售價；休市日無新資料，顯示最近交易日。</span>';
+       html+='<br><span class="ht-note">這是批發價不是零售價；<b>行情未標產地</b>，不能分台灣本地或哪一國進口，不可猜，購買看標示。休市日無新資料，顯示最近交易日。</span>';
        sOut.innerHTML=html;
      })
      .catch(function(){sOut.innerHTML='農業部行情連不上（可能休市或網路擋下），請改用上面網路比價，或到 <a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://data.gov.tw/dataset/8066" target="_blank" rel="noopener">政府資料開放平臺「農產品交易行情」</a> 查詢。價格以查詢當下為準。';});
@@ -1241,27 +1282,63 @@ function openView(name){
  }
 
  if(cur==='budget'){
-   /* dish: [name,cat,spice0-3,timeMin,diff1-3,avoidCSV] */
-   var DISHES={
-   '台菜':[['三杯雞','雞肉',1,30,2,''],['蔥油雞','雞肉',0,30,1,''],['滷肉飯','豬肉',0,60,2,'豬肉'],['糖醋排骨','豬肉',0,40,2,'豬肉'],['清蒸魚','海鮮',0,20,1,'海鮮'],['蛤蜊絲瓜','海鮮',0,15,1,'海鮮'],['炒高麗菜','蔬菜',0,10,1,''],['蒜炒空心菜','蔬菜',0,10,1,''],['番茄炒蛋','蛋豆',0,15,1,'蛋'],['菜脯蛋','蛋豆',0,10,1,'蛋'],['蛋炒飯','主食',0,15,1,'蛋'],['炒米粉','主食',0,20,2,''],['青菜蛋花湯','湯品',0,10,1,'蛋'],['蘿蔔排骨湯','湯品',0,60,2,'豬肉'],['紅豆湯','甜品',0,60,1,''],['豆花','甜品',0,10,1,'']],
-   '泰國菜':[['打拋豬','豬肉',2,20,1,'豬肉'],['綠咖哩雞','雞肉',2,30,2,''],['檸檬魚','海鮮',2,25,2,'海鮮'],['泰式炒河粉','主食',1,20,2,'花生,蛋'],['涼拌青木瓜','蔬菜',2,15,1,'花生,海鮮'],['蝦醬空心菜','蔬菜',1,10,1,'海鮮'],['泰式牛肉沙拉','牛肉',2,20,2,'牛肉'],['椒麻雞','雞肉',2,30,2,''],['冬蔭功湯','湯品',3,30,2,'海鮮'],['椰奶雞湯','湯品',1,30,2,''],['芒果糯米飯','甜品',0,40,2,''],['椰奶西米露','甜品',0,20,1,'奶']],
-   '義大利菜':[['番茄肉醬義大利麵','主食',0,40,2,'牛肉,豬肉'],['白醬雞肉義大利麵','主食',0,30,2,'奶'],['青醬義大利麵','主食',0,20,1,'奶,花生'],['瑪格麗特披薩','主食',0,60,3,'奶'],['義式烤雞腿','雞肉',0,60,2,''],['香煎魚排','海鮮',0,20,2,'海鮮'],['凱撒沙拉','蔬菜',0,15,1,'蛋,奶'],['烤蔬菜盤','蔬菜',0,40,1,''],['義式牛肉丸','牛肉',0,40,2,'牛肉,蛋'],['南瓜濃湯','湯品',0,40,1,'奶'],['番茄蔬菜湯','湯品',0,30,1,''],['提拉米蘇','甜品',0,30,3,'蛋,奶'],['奶酪','甜品',0,15,1,'奶']],
-   '日式':[['照燒雞腿','雞肉',0,25,1,''],['日式炸豬排','豬肉',0,30,2,'豬肉,蛋'],['味噌烤魚','海鮮',0,25,2,'海鮮'],['壽喜燒牛肉','牛肉',0,30,2,'牛肉,蛋'],['親子丼','主食',0,20,1,'蛋'],['日式炒烏龍','主食',0,20,1,''],['涼拌菠菜','蔬菜',0,10,1,''],['日式煎蛋捲','蛋豆',0,15,2,'蛋'],['味噌豆腐湯','湯品',0,10,1,''],['海帶芽湯','湯品',0,10,1,''],['抹茶布丁','甜品',0,20,2,'蛋,奶'],['紅豆麻糬湯','甜品',0,20,1,'']],
-   '韓式':[['韓式烤肉','牛肉',1,30,2,'牛肉'],['辣炒年糕','主食',2,20,1,''],['韓式炸雞','雞肉',2,40,3,''],['泡菜炒豬肉','豬肉',2,20,1,'豬肉'],['石鍋拌飯','主食',1,40,2,'蛋'],['韓式煎餅','蔬菜',0,20,2,'蛋,海鮮'],['涼拌豆芽','蔬菜',1,10,1,''],['韓式蒸蛋','蛋豆',0,15,1,'蛋'],['泡菜豆腐鍋','湯品',2,25,1,''],['海帶湯','湯品',0,20,1,'牛肉'],['韓式甜米露','甜品',0,30,2,''],['糖餅','甜品',0,30,2,'花生']],
-   '中式':[['宮保雞丁','雞肉',2,20,2,'花生'],['麻婆豆腐','蛋豆',2,20,1,'豬肉'],['回鍋肉','豬肉',1,20,2,'豬肉'],['蔥爆牛肉','牛肉',0,15,1,'牛肉'],['糖醋魚片','海鮮',0,25,2,'海鮮'],['乾煸四季豆','蔬菜',1,20,2,''],['醋溜土豆絲','蔬菜',1,15,1,''],['揚州炒飯','主食',0,20,2,'蛋,海鮮'],['酸辣湯','湯品',2,25,2,'蛋'],['玉米濃湯','湯品',0,20,1,'蛋'],['銀耳蓮子湯','甜品',0,60,1,''],['湯圓','甜品',0,15,1,'花生']],
-   '西式':[['香煎雞胸','雞肉',0,20,1,''],['黑胡椒牛排','牛肉',1,25,2,'牛肉'],['奶油煎魚排','海鮮',0,20,2,'海鮮,奶'],['焗烤馬鈴薯','蔬菜',0,50,2,'奶'],['生菜沙拉','蔬菜',0,10,1,''],['歐姆蛋','蛋豆',0,10,1,'蛋,奶'],['白醬義大利麵','主食',0,30,2,'奶'],['漢堡排','肉類',0,30,2,'牛肉,豬肉,蛋'],['蘑菇濃湯','湯品',0,30,2,'奶'],['蔬菜清湯','湯品',0,30,1,''],['焦糖布丁','甜品',0,40,2,'蛋,奶'],['水果拼盤','甜品',0,10,1,'']],
-   '素食':[['麻婆豆腐（素）','蛋豆',2,20,1,''],['紅燒豆腐','蛋豆',0,20,1,''],['炒高麗菜','蔬菜',0,10,1,''],['蒜炒空心菜','蔬菜',0,10,1,''],['乾煸四季豆','蔬菜',1,20,2,''],['涼拌小黃瓜','蔬菜',0,10,1,''],['番茄炒蛋','蛋豆',0,15,1,'蛋'],['菜脯蛋','蛋豆',0,10,1,'蛋'],['蔬菜炒飯','主食',0,15,1,''],['炒米粉（素）','主食',0,20,2,''],['高麗菜飯','主食',0,40,2,''],['青菜豆腐湯','湯品',0,15,1,''],['南瓜濃湯','湯品',0,40,1,'奶'],['紅豆湯','甜品',0,60,1,''],['豆花','甜品',0,10,1,''],['愛玉凍','甜品',0,10,1,'']]};
-   var POOL={
-    '海鮮':['清蒸魚','蛤蜊絲瓜','蔥爆花枝','香煎魚排','蒜蓉蒸魚片','海鮮炒冬粉','糖醋魚片','椒鹽小卷'],
-    '肉類':['家常肉燥','紅燒獅子頭','瓜仔肉','肉末炒豆干','醬燒肉丸','肉絲炒青椒','糖醋肉丁'],
-    '牛肉':['蔥爆牛肉','番茄燉牛肉','牛肉炒空心菜','黑胡椒牛肉片','牛肉燴飯','牛肉炒洋蔥','咖哩牛肉'],
-    '雞肉':['三杯雞','蔥油雞','照燒雞腿','宮保雞丁','香菇雞','鹽酥雞','咖哩雞'],
-    '豬肉':['薑汁燒肉','糖醋排骨','蒜泥白肉','豬肉炒高麗菜','回鍋肉','排骨酥','梅干扣肉'],
-    '蔬菜':['炒高麗菜','蒜炒空心菜','炒青江菜','麻婆茄子','炒花椰菜','涼拌小黃瓜','炒絲瓜'],
-    '蛋豆':['番茄炒蛋','菜脯蛋','麻婆豆腐','紅燒豆腐','蒸蛋','皮蛋豆腐','蔥花蛋'],
-    '主食':['蛋炒飯','炒米粉','炒麵','滷肉飯','雞肉飯','蔥油拌麵','地瓜粥'],
-    '湯品':['青菜蛋花湯','玉米濃湯','味噌豆腐湯','蘿蔔排骨湯','香菇雞湯','酸辣湯','貢丸湯'],
-    '甜品':['紅豆湯','綠豆湯','豆花','愛玉凍','地瓜甜湯','布丁','仙草凍']};
+   /* 菜單池只用本站 2311 張影片卡實際有的菜名（DATA），逐道對應站內搜尋，
+      不用站外想像菜名，避免客人點作法找不到這一道。 */
+   function siteDish(r){
+     var t=r.t,c=r.c||'';
+     if(c==='醬汁・基礎')return null;
+     if(/(醬汁|沾醬|醃汁|湯底|高湯|蛋糕胚|塔皮|麵團|奶油霜|蛋白霜|糖霜|餡料|粉漿|麵糊|甘那許|醬)$/.test(t))return null;
+     if(/^修飾用/.test(t))return null;
+     if(t==='上湯'||t==='獻湯'||t==='雞高湯'||t==='中廚牛高湯')return null;
+     var dessertCats={'點閱率最高前100名・甜點':1,'經典甜點':1,'法式甜點經典':1,'甜點・烘焙':1};
+     var isDessert=!!dessertCats[c]||/西米露|紅豆沙|紫米紅豆湯|桂花酸梅湯|黑芝麻糊|薑汁燉奶|地瓜羊羹|桂圓茶|抹茶凍|泰式芋頭糕|椰奶玉米糕|焦糖布蕾/.test(t);
+     var isSoup=!isDessert&&/湯|羹|肉骨茶/.test(t)&&!/高湯|湯底/.test(t);
+     var sea=/魚(?!香)|蝦(?!夷)|蛤|花枝|魷魚|透抽|小卷|蟹|蚵|牡蠣|海鮮|鮭|鱸|鯛|鰻|龍蝦|干貝|淡菜|生蠔|章魚|鯖|沙丁|鱈|鯉|石斑|鮪魚|三文魚/.test(t);
+     var beef=/牛肉|牛排|牛腩|牛尾|牛小排|肥牛|牛柳|牛舌|牛肚|牛筋|小牛肉|牛臀|牛膝|醬牛肉/.test(t);
+     var chicken=t.replace(/雞蛋/g,'').indexOf('雞')>-1;
+     var pork=/豬|排骨|五花|獅子頭|肉丸|絞肉|肉燥|火腿|培根|香腸|叉燒|肉餅|肉末|肉絲|肉丁|豚骨/.test(t);
+     var meat=pork||/羊肉|羊排|鴨|鵝/.test(t);
+     var eggbean=/豆腐|豆干|豆皮|皮蛋|蒸蛋|炒蛋|煎蛋|滑蛋|蛋花|歐姆蛋|虎皮蛋|芙蓉蛋|荷包蛋|水煮蛋|茶葉蛋/.test(t);
+     var veg=/高麗菜|空心菜|青江|菠菜|花椰|茄子|絲瓜|小黃瓜|四季豆|豆芽|青菜|白菜|芥藍|地瓜葉|蘿蔔|馬鈴薯|土豆|南瓜|玉米|番茄|洋蔥|菇|青椒|苦瓜|秋葵|蓮藕|山藥|芋頭|地瓜|胡蘿蔔|紅蘿蔔|西蘭花|生菜|沙拉|涼拌|泡菜|黃秋葵/.test(t);
+     var staple=!isDessert&&/飯|麵|米粉|河粉|冬粉|粥|饅頭|包子|餃|披薩|烏龍|年糕|粽|燒賣|春捲|拉麵|咖哩/.test(t);
+     var cats=[];
+     if(sea)cats.push('海鮮');
+     if(beef)cats.push('牛肉');
+     if(chicken)cats.push('雞肉');
+     if(pork)cats.push('豬肉');
+     if(meat||beef||chicken)cats.push('肉類');
+     if(veg)cats.push('蔬菜');
+     if(eggbean)cats.push('蛋豆');
+     if(staple)cats.push('主食');
+     if(isSoup)cats.push('湯品');
+     if(isDessert)cats.push('甜品');
+     if(!cats.length)return null;
+     var primary=isDessert?'甜品':(isSoup?'湯品':(['海鮮','牛肉','雞肉','豬肉','肉類','蛋豆','蔬菜','主食'].filter(function(x){return cats.indexOf(x)>-1})[0]||cats[0]));
+     var cuis=[];
+     if(/泰式|泰北|打拋|冬蔭|瑪莎曼|帕能|椰漿雞湯/.test(t))cuis.push('泰國菜');
+     if(/義式|義大利|披薩|提拉米蘇|奶酪|卡邦尼|拿坡里/.test(t))cuis.push('義大利菜');
+     if(/日式|味噌|抹茶|握壽司|章魚燒|拉麵|舒芙蕾鬆餅|豚骨/.test(t))cuis.push('日式');
+     if(/韓式|泡菜|辣炒年糕|石鍋/.test(t))cuis.push('韓式');
+     var foreign=/法式|美式|英式|義式|義大利|泰式|韓式|日式|印度|越南|墨西哥|西班牙|葡萄牙|巴西|德國|俄式|匈牙利|芬蘭|印尼|菲律賓|土耳其|阿根廷|秘魯|哥倫比亞|波多黎各|阿爾及利亞|巴基斯坦|羅馬尼亞|突尼西亞|蒙古|千層麵|牛排|披薩|沙拉|濃湯|蛋糕|布丁|慕斯|冰淇淋|餅乾|鬆餅|三明治|漢堡|歐姆蛋|奶酪|提拉米蘇|卡邦尼|拿坡里/.test(t);
+     if(!foreign&&/台灣|台式|三杯|滷肉|鹽酥|蚵仔|肉燥|客家|麻油雞|薑母鴨|四神|肉骨茶|獅子頭|紅燒|糖醋|宮保|回鍋|麻婆|蔥爆|乾煸|揚州|酸辣湯|清蒸|涼拌|炒|燉|滷|蒸|煎|炸|烤|煲|羹|湯|粥|飯|麵|餃|包子|饅頭|餅/.test(t)){cuis.push('台菜');cuis.push('中式')}
+     if(foreign||c==='法國經典'||c==='法式甜點經典'||c==='世界前100大最有名的菜'||c==='現代家常料理')cuis.push('西式');
+     if(!sea&&!beef&&!chicken&&!meat&&!/魚香|肉|麻婆豆腐|卡邦尼|蠔油|老干媽/.test(t))cuis.push('素食');
+     var avoid=[];
+     if(sea||/蠔油/.test(t))avoid.push('海鮮');
+     if(beef)avoid.push('牛肉');
+     if(pork||/麻婆豆腐|卡邦尼/.test(t))avoid.push('豬肉');
+     if(/蛋/.test(t))avoid.push('蛋');
+     if(/奶|起司|乳酪|奶油|優格|芝士/.test(t))avoid.push('奶');
+     if(/花生/.test(t))avoid.push('花生');
+     if(/香菜/.test(t))avoid.push('香菜');
+     var spice=/麻辣|辣子|水煮|重慶|四川|椒麻|打拋|冬蔭|剁椒|泡椒/.test(t)?3:(/辣|泡菜|咖哩|芥末/.test(t)?2:(/胡椒|椒鹽|沙茶|五香|孜然/.test(t)?1:0));
+     var time=/涼拌|沙拉|炒蛋|煎蛋|快速|簡單/.test(t)?15:(/慢燉|燉|滷|紅燒|烤全|蛋糕|千層|慕斯|塔|湯|煲|獅子頭/.test(t)?60:30);
+     var diff=/涼拌|炒|煎蛋|蒸蛋|簡單|快速|沙拉/.test(t)?1:(/千層|慕斯|蛋糕|塔|舒芙蕾|馬卡龍|法式|烤全|獅子頭|寶塔/.test(t)?3:2);
+     return {name:t,cat:primary,cats:cats,cuis:cuis,spice:spice,time:time,diff:diff,avoid:avoid};
+   }
+   var SITE_POOL=[];
+   (function(){var seen={};(typeof DATA!=='undefined'?DATA:[]).forEach(function(r){
+     if(seen[r.t])return;var d=siteDish(r);if(d){seen[r.t]=1;SITE_POOL.push(d)}});})();
    var W={'海鮮':1.4,'牛肉':1.3,'肉類':1.1,'豬肉':1,'雞肉':1,'蔬菜':0.6,'蛋豆':0.6,'主食':0.5,'湯品':0.7,'甜品':0.5};
    var bSel={},bAvoid={},bSets=[],bChosen=0,bBudget=500,bPeople=4,bCuisine='不限',bCand=[],bRelaxed=false;
    panel.querySelectorAll('[data-bcat]').forEach(function(b){if(b.classList.contains('on'))bSel[b.getAttribute('data-bcat')]=1;
@@ -1279,14 +1356,10 @@ function openView(name){
      items.forEach(function(x){x.lo=r10(x.center*0.85);x.hi=r10(x.center*1.15);if(x.hi<=x.lo)x.hi=x.lo+10});
    }
    function allDishes(cuisine){
-     if(cuisine!=='不限'&&DISHES[cuisine])return DISHES[cuisine].map(function(d){return {name:d[0],cat:d[1],spice:d[2],time:d[3],diff:d[4],avoid:d[5]?d[5].split(','):[]}});
-     var out=[];Object.keys(POOL).forEach(function(cat){POOL[cat].forEach(function(n){
-       var av=[];if(cat==='海鮮')av.push('海鮮');if(cat==='牛肉')av.push('牛肉');if(cat==='豬肉'||cat==='肉類')av.push('豬肉');
-       if(n.indexOf('蛋')>-1)av.push('蛋');if(n.indexOf('奶')>-1||n.indexOf('布丁')>-1)av.push('奶');
-       out.push({name:n,cat:cat,spice:1,time:30,diff:2,avoid:av})})});
-     return out;
+     if(cuisine&&cuisine!=='不限')return SITE_POOL.filter(function(d){return d.cuis.indexOf(cuisine)>-1});
+     return SITE_POOL.slice();
    }
-   function passAvoid(d){return !d.avoid.some(function(a){return bAvoid[a]})&&!bAvoid[d.cat]}
+   function passAvoid(d){return !d.avoid.some(function(a){return bAvoid[a]})&&!d.cats.some(function(a){return bAvoid[a]})}
    function genSets(){
      var budget=parseFloat(panel.querySelector('#bBudget').value)||0;
      var nd=Math.min(10,Math.max(1,parseInt(panel.querySelector('#bDishes').value,10)||3));
@@ -1307,6 +1380,7 @@ function openView(name){
        var tiers=[strict,base.filter(function(d){return d.spice<=maxSpice}),base];
        for(var t=0;t<tiers.length;t++){
          var pool=shuffle(tiers[t].filter(function(d){return d.cat===cat&&!used[d.name]}));
+         if(!pool.length)pool=shuffle(tiers[t].filter(function(d){return d.cats.indexOf(cat)>-1&&!used[d.name]}));
          if(pool.length){if(t>0)bRelaxed=true;return pool[0]}
        }
        for(var t2=0;t2<tiers.length;t2++){
@@ -1328,7 +1402,7 @@ function openView(name){
      bSets=[];
      for(var s2=0;s2<3;s2++){
        var items=[],used={},cats2=shuffle(mainCats);
-       for(var i=0;i<nd;i++){var d=pick(cats2[i%cats2.length],used);if(d){used[d.name]=1;items.push({name:d.name,cat:d.cat,kind:'菜',spice:d.spice,time:d.time,diff:d.diff})}}
+       for(var i=0;i<nd;i++){var d=pick(cats2[i%cats2.length],used);if(d){used[d.name]=1;items.push({name:d.name,cat:cats2[i%cats2.length],kind:'菜',spice:d.spice,time:d.time,diff:d.diff})}}
        for(var j=0;j<ns;j++){var ds=pickKind('湯品',used);if(ds){used[ds.name]=1;items.push({name:ds.name,cat:'湯品',kind:'湯',spice:ds.spice,time:ds.time,diff:ds.diff})}}
        for(var k=0;k<nde;k++){var dd=pickKind('甜品',used);if(dd){used[dd.name]=1;items.push({name:dd.name,cat:'甜品',kind:'甜品',spice:dd.spice,time:dd.time,diff:dd.diff})}}
        if(items.length)allocate(items,budget);
@@ -1355,12 +1429,15 @@ function openView(name){
      out.querySelectorAll('[data-bswap]').forEach(function(b){b.addEventListener('click',function(){
        var pr=b.getAttribute('data-bswap').split(':'),si=+pr[0],ii=+pr[1],items=bSets[si],old=items[ii];
        var used={};items.forEach(function(x){used[x.name]=1});
-       var pool=shuffle(bCand.filter(function(d){return d.cat===old.cat&&!used[d.name]}));
-       if(!pool.length)pool=shuffle(allDishes(bCuisine).filter(function(d){return d.cat===old.cat&&passAvoid(d)&&!used[d.name]}));
+       var swapTiers=[bCand,allDishes(bCuisine),SITE_POOL],pool=[];
+       for(var st=0;st<swapTiers.length&&!pool.length;st++){
+         pool=shuffle(swapTiers[st].filter(function(d){return d.cat===old.cat&&passAvoid(d)&&!used[d.name]&&(bCuisine!=='素食'||d.cuis.indexOf('素食')>-1)}));
+         if(!pool.length)pool=shuffle(swapTiers[st].filter(function(d){return d.cats.indexOf(old.cat)>-1&&passAvoid(d)&&!used[d.name]&&(bCuisine!=='素食'||d.cuis.indexOf('素食')>-1)}));
+       }
        if(pool.length){old.name=pool[0].name;old.spice=pool[0].spice;old.time=pool[0].time;old.diff=pool[0].diff}
        renderSets();if(si===bChosen)renderSummary();})});
      out.querySelectorAll('[data-bsearch]').forEach(function(b){b.addEventListener('click',function(){
-       var q=document.getElementById('q');if(q){q.value=b.getAttribute('data-bsearch').replace(/（素）/g,'');q.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo(0,0)}})});
+       var q=document.getElementById('q');if(q){q.value=b.getAttribute('data-bsearch');q.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo(0,0)}})});
    }
    function menuText(){
      var items=bSets[bChosen];if(!items)return '';
