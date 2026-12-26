@@ -258,7 +258,7 @@ main{background:#fff}
     </div>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e84e1b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="搜尋菜名，例如：巴斯克" aria-label="搜尋影片">
+      <input id="q" type="search" placeholder="搜尋菜名或食材，例如：高麗菜、番茄" aria-label="搜尋影片">
     </label>
   </div>
   <div class="love-strip promoHide" aria-label="公益網站公告"><div class="love-strip-in"><span>❤ <b>公益網站</b> · 用好味道，傳遞一份溫暖</span><span>分享料理與畚旦阿北三十多年私房配方；善款捐給慈善單位，不是捐給我們，本站不收捐款</span></div></div>
@@ -279,6 +279,7 @@ main{background:#fff}
   <section id="wall" hidden>
     <div class="wall-head"><button type="button" class="backbtn" id="backHome">← 回首頁</button><span class="wall-title" id="wallTitle"></span></div>
     <p class="countline" id="countline"></p>
+    <h3 class="sec-title" id="relatedTitle" hidden></h3>
     <section class="grid" id="grid" aria-live="polite"></section>
     <button type="button" class="loadmore" id="loadMore" hidden>載入更多</button>
   </section>
@@ -360,7 +361,36 @@ var state={cat:"all",q:"",view:"home",limit:60};
 var menuEl=document.getElementById("menu"),gridEl=document.getElementById("grid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function countFor(id){return id==="all"?DATA.length:DATA.filter(function(r){return r.c===id}).length}
-function visible(){return DATA.filter(function(r){return (state.q||state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)})}
+var RELATED_SYNONYMS=[["高麗菜",["高麗菜","包菜"]],["包菜",["包菜","高麗菜"]],["甘藍",["高麗菜","包菜","甘藍"]],["番茄",["番茄","蕃茄"]],["蕃茄",["蕃茄","番茄"]],["紅蘿蔔",["紅蘿蔔","胡蘿蔔"]],["胡蘿蔔",["胡蘿蔔","紅蘿蔔"]],["馬鈴薯",["馬鈴薯","土豆"]],["土豆",["土豆","馬鈴薯"]],["地瓜",["地瓜","番薯"]],["番薯",["番薯","地瓜"]],["青花菜",["青花菜","西蘭花"]],["西蘭花",["西蘭花","青花菜"]],["小黃瓜",["小黃瓜","黃瓜"]],["黃瓜",["黃瓜","小黃瓜"]],["茄子",["茄子"]],["玉米",["玉米"]],["洋蔥",["洋蔥"]],["南瓜",["南瓜"]],["菇",["菇"]],["雞蛋",["雞蛋","蛋"]],["雞肉",["雞"]],["豬肉",["豬","排骨","五花"]],["牛肉",["牛肉","牛排","牛腩"]],["鮭魚",["鮭魚","三文魚"]],["三文魚",["三文魚","鮭魚"]]];
+function relatedTerms(q){
+ q=String(q||"").trim();if(!q)return[];
+ var terms=[q];
+ RELATED_SYNONYMS.forEach(function(pair){
+   if(q.indexOf(pair[0])>-1)pair[1].forEach(function(w){if(terms.indexOf(w)<0)terms.push(w)});
+ });
+ return terms;
+}
+function relatedRecipes(q){
+ var terms=relatedTerms(q);if(!terms.length)return[];
+ var seen={},out=[];
+ DATA.forEach(function(r){
+   if(!terms.some(function(w){return r.t.indexOf(w)>-1}))return;
+   var key=r.t+"|"+r.c;if(seen[key])return;seen[key]=1;out.push(r);
+ });
+ out.sort(function(a,b){
+   var ae=a.t.indexOf(q)>-1?0:1,be=b.t.indexOf(q)>-1?0:1;
+   return ae-be||a.t.length-b.t.length;
+ });
+ return out;
+}
+window.relatedRecipes=relatedRecipes;
+function visible(){
+ if(state.q){
+   var related=relatedRecipes(state.q);
+   if(related.length)return related;
+ }
+ return DATA.filter(function(r){return (state.q||state.cat==="all"||r.c===state.cat)&&(!state.q||(r.t+" "+r.c+(r.rank?(r.c==="世界前100大最有名的菜"?" 世界前100大最有名的菜 世界第"+r.rank+"名最有名的菜":" 點閱率最高前100名 第"+r.rank+"名"):"")).indexOf(state.q)>-1)});
+}
 var _H=function(a){return a.join("")};
 function playUrl(r){
  if(r.d)return _H(["https://drive.","google",".com/file/d/"])+r.d+"/preview?autoplay=1";
@@ -415,8 +445,13 @@ function renderGrid(){
  var catName=(CATS.filter(function(c){return c.id===state.cat})[0]||{}).name||"全部影片";
  document.getElementById("wallTitle").textContent=state.q?"搜尋結果":catName;
  document.getElementById("countline").innerHTML="共 <b>"+list.length+"</b> 支"+(state.q?"，符合「"+esc(state.q)+"」":"")+"，點一下全螢幕播放，上滑下一支";
+ var relatedTitle=document.getElementById("relatedTitle");
+ if(relatedTitle){
+   relatedTitle.hidden=!state.q;
+   relatedTitle.innerHTML=state.q?("🍳 「"+esc(state.q)+"」相關做法 <small>"+(list.length?("本站 "+list.length+" 支，點卡播放"):"暫無站內相關做法")+"</small>"):"";
+ }
  var shown=list.slice(0,state.limit);
- if(!list.length){gridEl.innerHTML='<div class="empty"><b>找不到這一道</b>換個分類看看，或清除搜尋字詞。</div>'}
+ if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 2,311 支影片裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
  else gridEl.innerHTML=shown.map(function(r,i){return cardHtml(r,i,"data-i")}).join("");
  var lm=document.getElementById("loadMore");
  lm.hidden=list.length<=state.limit;
@@ -1086,7 +1121,7 @@ elder:function(){var on=document.documentElement.classList.contains('elder');ret
 +'<div class="ht-form"><label>食材名稱<input id="sName" type="text" placeholder="例如：番茄、高麗菜、菲力、鮭魚、雞蛋" autocomplete="off"></label><label>產地／進口區域<select id="sOrigin"><option value="">不限產地</option><option>台灣本地</option><option>韓國進口</option><option>美國進口</option><option>日本進口</option><option>紐西蘭進口</option><option>澳洲進口</option><option>泰國進口</option><option>越南進口</option><option>其他進口</option></select></label></div>'
 +'<div class="ht-out" id="sOriginInfo"></div>'
 +'<button type="button" class="ht-btn" id="sWholesale">查批發市場行情（農業部）</button>'
-+'<div id="sLinks" style="margin-top:10px"></div><div class="ht-out" id="sOut"></div>'
++'<div id="sLinks" style="margin-top:10px"></div><div class="ht-out" id="sOut"></div><div id="sRelated"></div>'
 +'<p class="ht-note">批發行情是農業部開放資料「農產品交易行情」的批發市場價格（元／公斤），不是超市零售價，零售通常比較高。<b>行情未標產地</b>，同品名價格不能分台灣本地或哪一國進口，不可猜；產地選擇只用在網路比價搜尋，實際購買看標示。近7天哪個最便宜：查到行情後會顯示最近交易日與前幾天平均，漲跌一眼看。網路電商價格以查詢當下為準，本站不編造價格。</p>'
 +'<h4 style="margin:16px 0 8px">📅 今年 vs 去年同期</h4>'
 +'<p>歷史行情請到下面兩個公開站查去年同月價格，再填進來算漲跌：<a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://ag.shuhao.idv.tw/content/ag/Default" target="_blank" rel="noopener">台灣農業市場行情資料庫</a>（資料來源都是農業部）。</p>'
@@ -1199,7 +1234,7 @@ function openView(name){
  }
 
  if(cur==='season'){
-   var sName=panel.querySelector('#sName'),sOut=panel.querySelector('#sOut'),sLinks=panel.querySelector('#sLinks'),sOrigin=panel.querySelector('#sOrigin'),sOriginInfo=panel.querySelector('#sOriginInfo');
+   var sName=panel.querySelector('#sName'),sOut=panel.querySelector('#sOut'),sLinks=panel.querySelector('#sLinks'),sOrigin=panel.querySelector('#sOrigin'),sOriginInfo=panel.querySelector('#sOriginInfo'),sRelated=panel.querySelector('#sRelated'),sRelatedList=[];
    var ORIGINS=[
     ['番茄','<b>番茄產地：</b>台灣本地冬到春盛產（冬天清單就有番茄），這時通常較便宜；市面也可能有進口番茄或進口番茄製品，來源國家依季節和通路變動。查行情時番茄價格未標產地，不能分本地或進口，買的時候看標示：標台灣就是本地，標進口國名就是進口。'],
     ['蕃茄','<b>番茄產地：</b>台灣本地冬到春盛產，這時通常較便宜；市面也可能有進口番茄或進口番茄製品，來源國家依季節和通路變動。行情未標產地，買的時候看標示。'],
@@ -1239,6 +1274,32 @@ function openView(name){
      if(!q){sOriginInfo.innerHTML='<span class="ht-note">先打食材名稱，例如番茄，這裡會顯示常見產地來源；再選台灣本地或韓國／美國等進口，比價會帶產地關鍵字。</span>';return}
      sOriginInfo.innerHTML=originText(q)+(o?'<br><b>你選的產地：'+esc2(o)+'</b>，下面網路比價會搜「'+esc2(q)+' '+esc2(o)+'」。':'<br><span class="ht-note">還沒選產地：比價先搜全部，選台灣本地或進口國會更準。</span>');
    };
+   var renderRelated=function(){
+     var q=(sName.value||'').trim();
+     if(!q){sRelatedList=[];sRelated.innerHTML='<p class="ht-note">打食材名稱後，下面會跟著顯示本站相關做法影片卡，例如打高麗菜、番茄，點卡就能播放。</p>';return}
+     var all=(typeof window.relatedRecipes==='function')?window.relatedRecipes(q):[];
+     sRelatedList=all.slice(0,24);
+     if(!all.length){
+       sRelated.innerHTML='<h4 style="margin:16px 0 8px">🍳 「'+esc2(q)+'」相關做法</h4><p class="ht-note">暫無站內相關做法：本站 2,311 支影片裡，菜名沒有「'+esc2(q)+'」。換個寫法試試，例如高麗菜、番茄。</p>';
+       return;
+     }
+     sRelated.innerHTML='<h4 style="margin:16px 0 8px">🍳 「'+esc2(q)+'」相關做法（本站 '+all.length+' 支）</h4>'
+       +'<p class="ht-note">下面是菜名含有「'+esc2(q)+'」或同義寫法的本站影片，點卡全螢幕播放。'+(all.length>24?'先顯示 24 支，點「看全部」到搜尋結果看完。':'')+'</p>'
+       +'<div class="ht-cards grid" id="sRelatedCards">'+sRelatedList.map(function(r,i){return cardHtml(r,i,'data-sri')}).join('')+'</div>'
+       +(all.length>24?'<button type="button" class="ht-btn ghost" id="sRelatedAll">看全部 '+all.length+' 支相關做法</button>':'');
+     var cards=sRelated.querySelector('#sRelatedCards');
+     if(cards)cards.addEventListener('click',function(e){
+       var f=e.target.closest('[data-favidx]');
+       if(f){e.stopPropagation();toggleFav(DATA[parseInt(f.getAttribute('data-favidx'),10)]);renderRelated();return}
+       var b=e.target.closest('button[data-sri]');
+       if(b)openPlayer(parseInt(b.getAttribute('data-sri'),10),b,sRelatedList);
+     });
+     var allBtn=sRelated.querySelector('#sRelatedAll');
+     if(allBtn)allBtn.addEventListener('click',function(){
+       var mainQ=document.getElementById('q');
+       if(mainQ){mainQ.value=q;mainQ.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo(0,0)}
+     });
+   };
    var renderLinks=function(){
      var q=(sName.value||'').trim();renderOrigin();if(!q){sLinks.innerHTML='';return}
      var e=encodeURIComponent(q+(sOrigin.value?' '+sOrigin.value:''));
@@ -1248,10 +1309,10 @@ function openView(name){
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://ecshweb.pchome.com.tw/search/v3.3/?q='+e+'">PChome 搜尋</a>'
      +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+e+'">momo 搜尋</a>';
    };
-   sName.addEventListener('input',renderLinks);sOrigin.addEventListener('change',renderLinks);renderOrigin();
+   sName.addEventListener('input',function(){renderLinks();renderRelated()});sOrigin.addEventListener('change',renderLinks);renderOrigin();renderRelated();
    panel.querySelector('#sWholesale').addEventListener('click',function(){
      var q=(sName.value||'').trim();if(!q){sOut.innerHTML='先打食材名稱，例如高麗菜。';return}
-     renderLinks();sOut.innerHTML='查詢農業部批發行情中…';
+     renderLinks();renderRelated();sOut.innerHTML='查詢農業部批發行情中…';
      fetch('https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx?FOTT=CSV&IsTransData=1&UnitId=037')
      .then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
      .then(function(t){
