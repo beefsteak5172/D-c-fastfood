@@ -1154,7 +1154,7 @@ budget:function(){
  +'</div><button type="button" class="ht-btn" id="bGen">依篩選配 3 組菜單</button>'
  +'<button type="button" class="ht-btn ghost" id="bRegen" style="display:none">🔄 重新產生</button>'
  +'<div id="bOut"></div><div id="bSummary"></div>'
- +'<p class="ht-note">金額是照預算分配的<b>預估區間，僅供參考，以市場／店家市價為準</b>，季節、地區、份量不同差很多。忌口一定避開；其他條件太嚴湊不滿時，會放寬時間／難度／辣度並在菜單上註明。選定一組後可列印／另存 PDF 到手機，也可掃 QR 碼看整份菜單。</p></div>'}
+ +'<p class="ht-note">金額是照預算分配的<b>預估區間，僅供參考，以市場／店家市價為準</b>，季節、地區、份量不同差很多。忌口一定避開、素食仍素食；其他條件太嚴湊不滿時，會先用站內現有菜補齊並註明放寬了什麼，每組一定湊滿、換一道永遠有下一道。選定一組後可列印／另存 PDF 到手機，也可掃 QR 碼看整份菜單。</p></div>'}
 
 ,kitchen:function(){return '<div class="ht-panel"><h4>⏱️ 廚房工具箱</h4><p>份量放大縮小、烹飪計時、購物清單、飲食篩選、替代食材、步驟模式，都在這裡。資料只存在這台手機／電腦。</p>'
 +'<div class="kt-sec"><h4>1️⃣ 份量放大／縮小</h4><p>把材料一行一行貼進來，例如「麵粉 200克」「雞蛋 2個」「牛奶 100毫升」。只換算有單位的數字，溫度時間不會亂改。</p><div class="ht-form"><label>原本幾人份<input id="ktFrom" type="number" min="0.1" step="any" value="4"></label><label>要做幾人份<input id="ktTo" type="number" min="0.1" step="any" value="2"></label></div><textarea class="kt-ta" id="ktIng" placeholder="一行一樣材料，例如：&#10;麵粉 200克&#10;雞蛋 2個&#10;牛奶 100毫升&#10;糖 1/2杯"></textarea><button type="button" class="ht-btn" id="ktScale">換算份量</button><button type="button" class="ht-btn ghost" id="ktScaleShop">換算後加入購物清單</button><div class="ht-out" id="ktScaleOut"></div></div>'
@@ -1411,8 +1411,107 @@ function openView(name){
    var SITE_POOL=[];
    (function(){var seen={};(typeof DATA!=='undefined'?DATA:[]).forEach(function(r){
      if(seen[r.t])return;var d=siteDish(r);if(d){seen[r.t]=1;SITE_POOL.push(d)}});})();
+   /*BUDGET-CORE-START*/
+   /* 配菜核心（純邏輯，可模擬驗證）：永遠只從站內現有菜 SITE_POOL 挑，
+      條件太嚴逐層放寬並記錄放寬了什麼；忌口與素食永不放寬。
+      放寬順序：時間/難度 → 菜系用其他站內現有菜補齊 → 類別改用現有菜 → 辣度。
+      最後一層是站內任一道符合忌口的菜，保證每一組湊滿、換一道永遠有下一道。 */
+   function budgetShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+   function budgetPick(pool,opts,reqCat,kind,used,counts,excludeName){
+     if(!opts._U){
+       var veg=opts.cuisine==='素食';
+       opts._U=pool.filter(function(d){
+         if(veg&&d.cuis.indexOf('素食')<0)return false;
+         return !d.avoid.some(function(a){return opts.avoids[a]})&&!d.cats.some(function(a){return opts.avoids[a]});
+       });
+       opts._C=(opts.cuisine&&opts.cuisine!=='不限')?opts._U.filter(function(d){return d.cuis.indexOf(opts.cuisine)>-1}):opts._U;
+       opts._buckets={};
+     }
+     var U=opts._U,C=opts._C;
+     function bucket(which,cat){
+       var key=which+'|'+cat;
+       if(!opts._buckets[key]){
+         var src=which==='C'?C:U;
+         opts._buckets[key]=cat==='__main'
+           ?src.filter(function(d){return d.cat!=='湯品'&&d.cat!=='甜品'})
+           :src.filter(function(d){return d.cats.indexOf(cat)>-1});
+       }
+       return opts._buckets[key];
+     }
+     var strict=function(d){return d.spice<=opts.maxSpice&&d.time<=opts.maxTime&&d.diff<=opts.maxDiff};
+     var spiceOk=function(d){return d.spice<=opts.maxSpice};
+     var anyF=function(){return true};
+     var Cc=bucket('C',reqCat),Uc=bucket('U',reqCat),Cm=bucket('C','__main'),Um=bucket('U','__main');
+     var tiers;
+     if(kind==='菜'){
+       tiers=[
+         {list:Cc,f:strict,note:null},
+         {list:Cc,f:spiceOk,note:'放寬烹調時間／難度'},
+         {list:Uc,f:strict,note:'「'+opts.cuisine+'」站內現有菜太少，已用其他站內現有菜補齊'},
+         {list:Uc,f:spiceOk,note:'「'+opts.cuisine+'」站內現有菜太少，已用其他站內現有菜補齊，並放寬時間／難度'},
+         {list:Cm,f:spiceOk,note:'「'+reqCat+'」類別站內現有菜湊不滿，改用其他現有菜'},
+         {list:Um,f:spiceOk,note:'「'+reqCat+'」類別站內現有菜湊不滿，改用其他站內現有菜補齊'},
+         {list:Cc,f:anyF,note:'放寬辣度／時間／難度'},
+         {list:Uc,f:anyF,note:'用其他站內現有菜補齊，並放寬辣度／時間／難度'},
+         {list:Um,f:anyF,note:'改用站內現有菜補齊，並放寬辣度／時間／難度'},
+         {list:U,f:anyF,note:'改用站內現有菜補齊'}
+       ];
+     }else{
+       tiers=[
+         {list:Cc,f:strict,note:null},
+         {list:Cc,f:spiceOk,note:'放寬烹調時間／難度'},
+         {list:Uc,f:strict,note:'「'+opts.cuisine+'」站內'+kind+'太少，已用其他站內現有'+kind+'補齊'},
+         {list:Uc,f:spiceOk,note:'「'+opts.cuisine+'」站內'+kind+'太少，已用其他站內現有'+kind+'補齊，並放寬時間／難度'},
+         {list:Cc,f:anyF,note:'放寬辣度／時間／難度'},
+         {list:Uc,f:anyF,note:'用其他站內現有'+kind+'補齊，並放寬辣度／時間／難度'},
+         {list:U,f:spiceOk,note:'站內'+kind+'湊不滿，改用其他站內現有菜補齊'},
+         {list:U,f:anyF,note:'站內'+kind+'湊不滿，改用其他站內現有菜補齊'}
+       ];
+     }
+     for(var t=0;t<tiers.length;t++){
+       var cand=tiers[t].list.filter(function(d){return tiers[t].f(d)&&!used[d.name]&&d.name!==excludeName});
+       if(cand.length){
+         var min=Infinity;
+         cand.forEach(function(d){var c=counts[d.name]||0;if(c<min)min=c});
+         var best=cand.filter(function(d){return (counts[d.name]||0)===min});
+         return {dish:best[Math.floor(Math.random()*best.length)],note:tiers[t].note};
+       }
+     }
+     var any=U.filter(function(d){return d.name!==excludeName});
+     if(any.length)return {dish:any[Math.floor(Math.random()*any.length)],note:'站內符合條件的菜已用完，改用站內現有菜補齊'};
+     return null;
+   }
+   function budgetMakeSets(pool,opts){
+     var notes=[],counts={},sets=[];
+     var mainCats=opts.cats.filter(function(c){return c!=='湯品'&&c!=='甜品'});
+     if(!mainCats.length)mainCats=['雞肉','蔬菜','蛋豆'];
+     function addNote(n){if(n&&notes.indexOf(n)<0)notes.push(n)}
+     for(var s=0;s<3;s++){
+       var items=[],used={},cats2=budgetShuffle(mainCats);
+       var plan=[];
+       for(var i=0;i<opts.nd;i++)plan.push({cat:cats2[i%cats2.length],kind:'菜'});
+       for(var j=0;j<opts.ns;j++)plan.push({cat:'湯品',kind:'湯'});
+       for(var k=0;k<opts.nde;k++)plan.push({cat:'甜品',kind:'甜品'});
+       plan.forEach(function(p){
+         var r=budgetPick(pool,opts,p.cat,p.kind,used,counts,null);
+         if(r){used[r.dish.name]=1;counts[r.dish.name]=(counts[r.dish.name]||0)+1;addNote(r.note);
+           items.push({name:r.dish.name,cat:r.dish.cat,reqCat:p.cat,kind:p.kind,spice:r.dish.spice,time:r.dish.time,diff:r.dish.diff});}
+       });
+       sets.push(items);
+     }
+     return {sets:sets,notes:notes};
+   }
+   function budgetSwap(pool,opts,items,idx){
+     var old=items[idx];if(!old)return null;
+     var used={};items.forEach(function(x,i){if(i!==idx)used[x.name]=1});
+     var counts={};items.forEach(function(x){counts[x.name]=1});
+     var r=budgetPick(pool,opts,old.reqCat||old.cat,old.kind||'菜',used,counts,old.name);
+     if(!r)return null;
+     return {item:{name:r.dish.name,cat:r.dish.cat,reqCat:old.reqCat||old.cat,kind:old.kind||'菜',spice:r.dish.spice,time:r.dish.time,diff:r.dish.diff,lo:old.lo,hi:old.hi,center:old.center},note:r.note};
+   }
+   /*BUDGET-CORE-END*/
    var W={'海鮮':1.4,'牛肉':1.3,'肉類':1.1,'豬肉':1,'雞肉':1,'蔬菜':0.6,'蛋豆':0.6,'主食':0.5,'湯品':0.7,'甜品':0.5};
-   var bSel={},bAvoid={},bSets=[],bChosen=0,bBudget=500,bPeople=4,bCuisine='不限',bCand=[],bRelaxed=false;
+   var bSel={},bAvoid={},bSets=[],bChosen=0,bBudget=500,bPeople=4,bCuisine='不限',bNotes=[],bOpts=null;
    panel.querySelectorAll('[data-bcat]').forEach(function(b){if(b.classList.contains('on'))bSel[b.getAttribute('data-bcat')]=1;
      b.addEventListener('click',function(){var c=b.getAttribute('data-bcat');bSel[c]=!bSel[c];b.classList.toggle('on',!!bSel[c]);b.setAttribute('aria-pressed',!!bSel[c])})});
    panel.querySelectorAll('[data-bavoid]').forEach(function(b){
@@ -1427,11 +1526,6 @@ function openView(name){
      big.center=Math.max(5,big.center+(budget-sum));
      items.forEach(function(x){x.lo=r10(x.center*0.85);x.hi=r10(x.center*1.15);if(x.hi<=x.lo)x.hi=x.lo+10});
    }
-   function allDishes(cuisine){
-     if(cuisine&&cuisine!=='不限')return SITE_POOL.filter(function(d){return d.cuis.indexOf(cuisine)>-1});
-     return SITE_POOL.slice();
-   }
-   function passAvoid(d){return !d.avoid.some(function(a){return bAvoid[a]})&&!d.cats.some(function(a){return bAvoid[a]})}
    function genSets(){
      var budget=parseFloat(panel.querySelector('#bBudget').value)||0;
      var nd=Math.min(10,Math.max(1,parseInt(panel.querySelector('#bDishes').value,10)||3));
@@ -1439,47 +1533,18 @@ function openView(name){
      var nde=Math.min(3,Math.max(0,parseInt(panel.querySelector('#bDesserts').value,10)||0));
      bPeople=Math.min(20,Math.max(1,parseInt(panel.querySelector('#bPeople').value,10)||4));
      bCuisine=panel.querySelector('#bCuisine').value;
-     var maxSpice=+panel.querySelector('#bSpice').value,maxTime=+panel.querySelector('#bTime').value,maxDiff=+panel.querySelector('#bDiff').value;
      var out=panel.querySelector('#bOut');
      if(budget<100){out.innerHTML='<p>預算至少填 100 元。</p>';return}
-     bBudget=budget;bRelaxed=false;
-     var base=allDishes(bCuisine).filter(passAvoid);
-     var strict=base.filter(function(d){return d.spice<=maxSpice&&d.time<=maxTime&&d.diff<=maxDiff});
-     bCand=strict;
-     var mainCats=Object.keys(bSel).filter(function(c){return bSel[c]&&c!=='湯品'&&c!=='甜品'});
-     if(!mainCats.length)mainCats=['雞肉','蔬菜','蛋豆'];
-     function pick(cat,used){
-       var tiers=[strict,base.filter(function(d){return d.spice<=maxSpice}),base];
-       for(var t=0;t<tiers.length;t++){
-         var pool=shuffle(tiers[t].filter(function(d){return d.cat===cat&&!used[d.name]}));
-         if(!pool.length)pool=shuffle(tiers[t].filter(function(d){return d.cats.indexOf(cat)>-1&&!used[d.name]}));
-         if(pool.length){if(t>0)bRelaxed=true;return pool[0]}
-       }
-       for(var t2=0;t2<tiers.length;t2++){
-         var any=shuffle(tiers[t2].filter(function(d){return d.cat!=='湯品'&&d.cat!=='甜品'&&!used[d.name]}));
-         if(any.length){if(t2>0)bRelaxed=true;return any[0]}
-       }
-       return null;
-     }
-     function pickKind(cat,used){
-       var tiers=[strict,base];
-       for(var t=0;t<tiers.length;t++){
-         var pool=shuffle(tiers[t].filter(function(d){return d.cat===cat&&!used[d.name]}));
-         if(pool.length){if(t>0)bRelaxed=true;return pool[0]}
-       }
-       var gen=shuffle(allDishes('不限').filter(function(d){return d.cat===cat&&passAvoid(d)&&!used[d.name]}));
-       if(gen.length){bRelaxed=true;return gen[0]}
-       return null;
-     }
-     bSets=[];
-     for(var s2=0;s2<3;s2++){
-       var items=[],used={},cats2=shuffle(mainCats);
-       for(var i=0;i<nd;i++){var d=pick(cats2[i%cats2.length],used);if(d){used[d.name]=1;items.push({name:d.name,cat:cats2[i%cats2.length],kind:'菜',spice:d.spice,time:d.time,diff:d.diff})}}
-       for(var j=0;j<ns;j++){var ds=pickKind('湯品',used);if(ds){used[ds.name]=1;items.push({name:ds.name,cat:'湯品',kind:'湯',spice:ds.spice,time:ds.time,diff:ds.diff})}}
-       for(var k=0;k<nde;k++){var dd=pickKind('甜品',used);if(dd){used[dd.name]=1;items.push({name:dd.name,cat:'甜品',kind:'甜品',spice:dd.spice,time:dd.time,diff:dd.diff})}}
-       if(items.length)allocate(items,budget);
-       bSets.push(items);
-     }
+     bBudget=budget;
+     bOpts={cuisine:bCuisine,nd:nd,ns:ns,nde:nde,
+       cats:Object.keys(bSel).filter(function(c){return bSel[c]}),
+       avoids:bAvoid,
+       maxSpice:+panel.querySelector('#bSpice').value,
+       maxTime:+panel.querySelector('#bTime').value,
+       maxDiff:+panel.querySelector('#bDiff').value};
+     var r=budgetMakeSets(SITE_POOL,bOpts);
+     bSets=r.sets;bNotes=r.notes;
+     bSets.forEach(function(items){if(items.length)allocate(items,budget)});
      bChosen=0;renderSets();renderSummary();
      panel.querySelector('#bRegen').style.display='';
    }
@@ -1487,7 +1552,7 @@ function openView(name){
    function renderSets(){
      var out=panel.querySelector('#bOut');
      out.innerHTML='<p><b>'+esc2(bCuisine)+'・預算 $'+bBudget+'・'+bPeople+' 人（每人約 $'+Math.round(bBudget/bPeople)+'），配了 3 組，選一組：</b>（金額為預估區間，僅供參考，以市價為準）'
-     +(bRelaxed?'<br><span class="ht-note">篩選條件太嚴湊不滿，已放寬時間／難度／辣度（忌口仍避開），可放寬條件再重新產生。</span>':'')+'</p>'
+     +(bNotes.length?'<br><span class="ht-note">條件太嚴湊不滿，已自動調整：'+bNotes.map(esc2).join('；')+'。（忌口仍避開，素食仍素食）</span>':'')+'</p>'
      +bSets.map(function(items,si){
        return '<div class="ht-out" style="margin-top:12px;border:'+(si===bChosen?'2.5px solid #e84e1b':'1.5px solid #f3c9a5')+'">'
        +'<b>第 '+(si+1)+' 組</b>　預估總額 <b>$'+items.reduce(function(a,x){return a+x.lo},0)+'–$'+items.reduce(function(a,x){return a+x.hi},0)+'</b>（預算 $'+bBudget+'）<ul style="line-height:2">'
@@ -1499,14 +1564,11 @@ function openView(name){
      out.querySelectorAll('[data-bchoose]').forEach(function(b){b.addEventListener('click',function(){bChosen=parseInt(b.getAttribute('data-bchoose'),10);renderSets();renderSummary();
        panel.querySelector('#bSummary').scrollIntoView({behavior:'smooth',block:'nearest'})})});
      out.querySelectorAll('[data-bswap]').forEach(function(b){b.addEventListener('click',function(){
-       var pr=b.getAttribute('data-bswap').split(':'),si=+pr[0],ii=+pr[1],items=bSets[si],old=items[ii];
-       var used={};items.forEach(function(x){used[x.name]=1});
-       var swapTiers=[bCand,allDishes(bCuisine),SITE_POOL],pool=[];
-       for(var st=0;st<swapTiers.length&&!pool.length;st++){
-         pool=shuffle(swapTiers[st].filter(function(d){return d.cat===old.cat&&passAvoid(d)&&!used[d.name]&&(bCuisine!=='素食'||d.cuis.indexOf('素食')>-1)}));
-         if(!pool.length)pool=shuffle(swapTiers[st].filter(function(d){return d.cats.indexOf(old.cat)>-1&&passAvoid(d)&&!used[d.name]&&(bCuisine!=='素食'||d.cuis.indexOf('素食')>-1)}));
-       }
-       if(pool.length){old.name=pool[0].name;old.spice=pool[0].spice;old.time=pool[0].time;old.diff=pool[0].diff}
+       var pr=b.getAttribute('data-bswap').split(':'),si=+pr[0],ii=+pr[1];
+       var r=bOpts?budgetSwap(SITE_POOL,bOpts,bSets[si],ii):null;
+       if(r){bSets[si][ii]=r.item;
+         if(r.note&&bNotes.indexOf(r.note)<0)bNotes.push(r.note);
+         allocate(bSets[si],bBudget);}
        renderSets();if(si===bChosen)renderSummary();})});
      out.querySelectorAll('[data-bsearch]').forEach(function(b){b.addEventListener('click',function(){
        var q=document.getElementById('q');if(q){q.value=b.getAttribute('data-bsearch');q.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo(0,0)}})});
