@@ -1056,6 +1056,7 @@ sec.innerHTML=
 +'<button type="button" data-ht="season">🌱 產季與市價<small>四季盛產、進口、比價查詢</small></button>'
 +'<button type="button" data-ht="budget">🍽️ 預算配菜單<small>填預算幾菜幾湯，配3組選</small></button>'
  +'<button type="button" data-ht="kitchen">⏱️ 廚房工具箱<small>份量縮放、計時、購物清單、替代食材</small></button>'
++'<button type="button" data-ht="ledger">📒 小店記帳本<small>收入支出採購、日月年損益</small></button>'
 +'</div><div id="htPanel"></div></div>';
 /* Home order: categories first, featured below them, help tools after featured */
 var featuredSec=document.getElementById('featured');
@@ -1186,6 +1187,23 @@ budget:function(){
 +'<div class="kt-sec"><h4>5️⃣ 替代食材查詢</h4><div class="ht-form"><label>少了什麼<input id="ktSubIn" type="text" placeholder="例如：鮮奶、奶油、雞蛋、醬油、檸檬" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktSubGo">查替代方法</button><div class="ht-out" id="ktSubOut">常見替代都在這裡查，比例是家常做法參考，第一次先少量試。</div></div>'
 +'<div class="kt-sec"><h4>6️⃣ 步驟模式（大字一步一步）</h4><p>把作法一行一步貼進來，按開始後大字顯示，按下一步。會盡量保持螢幕不睡著（瀏覽器支援時）。</p><textarea class="kt-ta" id="ktSteps" placeholder="一行一步，例如：&#10;材料洗好切好&#10;熱鍋下油&#10;下菜大火炒2分鐘&#10;調味起鍋"></textarea><button type="button" class="ht-btn" id="ktStepStart">開始步驟模式</button><div class="kt-step" id="ktStepBox" hidden></div><div id="ktStepBtns" hidden><button type="button" class="ht-btn ghost" id="ktStepPrev">← 上一步</button><button type="button" class="ht-btn" id="ktStepNext">下一步 →</button></div></div>'
 +'</div>'}
+
+,ledger:function(){return '<div class="ht-panel"><h4>📒 小店記帳本</h4>'
++'<p><b>不用 Google、不用註冊。</b>帳只存在這台手機／電腦裡，我們看不到。換手機或清除瀏覽資料前，先按下面「備份下載」，新裝置再「還原備份」。</p>'
++'<div class="ht-form"><label>日期<input id="lgDate" type="date"></label>'
++'<label>種類<select id="lgType"><option>收入</option><option>支出</option><option>採購</option></select></label>'
++'<label>分類<select id="lgCat"></select></label>'
++'<label>金額（元）<input id="lgAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：3500"></label>'
++'<label>備註<input id="lgNote" type="text" placeholder="例如：市場買菜、今天營收" autocomplete="off"></label></div>'
++'<button type="button" class="ht-btn" id="lgAdd">＋ 記一筆</button>'
++'<div id="lgSummary"></div><div id="lgCats"></div>'
++'<h4 style="margin:18px 0 8px">最近紀錄</h4><div id="lgList"></div>'
++'<h4 style="margin:18px 0 8px">匯出與備份</h4>'
++'<button type="button" class="ht-btn ghost" id="lgCsv">⬇ 匯出 CSV</button>'
++'<button type="button" class="ht-btn ghost" id="lgBackup">⬇ 備份下載</button>'
++'<label class="ht-btn ghost" style="cursor:pointer">⬆ 還原備份<input id="lgRestore" type="file" accept=".json,application/json" style="display:none"></label>'
++'<button type="button" class="ht-btn ghost" id="lgClear">清除全部帳目</button>'
++'<p class="ht-note">損益算法：收入－支出－採購。記帳損益僅供自己參考，不能取代會計和稅務專業；重要數字請再核對。</p></div>'}
 
 };
 function fridgeRender(){
@@ -1768,6 +1786,60 @@ function openView(name){
     q('#ktStepPrev').addEventListener('click',function(){if(stepI>0){stepI--;showStep()}});
     q('#ktStepNext').addEventListener('click',function(){if(stepI<steps.length-1){stepI++;showStep()}else{q('#ktStepBox').innerHTML='<b>做完了 🎉</b><br>試味、擺盤、上桌。';if(wake&&wake.release)wake.release()}});
   }
+
+ if(cur==='ledger'){
+   var lgKey='beidan_ledger_v1';
+   var lgCatsMap={'收入':['營業收入','外送收入','其他收入'],'支出':['房租','薪資','水電瓦斯','包材','雜支','其他支出'],'採購':['食材','肉品','蔬菜','海鮮','乾貨','其他採購']};
+   var lgLoad=function(){try{var a=JSON.parse(localStorage.getItem(lgKey)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&x.date&&x.type&&isFinite(+x.amount)}):[]}catch(e){return[]}};
+   var lgSave=function(a){try{localStorage.setItem(lgKey,JSON.stringify(a));return true}catch(e){alert('這台裝置存不下帳目，請先匯出備份再清理。');return false}};
+   var lgMoney=function(n){return '$'+Math.round(n).toLocaleString('zh-TW')};
+   var lgToday=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+   var lgDate=panel.querySelector('#lgDate'),lgType=panel.querySelector('#lgType'),lgCat=panel.querySelector('#lgCat');
+   lgDate.value=lgToday();
+   var lgFillCats=function(){lgCat.innerHTML=lgCatsMap[lgType.value].map(function(c){return '<option>'+c+'</option>'}).join('')};
+   lgType.addEventListener('change',lgFillCats);lgFillCats();
+   var lgSum=function(rows){var inc=0,out=0;rows.forEach(function(x){if(x.type==='收入')inc+=+x.amount;else out+=+x.amount});return{inc:inc,out:out,net:inc-out}};
+   var lgRender=function(){
+     var a=lgLoad().slice().sort(function(x,y){return y.date.localeCompare(x.date)||String(y.id).localeCompare(String(x.id))});
+     var t=lgToday(),m=t.slice(0,7),y=t.slice(0,4);
+     var periods=[['今天',a.filter(function(x){return x.date===t})],['本月',a.filter(function(x){return x.date.slice(0,7)===m})],['今年',a.filter(function(x){return x.date.slice(0,4)===y})]];
+     panel.querySelector('#lgSummary').innerHTML='<div class="ht-cards">'+periods.map(function(p){var s=lgSum(p[1]);return '<div class="ht-out" style="margin-top:0"><b>'+p[0]+'損益</b><br>收入 '+lgMoney(s.inc)+'<br>支出＋採購 '+lgMoney(s.out)+'<br>淨利 <b style="color:'+(s.net<0?'#c62828':'#2e7d32')+'">'+lgMoney(s.net)+'</b></div>'}).join('')+'</div>';
+     var catMap={};periods[1][1].forEach(function(x){var k=x.type+'・'+x.cat;catMap[k]=(catMap[k]||0)+ +x.amount});
+     var catKeys=Object.keys(catMap).sort(function(p,q){return catMap[q]-catMap[p]});
+     panel.querySelector('#lgCats').innerHTML=catKeys.length?'<div class="ht-out"><b>本月分類合計</b><br>'+catKeys.map(function(k){return esc2(k)+'：'+lgMoney(catMap[k])}).join('<br>')+'</div>':'';
+     panel.querySelector('#lgList').innerHTML=a.length?'<ul class="kt-list">'+a.slice(0,100).map(function(x){return '<li style="flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>'+esc2(x.date)+'</b> '+esc2(x.type)+'・'+esc2(x.cat)+(x.note?'｜'+esc2(x.note):'')+'</span><b style="color:'+(x.type==='收入'?'#2e7d32':'#c62828')+'">'+(x.type==='收入'?'+':'−')+lgMoney(+x.amount)+'</b><button type="button" class="ht-btn ghost" data-lgdel="'+esc2(x.id)+'">刪除</button></li>'}).join('')+'</ul>'+(a.length>100?'<p class="ht-note">先顯示最近 100 筆，全部 '+a.length+' 筆可用 CSV 匯出看。</p>':''):'<p class="ht-note">還沒有帳。上面填日期、種類、分類、金額，按「記一筆」開始。</p>';
+     panel.querySelectorAll('[data-lgdel]').forEach(function(b){b.addEventListener('click',function(){if(!confirm('確定刪除這一筆帳？'))return;lgSave(lgLoad().filter(function(x){return String(x.id)!==b.getAttribute('data-lgdel')}));lgRender()})});
+   };
+   panel.querySelector('#lgAdd').addEventListener('click',function(){
+     var amt=parseFloat(panel.querySelector('#lgAmt').value);
+     if(!lgDate.value){alert('請選日期');return}
+     if(!isFinite(amt)||amt<=0){alert('請填正確金額，要大於 0');panel.querySelector('#lgAmt').focus();return}
+     var a=lgLoad();a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),date:lgDate.value,type:lgType.value,cat:lgCat.value,amount:amt,note:panel.querySelector('#lgNote').value.trim()});
+     if(lgSave(a)){panel.querySelector('#lgAmt').value='';panel.querySelector('#lgNote').value='';lgRender();if(typeof toast==='function')toast('已記一筆')}
+   });
+   var lgDownload=function(name,text,type){var blob=new Blob([text],{type:type});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
+   panel.querySelector('#lgCsv').addEventListener('click',function(){
+     var a=lgLoad().slice().sort(function(x,y){return x.date.localeCompare(y.date)});
+     if(!a.length){alert('還沒有帳可以匯出');return}
+     var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+     var csv='\ufeff日期,種類,分類,金額,備註\n'+a.map(function(x){return [x.date,x.type,x.cat,x.amount,x.note||''].map(q).join(',')}).join('\n');
+     lgDownload('小店記帳本-'+lgToday()+'.csv',csv,'text/csv;charset=utf-8');
+   });
+   panel.querySelector('#lgBackup').addEventListener('click',function(){lgDownload('小店記帳本備份-'+lgToday()+'.json',JSON.stringify({app:'beidan-ledger',version:1,exportedAt:new Date().toISOString(),rows:lgLoad()},null,2),'application/json')});
+   panel.querySelector('#lgRestore').addEventListener('change',function(){
+     var f=this.files&&this.files[0];this.value='';if(!f)return;
+     var r=new FileReader();r.onload=function(){
+       try{var data=JSON.parse(String(r.result));var rows=Array.isArray(data)?data:data.rows;
+         if(!Array.isArray(rows))throw new Error('bad');
+         rows=rows.filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&lgCatsMap[x.type]&&isFinite(+x.amount)&&+x.amount>0}).map(function(x,i){return{id:String(x.id||('restore'+i)),date:x.date,type:x.type,cat:String(x.cat||'其他'),amount:+x.amount,note:String(x.note||'')}});
+         if(!confirm('還原會取代目前全部帳目，共 '+rows.length+' 筆。確定還原？'))return;
+         if(lgSave(rows)){lgRender();alert('還原完成，共 '+rows.length+' 筆')}
+       }catch(e){alert('這個備份檔讀不了，請選小店記帳本下載的備份檔。')}
+     };r.readAsText(f);
+   });
+   panel.querySelector('#lgClear').addEventListener('click',function(){if(!lgLoad().length){alert('目前沒有帳目');return}if(!confirm('確定清除全部帳目？清除前建議先備份下載。'))return;if(!confirm('真的全部清除？這個動作不能復原。'))return;lgSave([]);lgRender()});
+   lgRender();
+ }
 
  if(cur==='elder'){
    panel.querySelector('#htElderToggle').addEventListener('click',function(){var on=document.documentElement.classList.toggle('elder');try{localStorage.setItem('beidan_elder',on?'1':'')}catch(e){}cur='';openView('elder')});
