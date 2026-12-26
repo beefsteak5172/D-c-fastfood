@@ -987,8 +987,9 @@ html.elder .chips button{font-size:19px;min-height:56px}
 var home=document.getElementById('home');if(!home||document.getElementById('helpTools'))return;
 var sec=document.createElement('section');sec.id='helpTools';sec.className='ht-collapsed';sec.setAttribute('aria-label','生活幫手');
 sec.innerHTML=
-'<button type="button" class="ht-head" id="htToggle" aria-expanded="false" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">冰箱有什麼、煮壞了、省錢吃飯、耗損換算、需要幫助，都在這裡</span><span class="ht-arr" id="htArr">點一下展開 ⌄</span></button>'
+'<button type="button" class="ht-head" id="htToggle" aria-expanded="false" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">免費點餐系統、冰箱有什麼、煮壞了、省錢吃飯、耗損換算，都在這裡</span><span class="ht-arr" id="htArr">點一下展開 ⌄</span></button>'
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
++'<button type="button" data-ht="order">🍜 免費小店點餐系統<small>掃QR點餐、合單叫號、記帳損益</small></button>'
 +'<button type="button" data-ht="fridge">🧊 冰箱有什麼<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理失敗急救<small>太鹹、太油、肉太柴</small></button>'
 +'<button type="button" data-ht="cheap">💰 省錢家常菜單<small>約 100 元煮兩人份</small></button>'
@@ -1015,6 +1016,11 @@ var ING=[['蛋',['蛋']],['高麗菜',['高麗菜','包菜']],['白飯',['飯','
 var sel={},fridgeList=[];
 function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var VIEWS={
+order:function(){return '<div class="ht-panel"><h4>🍜 免費小店點餐系統</h4>'
++'<p><b>一人開店也能用。</b>客人掃桌上 QR 自己點餐，同桌多人自動合單，餐好了按叫號，客人手機會響鈴。還有菜單拍照、上架停售、紙本菜單、營業時間、外帶外送、每天記帳看損益。</p>'
++'<p><b>怎麼使用，照順序做：</b></p><ol style="line-height:2;padding-left:22px"><li><b>建立新店：</b>用 LINE 驗證，一個網路只能建一家店。店家代號不能改，密碼忘記不能找回、不能再建第二家，先寫下來再建。</li><li><b>加菜單：</b>填菜名價格，手機直接拍照當菜單照片。</li><li><b>印桌號 QR：</b>產生桌號卡，印出來貼桌上。</li><li><b>客人掃碼點餐：</b>掃 QR 自動知道店家和桌號，不用輸入。</li><li><b>接單叫號記帳：</b>看板接單、掃描核對列印、餐好叫號，每天採購記帳看損益。</li></ol>'
++'<p class="ht-note">免費贈送，歡迎小店使用與分享官方連結；禁止複製、仿製、改名、移除署名或販售。記錄只保留 3 天，請自行匯出備份；每日彙總長期保留看月報年報。</p>'
++'<a class="ht-btn" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU" target="_blank" rel="noopener">開啟免費小店點餐系統</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱有什麼、能煮什麼？</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
 rescue:function(){var items=[
 ['太鹹','先加水或無鹽高湯稀釋，再補一點糖和酸（檸檬汁／醋）平衡；湯類可加馬鈴薯塊一起煮吸鹽，起鍋前撈掉。不要只加糖硬蓋，會又鹹又甜。'],
