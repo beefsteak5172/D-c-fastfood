@@ -795,8 +795,8 @@ $("#abody").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(!d.wim
    (document.body||el).appendChild(d);
   }
   d.innerHTML=ended
-   ?'<div style="font-size:32px;font-weight:900">已離開全屏，已登出</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制重新進入全螢幕</div>'
-   :'<div style="font-size:32px;font-weight:900">全螢幕操作</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制進入全螢幕<br>未進全螢幕不能看內容、不能操作</div>';
+   ?'<div style="font-size:32px;font-weight:900">已離開全屏，已登出</div><div style="font-size:19px;line-height:1.6">按按鈕同一下同意並重新進入全螢幕</div><button type="button" style="font-size:22px;font-weight:900;padding:16px 34px;border:0;border-radius:999px;background:#e84e1b;color:#fff;cursor:pointer">同意全螢幕並重新進入</button>'
+   :'<div style="font-size:32px;font-weight:900">全螢幕操作</div><div style="font-size:19px;line-height:1.6">按按鈕同一下同意並進入全螢幕<br>未進全螢幕不能看內容、不能操作</div><button type="button" style="font-size:22px;font-weight:900;padding:16px 34px;border:0;border-radius:999px;background:#e84e1b;color:#fff;cursor:pointer">同意全螢幕並進入</button>';
   return d;
  }
  function lock(){el.classList.add("abei-fs-locked");gate();stopMedia();try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}
@@ -821,6 +821,9 @@ $("#abody").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(!d.wim
  lock();enter();
  function force(e){
   if(fsEl())return;
+  var t=e&&e.target;
+  var b=t&&t.closest?t.closest('button,a[href],[role="button"],input[type="button"],input[type="submit"],summary'):null;
+  if(b&&!(b.closest&&b.closest("#abeiFsGate"))){enter();return} /* 按鈕同一下：同意進全螢幕＋原本功能照跑，不吃掉這一下 */
   if(e){try{e.preventDefault()}catch(x){}try{e.stopPropagation()}catch(x){}try{e.stopImmediatePropagation()}catch(x){}}
   lock();enter();
  }
@@ -837,5 +840,32 @@ $("#abody").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(!d.wim
 })();
 </script>
 <!-- /abei-force-fullscreen-v3 -->
+<!-- abei-button-fullscreen-consent-v1 -->
+<script>
+/* 所有按鈕：按下去同一下就是同意全螢幕並進全螢幕，原本功能照跑，不分兩步、不吃掉這一下。
+   已在全螢幕就不重複要求；iPhone Safari 等不支援網頁全屏的瀏覽器照常操作不卡人。?admin 維護略過。 */
+(function(){
+ if(window.__abeiBtnFsConsent)return;window.__abeiBtnFsConsent=1;
+ if(/[?&]admin\b/.test(location.search))return;
+ var el=document.documentElement;
+ var req=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!req||document.fullscreenEnabled===false)return;
+ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+ document.addEventListener("click",function(e){
+  if(fsEl())return;
+  var t=e.target;
+  var b=t&&t.closest?t.closest('button,a[href],[role="button"],input[type="button"],input[type="submit"],summary'):null;
+  if(!b)return;
+  if(b.hasAttribute("data-no-fullscreen")||b.hasAttribute("data-open-fullscreen"))return;
+  if(b.id==="fsEnterBtn"||b.id==="fsAgainBtn"||b.id==="kioskBtn"||b.id==="kioskAgain"||b.id==="sideFs")return;
+  if(b.closest&&b.closest("#fsEnter,#fsExit,#kioskEnter,#kioskExit,#abeiFsGate"))return;
+  var href=b.getAttribute&&b.getAttribute("href");
+  if(href&&/^(tel:|mailto:|javascript:)/i.test(href))return;
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){})}catch(_){}
+  /* 不 preventDefault、不 stopPropagation：按鈕原本要做的事同一下照做 */
+ },true);
+})();
+</script>
+<!-- /abei-button-fullscreen-consent-v1 -->
 </body>
 </html>
