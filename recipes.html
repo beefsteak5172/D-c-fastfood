@@ -1099,7 +1099,7 @@ function openView(name){
      var a=wLoad(),box=panel.querySelector('#wList');
      if(!a.length){box.innerHTML='<p class="ht-note">清單還沒有食材。上面填好名稱和數字，按「加入清單保存」。</p>';return}
      box.innerHTML=a.map(function(x,i){return '<div class="ht-out" style="margin-top:8px"><b>'+esc2(x.name)+'</b><br>'+wFmt(x)+'<br><button type="button" class="ht-btn ghost" data-wdel="'+i+'">刪除這一項（'+esc2(x.name)+'）</button></div>'}).join('');
-     box.querySelectorAll('[data-wdel]').forEach(function(b){b.addEventListener('click',function(){var arr=wLoad();arr.splice(parseInt(b.getAttribute('data-wdel'),10),1);wSave(arr);wRender()})});
+     box.querySelectorAll('[data-wdel]').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var y=window.scrollY||window.pageYOffset||0,top=b.getBoundingClientRect().top;var arr=wLoad();arr.splice(parseInt(b.getAttribute('data-wdel'),10),1);wSave(arr);htSet(true);cur='waste';wRender();var clearBtn=panel.querySelector('#wClearAll');if(clearBtn)window.scrollTo(0,Math.max(0,y+(clearBtn.getBoundingClientRect().top-top)));panel.querySelector('#wOut').innerHTML='<b>已刪除這一項，清單還在這裡，可以繼續填下一項。</b>'})});
    };
    var wcalc=function(){
      var name=(panel.querySelector('#wName').value||'').trim(),buy=parseFloat(panel.querySelector('#wBuy').value)||0,money=parseFloat(panel.querySelector('#wMoney').value)||0,use=parseFloat(panel.querySelector('#wUse').value),rate=parseFloat(panel.querySelector('#wRate').value),portion=parseFloat(panel.querySelector('#wPortion').value)||0,out=panel.querySelector('#wOut');
@@ -1115,7 +1115,7 @@ function openView(name){
    };
    panel.querySelector('#wCalc').addEventListener('click',wcalc);
    panel.querySelector('#wAdd').addEventListener('click',function(){var x=wcalc();if(!x)return;var a=wLoad();a.push(x);wSave(a);wRender();panel.querySelector('#wOut').innerHTML=wFmt(x)+'<br><b>已加入清單：'+esc2(x.name)+'</b>'});
-   panel.querySelector('#wClearAll').addEventListener('click',function(){if(confirm('確定清除全部耗損清單？')){wSave([]);wRender()}});
+   panel.querySelector('#wClearAll').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(!confirm('確定清除全部耗損清單？'))return;var btn=ev.currentTarget,y=window.scrollY||window.pageYOffset||0,top=btn.getBoundingClientRect().top;wSave([]);htSet(true);cur='waste';sec.querySelectorAll('[data-ht]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ht')==='waste')});wRender();panel.querySelector('#wOut').innerHTML='<b>清單已清除，生活幫手和耗損計算還開著，可以直接填下一項。</b>';window.scrollTo(0,Math.max(0,y+(btn.getBoundingClientRect().top-top)));btn.focus({preventScroll:true})});
    wRender();
  }
  if(cur==='unit'){
