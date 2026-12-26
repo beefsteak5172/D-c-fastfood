@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
+<head><!-- abei-force-fullscreen-v3-head --><style id="abeiFsLockStyle">html.abei-fs-locked body{visibility:hidden!important}html.abei-fs-locked #abeiFsGate{visibility:visible!important}</style><script>(function(){var el=document.documentElement;var req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&document.fullscreenEnabled!==false&&!(document.fullscreenElement||document.webkitFullscreenElement)){el.classList.add("abei-fs-locked")}})();</script><!-- /abei-force-fullscreen-v3-head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -523,41 +523,65 @@ var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilf
 </script>
 <!-- /mobileUxV1 -->
 
-<!-- abei-all-fullscreen-v2 -->
+<!-- abei-force-fullscreen-v3 -->
 <script>
 (function(){
- if(window.__abeiAllFsV2)return;window.__abeiAllFsV2=1;
+ if(window.__abeiForceFsV3)return;window.__abeiForceFsV3=1;
  var el=document.documentElement;
  var req=el.requestFullscreen||el.webkitRequestFullscreen;
- if(!req)return; /* iPhone Safari不支援網頁全屏，照常一般畫面 */
- var was=false,ended=false;
+ if(!req||document.fullscreenEnabled===false){el.classList.remove("abei-fs-locked");return} /* iPhone Safari等不支援網頁全屏：瀏覽器不給，無法強迫，照常一般畫面 */
+ var was=false,ended=false,trying=false;
  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
- function enter(){if(!fsEl()){try{var p=req.call(el);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
- function stopMedia(){try{document.querySelectorAll('video,audio').forEach(function(m){try{m.pause()}catch(e){}})}catch(e){}}
- function overlay(){
-  if(document.getElementById('abeiFsEnded'))return;
-  var d=document.createElement('div');d.id='abeiFsEnded';
-  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff7ed;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:system-ui,"Microsoft JhengHei",sans-serif;text-align:center;padding:24px';
-  d.innerHTML='<div style="font-size:30px;font-weight:900">已離開全屏，已登出</div><div style="font-size:17px">重新進入全屏才會回來</div><button id="abeiFsRe" style="font-size:24px;font-weight:800;padding:18px 34px;border:0;border-radius:16px;background:#b45309;color:#fff;cursor:pointer">重新進入全屏</button>';
-  document.body.appendChild(d);
-  document.getElementById('abeiFsRe').onclick=function(e){e.stopPropagation();enter()};
+ function stopMedia(){try{document.querySelectorAll("video,audio").forEach(function(m){try{m.pause()}catch(e){}})}catch(e){}}
+ function gate(){
+  var d=document.getElementById("abeiFsGate");
+  if(!d){
+   d=document.createElement("div");d.id="abeiFsGate";d.setAttribute("role","alertdialog");d.setAttribute("aria-label","全螢幕鎖定");
+   d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff7ed;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,'Microsoft JhengHei',sans-serif;text-align:center;padding:24px;visibility:visible;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none";
+   (document.body||el).appendChild(d);
+  }
+  d.innerHTML=ended
+   ?'<div style="font-size:32px;font-weight:900">已離開全屏，已登出</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制重新進入全螢幕</div>'
+   :'<div style="font-size:32px;font-weight:900">全螢幕操作</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制進入全螢幕<br>未進全螢幕不能看內容、不能操作</div>';
+  return d;
+ }
+ function lock(){el.classList.add("abei-fs-locked");gate();stopMedia();try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}
+ function unlock(){el.classList.remove("abei-fs-locked");var d=document.getElementById("abeiFsGate");if(d)d.remove()}
+ function enter(){
+  if(fsEl()||trying)return;trying=true;
+  try{var p=req.call(el);if(p&&p.then){p.then(function(){trying=false;check()},function(){trying=false;lock()})}else{setTimeout(function(){trying=false;check()},350)}}
+  catch(e){trying=false;lock()}
  }
  function end(){
-  if(ended)return;ended=true;was=false;stopMedia();overlay();
+  if(ended)return;ended=true;was=false;stopMedia();
+  try{sessionStorage.clear()}catch(e){}
+  lock();
   try{window.close()}catch(e){}
  }
  function check(){
-  if(fsEl()){was=true;if(ended){ended=false;var d=document.getElementById('abeiFsEnded');if(d)d.remove()}}
-  else if(was&&!ended){end()}
+  if(fsEl()){was=true;ended=false;unlock()}
+  else if(was){end()}
+  else{lock()}
  }
- document.addEventListener('click',function(e){
-  if(ended){if(e.target&&e.target.id!=='abeiFsRe'){e.preventDefault();e.stopPropagation()}return}
-  if(!fsEl())enter();
- },true);
- document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!ended&&!fsEl())enter()},true);
- ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,check)});
- setInterval(check,400); /* 全屏偵查：不在全屏馬上登出關頁 */
+ /* 進站先嘗試：瀏覽器規定無手勢不准開全屏，會被拒並停在鎖定畫面，第一次點按/按鍵即強制進入 */
+ lock();enter();
+ function force(e){
+  if(fsEl())return;
+  if(e){try{e.preventDefault()}catch(x){}try{e.stopPropagation()}catch(x){}try{e.stopImmediatePropagation()}catch(x){}}
+  lock();enter();
+ }
+ ["pointerdown","mousedown","touchstart","click","dblclick","contextmenu"].forEach(function(ev){document.addEventListener(ev,force,true)});
+ document.addEventListener("keydown",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("keyup",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("wheel",function(e){if(!fsEl()){e.preventDefault();enter()}},{capture:true,passive:false});
+ document.addEventListener("submit",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("focusin",function(e){if(!fsEl()){force(e)}},true);
+ ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,check)});
+ document.addEventListener("visibilitychange",check);
+ window.addEventListener("focus",check);
+ setInterval(check,300); /* 全屏偵查：離開馬上登出鎖住 */
 })();
 </script>
+<!-- /abei-force-fullscreen-v3 -->
 </body>
 </html>

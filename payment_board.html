@@ -1,44 +1,68 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POSLINE｜匯款審核</title><style>
+<!doctype html><html lang="zh-Hant"><head><!-- abei-force-fullscreen-v3-head --><style id="abeiFsLockStyle">html.abei-fs-locked body{visibility:hidden!important}html.abei-fs-locked #abeiFsGate{visibility:visible!important}</style><script>(function(){var el=document.documentElement;var req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&document.fullscreenEnabled!==false&&!(document.fullscreenElement||document.webkitFullscreenElement)){el.classList.add("abei-fs-locked")}})();</script><!-- /abei-force-fullscreen-v3-head --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POSLINE｜匯款審核</title><style>
 :root{--bg:#0c0b0a;--pan:#161412;--pan2:#1d1a17;--gold:#c8a45c;--gold2:#e6cf9c;--ink:#f1eadc;--mut:#9b9488;--ok:#7fc79a;--bad:#e08a7a;--line:#2b2722}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans TC",sans-serif}.wrap{width:min(1180px,100%);margin:auto;padding:18px 14px 35px}.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #5e4a29;padding-bottom:12px}.brand{font:900 25px "Noto Serif TC",serif;color:var(--gold2);letter-spacing:.12em}.sp{flex:1}.btn{min-height:42px;padding:7px 14px;border:1px solid #5e4a29;border-radius:9px;background:var(--pan2);color:var(--gold2);font-weight:800;cursor:pointer}.btn.main{background:var(--gold);color:#17130c}.btn.danger{color:var(--bad);border-color:#7a3a30}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;color:var(--mut)}.bar b{color:var(--gold2);font-size:20px}.sound{color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px}.card.pending{border-color:#8a5a27;box-shadow:0 0 0 1px #8a5a2733}.h{display:flex;justify-content:space-between;gap:8px}.no{font:900 21px "Noto Serif TC",serif;color:var(--gold2)}.tag{border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800;background:#2a2118;color:var(--gold2)}.tag.ok{background:#163323;color:var(--ok)}.tag.bad{background:#3b211d;color:var(--bad)}.meta{color:var(--mut);font-size:13px;margin:5px 0 10px}.rows{display:grid;grid-template-columns:100px 1fr;gap:4px 8px;font-size:14px}.rows span{color:var(--mut)}.thumb{display:block;max-width:100%;max-height:260px;margin:12px 0;border-radius:8px;border:1px solid var(--line);background:#fff}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}.empty{text-align:center;color:var(--mut);padding:60px 10px}.login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.login.hide{display:none}.loginbox{width:min(100%,380px);text-align:center}.loginbox h1{color:var(--gold2);font:900 31px "Noto Serif TC",serif}.loginbox input{width:100%;min-height:52px;background:var(--pan);border:1px solid #5e4a29;border-radius:10px;color:var(--ink);padding:0 13px;font-size:18px}.err{min-height:25px;color:var(--bad);margin-top:10px}#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#17130c;padding:10px 20px;border-radius:99px;font-weight:800;display:none}@media(max-width:500px){.rows{grid-template-columns:88px 1fr}}
 </style><link rel="stylesheet" href="posline-nav.css">
 </head><body><main class="wrap"><div class="top"><div class="brand">匯款審核<small style="display:block;font:500 11px system-ui;letter-spacing:.2em;color:var(--gold)">POSLINE PAYMENT BOARD</small></div><span class="sp"></span><button class="btn sound" id="sound">🚂 火車提示音：開</button><button class="btn" id="fs">⛶ 全螢幕</button><button class="btn" id="refresh">重新整理</button><button class="btn danger" id="out">登出</button></div><div class="bar"><span>待審核</span><b id="pending">0</b><span id="updated">尚未更新</span></div><div id="list" class="grid"><div class="empty">資料載入中…</div></div></main><div id="login" class="login"><div class="loginbox"><h1>匯款審核</h1><p style="color:var(--mut)">請輸入店家密鑰</p><input id="pw" type="password" placeholder="密鑰"><button class="btn main" id="enter" style="width:100%;margin-top:12px">進入</button><div id="err" class="err"></div></div></div><div id="toast"></div><script>
 (function(){'use strict';var GAS='https://script.google.com/macros/s/AKfycbz7ticSCPFHAyB8QMoU27eKjbpQvxbAVBWuXazsC5_qVFS13-n1h3UjnB96TAa1pyiO/exec',key='',reports=[],known={},soundOn=true,ac=null,timer=null,$=function(x){return document.getElementById(x)},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})},toast=function(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){$('toast').style.display='none'},2500)};try{soundOn=localStorage.getItem('payment_sound')!=='0'}catch(e){}function api(action,extra){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,key:key},extra||{}))}).then(function(r){return r.json()})}function train(){if(!soundOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();var now=ac.currentTime;function tone(a,b,c,d){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(a,now+c);o.frequency.exponentialRampToValueAtTime(b,now+c+d);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.001,now+c);g.gain.linearRampToValueAtTime(.34,now+c+.03);g.gain.exponentialRampToValueAtTime(.001,now+c+d);o.start(now+c);o.stop(now+c+d+.03)}tone(360,720,0,.8);tone(720,430,.85,.7);[0,0.23,0.46,0.69,0.92,1.15].forEach(function(t){tone(105,70,t,.12)})}catch(e){}}document.addEventListener('click',function(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}},{once:true});function paint(){var n=reports.filter(function(x){return x.status==='PENDING'}).length;$('pending').textContent=n;$('sound').textContent=soundOn?'🚂 火車提示音：開':'🔕 火車提示音：關'}function render(){var a=reports.slice().sort(function(x,y){return (x.status==='PENDING'?0:1)-(y.status==='PENDING'?0:1)||String(y.createdAt).localeCompare(String(x.createdAt))});if(!a.length){$('list').innerHTML='<div class="empty">目前沒有匯款紀錄</div>';paint();return}$('list').innerHTML=a.map(function(r){var status=r.status==='APPROVED'?'<span class="tag ok">已核准</span>':r.status==='REJECTED'?'<span class="tag bad">已退回</span>':'<span class="tag">待審核</span>';var img=/\.(jpe?g|png|webp)$/i.test(r.fileName)?'<a href="'+esc(r.fileUrl)+'" target="_blank" rel="noopener"><img class="thumb" src="'+esc(r.fileUrl)+'" alt="匯款明細"></a>':'<p><a href="'+esc(r.fileUrl)+'" target="_blank" rel="noopener">開啟匯款檔案</a></p>';var act=r.status==='PENDING'?'<div class="actions"><button class="btn main" data-review="APPROVED" data-id="'+esc(r.reportId)+'">核准</button><button class="btn danger" data-review="REJECTED" data-id="'+esc(r.reportId)+'">退回補件</button></div>':'';return '<article class="card '+(r.status==='PENDING'?'pending':'')+'"><div class="h"><span class="no">'+esc(r.orderNo)+'</span>'+status+'</div><div class="meta">回報 '+esc(r.createdAt)+'　編號 '+esc(r.reportId)+'</div><div class="rows"><span>金額</span><b>$'+Number(r.amount||0).toLocaleString('en-US')+'</b><span>轉帳時間</span><b>'+esc(r.transferAt)+'</b><span>帳號末五碼</span><b>'+esc(r.last5)+'</b><span>匯款人</span><b>'+esc(r.payer||'未填')+'</b></div>'+img+(r.note?'<div class="meta">備註：'+esc(r.note)+'</div>':'')+act+'</article>'}).join('');paint()}function load(){api('list_payment_reports').then(function(r){if(!r||!r.ok){if(r&&/密鑰/.test(r.error||'')){key='';$('login').classList.remove('hide');$('err').textContent=r.error}return}var fresh=(r.reports||[]).some(function(x){return x.status==='PENDING'&&!known[x.reportId]});reports=r.reports||[];reports.forEach(function(x){known[x.reportId]=1});if(fresh)train();render();$('updated').textContent='每 8 秒更新・'+new Date().toLocaleTimeString('zh-TW',{hour12:false})}).catch(function(){$('updated').textContent='連線失敗，稍後重試'})}function enter(){var v=$('pw').value.trim();if(!v)return;key=v;api('list_payment_reports').then(function(r){if(!r||!r.ok){key='';$('err').textContent=(r&&r.error)||'密鑰錯誤';return}$('login').classList.add('hide');$('pw').value='';reports=r.reports||[];reports.forEach(function(x){known[x.reportId]=1});render();clearInterval(timer);timer=setInterval(load,8000)}).catch(function(){key='';$('err').textContent='網路異常'})}$('enter').onclick=enter;$('pw').onkeydown=function(e){if(e.key==='Enter')enter()};$('out').onclick=function(){key='';clearInterval(timer);$('login').classList.remove('hide')};$('refresh').onclick=load;$('sound').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('payment_sound',soundOn?'1':'0')}catch(e){}paint();if(soundOn)train()};$('fs').onclick=function(){var f=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(f)try{f.call(document.documentElement)}catch(e){}};document.addEventListener('click',function(e){var b=e.target.closest('[data-review]');if(!b)return;var id=String(b.dataset.id||'').trim(),st=String(b.dataset.review||'').trim().toUpperCase();if(!confirm(st==='APPROVED'?'確認核准這筆匯款？':'確認退回，請客人重新補件？'))return;b.disabled=true;api('review_payment_report',{reportId:id,status:st,reviewer:'店員'}).then(function(r){if(r&&r.ok){toast(st==='APPROVED'?(r.autoVerified?'已核准匯款，已自動驗證並放行製作':'已核准匯款（訂單已先驗證）'):'已退回補件');load()}else toast(r&&r.error||'操作失敗');b.disabled=false}).catch(function(){toast('網路異常');b.disabled=false})});paint()})();
 </script><script src="posline-nav.js" data-base="./"></script>
 
-<!-- abei-all-fullscreen-v2 -->
+<!-- abei-force-fullscreen-v3 -->
 <script>
 (function(){
- if(window.__abeiAllFsV2)return;window.__abeiAllFsV2=1;
+ if(window.__abeiForceFsV3)return;window.__abeiForceFsV3=1;
  var el=document.documentElement;
  var req=el.requestFullscreen||el.webkitRequestFullscreen;
- if(!req)return; /* iPhone Safari不支援網頁全屏，照常一般畫面 */
- var was=false,ended=false;
+ if(!req||document.fullscreenEnabled===false){el.classList.remove("abei-fs-locked");return} /* iPhone Safari等不支援網頁全屏：瀏覽器不給，無法強迫，照常一般畫面 */
+ var was=false,ended=false,trying=false;
  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
- function enter(){if(!fsEl()){try{var p=req.call(el);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
- function stopMedia(){try{document.querySelectorAll('video,audio').forEach(function(m){try{m.pause()}catch(e){}})}catch(e){}}
- function overlay(){
-  if(document.getElementById('abeiFsEnded'))return;
-  var d=document.createElement('div');d.id='abeiFsEnded';
-  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff7ed;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:system-ui,"Microsoft JhengHei",sans-serif;text-align:center;padding:24px';
-  d.innerHTML='<div style="font-size:30px;font-weight:900">已離開全屏，已登出</div><div style="font-size:17px">重新進入全屏才會回來</div><button id="abeiFsRe" style="font-size:24px;font-weight:800;padding:18px 34px;border:0;border-radius:16px;background:#b45309;color:#fff;cursor:pointer">重新進入全屏</button>';
-  document.body.appendChild(d);
-  document.getElementById('abeiFsRe').onclick=function(e){e.stopPropagation();enter()};
+ function stopMedia(){try{document.querySelectorAll("video,audio").forEach(function(m){try{m.pause()}catch(e){}})}catch(e){}}
+ function gate(){
+  var d=document.getElementById("abeiFsGate");
+  if(!d){
+   d=document.createElement("div");d.id="abeiFsGate";d.setAttribute("role","alertdialog");d.setAttribute("aria-label","全螢幕鎖定");
+   d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff7ed;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,'Microsoft JhengHei',sans-serif;text-align:center;padding:24px;visibility:visible;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none";
+   (document.body||el).appendChild(d);
+  }
+  d.innerHTML=ended
+   ?'<div style="font-size:32px;font-weight:900">已離開全屏，已登出</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制重新進入全螢幕</div>'
+   :'<div style="font-size:32px;font-weight:900">全螢幕操作</div><div style="font-size:19px;line-height:1.6">點任何地方或按任何鍵<br>系統強制進入全螢幕<br>未進全螢幕不能看內容、不能操作</div>';
+  return d;
+ }
+ function lock(){el.classList.add("abei-fs-locked");gate();stopMedia();try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}
+ function unlock(){el.classList.remove("abei-fs-locked");var d=document.getElementById("abeiFsGate");if(d)d.remove()}
+ function enter(){
+  if(fsEl()||trying)return;trying=true;
+  try{var p=req.call(el);if(p&&p.then){p.then(function(){trying=false;check()},function(){trying=false;lock()})}else{setTimeout(function(){trying=false;check()},350)}}
+  catch(e){trying=false;lock()}
  }
  function end(){
-  if(ended)return;ended=true;was=false;stopMedia();overlay();
+  if(ended)return;ended=true;was=false;stopMedia();
+  try{sessionStorage.clear()}catch(e){}
+  lock();
   try{window.close()}catch(e){}
  }
  function check(){
-  if(fsEl()){was=true;if(ended){ended=false;var d=document.getElementById('abeiFsEnded');if(d)d.remove()}}
-  else if(was&&!ended){end()}
+  if(fsEl()){was=true;ended=false;unlock()}
+  else if(was){end()}
+  else{lock()}
  }
- document.addEventListener('click',function(e){
-  if(ended){if(e.target&&e.target.id!=='abeiFsRe'){e.preventDefault();e.stopPropagation()}return}
-  if(!fsEl())enter();
- },true);
- document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!ended&&!fsEl())enter()},true);
- ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,check)});
- setInterval(check,400); /* 全屏偵查：不在全屏馬上登出關頁 */
+ /* 進站先嘗試：瀏覽器規定無手勢不准開全屏，會被拒並停在鎖定畫面，第一次點按/按鍵即強制進入 */
+ lock();enter();
+ function force(e){
+  if(fsEl())return;
+  if(e){try{e.preventDefault()}catch(x){}try{e.stopPropagation()}catch(x){}try{e.stopImmediatePropagation()}catch(x){}}
+  lock();enter();
+ }
+ ["pointerdown","mousedown","touchstart","click","dblclick","contextmenu"].forEach(function(ev){document.addEventListener(ev,force,true)});
+ document.addEventListener("keydown",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("keyup",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("wheel",function(e){if(!fsEl()){e.preventDefault();enter()}},{capture:true,passive:false});
+ document.addEventListener("submit",function(e){if(!fsEl())force(e)},true);
+ document.addEventListener("focusin",function(e){if(!fsEl()){force(e)}},true);
+ ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,check)});
+ document.addEventListener("visibilitychange",check);
+ window.addEventListener("focus",check);
+ setInterval(check,300); /* 全屏偵查：離開馬上登出鎖住 */
 })();
 </script>
+<!-- /abei-force-fullscreen-v3 -->
 </body></html>
