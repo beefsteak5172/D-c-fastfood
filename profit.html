@@ -4,10 +4,10 @@
 (function(){var u=navigator.userAgent,mm=function(q){return window.matchMedia&&matchMedia(q).matches};
  var mobile=/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|HarmonyOS/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)
   ||(!/Windows NT/.test(u)&&mm('(pointer:coarse)')&&!mm('(hover:hover)'));
- if(mobile){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#1d2229;color:#fff;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif';d.innerHTML='<div style="font-size:64px;color:#ff6b81">❤</div><h2>點燃生命之火・幫助需要幫助的人</h2><p>熱炒店 POS 限電腦使用，櫃檯大螢幕點菜結帳比較方便。<br>手機請用小店記帳本或小店點餐機。</p><a href="recipes.html" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">回首頁用手機工具</a>';document.body.appendChild(d)})}})();
+ if(mobile){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#1d2229;color:#fff;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif';d.innerHTML='<div style="font-size:64px;color:#ff6b81">❤</div><h2>點燃生命之火・幫助需要幫助的人</h2><p>小店損益表限電腦使用，電腦比較方便。<br>手機請用小店記帳本或小店點餐機。</p><a href="recipes.html" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">回首頁用手機工具</a>';document.body.appendChild(d)})}})();
 </script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<title>🔥 熱炒店 POS｜開桌點菜・結帳損益｜畚旦阿北的廚藝站</title>
+<title>營業日報 POS｜小店損益表｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.55 "Microsoft JhengHei","PingFang TC",sans-serif}
 main{max-width:860px;margin:auto;padding:14px 14px 40px}h1{color:#c2410c;margin:4px 0;font-size:28px}
@@ -113,35 +113,13 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 #ordForm{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
 #ordForm label{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:nowrap}#ordForm input,#ordForm select{height:52px;min-height:52px;padding:8px 10px;text-align:left}
 .acts{grid-template-columns:repeat(3,minmax(0,1fr))}#ordSum{grid-template-columns:repeat(4,minmax(0,1fr))}.acts button{margin:0}
-
-/* ===== 100% 熱炒店 POS 框架 ===== */
-body,#bar{background:#17100c} #pane{background:#241611} #top>b{color:#ffd166;font-size:24px;letter-spacing:2px}
-#top button.on,#pad button.ok,.days button.on,#fsBtn,button:active{background:#e63946;color:#fff}
-.tabs button.on{background:#e63946!important;color:#fff!important}
-h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;color:#ffd166}
-.card,#bar div{background:#3b1d12} .card b,#bar b{color:#ffd166}
-.hotwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
-.hotcats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.hotcats button{margin:0;min-height:52px;background:#fff3d6;color:#7f1d1d;border:2px solid #e63946}
-.hotcats button.on{background:#e63946;color:#fff}
-.dishgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
-.dish{background:linear-gradient(160deg,#fff8ec,#ffe8c7);border:2px solid #f4a261;border-radius:16px;padding:12px;min-height:132px;display:flex;flex-direction:column;gap:6px}
-.dish.soldout{opacity:.45;filter:grayscale(1)} .dish b{font-size:21px;color:#641220;line-height:1.25}
-.dish .price{color:#c1121f;font-weight:900;font-size:20px}.dish .cat{color:#9a3412;font-size:14px}
-.dish .qtyrow{margin-top:auto;display:grid;grid-template-columns:52px 1fr 52px;gap:6px;align-items:center;text-align:center}
-.dish .qtyrow button{margin:0;min-height:52px;font-size:26px;background:#641220;color:#ffd166}.dish .qtyrow output{font-size:24px;font-weight:900}
-.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}.tables button{margin:0;background:#fff;color:#641220;border:2px solid #f4a261}
-.tables button.on{background:#ffd166}.tables button.busy{background:#e63946;color:#fff}.tables small{display:block}
-.cart{background:#fff8ec;border:3px solid #e63946;border-radius:16px;padding:14px;position:sticky;top:8px}
-.cart table td{background:transparent}.cart .total{font-size:34px;font-weight:900;color:#c1121f;text-align:right}
-.hotacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hotacts button{margin:0}.hotacts .checkout{grid-column:1/-1;background:#e63946;color:#fff;font-size:24px;min-height:72px}
-@media(max-width:1100px){.hotwrap{grid-template-columns:1fr}.cart{position:static}}
 </style><script>(function(){var TOOL="C",W="https://abei-claim-proxy.tobehonesttw.workers.dev/";var t=new URLSearchParams(location.search).get("t")||"";try{if(t)localStorage.setItem("abei-claim-token-"+TOOL,t);else t=localStorage.getItem("abei-claim-token-"+TOOL)||""}catch(e){}window.__claimToken=t;var _qs=new URLSearchParams(location.search);if(_qs.get('trial')==='1'||_qs.get('demo')==='1'){var _tt=_qs.get('tt')||'';try{if(_tt)sessionStorage.setItem('abei-trial-token-'+TOOL,_tt);else _tt=sessionStorage.getItem('abei-trial-token-'+TOOL)||''}catch(e){}if(!_tt){location.replace('claim.html?tool='+TOOL+'&trial=1');return}var _day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}),_key='abei-trial-'+TOOL+'-'+_day,_used=0;try{_used=parseInt(localStorage.getItem(_key)||'0',10)||0}catch(e){}var _sess='abei-trial-session-'+TOOL,_counted=false;try{_counted=sessionStorage.getItem(_sess)===_day}catch(e){}if(!_counted){if(_used>=2){document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="padding:40px;font:20px sans-serif;text-align:center">❤ 這個工具今天已體驗 2 次，次數用完。請明天再體驗，或正式領用。<br><br><a href="recipes.html">回主頁</a></div>'});return}_used++;try{localStorage.setItem(_key,String(_used));sessionStorage.setItem(_sess,_day)}catch(e){}}window.__trial=true;window.__claimToken=_tt;var _gd=document.createElement('div');_gd.style.cssText='position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:18px sans-serif';_gd.textContent='正在確認 LINE 體驗登記…登記完成才能使用，每天限 2 次。';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(_gd)});fetch(W,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',toolCode:TOOL,claimToken:_tt})}).then(function(r){return r.json()}).then(function(x){if(x&&x.ok&&x.allowed&&x.trial){_gd.remove()}else{location.replace('claim.html?tool='+TOOL+'&trial=1')}}).catch(function(){location.replace('claim.html?tool='+TOOL+'&trial=1')});document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='background:#fee2e2;border:2px solid #b91c1c;padding:12px;font-weight:700;text-align:center';b.textContent='體驗版：今天第 '+_used+'／2 次體驗（每個工具每天限 2 次），範例資料不保存、不能正式營業。';document.body.insertBefore(b,document.body.firstChild)});return}var d=document.createElement("div");d.id="claimGate";d.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>正在確認領用資格…</p>";document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)});function deny(m){d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>"+m+"</p><a href=\"https://liff.line.me/2013284427-uvHEVvp2\" style=\"background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none\">用 LINE 領用</a>"}if(!t){document.addEventListener("DOMContentLoaded",function(){deny("這個工具需要先領用，一次一種、使用期限 3 個月。")});return}fetch(W,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",toolCode:TOOL,claimToken:t})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.allowed){d.remove()}else deny("領用資格已到期或不符，請重新領用。")}).catch(function(){deny("領用確認連不上，請檢查網路後重新整理。")})})();</script><script src="fs-lock.js?v=fs1"></script></head><body>
-<div id="fsGate"><h2>🔥 熱炒店 POS</h2>
+<div id="fsGate"><h2>🧾 小店損益表</h2>
 <p class="love"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>
-<p>開桌點菜、廚房單、結帳入帳、1–31 日損益自動算。<br>100% 熱炒店框架，限電腦版使用。</p>
+<p>1–31 日收入支出，自動算損益。<br>不用 Excel，限電腦版使用。</p>
 <div class="auth" aria-label="C類損益認證">
 <b style="color:#ffb300;font-size:20px">一個認證・三種工具各用一次</b>
-<span style="color:#fff">A 訂餐｜B 記帳｜C 熱炒店 POS 損益（本頁）</span>
+<span style="color:#fff">A 訂餐｜B 記帳｜C 損益（本頁）</span>
 <label>店家代號<input id="authCode" type="text" autocomplete="username" maxlength="32" placeholder="請用跟 A／B 相同的店家代號"></label>
 <label>老闆密碼<input id="authPass" type="password" autocomplete="current-password" maxlength="64" placeholder="密碼忘記不能找回，請先寫下來"></label>
 <label id="authPass2Wrap">再輸入一次密碼（第一次建立 C 類時）<input id="authPass2" type="password" autocomplete="new-password" maxlength="64"></label>
@@ -153,45 +131,28 @@ h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;colo
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
 <p>資料存在這台電腦；計算時會把營收、支出等數字送到後端計算，後端算完回傳、不保存、不記錄。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一個認證分 A 訂餐、B 記帳、C 損益三種，各只能建立一次，限台灣網路與自己的裝置，店家代號不能改，密碼忘記不能找回、也不能再建第二個。C 損益是電腦本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立，請珍惜使用。禁止販售複製、移除署名冒充原作。資料歸店家，後端不保存你的帳。</p></details></div>
 <main>
-<h1>🔥 熱炒店 POS<span class="sub">開桌點菜・廚房出菜・結帳損益・備料叫貨</span></h1>
+<h1>營業日報 POS<span class="sub">小店損益表・1–31 日自動計算</span></h1>
 <p id="demoBanner" hidden style="background:#fee2e2;border:2px solid #b91c1c;border-radius:10px;padding:12px;font-weight:700">體驗版：範例資料、不保存、不能正式營業。正式使用請回入口選正式版認證 C 類一次。</p>
 
 <details><summary>說明（點一下展開）</summary>
-<p>先開桌點熱炒菜卡，送廚房單，結帳自動入今日營收；海鮮、肉品、青菜、酒水成本與店面開銷分開記，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。菜價可改、售完可標。資料存在這台裝置；計算時數字送後端算完回傳、後端不保存。請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
-<nav class="tabs"><button type="button" data-tab-btn="pos">🔥 開桌點菜</button><button type="button" data-tab-btn="in">今日帳本</button><button type="button" data-tab-btn="pl">熱炒損益</button><button type="button" data-tab-btn="ord">備料叫貨</button><button type="button" data-tab-btn="set">店務設定</button></nav>
+<p>每天選日期，填收入和支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。食材和非食材項目名稱可以自己改。資料存在這台裝置；計算時數字送後端算完回傳、後端不保存。請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
+<nav class="tabs"><button type="button" data-tab-btn="in">記帳</button><button type="button" data-tab-btn="pl">損益表</button><button type="button" data-tab-btn="ord">叫貨</button><button type="button" data-tab-btn="set">設定</button></nav>
 <section data-tab="in"><h2>店名</h2><div class="grid">
-<label>熱炒店名<input id="shop" type="text" placeholder="例如：阿北熱炒" autocomplete="off"></label>
+<label>店名<input id="shop" type="text" placeholder="例如：我的小店" autocomplete="off"></label>
 <label hidden>月份<input id="month" type="month"></label></div></section>
 <section data-tab="in"><h2>選日期</h2><div class="datebar"><button type="button" data-shift="-1">‹ 前一天</button><input type="date" id="date" aria-label="日期"><button type="button" data-shift="1">後一天 ›</button></div></section>
-
-<section data-tab="pos"><h2>🔥 開桌點菜（熱炒菜卡）</h2>
-<p class="note">選桌號 → 點菜卡加菜 → 送廚房單 → 結帳自動入今日營收與來客數。菜價、售完在下方管理模式改；資料存在這台電腦，請定期備份。</p>
-<div class="tables" id="hotTables"></div>
-<div class="hotwrap"><div>
-<div class="grid"><label>搜尋菜名<input id="hotSearch" type="search" placeholder="例如：蛤蜊、三杯、炒飯"></label>
-<label>管理菜卡<select id="hotManage"><option value="">正常點菜</option><option value="price">改菜價（點菜卡）</option><option value="soldout">標售完／恢復（點菜卡）</option></select></label></div>
-<div class="hotcats" id="hotCats"></div><div class="dishgrid" id="hotDishes"></div>
-<h3>今日熱炒銷售排行</h3><div id="hotRank"></div>
-</div><aside class="cart"><h3 id="hotCartTitle">第 1 桌</h3>
-<label>來客數<input id="hotPeople" type="number" min="0" step="1" value="2"></label>
-<label>口味備註<input id="hotNote" type="text" placeholder="少辣、不要香菜、醬多一點…"></label>
-<div id="hotCart"></div><div class="total" id="hotTotal">$0</div>
-<label>結帳方式<select id="hotPay"><option value="cash">現金</option><option value="card">刷卡／行動支付</option><option value="otherInc">外送／其他</option></select></label>
-<div class="hotacts"><button type="button" id="hotKitchen">送廚房單（複製）</button><button type="button" id="hotClear">清桌重點</button>
-<button type="button" class="checkout" id="hotCheckout">結帳入帳</button></div>
-<p class="note">結帳後金額進「今日帳本」營收，來客數自動加總，熱炒損益同步計算。</p></aside></div></section>
 <section data-tab="in"><h2 id="dayTitle">第 1 日</h2>
-<h3>今日營收（結帳自動入帳，也可手填）</h3><div class="grid" id="income"></div>
-<h3>熱炒熱炒食材成本</h3><div id="food"></div>
-<h3>店面開銷</h3><div id="other"></div>
+<h3>收入</h3><div class="grid" id="income"></div>
+<h3>食材支出</h3><div id="food"></div>
+<h3>非食材支出</h3><div id="other"></div>
 <h3>當日損益</h3><div class="sum" id="daySum"></div></section>
-<section data-tab="pl"><h2>熱炒損益表（同品項自動累計）</h2><div class="wrap"><table id="plTable" class="pl"></table></div><h2>本月總表</h2><div class="sum" id="monthSum"></div>
+<section data-tab="pl"><h2>損益表（同品項自動累計）</h2><div class="wrap"><table id="plTable" class="pl"></table></div><h2>本月總表</h2><div class="sum" id="monthSum"></div>
 <div class="wrap"><table id="monthTable"></table></div></section>
-<section data-tab="ord"><h2>熱炒備料叫貨（海鮮・肉品・青菜・酒水）</h2>
+<section data-tab="ord"><h2>進貨叫貨</h2>
 <div id="ordForm">
 <label>日期<input id="ordDay" type="number" min="1" max="31"></label>
 <label>廠商<input id="ordSupplier" type="text" list="supplierList" placeholder="選或填" autocomplete="off"></label>
-<label>分類<select id="ordCategory"><option>海鮮水產</option><option>肉品</option><option>禽類</option><option>青菜菇類</option><option>蛋豆製品</option><option>米麵主食</option><option>酒水飲料</option><option>調味醬料</option><option>乾貨香料</option><option>食用油</option><option>冷凍半成品</option><option>餐具包材</option><option>清潔耗材</option><option>瓦斯</option><option>其他</option></select></label>
+<label>分類<select id="ordCategory"><option>肉類</option><option>海鮮</option><option>蔬菜水果</option><option>蛋奶</option><option>米麵糧食</option><option>油品調料</option><option>乾貨</option><option>冷凍食品</option><option>飲品</option><option>包材耗材</option><option>清潔用品</option><option>瓦斯水電</option><option>其他</option></select></label>
 <label>品項<input id="ordItem" type="text" list="itemList" placeholder="選或填" autocomplete="off"></label>
 <label>數量<input id="ordQty" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>單位<input id="ordUnit" type="text" list="unitList" placeholder="選或填" autocomplete="off"></label>
@@ -199,8 +160,8 @@ h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;colo
 <label>狀態<select id="ordStatus"><option>待叫貨</option><option>已叫貨</option><option>已到貨</option><option>已付款</option></select></label>
 <label>付款<select id="ordPay"><option>未付款</option><option>現金</option><option>轉帳</option><option>刷卡</option><option>月結</option><option>貨到付款</option></select></label>
 <label>備註<input id="ordNote" type="text" list="noteList" placeholder="選或填" autocomplete="off"></label>
-<datalist id="supplierList"><option value="海鮮批發"><option value="肉品批發"><option value="禽蛋行"><option value="蔬菜批發"><option value="酒水經銷"><option value="乾貨調料行"><option value="冷凍食品行"><option value="市場攤商"><option value="量販批發"><option value="網路訂購"></datalist>
-<datalist id="itemList"><option value="蛤蜊"><option value="蝦"><option value="透抽"><option value="鮮魚"><option value="蚵仔"><option value="豬肉片"><option value="松阪豬"><option value="五花肉"><option value="雞腿"><option value="雞翅"><option value="牛肉片"><option value="羊肉"><option value="高麗菜"><option value="空心菜"><option value="九層塔"><option value="蒜頭"><option value="辣椒"><option value="薑"><option value="蔥"><option value="雞蛋"><option value="豆腐"><option value="白飯"><option value="油麵"><option value="啤酒"><option value="汽水"><option value="沙茶醬"><option value="醬油膏"><option value="米酒"><option value="瓦斯"></datalist>
+<datalist id="supplierList"><option value="肉品廠商"><option value="海鮮廠商"><option value="蔬菜廠商"><option value="蛋奶廠商"><option value="乾貨調料行"><option value="冷凍食品廠商"><option value="飲品廠商"><option value="包材廠商"><option value="清潔用品廠商"><option value="市場攤商"><option value="量販批發"><option value="網路訂購"></datalist>
+<datalist id="itemList"><option value="牛肉"><option value="豬肉"><option value="雞肉"><option value="羊肉"><option value="魚類"><option value="蝦類"><option value="雞蛋"><option value="牛奶"><option value="起司"><option value="白米"><option value="麵粉"><option value="麵條"><option value="食用油"><option value="醬油"><option value="鹽"><option value="糖"><option value="高麗菜"><option value="洋蔥"><option value="馬鈴薯"><option value="番茄"><option value="蔥"><option value="蒜頭"><option value="薑"><option value="辣椒"><option value="冷凍薯條"><option value="餐盒"><option value="塑膠袋"><option value="衛生紙"><option value="洗碗精"><option value="瓦斯"></datalist>
 <datalist id="unitList"><option value="公斤"><option value="台斤"><option value="公克"><option value="箱"><option value="包"><option value="袋"><option value="罐"><option value="瓶"><option value="桶"><option value="盒"><option value="盤"><option value="條"><option value="隻"><option value="顆"><option value="把"><option value="把（束）"><option value="公升"><option value="打"><option value="件"><option value="組"></datalist>
 <datalist id="noteList"><option value="急用"><option value="明天送"><option value="貨到付款"><option value="月結"><option value="先確認價格"><option value="品質要好"><option value="冷凍保存"><option value="冷藏保存"><option value="缺貨改替代品"></datalist>
 </div>
@@ -210,10 +171,10 @@ h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;colo
 <div class="sum" id="ordSum"></div>
 <div class="wrap"><table id="ordTable"></table></div>
 <button type="button" class="danger" id="ordDelSel">批次刪除勾選叫貨</button>
-<p class="note">「轉入熱炒食材成本」會把金額加到該日熱炒食材成本，只轉一次，避免重複計算。</p>
+<p class="note">「轉入食材支出」會把金額加到該日食材支出，只轉一次，避免重複計算。</p>
 </section>
-<section data-tab="pl"><h2>熱炒日報</h2><div id="dailyReport"></div>
-<button type="button" class="ghost" id="dailyCopy">複製熱炒日報文字</button>
+<section data-tab="pl"><h2>日報表</h2><div id="dailyReport"></div>
+<button type="button" class="ghost" id="dailyCopy">複製日報表文字</button>
 <button type="button" class="ghost" onclick="window.print()">列印日報／月報 PDF</button></section>
 <section data-tab="set" class="noprint"><h2>批次刪除</h2>
 <h3>刪除選取日期資料</h3><div id="batchDays"></div>
@@ -227,7 +188,7 @@ h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;colo
 <button type="button" class="ghost" id="revCsvBtn">匯入訂餐營業額 CSV</button>
 <input type="file" id="revCsvFile" accept=".csv,text/csv" hidden>
 <details><summary>CSV 格式說明（點一下展開）</summary>
-<p>第一列標題，欄位可用：日期,刷卡,現金,其他收入,來客數。日期寫 2026-12-27 或只寫日數。也可以只有 日期,營業額,人數，營業額會放進其他收入。匯入時可選覆蓋或累加當日收入。</p></details>
+<p>第一列標題，欄位可用：日期,刷卡,現金,其他收入,用餐人數。日期寫 2026-12-27 或只寫日數。也可以只有 日期,營業額,人數，營業額會放進其他收入。匯入時可選覆蓋或累加當日收入。</p></details>
 <p class="note" id="revCsvStatus"></p></section>
 <section data-tab="set" class="noprint"><h2>備份與匯出</h2>
 <div id="bakWarn" hidden></div>
@@ -250,16 +211,16 @@ h2{border-left-color:#e63946;color:#7f1d1d} th,.pl .h td{background:#3b1d12;colo
 <div id="bar"></div>
 </main><script src="abei-guard.js?v=2"></script>
 <script>
-var FOOD=['海鮮水產','肉品','禽類','青菜菇類','蛋豆製品','米麵主食','酒水飲料','調味醬料','乾貨香料','食用油','冷凍半成品','水果甜點','冰塊','備料雜支','其他食材'];
-var OTHER=['店租','人事薪資','水電費','瓦斯','清潔耗材','餐具包材','設備維修','行銷廣告','會計稅務','保險費','折舊費','招待費','員工餐','雜支','其他開銷'];
-var INC=[['card','刷卡／行動支付'],['cash','現金收入'],['otherInc','外送／其他收入'],['people','來客數']];
+var FOOD=['牛肉','蔬菜','肉類','海鮮','蛋奶','糧食米麵','食用油','調料','乾貨','水果','飲品','雜項','主廚雜支','冷凍食品','其他食材'];
+var OTHER=['易耗品','維修費','工資福利','瓦斯','管理費','清潔費','折舊費','水電費','租賃費','補稅暫扣','辦公費','招待費','會計師費','伙食費','其他支出'];
+var INC=[['card','刷卡收入'],['cash','現金收入'],['otherInc','其他收入'],['people','用餐人數']];
 var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='',DEMO=new URLSearchParams(location.search).get('demo')==='1';
 function blankDay(){return{card:0,cash:0,otherInc:0,people:0,food:{},other:{},lines:[]}}
 function blankMonth(){var d={shop:'',foodNames:FOOD.slice(),otherNames:OTHER.slice(),days:{},orders:[]};for(var i=1;i<=31;i++)d.days[i]=blankDay();return d}
 try{var raw=localStorage.getItem(K);if(raw&&!localStorage.getItem(K+'_old'))localStorage.setItem(K+'_old',raw)}catch(e){}
 var DB={};try{DB=JSON.parse(localStorage.getItem(K))||{}}catch(e){DB={}}
 if(!DB||typeof DB!=='object')DB={};
-if(DEMO){DB={};var _dm=new Date(),_mk=_dm.getFullYear()+'-'+String(_dm.getMonth()+1).padStart(2,'0');DB[_mk]=blankMonth();DB[_mk].shop='熱炒體驗店（不能正式營業）';var _d=DB[_mk].days[Math.min(27,_dm.getDate())];_d.card=6800;_d.cash=4200;_d.otherInc=500;_d.people=46;_d.lines=[{g:'food',n:'海鮮水產',a:6800},{g:'food',n:'肉品',a:4200},{g:'food',n:'青菜菇類',a:1600},{g:'food',n:'酒水飲料',a:2400},{g:'other',n:'瓦斯',a:900},{g:'other',n:'人事薪資',a:6000}];DB[_mk].orders=[{day:Math.min(27,_dm.getDate()),supplier:'海鮮批發',category:'海鮮水產',item:'蛤蜊',qty:20,unit:'台斤',price:110,status:'待叫貨',pay:'未付款',note:'體驗範例',moved:false}];}
+if(DEMO){DB={};var _dm=new Date(),_mk=_dm.getFullYear()+'-'+String(_dm.getMonth()+1).padStart(2,'0');DB[_mk]=blankMonth();DB[_mk].shop='體驗範例店（不能正式營業）';var _d=DB[_mk].days[Math.min(27,_dm.getDate())];_d.card=6800;_d.cash=4200;_d.otherInc=500;_d.people=46;_d.lines=[{g:'food',n:'牛肉',a:2600},{g:'food',n:'蔬菜',a:850},{g:'food',n:'調料',a:320},{g:'other',n:'瓦斯',a:450},{g:'other',n:'易耗品',a:280}];DB[_mk].orders=[{day:Math.min(27,_dm.getDate()),supplier:'範例廠商',category:'肉類',item:'牛肉',qty:10,unit:'公斤',price:320,status:'待叫貨',pay:'未付款',note:'體驗範例',moved:false}];}
 function nowMonth(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 curMonth=nowMonth();
 function M(){if(!DB[curMonth])DB[curMonth]=blankMonth();var m=DB[curMonth];
@@ -302,17 +263,17 @@ function render(keep){requestCalc();
  $('dayTitle').textContent='第 '+curDay+' 日（'+curMonth+'）';
  if(!keep){$('income').innerHTML=INC.map(function(x){return '<label>'+x[1]+'<input type="number" min="0" step="any" inputmode="decimal" data-inc="'+x[0]+'" value="'+(num(d[x[0]])||'')+'" placeholder="0"></label>'}).join('');renderEntry()}
  var c=calc(d),cum=monthCalc(curDay);
- $('daySum').innerHTML=card('當日營業額',fmt(c.rev))+card('熱炒食材成本',fmt(c.food))+card('非熱炒食材成本',fmt(c.other))
+ $('daySum').innerHTML=card('當日營業額',fmt(c.rev))+card('食材成本',fmt(c.food))+card('非食材成本',fmt(c.other))
   +card('支出合計',fmt(c.exp))+card('稅金 5%',fmt(c.tax))+card('扣稅後收入',fmt(c.after))
   +card('稅前利潤',fmt(c.pre),c.pre<0?'neg':'pos')+card('稅後利潤',fmt(c.post),c.post<0?'neg':'pos')
-  +card('熱炒食材成本率',c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
+  +card('食材成本率',c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
   +card('客單價',c.people?fmt(c.rev/c.people):'—')
   +card('本月累計營業額',fmt(cum.rev))+card('本月累計稅後利潤',fmt(cum.post),cum.post<0?'neg':'pos');
  var t=monthCalc(31);
- $('monthSum').innerHTML=card('月營業額',fmt(t.rev))+card('月熱炒食材成本',fmt(t.food))+card('月非熱炒食材成本',fmt(t.other))
+ $('monthSum').innerHTML=card('月營業額',fmt(t.rev))+card('月食材成本',fmt(t.food))+card('月非食材成本',fmt(t.other))
   +card('月支出合計',fmt(t.exp))+card('月稅金 5%',fmt(t.tax))+card('月稅後利潤',fmt(t.post),t.post<0?'neg':'pos')
-  +card('月熱炒食材成本率',t.rev?(t.food/t.rev*100).toFixed(1)+'%':'—')+card('月來客數',fmt(t.people));
- var th='<tr><th>日期</th><th>營業額</th><th>食材成本</th><th>店面開銷</th><th>稅金</th><th>稅後利潤</th><th>累計稅後</th></tr>',run=0;
+  +card('月食材成本率',t.rev?(t.food/t.rev*100).toFixed(1)+'%':'—')+card('月用餐人數',fmt(t.people));
+ var th='<tr><th>日期</th><th>營業額</th><th>食材</th><th>非食材</th><th>稅金</th><th>稅後利潤</th><th>累計稅後</th></tr>',run=0;
  for(var j=1;j<=31;j++){var cc=calc(m.days[j]);run+=cc.post;if(!cc.rev&&!cc.exp)continue;
   th+='<tr><td>'+j+' 日</td><td>'+fmt(cc.rev)+'</td><td>'+fmt(cc.food)+'</td><td>'+fmt(cc.other)+'</td><td>'+fmt(cc.tax)+'</td><td class="'+(cc.post<0?'neg':'pos')+'">'+fmt(cc.post)+'</td><td>'+fmt(run)+'</td></tr>'}
  $('monthTable').innerHTML=th;
@@ -325,15 +286,15 @@ function renderOrders(){var m=M();if(!$('ordDay').value)$('ordDay').value=curDay
  m.orders.forEach(function(o,i){var a=ordAmt(o);tot+=a;if(o.status==='待叫貨'||o.status==='已叫貨')pending+=a;if(o.status!=='已付款')unpaid+=a;
   h+='<tr><td><input type="checkbox" data-ord-chk="'+i+'"></td><td>'+esc(o.day)+' 日</td><td>'+esc(o.supplier||'')+'</td><td>'+esc(o.category||'')+'</td><td>'+esc(o.item)+'</td><td>'+esc(o.qty)+' '+esc(o.unit||'')+'</td><td>'+fmt(num(o.price))+'</td><td>'+fmt(a)+'</td>'
   +'<td><select data-ord-status="'+i+'">'+['待叫貨','已叫貨','已到貨','已付款'].map(function(x){return '<option'+(o.status===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'
-  +'<td>'+(o.posted?'已轉支出':'<button type="button" data-ord-post="'+i+'">轉入熱炒食材成本</button>')+'</td></tr>'});
+  +'<td>'+(o.posted?'已轉支出':'<button type="button" data-ord-post="'+i+'">轉入食材支出</button>')+'</td></tr>'});
  if(!m.orders.length)h+='<tr><td colspan="10">尚無叫貨紀錄</td></tr>';
  $('ordTable').innerHTML=h;
  $('ordSum').innerHTML=card('叫貨總金額',fmt(tot))+card('待到貨金額',fmt(pending))+card('未付款金額',fmt(unpaid))+card('叫貨筆數',m.orders.length);}
 function dailyText(){var m=M(),d=m.days[curDay],c=calc(d),cum=monthCalc(curDay);
- return (m.shop||'熱炒店')+' 熱炒日報 '+curMonth+'-'+curDay+'\n營業額 '+fmt(c.rev)+'（刷卡 '+fmt(num(d.card))+'／現金 '+fmt(num(d.cash))+'／其他 '+fmt(num(d.otherInc))+'）\n來客數 '+fmt(c.people)+' 客單價 '+(c.people?fmt(c.rev/c.people):'—')
- +'\n熱炒食材成本 '+fmt(c.food)+' 非熱炒食材成本 '+fmt(c.other)+' 支出合計 '+fmt(c.exp)
+ return (m.shop||'小店')+' 日報表 '+curMonth+'-'+curDay+'\n營業額 '+fmt(c.rev)+'（刷卡 '+fmt(num(d.card))+'／現金 '+fmt(num(d.cash))+'／其他 '+fmt(num(d.otherInc))+'）\n用餐人數 '+fmt(c.people)+' 客單價 '+(c.people?fmt(c.rev/c.people):'—')
+ +'\n食材成本 '+fmt(c.food)+' 非食材成本 '+fmt(c.other)+' 支出合計 '+fmt(c.exp)
  +'\n稅金5% '+fmt(c.tax)+' 稅前利潤 '+fmt(c.pre)+' 稅後利潤 '+fmt(c.post)
- +'\n熱炒食材成本率 '+(c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
+ +'\n食材成本率 '+(c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
  +byName([d],'food').concat(byName([d],'other')).map(function(x){return '\n  '+x[0]+' '+fmt(x[1])}).join('')
  +'\n本月累計營業額 '+fmt(cum.rev)+' 累計稅後利潤 '+fmt(cum.post);}
 function renderDaily(){$('dailyReport').innerHTML='<pre style="white-space:pre-wrap;font:inherit">'+esc(dailyText())+'</pre>'}
@@ -363,25 +324,25 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-day]
    var day=Math.min(31,Math.max(1,num(o.day)||curDay));
    m.days[day].lines.push({g:'food',n:o.item,a:ordAmt(o)});addItem('food',o.item);
    o.posted=true;if(o.status==='待叫貨'||o.status==='已叫貨')o.status='已到貨';
-   save();render();alert('已轉入 '+day+' 日熱炒食材成本')}}});
+   save();render();alert('已轉入 '+day+' 日食材支出')}}});
 function csvCell(v){var t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
 function download(name,text,type){var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
-$('csvBtn').onclick=function(){var m=M(),lines=['月份,店名,日期,刷卡,現金,其他收入,營業額,來客數,熱炒食材成本,非熱炒食材成本,支出合計,稅金5%,扣稅後收入,稅前利潤,稅後利潤'];
+$('csvBtn').onclick=function(){var m=M(),lines=['月份,店名,日期,刷卡,現金,其他收入,營業額,用餐人數,食材成本,非食材成本,支出合計,稅金5%,扣稅後收入,稅前利潤,稅後利潤'];
  for(var i=1;i<=31;i++){var d=m.days[i],c=calc(d);
   lines.push([csvCell(curMonth),csvCell(m.shop||''),i,num(d.card),num(d.cash),num(d.otherInc),c.rev,c.people,c.food,c.other,c.exp,c.tax,c.after,c.pre,c.post].join(','))}
- download('熱炒損益-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
-$('bakBtn').onclick=function(){meta().lastDownload=Date.now();save();download('熱炒POS備份-'+curMonth+'.json',JSON.stringify(DB,null,2),'application/json');renderBackup()};
+ download('損益表-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
+$('bakBtn').onclick=function(){meta().lastDownload=Date.now();save();download('損益表備份-'+curMonth+'.json',JSON.stringify(DB,null,2),'application/json');renderBackup()};
 $('impBtn').onclick=function(){$('impFile').click()};
-$('impFile').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>5*1024*1024){alert('備份檔太大，請選正確的熱炒POS備份檔。');this.value='';return}var r=new FileReader();
+$('impFile').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>5*1024*1024){alert('備份檔太大，請選正確的損益表備份檔。');this.value='';return}var r=new FileReader();
  r.onload=function(){try{var data=JSON.parse(r.result);if(!data||typeof data!=='object'||Array.isArray(data))throw 0;
   var keys=Object.keys(data).filter(function(k){return /^\d{4}-\d{2}$/.test(k)});if(!keys.length)throw 0;
   keys.forEach(function(k){var m=data[k];if(!m||typeof m!=='object'||!m.days||typeof m.days!=='object')throw 0;
    for(var i=1;i<=31;i++){if(!m.days[i]||typeof m.days[i]!=='object')m.days[i]=blankDay()}
    if(!Array.isArray(m.orders))m.orders=[];m.orders=m.orders.slice(0,5000)});
   if(!confirm('匯入會覆蓋這台裝置現有的損益資料，確定？'))return;
-  DB=data;save();render();alert('匯入完成')}catch(e){alert('這個檔案讀不了，請選熱炒POS備份檔。')}};
+  DB=data;save();render();alert('匯入完成')}catch(e){alert('這個檔案讀不了，請選損益表備份檔。')}};
  r.readAsText(f);this.value=''};
 $('resetBtn').onclick=function(){if(confirm('確定把 '+curMonth+' 全部歸零？刪掉不能復原。')){
  DB[curMonth]=blankMonth();save();render()}};
@@ -480,7 +441,7 @@ document.addEventListener('fullscreenchange',function(){
  if(document.activeElement)document.activeElement.blur();
  document.documentElement.style.display='none';window.close();location.replace('recipes.html')});
 
-var PICK=['蛤蜊','蝦','透抽','鮮魚','蚵仔','豬肉片','松阪豬','五花肉','雞腿','雞翅','牛肉片','羊肉','高麗菜','空心菜','九層塔','蒜頭','辣椒','薑','蔥','雞蛋','豆腐','白飯','油麵','啤酒','汽水','沙茶醬','醬油膏','米酒'];
+var PICK=['牛肉','豬肉','雞肉','海鮮','蔬菜','水果','蛋奶','米麵糧食','食用油','調料','乾貨','冷凍食品','飲品','主廚雜支','其他食材'];
 function items(g){if(!DB._items)DB._items={food:PICK.slice(),other:OTHER.slice()};return DB._items[g]}
 function addItem(g,n){if(n&&items(g).indexOf(n)<0)items(g).push(n)}
 function upgrade(m){for(var i=1;i<=31;i++){var d=m.days[i];if(!d.lines)d.lines=[];['food','other'].forEach(function(g){var v=d[g]||{};Object.keys(v).forEach(function(k){if(num(v[k])){var n=m[g+'Names'][k]||'未命名';d.lines.push({g:g,n:n,a:num(v[k])});addItem(g,n)}});d[g]={}})}}
@@ -518,12 +479,12 @@ function renderPL(){var m=M(),d=m.days[curDay],all=Object.values(m.days),c=calc(
  function head(n){return '<tr class="h"><td>'+n+'</td><td>'+curDay+' 日</td><td>本月累計</td><td>占營收</td></tr>'}
  var h=head('營業收入');[['刷卡','card'],['現金','cash'],['其他收入','otherInc']].forEach(function(x){h+=tr(x[0],num(d[x[1]]),all.reduce(function(s,y){return s+num(y[x[1]])},0))});
  h+=tr('收入合計',c.rev,t.rev,'t');
- [['food','熱炒食材成本'],['other','非熱炒食材成本']].forEach(function(x){var day=new Map(byName([d],x[0]));h+=head(x[1]);
+ [['food','食材支出'],['other','非食材支出']].forEach(function(x){var day=new Map(byName([d],x[0]));h+=head(x[1]);
   byName(all,x[0]).sort(function(a,b){return b[1]-a[1]}).forEach(function(y){h+=tr(y[0],day.get(y[0])||0,y[1])});h+=tr(x[1]+'合計',c[x[0]],t[x[0]],'t')});
  h+=head('損益')+tr('支出合計',c.exp,t.exp)+tr('稅前利潤',c.pre,t.pre)+tr('稅金 5%',c.tax,t.tax)+tr('稅後利潤',c.post,t.post,'t');
  $('plTable').innerHTML=h}
 function renderBar(){var c=calc(M().days[curDay]),t=monthCalc(31);
- $('bar').innerHTML=[['今日營業額',c.rev],['熱炒食材成本',c.food],['非熱炒食材成本',c.other],['稅金 5%',c.tax],['稅前利潤',c.pre],['稅後利潤',c.post],['本月稅後累計',t.post]].map(function(x){return '<div>'+x[0]+'<b>'+fmt(x[1])+'</b></div>'}).join('')}
+ $('bar').innerHTML=[['今日營業額',c.rev],['食材支出',c.food],['非食材支出',c.other],['稅金 5%',c.tax],['稅前利潤',c.pre],['稅後利潤',c.post],['本月稅後累計',t.post]].map(function(x){return '<div>'+x[0]+'<b>'+fmt(x[1])+'</b></div>'}).join('')}
 function goDate(y,m,d){curMonth=y+'-'+String(m).padStart(2,'0');curDay=d;closeMenu();render()}
 $('date').onchange=function(){var p=this.value.split('-').map(Number);if(p[0]>=2000)goDate(p[0],p[1],p[2])};
 document.querySelectorAll('[data-shift]').forEach(function(b){b.onclick=function(){var p=curMonth.split('-').map(Number),x=new Date(p[0],p[1]-1,curDay+Number(b.dataset.shift));goDate(x.getFullYear(),x.getMonth()+1,x.getDate())}});
@@ -533,7 +494,7 @@ document.querySelectorAll('[data-shift]').forEach(function(b){b.onclick=function
  function el(tag,id){var x=document.createElement(tag);if(id)x.id=id;return x}
  var main=document.querySelector('main'),secs=[].slice.call(main.querySelectorAll('section'));
  var top=el('header','top'),mid=el('div','mid'),pane=el('div','pane'),pad=el('div','pad');
- top.innerHTML='<b>🔥 熱炒店 POS</b>';
+ top.innerHTML='<b>營業日報 POS</b>';
  top.appendChild(document.querySelector('.datebar'));top.appendChild(document.querySelector('.tabs'));
  [['匯出本月','csvBtn'],['設定自動備份',''],['備份','bakBtn'],['還原','impBtn']].forEach(function(x){var b=el('button',x[1]?'':'auto');b.type='button';b.textContent=x[0];
   b.onclick=x[1]?function(){$(x[1]).click()}:setupBak;top.appendChild(b)});
@@ -574,7 +535,7 @@ var dir=null,chain=Promise.resolve();
 function store(mode){return new Promise(function(ok,no){var r=indexedDB.open('abei_profit_bak',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){ok(r.result.transaction('k',mode).objectStore('k'))};r.onerror=no})}
 function mark(t){var b=$('auto');if(b){b.textContent=t;b.className=t.indexOf('✅')===0?'':'warn'}}
 async function writeBak(){if(!dir)return;try{if(await dir.queryPermission({mode:'readwrite'})!=='granted')return mark('⚠ 按此恢復備份');
- var f=await dir.getFileHandle('熱炒POS備份_'+new Date().toLocaleDateString('sv')+'.json',{create:true}),w=await f.createWritable();await w.write(JSON.stringify(DB));await w.close();
+ var f=await dir.getFileHandle('損益表備份_'+new Date().toLocaleDateString('sv')+'.json',{create:true}),w=await f.createWritable();await w.write(JSON.stringify(DB));await w.close();
  mark('✅ 已備份 '+new Date().toLocaleTimeString('zh-TW',{hour12:false}))}catch(e){mark('⚠ 備份失敗，按此重設')}}
 function autoBak(){if(chain)chain=chain.then(writeBak)}
 async function setupBak(){if(!window.showDirectoryPicker)return alert('這個瀏覽器不支援，請用電腦版 Chrome 或 Edge。');
@@ -582,77 +543,5 @@ async function setupBak(){if(!window.showDirectoryPicker)return alert('這個瀏
   dir=await window.showDirectoryPicker({mode:'readwrite'});(await store('readwrite')).put(dir,'dir');autoBak()}catch(e){}}
 store('readonly').then(function(o){var r=o.get('dir');r.onsuccess=function(){dir=r.result||null;if(dir)autoBak()}}).catch(function(){});
 if(DEMO){$('demoBanner').hidden=false;var idleT;var idleReset=function(){clearTimeout(idleT);idleT=setTimeout(function(){DB={};try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}location.replace('profit.html')},5*60*1000)};['pointerdown','keydown','input','touchstart'].forEach(function(ev){document.addEventListener(ev,idleReset,true)});idleReset()}
-
-/* ===== 熱炒店 POS：菜卡、開桌、廚房單、結帳入損益 ===== */
-var HOT_MENU=[
-['招牌熱炒',[['三杯雞',280],['宮保雞丁',260],['糖醋排骨',280],['客家小炒',260],['蔥爆牛肉',320],['沙茶羊肉',320],['麻婆豆腐',220],['回鍋肉',260]]],
-['海鮮',[['炒蛤蜊',280],['蒜蓉蒸蝦',380],['椒鹽透抽',320],['清蒸鮮魚',420],['蚵仔煎蛋',260],['薑絲炒大腸',280],['鳳梨蝦球',360],['塔香海瓜子',300]]],
-['肉類禽類',[['蒜泥白肉',260],['松阪豬炒蒜苗',340],['鹹酥雞',240],['椒麻雞',280],['京都排骨',300],['鐵板牛柳',380],['孜然羊肉',340],['蔥油雞',300]]],
-['青菜蛋豆',[['炒高麗菜',160],['炒空心菜',160],['蒜炒水蓮',200],['菜脯蛋',180],['蔥花蛋',160],['紅燒豆腐',200],['皮蛋豆腐',180],['炒山蘇',220]]],
-['湯品鍋物',[['蛤蜊湯',220],['酸菜白肉鍋',520],['麻油雞湯',420],['味噌魚湯',280],['玉米排骨湯',260],['苦瓜排骨湯',260],['薑母鴨',680],['羊肉爐',680]]],
-['主食',[['肉絲炒飯',160],['蝦仁炒飯',200],['什錦炒麵',180],['沙茶炒麵',180],['炒米粉',160],['白飯',20],['炒烏龍麵',200],['蚵仔麵線',180]]],
-['炸物小菜',[['炸豆腐',160],['鹽酥杏鮑菇',200],['炸花枝丸',220],['皮蛋地瓜葉',220],['涼拌小黃瓜',120],['滷味拼盤',280],['炸雞翅',240],['月亮蝦餅',320]]],
-['飲料酒水',[['台灣啤酒',80],['生啤酒',120],['高粱酒',450],['汽水',40],['冬瓜茶',50],['烏梅汁',60],['礦泉水',30],['熱茶壺',60]]]];
-var hotCat='全部',hotTable='1';
-function hotTables(){if(!DB._tables)DB._tables={};return DB._tables}
-function hotCur(){var t=hotTables();if(!t[hotTable])t[hotTable]={people:2,note:'',items:{}};return t[hotTable]}
-function hotPrice(name,base){var p=(DB._menuPrices||{})[name];return p==null?base:num(p)}
-function hotDish(name){for(var i=0;i<HOT_MENU.length;i++)for(var j=0;j<HOT_MENU[i][1].length;j++)if(HOT_MENU[i][1][j][0]===name)return HOT_MENU[i][1][j];return null}
-function hotTotal(){var c=hotCur(),t=0;Object.keys(c.items).forEach(function(n){var d=hotDish(n);if(d)t+=hotPrice(n,d[1])*c.items[n]});return t}
-function renderHot(){
- var names=['1','2','3','4','5','6','7','8','9','10','11','12','外帶','吧台'];
- $('hotTables').innerHTML=names.map(function(n){var t=hotTables()[n],cnt=t?Object.values(t.items).reduce(function(a,b){return a+b},0):0;
-  return '<button type="button" data-hot-table="'+n+'" class="'+(n===hotTable?'on ':'')+(cnt?'busy':'')+'">'+(isNaN(+n)?n:'第 '+n+' 桌')+'<small>'+(cnt?cnt+' 道・$'+fmt(Object.keys(t.items).reduce(function(s,k){var d=hotDish(k);return s+(d?hotPrice(k,d[1])*t.items[k]:0)},0)):'空桌')+'</small></button>'}).join('');
- var cats=['全部'].concat(HOT_MENU.map(function(x){return x[0]}));
- $('hotCats').innerHTML=cats.map(function(c){return '<button type="button" data-hot-cat="'+c+'" class="'+(c===hotCat?'on':'')+'">'+c+'</button>'}).join('');
- var q=($('hotSearch').value||'').trim(),cur=hotCur(),sold=DB._soldout||[];
- var html='';
- HOT_MENU.forEach(function(g){if(hotCat!=='全部'&&g[0]!==hotCat)return;g[1].forEach(function(d){
-  if(q&&d[0].indexOf(q)<0)return;var out=sold.indexOf(d[0])>=0,qty=cur.items[d[0]]||0;
-  html+='<div class="dish'+(out?' soldout':'')+'" data-dish="'+esc(d[0])+'"><span class="cat">'+g[0]+(out?'・售完':'')+'</span><b>'+esc(d[0])+'</b><span class="price">$'+fmt(hotPrice(d[0],d[1]))+'</span><div class="qtyrow"><button type="button" data-hot-minus="'+esc(d[0])+'" aria-label="減少">−</button><output>'+qty+'</output><button type="button" data-hot-plus="'+esc(d[0])+'" aria-label="加入">＋</button></div></div>'})});
- $('hotDishes').innerHTML=html||'<p>找不到這道菜，換個關鍵字。</p>';
- $('hotCartTitle').textContent=(isNaN(+hotTable)?hotTable:'第 '+hotTable+' 桌')+'・點菜單';
- if(document.activeElement!==$('hotPeople'))$('hotPeople').value=cur.people||0;
- if(document.activeElement!==$('hotNote'))$('hotNote').value=cur.note||'';
- var rows=Object.keys(cur.items).filter(function(n){return cur.items[n]>0}).map(function(n){var d=hotDish(n),pr=d?hotPrice(n,d[1]):0;
-  return '<tr><td>'+esc(n)+'</td><td>×'+cur.items[n]+'</td><td>$'+fmt(pr*cur.items[n])+'</td></tr>'}).join('');
- $('hotCart').innerHTML='<table>'+(rows||'<tr><td>尚未點菜，點左邊菜卡加菜。</td></tr>')+'</table>';
- $('hotTotal').textContent='$'+fmt(hotTotal());
- var m=M();if(!Array.isArray(m.sales))m.sales=[];
- var rank={};m.sales.filter(function(x){return x.day===curDay}).forEach(function(x){Object.keys(x.items||{}).forEach(function(n){rank[n]=(rank[n]||0)+x.items[n]})});
- var rr=Object.keys(rank).sort(function(a,b){return rank[b]-rank[a]}).slice(0,12);
- $('hotRank').innerHTML=rr.length?'<table><tr><th>菜名</th><th>今日份數</th></tr>'+rr.map(function(n){return '<tr><td>'+esc(n)+'</td><td>'+rank[n]+'</td></tr>'}).join('')+'</table>':'<p class="note">今天結帳後，這裡自動排行熱賣菜。</p>';
-}
-document.addEventListener('click',function(e){
- var tb=e.target.closest('[data-hot-table]');if(tb){hotTable=tb.dataset.hotTable;renderHot();return}
- var cb=e.target.closest('[data-hot-cat]');if(cb){hotCat=cb.dataset.hotCat;renderHot();return}
- var plus=e.target.closest('[data-hot-plus]'),minus=e.target.closest('[data-hot-minus]');
- if(plus||minus){var n=(plus||minus).dataset.hotPlus||(plus||minus).dataset.hotMinus,cur=hotCur();
-  if(plus&&(DB._soldout||[]).indexOf(n)>=0){alert(n+' 已售完');return}
-  cur.items[n]=Math.max(0,(cur.items[n]||0)+(plus?1:-1));if(!cur.items[n])delete cur.items[n];save();renderHot();return}
- var dish=e.target.closest('.dish'),mode=$('hotManage')&&$('hotManage').value;
- if(dish&&mode){var name=dish.dataset.dish,d=hotDish(name);
-  if(mode==='price'){var v=prompt(name+' 新菜價（元）',hotPrice(name,d[1]));if(v!=null&&num(v)>=0){if(!DB._menuPrices)DB._menuPrices={};DB._menuPrices[name]=num(v);save();renderHot()}}
-  if(mode==='soldout'){if(!DB._soldout)DB._soldout=[];var i=DB._soldout.indexOf(name);if(i>=0)DB._soldout.splice(i,1);else DB._soldout.push(name);save();renderHot()}}
-});
-document.addEventListener('input',function(e){
- if(e.target.id==='hotSearch')renderHot();
- if(e.target.id==='hotPeople'){hotCur().people=num(e.target.value);save()}
- if(e.target.id==='hotNote'){hotCur().note=e.target.value;save()}
-});
-$('hotClear').onclick=function(){if(confirm('清掉這一桌點菜單？')){hotTables()[hotTable]={people:2,note:'',items:{}};save();renderHot()}};
-$('hotKitchen').onclick=function(){var cur=hotCur(),lines=Object.keys(cur.items).map(function(n){return n+' ×'+cur.items[n]});
- if(!lines.length){alert('尚未點菜');return}
- copyText('🔥 熱炒廚房單 '+(isNaN(+hotTable)?hotTable:'第 '+hotTable+' 桌')+'・'+cur.people+' 人\n'+lines.join('\n')+(cur.note?'\n備註：'+cur.note:''))};
-$('hotCheckout').onclick=function(){var cur=hotCur(),total=hotTotal();
- if(!total){alert('尚未點菜，不能結帳');return}
- var pay=$('hotPay').value,people=num($('hotPeople').value);
- if(!confirm((isNaN(+hotTable)?hotTable:'第 '+hotTable+' 桌')+' 結帳 $'+fmt(total)+'，入今日營收？'))return;
- var m=M(),d=m.days[curDay];d[pay]=num(d[pay])+total;d.people=num(d.people)+people;
- if(!Array.isArray(m.sales))m.sales=[];
- m.sales.push({day:curDay,table:hotTable,people:people,pay:pay,total:total,items:Object.assign({},cur.items),note:cur.note||'',time:new Date().toISOString()});
- hotTables()[hotTable]={people:2,note:'',items:{}};save();render();showTab('pos');alert('結帳完成 $'+fmt(total)+'，已入今日營收。')};
-var _hotRender=render;render=function(keep){_hotRender(keep);renderHot()};
-
-render();showTab('pos');
+render();showTab('in');
 </script></body></html>
