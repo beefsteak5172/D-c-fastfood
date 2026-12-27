@@ -74,4 +74,4 @@ document.getElementById('print').addEventListener('click',function(){window.prin
 fillPos();gen();
 </script>
 <script src="abei-guard.js"></script>
-</body></html>
+<button id="fsBtn" style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:12px 16px;border:0;border-radius:999px;background:#9a3412;color:#fff;font-size:16px">⛶ 全螢幕</button><script>document.getElementById('fsBtn').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){})};document.addEventListener('fullscreenchange',function(){document.getElementById('fsBtn').textContent=document.fullscreenElement?'退出全螢幕':'⛶ 全螢幕'});</script></body></html>
