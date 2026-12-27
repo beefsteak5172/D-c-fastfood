@@ -91,8 +91,18 @@ function lock(){const ro=tab==='db';document.querySelectorAll('section input,sec
  $('copy').textContent=ro?'＋ 收到我的配方 Add':'複製 Copy';$('copy').className=ro?'on':'';$('del').hidden=ro;
  document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab===tab?'on':'')}
 function show(){if(tab!=='db')sync(cur);view();for(const [id,k] of [['name','n'],['c','c'],['pax','p'],['price','s'],['text','t']])$(id).value=cur[k]??'';ings();lock();totals();list()}
-function totals(){const t=cur.i.reduce((a,x)=>a+sub(x),0),p=n(cur.p)||1,e=t/p,miss=cur.i.filter(x=>x[0]&&!n(x[3])).length;
- $('f').innerHTML=[['整份成本 Batch cost',t.toFixed(0)],['每份成本 Per portion',e.toFixed(1)],['成本率 Food cost %',n(cur.s)?(e/cur.s*100).toFixed(1)+'%':'—'],['每份毛利 Margin',n(cur.s)?(cur.s-e).toFixed(1):'—'],['缺單價 No price',miss+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')}
+/* 前端殼：配方成本邏輯在後端 Worker，算完回傳不保存 */
+let _rt=null,_rhash='';
+function totals(){const items=cur.i.map(x=>({name:x[0],qty:n(x[1]),unitPrice:n(x[3]),lossRate:n(x[4])}));
+ const payload={action:'calcRecipe',data:{items,portions:n(cur.p)||1,sellPrice:n(cur.s)}};
+ const h=JSON.stringify(payload);if(h===_rhash)return;_rhash=h;
+ clearTimeout(_rt);_rt=setTimeout(()=>{
+ fetch('https://abei-claim-proxy.tobehonesttw.workers.dev/',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+ .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;
+  document.querySelectorAll('#ings .s').forEach((td,i)=>{if(j.subs&&j.subs[i]!=null)td.textContent=(+j.subs[i]).toFixed(1)});
+  $('f').innerHTML=[['整份成本 Batch cost',(+j.totalCost).toFixed(0)],['每份成本 Per portion',(+j.perPortion).toFixed(1)],['成本率 Food cost %',n(cur.s)?(+j.costRate).toFixed(1)+'%':'—'],['每份毛利 Margin',n(cur.s)?(+j.margin).toFixed(1):'—'],['缺單價 No price',j.missPrice+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')})
+ .catch(()=>{$('f').innerHTML='<div>後端計算連不上，請檢查網路後再輸入一次</div>';_rhash=''});
+ },350)}
 function keep(){S.r[cur.id]=cur;save();totals()}
 const open=r=>{cur=JSON.parse(JSON.stringify(r));show()};
 const create=r=>{tab='my';r.id='u'+Date.now();S.r[r.id]=r;save();$('q').value='';$('cat').value='';cats();open(r);$('name').focus()};

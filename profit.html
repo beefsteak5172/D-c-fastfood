@@ -237,16 +237,25 @@ function autoSnapshot(){try{var key=K+'_snap',arr=JSON.parse(localStorage.getIte
 function meta(){if(!DB._meta)DB._meta={lastDownload:0,every:3};return DB._meta}
 function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
 function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
-function calc(d){var rev=num(d.card)+num(d.cash)+num(d.otherInc),food=0,other=0,i;
- (d.lines||[]).forEach(function(l){if(l.g==='food')food+=num(l.a);else other+=num(l.a)});
- var tax=Math.round(rev*0.05),after=rev-tax,exp=food+other;
- return{rev:rev,food:food,other:other,exp:exp,tax:tax,after:after,pre:rev-exp,post:after-exp,people:num(d.people)}}
-function monthCalc(upto){var m=M(),t={rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0};
- for(var i=1;i<=(upto||31);i++){var c=calc(m.days[i]);for(var k in t)t[k]+=c[k]}return t}
+/* 前端殼：損益邏輯在後端 Worker，算完回傳不保存；前端只顯示 */
+var CALC_URL='https://abei-claim-proxy.tobehonesttw.workers.dev/';
+var _calcCache={perDay:{},month:null},_calcTimer=null,_calcBusy=false,_calcHash='';
+function calc(d){return _calcCache.perDay[curDay]||{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
+function monthCalc(upto){return _calcCache.month||{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
+function requestCalc(){clearTimeout(_calcTimer);_calcTimer=setTimeout(function(){
+ if(_calcBusy){requestCalc();return}_calcBusy=true;
+ var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:d.lines}}
+ var h=JSON.stringify(days);if(h===_calcHash){_calcBusy=false;return}_calcHash=h;
+ fetch(CALC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcProfit',data:{days:days}})})
+ .then(function(r){return r.json()}).then(function(j){_calcBusy=false;
+   if(j&&j.ok){_calcCache={perDay:j.perDay,month:j.month};render(true)}
+   else{var e=$('daySum');if(e)e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>'}})
+ .catch(function(){_calcBusy=false;var e=$('daySum');if(e)e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>'});
+},350)}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function card(label,val,cls){return '<div class="card">'+label+'<b class="'+(cls||'')+'">'+val+'</b></div>'}
-function render(keep){
+function render(keep){requestCalc();
  var m=M(),d=m.days[curDay];
  $('shop').value=m.shop||'';$('month').value=curMonth;
  $('date').value=curMonth+'-'+String(curDay).padStart(2,'0');
