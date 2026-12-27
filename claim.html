@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-kitchenfull1">
+<meta name="abei-claim-version" content="2026.12.27-trial2">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -32,7 +32,7 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 <button class="tool" data-code="C"><b>C 小店損益表</b><small>只能用電腦</small></button>
 <button class="tool" data-code="D"><b>D 配方表</b><small>電腦為主・手機可查</small></button>
 </div>
-<div id="status" style="margin-top:12px"></div>
+<div id="trialBox" style="margin-top:12px;text-align:center"></div><div id="status" style="margin-top:12px"></div>
 <p id="result"></p><p class="note" id="diag"></p>
 </main>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -81,6 +81,7 @@ function refresh(){
   st.className="";st.textContent="";
 }
 applySingle();showFsGate();
+(function(){if(!selected)return;var box=$("trialBox");var urls={C:"profit.html?demo=1&trial=1",D:"recipe-table.html?trial=1"};if(urls[selected]){box.innerHTML='<a href="'+urls[selected]+'" target="_self"><button type="button" class="ghost">▶ 先體驗（每天限2次）</button></a><p class="note">體驗不算領用、不扣領用次數；每個工具每天只能體驗 2 次。</p>';}else if(selected==="A"||selected==="B"){box.innerHTML='<p class="note">體驗版：領用開啟後可用體驗帳號登入試玩（A：a-try／2026，B：try-ledger／try123456），閒置 5 分鐘自動登出。每天體驗以 2 次為限。</p>';}else if(selected.charAt(0)==="K"){box.innerHTML='<p class="note">也可回 <a href="kitchen-tools.html">廚房記錄工具</a> 點「先體驗」，每個工具每天只能體驗 2 次，體驗不算領用。</p>';}})();
 refresh();
 
 function deviceId(){
@@ -91,7 +92,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-kitchenfull1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-trial2","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}

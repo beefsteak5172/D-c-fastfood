@@ -1,9 +1,25 @@
 
 var CLAIM_CODES={"stock": "K01", "expiry": "K02", "prep": "K03", "temp": "K04", "clean": "K05", "allergen": "K06", "shift": "K07", "waste": "K08", "order": "K09", "open": "K10", "close": "K11", "equip": "K12", "supplier": "K13", "taste": "K14", "complaint": "K15", "misc": "K16", "bucket": "K17", "leftover": "K18", "production": "K19", "sales": "K20", "receive": "K21", "oil": "K22", "license": "K23", "repair": "K24", "haccp": "K25", "utility": "K26", "peak": "K27"};
+window.ABEI_TRIAL=false;
 (function(){var code=CLAIM_CODES[window.MOD_ID];if(!code)return;
  var qs=new URLSearchParams(location.search),t=qs.get('t')||'';
  if(t){try{localStorage.setItem('abei-claim-token-'+code,t)}catch(e){}}
  var tok='';try{tok=localStorage.getItem('abei-claim-token-'+code)||''}catch(e){}
+ if(qs.get('trial')==='1'&&!tok){
+   // 體驗版：每個工具每天只能體驗 2 次（同一次開啟重新整理不重複扣）
+   var day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});
+   var key='abei-trial-'+code+'-'+day,used=0;
+   try{used=parseInt(localStorage.getItem(key)||'0',10)||0}catch(e){}
+   var sess='abei-trial-session-'+code;
+   var counted=false;try{counted=sessionStorage.getItem(sess)===day}catch(e){}
+   if(!counted){
+     if(used>=2){alert('這個工具今天已體驗 2 次，次數用完。請明天再體驗，或正式領用。');location.replace('kitchen-tools.html');return}
+     used++;try{localStorage.setItem(key,String(used));sessionStorage.setItem(sess,day)}catch(e){}
+   }
+   window.ABEI_TRIAL=true;window.ABEI_TRIAL_USED=used;
+   document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='background:#fee2e2;border:2px solid #b91c1c;border-radius:12px;padding:12px 16px;margin:12px;font-weight:700';b.textContent='體驗版：今天第 '+used+'／2 次體驗（每個工具每天限 2 次）。體驗資料與正式版分開，正式使用請領用。';document.body.insertBefore(b,document.body.firstChild);});
+   return;
+ }
  if(!tok){location.replace('claim.html?tool='+code);return}
  fetch('https://abei-claim-proxy.tobehonesttw.workers.dev/',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',toolCode:code,claimToken:tok})})
  .then(function(r){return r.json()}).then(function(d){if(!(d&&d.ok&&d.allowed))location.replace('claim.html?tool='+code)})
@@ -37,7 +53,7 @@ var MODS=[
 {id:'haccp',n:'🛡️ 食安自檢',d:'HACCP關鍵控制點：進貨、儲存、烹調、冷卻、復熱逐項檢查。',f:[['日期','date'],['控制點','select:進貨,儲存,烹調中心溫度,冷卻,復熱,供餐保溫,人員衛生'],['檢查結果','select:合格,不合格,已矯正'],['檢查人','text'],['矯正措施','text']]},
 {id:'utility',n:'💡 水電瓦斯',d:'每月水電瓦斯用量與金額，異常暴增早發現。',f:[['月份','text'],['項目','select:水,電,瓦斯'],['用量','number'],['金額','number'],['備註','text']]},
 {id:'peak',n:'📈 客流尖峰',d:'時段客數與營收，排班備料參考。',f:[['日期','date'],['時段','text'],['客數','number'],['營收','number'],['備註','text']]}];
-var cur=MODS.filter(function(m){return m.id===window.MOD_ID})[0]||MODS[0],KEY='abei-kitchen-tools-v1';
+var cur=MODS.filter(function(m){return m.id===window.MOD_ID})[0]||MODS[0],KEY=window.ABEI_TRIAL?'abei-kitchen-tools-trial-v1':'abei-kitchen-tools-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
