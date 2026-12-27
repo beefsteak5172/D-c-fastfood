@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-claim-proxy.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'"><title>🥩 物料評估表第二版｜廚房記錄工具箱</title><script src="fs-lock.js?v=fs2" data-unsupported="allow"></script><script src="abei-guard.js" defer></script><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui;background:#fff7ec;color:#3b2412}header{padding:18px;background:#fff;border-bottom:3px solid #f97316}main{max-width:1150px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #fed7aa;border-radius:18px;padding:16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}label{font-weight:700;display:block}input,select{width:100%;padding:12px;margin-top:6px;border:2px solid #fdba74;border-radius:12px;font-size:17px}.btn{background:#ea580c;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:18px;cursor:pointer;margin:8px 6px 0 0}.btn2{background:#fff;color:#9a3412;border:2px solid #fdba74}table{width:100%;border-collapse:collapse}th,td{border:1px solid #fed7aa;padding:9px;text-align:left}th{background:#ffedd5}.small{color:#7c4a21}.del{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}.stat{display:inline-block;background:#ffedd5;border-radius:12px;padding:10px;margin:4px;font-weight:700}#trial{color:#b91c1c;font-weight:700}#preview{background:#fff3e0;border-radius:12px;padding:14px;line-height:1.8;font-size:17px;margin-top:12px}h3{margin:18px 0 8px}@media print{header,.noprint{display:none}}</style></head><body>
+<header><h1>🥩 物料評估表第二版</h1><p>❤ 點燃生命之火・幫助需要幫助的人<br>免費無償供應，不收捐款。買進多少錢、退冰剩多少、去筋去肥油後淨重多少、實際每公斤多少錢，每次紀錄留存，跟上次、跟不同廠商國家自動比較差異。資料只存這台裝置，可匯出備份。實測為準，不編造參考值。</p><p id="trial"></p></header><main>
+<section class="card noprint" id="form"><h2>新增一次實測</h2>
+<h3>一、買進資料</h3><div class="grid">
+<label>日期<input id="f_date" type="date"></label>
+<label>品名（必填）<input id="f_item" value="菲力" placeholder="例如：菲力、鮭魚、高麗菜"></label>
+<label>類別<select id="f_cat"><option>肉類</option><option>海鮮</option><option>蔬果</option><option>冷凍品</option><option>乳製品</option><option>乾貨</option><option>其他</option></select></label>
+<label>廠商<input id="f_supplier" placeholder="哪一家廠商"></label>
+<label>國家／產地<input id="f_country" placeholder="美國、澳洲、紐西蘭、台灣…"></label>
+<label>等級／部位規格<input id="f_grade" placeholder="Choice 整條、草飼、冷凍去骨…"></label>
+<label>批號<input id="f_batch"></label>
+<label>效期<input id="f_expiry" type="date"></label>
+<label>保存方式<select id="f_storage"><option>冷凍</option><option>冷藏</option><option>常溫</option></select></label>
+<label>買進重量（克）<input id="f_buyG" type="number" step="any" value="1000"></label>
+<label>買進金額（元）<input id="f_buyPrice" type="number" step="any" placeholder="1公斤買多少錢就填多少"></label>
+<label>冰衣／含水（%）<input id="f_glaze" type="number" step="any" value="0"></label>
+</div>
+<h3>二、退冰後剩多少</h3><div class="grid">
+<label>退冰方式<select id="f_thawMethod"><option>冷藏退冰</option><option>流水退冰</option><option>室溫退冰</option><option>微波退冰</option><option>不需退冰</option></select></label>
+<label>退冰時間（小時）<input id="f_thawH" type="number" step="any"></label>
+<label>退冰後重量（克）<input id="f_thawG" type="number" step="any" placeholder="照實秤"></label>
+</div>
+<h3>三、修整：去筋、去肥油、去骨、去皮、挑壞</h3><div class="grid">
+<label>去筋（克）<input id="f_trimTendon" type="number" step="any" value="0"></label>
+<label>去肥油（克）<input id="f_trimFat" type="number" step="any" value="0"></label>
+<label>去骨（克）<input id="f_trimBone" type="number" step="any" value="0"></label>
+<label>去皮（克）<input id="f_trimSkin" type="number" step="any" value="0"></label>
+<label>挑壞／損傷（克）<input id="f_trimBad" type="number" step="any" value="0"></label>
+<label>其他修整（克）<input id="f_trimOther" type="number" step="any" value="0"></label>
+<label>淨重可用（克，可留空自動算）<input id="f_netG" type="number" step="any" placeholder="修整後照實秤最準"></label>
+<label>副產品利用<input id="f_byproduct" placeholder="筋膜熬湯、肥油煉油…"></label>
+</div>
+<h3>四、每份成本與售價</h3><div class="grid">
+<label>每份用多少克<input id="f_portionG" type="number" step="any" value="150"></label>
+<label>加熱方式<select id="f_cookMethod"><option>煎</option><option>烤</option><option>炒</option><option>煮</option><option>炸</option><option>蒸</option><option>不加熱</option></select></label>
+<label>加熱後重量（克，選填）<input id="f_cookG" type="number" step="any"></label>
+<label>每份售價（元，選填）<input id="f_sellPrice" type="number" step="any"></label>
+<label>目標成本率（%）<input id="f_targetRate" type="number" step="any" value="30"></label>
+<label>處理人工（分鐘，選填）<input id="f_laborMin" type="number" step="any" value="0"></label>
+<label>人工時薪（元）<input id="f_wage" type="number" step="any" value="200"></label>
+<label>備註<input id="f_note" placeholder="品質、口感、含水情形…"></label>
+</div>
+<div id="preview"></div>
+<button class="btn" id="add">＋ 保存這次紀錄</button>
+<button class="btn btn2" id="csv">匯出 CSV</button><button class="btn btn2" id="json">備份 JSON</button>
+<label class="btn btn2" style="display:inline-block">匯入備份<input id="imp" type="file" accept=".json" hidden></label>
+<button class="btn btn2" onclick="window.print()">列印</button>
+<p class="small">算法：退冰損耗＝（買進－退冰後）÷買進；出成率＝淨重÷買進；實際每公斤成本＝（買進金額＋處理人工）÷淨重公斤數。買價便宜不一定划算，要看實際成本。</p></section>
+<section class="card"><h2>歷史紀錄與差異比較</h2><div id="stats"></div>
+<input id="q" placeholder="搜尋品名、廠商、國家…">
+<div style="overflow-x:auto;margin-top:12px"><table id="tbl"></table></div>
+<h3>廠商／國家比較（依實際每公斤成本排序）</h3>
+<div style="overflow-x:auto"><table id="compare"></table></div>
+<h3>最近實際成本趨勢</h3><div id="trend"></div>
+<p class="small">清瀏覽器資料會清掉紀錄，請定期備份 JSON。一個禮拜後再測同品項，系統自動跟上次比差異。</p>
+<p><a href="kitchen-tools.html">← 回工具箱</a>　<a href="recipes.html">回主頁</a></p></section></main>
+<script src="kitchen-material.js?v=km1"></script></body></html>
