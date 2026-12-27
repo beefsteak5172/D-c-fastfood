@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-claim-proxy.tobehonesttw.workers.dev https://liff.line.me https://api.line.me https://access.line.me; object-src 'none'; base-uri 'none'">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-trial2">
+<meta name="abei-claim-version" content="2026.12.27-trial3">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -56,17 +56,17 @@ var selected="";try{var qs=new URLSearchParams(location.search);selected=qs.get(
 var inLine=/Line\//i.test(navigator.userAgent);
 function applySingle(){if(!selected)return;var g=$("tools");if(selected.charAt(0)==="K"&&!document.querySelector('[data-code="'+selected+'"]')){var b=document.createElement("button");b.className="tool";b.dataset.code=selected;b.innerHTML="<b></b><small>手機電腦可用・每月3次・間隔7天・換新舊作廢</small>";b.querySelector("b").textContent=(typeof NAMES!=="undefined"&&NAMES[selected])||selected;b.onclick=function(){if(busy)return;applySingle();if(needFs())showFsGate();else claimNow();};g.appendChild(b);}g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
 function needFs(){return !inLine&&document.documentElement.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement;}
-function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent="進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow();};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
+function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent=MODE==="trial"?"進入全螢幕並體驗登記":"進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow();};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
 document.addEventListener("fullscreenchange",function(){if(selected&&needFs()&&!busy)showFsGate();});
 var NAMES=Object.assign({A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"},{"K01": "📦 庫存盤點", "K02": "⏳ 保存期限", "K03": "🔪 備料清單", "K04": "🌡️ 溫度紀錄", "K05": "🧽 清潔排程", "K06": "🏷️ 過敏原標籤", "K07": "👥 員工班表", "K08": "🗑️ 耗損紀錄", "K09": "🛒 叫貨清單", "K10": "🌅 開店檢查", "K11": "🌙 收店檢查", "K12": "🔧 設備保養", "K13": "🚚 供應商", "K14": "👅 試味紀錄", "K15": "💬 客訴紀錄", "K16": "📌 雜項紀錄", "K17": "🌟 願望清單", "K18": "🍱 剩食紀錄", "K19": "🍲 生產存放", "K20": "💰 銷售剩餘", "K21": "📥 進貨驗收", "K22": "🛢️ 油品更換", "K23": "🪪 證照到期", "K24": "🛠️ 故障報修", "K25": "🛡️ 食安自檢", "K26": "💡 水電瓦斯", "K27": "📈 客流尖峰", "K28": "🗓️ 智慧排休表", "K29": "🥩 物料評估表第二版"});
 Object.assign(cfg,{"K01": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-stock.html", "K02": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-expiry.html", "K03": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-prep.html", "K04": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-temp.html", "K05": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-clean.html", "K06": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-allergen.html", "K07": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-shift.html", "K08": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-waste.html", "K09": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-order.html", "K10": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-open.html", "K11": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-close.html", "K12": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-equip.html", "K13": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-supplier.html", "K14": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-taste.html", "K15": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-complaint.html", "K16": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-misc.html", "K17": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-bucket.html", "K18": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-leftover.html", "K19": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-production.html", "K20": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-sales.html", "K21": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-receive.html", "K22": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-oil.html", "K23": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-license.html", "K24": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-repair.html", "K25": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-haccp.html", "K26": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-utility.html", "K27": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-peak.html", "K28": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-roster.html", "K29": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-material.html"});
-var busy=false;
+var busy=false;var MODE="claim";try{if(new URLSearchParams(location.search).get("trial")==="1")MODE="trial";if(sessionStorage.getItem("abei-claim-mode")==="trial"&&sessionStorage.getItem("abei-claim-pending"))MODE="trial";}catch(e){}
 function setBusy(v){busy=v;document.querySelectorAll(".tool").forEach(function(b){b.disabled=v;});}
 document.querySelectorAll(".tool").forEach(function(btn){
   btn.onclick=function(){
     if(busy)return;
     document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
-    btn.classList.add("sel");selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
+    btn.classList.add("sel");MODE="claim";selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
     applySingle();if(needFs())showFsGate();else claimNow();
   };
 });
@@ -81,7 +81,10 @@ function refresh(){
   st.className="";st.textContent="";
 }
 applySingle();showFsGate();
-(function(){if(!selected)return;var box=$("trialBox");var urls={C:"profit.html?demo=1&trial=1",D:"recipe-table.html?trial=1"};if(urls[selected]){box.innerHTML='<a href="'+urls[selected]+'" target="_self"><button type="button" class="ghost">▶ 先體驗（每天限2次）</button></a><p class="note">體驗不算領用、不扣領用次數；每個工具每天只能體驗 2 次。</p>';}else if(selected==="A"||selected==="B"){box.innerHTML='<p class="note">體驗版：領用開啟後可用體驗帳號登入試玩（A：a-try／2026，B：try-ledger／try123456），閒置 5 分鐘自動登出。每天體驗以 2 次為限。</p>';}else if(selected.charAt(0)==="K"){box.innerHTML='<p class="note">也可回 <a href="kitchen-tools.html">廚房記錄工具</a> 點「先體驗」，每個工具每天只能體驗 2 次，體驗不算領用。</p>';}})();
+(function(){if(!selected)return;var box=$("trialBox");
+box.innerHTML='<button type="button" class="ghost" id="trialBtn">▶ 先體驗（LINE 登入登記・每天限2次）</button><p class="note">體驗也要 LINE 登入登記：來幾次、體驗哪個都記在 Google，每天每個工具只能體驗 2 次，後端管次數。體驗不算領用、不扣領用次數。'+(selected==="A"||selected==="B"?"體驗帳號登記後顯示。":"")+'</p>';
+var tb=$("trialBtn");if(tb)tb.onclick=function(){if(busy)return;MODE="trial";if(needFs())showFsGate();else claimNow();};
+if(MODE==="trial"&&!needFs()){/*登入返回由pending接續；首次帶trial進來等使用者點體驗鈕或全螢幕鈕*/}})();
 refresh();
 
 function deviceId(){
@@ -92,7 +95,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-trial2","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-trial3","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -119,13 +122,13 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
   if(!configured()){refresh();return;}
   var st=$("status"),res=$("result");
   setBusy(true);res.innerHTML="";
-  st.className="";st.className="";st.textContent="已選 "+NAMES[selected]+"，正在做 LINE 確認，請稍候，不要重複點…";
+  st.className="";st.className="";st.textContent="已選 "+NAMES[selected]+(MODE==="trial"?"（體驗登記）":"")+"，正在做 LINE 確認，請稍候，不要重複點…";
   initLiff().then(function(){
     diag("LIFF初始化完成");
     if(!liff.isLoggedIn()){
       st.textContent="尚未登入 LINE，正在前往 LINE 登入，登入後會自動回本頁…";
-      try{sessionStorage.setItem("abei-claim-pending","1");}catch(e){}
-      liff.login({redirectUri:location.origin+location.pathname+"?tool="+selected});
+      try{sessionStorage.setItem("abei-claim-pending","1");sessionStorage.setItem("abei-claim-mode",MODE);}catch(e){}
+      liff.login({redirectUri:location.origin+location.pathname+"?tool="+selected+(MODE==="trial"?"&trial=1":"")});
       return null;
     }
     var idToken=liff.getIDToken();
@@ -134,7 +137,7 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
   }).then(function(idToken){
     if(!idToken)return null;
     st.textContent="身分確認完成，正在查領用登記…";
-    var claimData={idToken:idToken,toolCode:selected,deviceId:deviceId(),transport:"json",confirmReplace:confirmReplaceFlag};
+    var claimData={idToken:idToken,toolCode:selected,deviceId:deviceId(),transport:"json",confirmReplace:confirmReplaceFlag};if(MODE==="trial")claimData.action="trial";
 
     function parseBackend(t){
       try{return JSON.parse(t);}catch(e){}
@@ -183,6 +186,12 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
     var resultTool=data.tool||data.currentToolCode||data.toolCode||"";
     var resultExpiry=data.expiry||data.expiryDate||"";
     // 已領用的正是這一種（含重試查到同一筆）視同成功，不叫用戶重按
+    if(MODE==="trial"){setBusy(false);try{sessionStorage.removeItem("abei-claim-mode");}catch(e){}
+      if(data.allowed&&data.trialToken){st.className="ok";st.textContent=data.reason||"體驗登記完成，正在開啟…";
+        if(selected==="A"||selected==="B"){res.innerHTML='<p class="note">體驗登記完成（今天第 '+(data.trialCount||"")+'／2 次）。體驗帳號：'+(selected==="A"?"a-try／2026":"try-ledger／try123456")+'，請先正式領用開啟後用體驗帳號登入試玩，閒置 5 分鐘自動登出。</p>';}
+        else{var tu=cfg[selected]||"";if(tu)location.href=tu+(tu.indexOf("?")<0?"?":"&")+"trial=1&tt="+encodeURIComponent(data.trialToken)+"&tc="+(data.trialCount||"");}
+      }else{st.className="no";st.textContent=data.reason||"體驗登記未完成，請稍後再試。";}
+      diag("體驗登記完成");return;}
     if(data.needConfirm){setBusy(false);var msg="警告：你目前領用的是「"+(data.currentToolName||NAMES[resultTool]||resultTool)+"」。再領新的「"+NAMES[selected]+"」，舊的會被刪除、不能再用。\n廚房工具每人一個月最多領／換 3 次，每次間隔至少 7 天，這次會算本月第 "+(data.monthCountNext||"")+" 次。\n按「確定」才換，按「取消」保留舊的、不扣次數。";if(window.confirm(msg)){claimNow(true);}else{st.className="no";st.textContent="已取消，保留目前的 "+(data.currentToolName||NAMES[resultTool]||resultTool)+"，沒有扣次數。";}diag("換領警告");return;}
     var sameTool=!data.allowed&&resultTool===selected&&!!resultExpiry;
     if(data.allowed||sameTool){
