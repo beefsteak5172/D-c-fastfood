@@ -1169,11 +1169,9 @@ html.elder .chips button{font-size:19px;min-height:56px}
 var home=document.getElementById('home');if(!home||document.getElementById('helpTools'))return;
 var sec=document.createElement('section');sec.id='helpTools';sec.className='';sec.setAttribute('aria-label','生活幫手');
 sec.innerHTML=
-'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">點餐、找菜、急救、省錢、評估、換算，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
+'<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">找菜、急救、省錢、評估、換算，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
-+'<button type="button" data-ht="order">A｜小店點餐機<small>獨立系統：掃QR點餐、合單叫號</small></button>'
-+'<button type="button" data-ht="ledger">B｜小店記帳本<small>獨立系統：不用點餐也能單獨用</small></button>'
-+'<button type="button" data-ht="profit">C｜小店損益表<small>限電腦：1–31日收入支出，自動算損益</small></button>'
++'<button type="button" data-ht="toolsDown">🧰 小店工具整備中<small>設定完成再開放</small></button>'
 +'<button type="button" data-ht="fridge">🧊 冰箱找食材<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理急救站<small>太鹹、太油、肉太柴</small></button>'
 +'<button type="button" data-ht="cheap">💰 省錢家常菜<small>約 100 元煮兩人份</small></button>'
@@ -1216,22 +1214,7 @@ function moaFetch(crop){
  return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
 var VIEWS={
-order:function(){return '<div class="ht-panel"><h4>A｜小店點餐機（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
-+'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
-+'<p><b>一個認證、三種各用一次：</b>A 訂餐、B 記帳、C 損益，請用同一組店家代號＋老闆密碼；每一種只能建立一次，超過不能再建。限台灣網路與自己的裝置把關，店家代號不能改，密碼忘記不能找回、也不能再建第二個。現在三種仍是分開登入，不是登入一次三種全開。</p>'
-+'<p><b>這是點餐系統，跟記帳本分開。</b>只想記帳、不想用點餐，請點旁邊「📒 小店記帳本」，不用先用點餐系統。</p>'
-+'<p><b>一人開店也能用。</b>客人掃桌上 QR 自己點餐，同桌多人自動合單，餐好了按叫號，客人手機會響鈴。還有菜單拍照、上架停售、紙本菜單、營業時間、外帶外送、每天記帳看損益。</p>'
-+'<p><b>怎麼使用，照順序做：</b></p><ol style="line-height:2;padding-left:22px"><li><b>建立新店：</b>用店家代號＋老闆密碼，一人一店，一個網路只能建一家店。店家代號不能改，密碼忘記不能找回、不能再建第二家，先寫下來再建。</li><li><b>加菜單：</b>填菜名價格，手機直接拍照當菜單照片。</li><li><b>印桌號 QR：</b>產生桌號卡，印出來貼桌上。</li><li><b>客人掃碼點餐：</b>掃 QR 自動知道店家和桌號，不用輸入。</li><li><b>接單叫號記帳：</b>看板接單、掃描核對列印、餐好叫號，每天採購記帳看損益。</li></ol>'
-+'<p>免費贈送，歡迎小店使用與分享官方連結；禁止複製、仿製、改名、移除署名或販售。記錄只保留 3 天，請自行匯出備份；每日彙總長期保留看月報年報。</p>'
-+'<p><b>資料歸屬：</b>店家的菜單、訂單和帳，歸店家自己所有。我們不擁有、不販售，也不拿去打廣告。數據存在點餐系統的資料庫裡，供該店登入使用；訂單明細 3 天清除，每日彙總保留供月報年報，店家可以隨時匯出備份。系統管理者只有在維護安全、處理意見反應時，才查看必要的資訊。</p>'
-+'<p><b>免責聲明：</b>這是免費基本工具，不保證不中斷、沒有錯誤，重要訂單請店家自己再核對。資料記錄 3 天會清除，請自行備份。記帳損益只供參考，不能取代會計和稅務專業。菜單、價格、過敏原由店家負責確認正確。開店和營業決定由店家自己負責。地圖等第三方服務，以它們自己的條款為準。</p>'
-+'<p>按下去用滿版視窗開啟。老實講：瀏覽器規定全螢幕不能跨網站帶過去，這顆按鈕沒辦法讓點餐系統直接全屏；進系統後點入口「進入全螢幕」那一下，才是真的全螢幕。</p></details>'
-+'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU" target="_blank" rel="noopener">開啟正式版 A 訂餐</a> <a class="ht-btn ghost" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU" target="_blank" rel="noopener">體驗版（免註冊）</a><p><b>體驗版：</b>範例資料只看流程，不能正式營業、不能接真訂單，資料不保存或定期清除；正式版才認證 A 類一次。體驗帳密貼在登入入口下方，閒置 5 分鐘自動登出清除。</p></div>'},
-profit:function(){return '<div class="ht-panel"><h4>C｜小店損益表（限電腦）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
-+'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
-+'<p><b>一個認證、三種各用一次：</b>A 訂餐、B 記帳、C 損益，請用同一組店家代號＋老闆密碼；每一種只能建立一次，超過不能再建。限台灣網路與自己的裝置把關，店家代號不能改，密碼忘記不能找回、也不能再建第二個。現在三種仍是分開登入，不是登入一次三種全開。</p>'
-+'<p><b>C 損益限電腦使用</b>，手機請用 A 訂餐或 B 記帳。不用 Excel，每天選日期，填刷卡、現金、其他收入和食材、非食材支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。資料只存在這台電腦，不上傳；可匯出 CSV 和備份檔。C 是本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立。</p></details>'
-+'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="profit.html" target="_blank" rel="noopener">開啟正式版 C 損益（全螢幕）</a> <a class="ht-btn ghost" style="display:inline-block;text-decoration:none" href="profit.html?demo=1" target="_blank" rel="noopener">體驗版（免註冊）</a><p><b>體驗版：</b>範例資料只看流程，不能正式營業，重新整理就清除、不保存；正式版才認證 C 類一次。體驗帳號：demoC，體驗密碼：1234；閒置 5 分鐘自動登出清除。</p></div>'},
+toolsDown:function(){return '<div class="ht-panel"><h4>🧰 小店工具整備中</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p><b>工具整備中，設定完成再開放。</b></p><p>A 訂餐、B 記帳、C 損益、D 配方表目前暫停公開領用，正在設定領用登記與期限。一次只選一種，使用期限 3 個月；到期後可再領同一種，或換另一種。設定完成後會在這裡重新開放，其他生活幫手與影片照常使用。</p></div>'},
 sop:function(){return '<div class="ht-panel"><h4>👨‍🍳 廚房SOP</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>中廚、西廚、日廚、烘焙、早餐、牛排、團膳共 9 種廚房、48 個職位，下拉選廚房類型、職位、班別，自動產生該職位 SOP，每篇一千字以上，含開班、備料、出餐、清潔、交接、安全與每日檢核表，可複製列印貼工作站。依據食品安全衛生法規、食品良好衛生規範與專業實務整理，請依自己店實際情況調整定版。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="sop.html" target="_blank" rel="noopener">開啟廚房SOP（全螢幕）</a></div>'},
 soc:function(){return '<div class="ht-panel"><h4>✅ 廚房SOC檢核表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>照 SOP 下拉選大類（中餐／西餐／日廚／義大利菜）、級別站台、班別，逐項勾選符合／不符合／不適用，自動評分，紅線項目不符合立即改善，含異常紀錄、改善期限、複查與簽名，可複製列印存 PDF。免費無償供應。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="soc.html" target="_blank" rel="noopener">開啟廚房SOC檢核表（全螢幕）</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱找食材</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
@@ -1342,17 +1325,6 @@ budget:function(){
 +'<div class="kt-sec"><h4>9️⃣ 單道成本與建議售價</h4><p>一行一樣：名稱 用量克 每公斤進價 耗損%（耗損可空）。例如「雞腿 200 180 10」。</p><textarea class="kt-ta" id="ktCost" placeholder="雞腿 200 180 10&#10;醬油 30 120 0"></textarea><div class="ht-form"><label>這鍋做幾份<input id="ktPortions" type="number" min="1" step="any" value="4"></label><label>目標食材成本率%<input id="ktRate" type="number" min="1" max="100" step="any" value="35"></label><label>成品出成率%<input id="ktYield" type="number" min="1" max="200" step="any" value="100"></label><label>包材瓦斯每份元<input id="ktExtra" type="number" min="0" step="any" value="0"></label></div><button type="button" class="ht-btn" id="ktCostGo">算每份成本售價</button><div class="ht-out" id="ktCostOut"></div></div>'
 +'<div class="kt-sec"><h4>🔟 我的菜單（整套成本備料）</h4><p>一行一道：菜名 每份成本 份數。收藏的菜先列在下面參考。</p><div class="ht-out" id="ktMenuFav"></div><textarea class="kt-ta" id="ktMenu" placeholder="滷雞腿 45 10&#10;炒青菜 18 10"></textarea><textarea class="kt-ta" id="ktPrep" placeholder="備料清單一行一樣，例如：雞腿 2公斤"></textarea><button type="button" class="ht-btn" id="ktMenuGo">算整套成本</button><button type="button" class="ht-btn ghost" id="ktPrepShop">備料加入購物清單</button><div class="ht-out" id="ktMenuOut"></div></div>'
 +'</div>'}
-
-,ledger:function(){return '<div class="ht-panel"><h4>B｜小店記帳本（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
-+'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
-+'<p><b>一個認證、三種各用一次：</b>A 訂餐、B 記帳、C 損益，請用同一組店家代號＋老闆密碼；每一種只能建立一次，超過不能再建。限台灣網路與自己的裝置把關，店家代號不能改，密碼忘記不能找回、也不能再建第二個。現在三種仍是分開登入，不是登入一次三種全開。</p>'
-+'<p><b>不用點餐系統，也能單獨用記帳本。</b>這是獨立記帳系統，不用 Google Sheet；每家店用自己的店家代號＋老闆密碼登入，帳目各店分開，別人看不到你的帳。跟點餐機是兩個分開的系統、兩個分開的連結。</p>'
-+'<p><b>怎麼使用，照順序做：</b></p><ol style="line-height:2;padding-left:22px"><li><b>建立帳號：</b>一人一帳號，用店家代號＋老闆密碼，一個網路只能建一家。店家代號不能改，密碼忘記不能找回、不能再建第二家，先寫下來再建。</li><li><b>每天記帳：</b>記收入、支出、採購，填日期、分類、金額、備註。</li><li><b>看損益：</b>日／月／年損益表，收入－支出－採購，一眼看賺賠。</li><li><b>備份：</b>CSV 匯出與備份檔下載，重要帳目自己留一份。</li></ol>'
-+'<p>免費贈送，歡迎小店使用與分享官方連結；禁止複製、仿製、改名、移除署名或販售。</p>'
-+'<p><b>資料歸屬：</b>店家的帳歸店家自己所有，我們不擁有、不販售，也不拿去打廣告。數據存在記帳系統資料庫裡，供該店登入使用，別家店看不到；可以隨時匯出 CSV 備份。</p>'
-+'<p><b>免責聲明：</b>這是免費基本工具，不保證不中斷、沒有錯誤，重要數字請店家自己再核對。記帳損益只供參考，不能取代會計和稅務專業。開店和營業決定由店家自己負責。</p>'
-+'<p>按下去用滿版視窗開啟。老實講：瀏覽器規定全螢幕不能跨網站帶過去，這顆按鈕沒辦法讓記帳本直接全屏；進系統後點入口「進入全螢幕」那一下，才是真的全螢幕。</p></details>'
-+'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-dian-ji-zhang-ben-yxr7epyssxt76/x49uaPTWb1_qLY98usRNwcaQl4YQ_Y_DA-MjJL3qRAM" target="_blank" rel="noopener">開啟正式版 B 記帳</a> <a class="ht-btn ghost" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-dian-ji-zhang-ben-yxr7epyssxt76/x49uaPTWb1_qLY98usRNwcaQl4YQ_Y_DA-MjJL3qRAM" target="_blank" rel="noopener">體驗版（免註冊）</a><p><b>體驗版：</b>範例資料只看流程，不能正式營業記帳，資料不保存或定期清除；正式版才認證 B 類一次。體驗帳密貼在登入入口下方，閒置 5 分鐘自動登出清除。</p></div>'}
 
 };
 function fridgeRender(){
