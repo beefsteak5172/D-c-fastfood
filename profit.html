@@ -54,7 +54,7 @@ input:focus{outline:3px solid #ffb300;border-color:#ffb300}
 #fsGate{background:#1d2229;color:#fff}
 #fsGate h2{color:#ffb300;border:0}
 #fsGate .love{color:#1d2229}
-#fsBtn{background:#ffb300;color:#000;font-size:22px;padding:18px 34px}
+#fsBtn{background:#ffb300;color:#000;font-size:22px;padding:18px 34px}.auth{width:min(560px,100%);display:grid;gap:10px;text-align:left}.auth label{color:#fff}.auth input[type=text],.auth input[type=password]{width:100%}.auth .agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.6}.auth .agree input{width:28px;height:28px;min-height:28px;flex:none}#authMsg{min-height:28px;color:#ffd166;font-weight:700;text-align:center}
 th{background:#333b45;color:#fff}
 body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販售複製";position:fixed;inset:auto -20% 18% -20%;text-align:center;font-size:34px;font-weight:900;letter-spacing:4px;color:rgba(194,65,12,.10);transform:rotate(-18deg);pointer-events:none;z-index:50;white-space:nowrap}
 .abei-copyright{text-align:center;color:#6b5a4a;font-size:14px;margin:18px auto;max-width:720px}
@@ -117,9 +117,17 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <div id="fsGate"><h2>🧾 小店損益表</h2>
 <p class="love"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>
 <p>1–31 日收入支出，自動算損益。<br>不用 Excel，限電腦版使用。</p>
-<button id="fsBtn" type="button">進入全螢幕開始記帳</button>
+<div class="auth" aria-label="C類損益認證">
+<b style="color:#ffb300;font-size:20px">一個認證・三種工具各用一次</b>
+<span style="color:#fff">A 訂餐｜B 記帳｜C 損益（本頁）</span>
+<label>店家代號<input id="authCode" type="text" autocomplete="username" maxlength="32" placeholder="請用跟 A／B 相同的店家代號"></label>
+<label>老闆密碼<input id="authPass" type="password" autocomplete="current-password" maxlength="64" placeholder="密碼忘記不能找回，請先寫下來"></label>
+<label id="authPass2Wrap">再輸入一次密碼（第一次建立 C 類時）<input id="authPass2" type="password" autocomplete="new-password" maxlength="64"></label>
+<label class="agree" id="authAgreeWrap"><input id="authAgree" type="checkbox"><span>我人在台灣、使用台灣網路與自己的裝置；我知道 A、B、C 各只能建立一次，店家代號不能改，密碼忘記不能找回、也不能再建第二個。</span></label>
+<div id="authMsg" role="status"></div></div>
+<button id="fsBtn" type="button">認證後進入全螢幕開始記帳</button>
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
-<p>資料只存在這台電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一人一店珍惜使用，禁止販售複製、移除署名冒充原作。資料歸店家，我們看不到你的帳。</p></details></div>
+<p>資料只存在這台電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一個認證分 A 訂餐、B 記帳、C 損益三種，各只能建立一次，限台灣網路與自己的裝置，店家代號不能改，密碼忘記不能找回、也不能再建第二個。C 損益是電腦本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立，請珍惜使用。禁止販售複製、移除署名冒充原作。資料歸店家，我們看不到你的帳。</p></details></div>
 <main>
 <h1>營業日報 POS<span class="sub">小店損益表・1–31 日自動計算</span></h1>
 
@@ -385,7 +393,30 @@ $('revCsvFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new F
 $('backBtn').onclick=function(){location.href='recipes.html'};
 /* 只能全螢幕操作：自己按掉全螢幕就關閉。系統對話框造成的離開，回到開場畫面 */
 var sysExit=false;
-$('fsBtn').onclick=function(){var p=document.documentElement.requestFullscreen();if(p)p.catch(function(){alert('無法進入全螢幕，請用電腦版 Chrome 或 Edge。')})};
+/* C類本機認證：只存代號、鹽與密碼雜湊，不存明文密碼。
+   本機版不能強制一人一店、不能驗台灣IP；清除瀏覽器資料或換電腦可能重新建立。 */
+var AUTHK='abei_profit_auth_v1';
+function authRec(){try{var r=JSON.parse(localStorage.getItem(AUTHK));return r&&r.type==='C'&&r.code&&r.salt&&r.hash?r:null}catch(e){return null}}
+function authMsg(t){$('authMsg').textContent=t||''}
+async function authHash(salt,code,pass){var text=salt+'|C|'+code+'|'+pass;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+ var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+text.charCodeAt(i),31)>>>0}return 'fallback-'+h1.toString(16)+'-'+h2.toString(16)}
+function authInit(){var r=authRec();if(r){$('authCode').value=r.code;$('authCode').readOnly=true;$('authPass2Wrap').hidden=true;$('authAgreeWrap').hidden=true;authMsg('C 類已建立，只能用原店家代號登入；密碼忘記不能找回。')}else authMsg('第一次使用請建立 C 類認證；建立後不能改代號、不能再建第二個。')}
+async function authCheck(){var code=$('authCode').value.trim(),pass=$('authPass').value;
+ if(code.length<4||code.length>32){authMsg('店家代號請填 4–32 個字。');return false}
+ if(pass.length<4){authMsg('老闆密碼至少 4 個字，請先寫下來。');return false}
+ var r=authRec();
+ if(r){if(code!==r.code){authMsg('C 類已建立，不能換店家代號再建第二個。');return false}
+  if(await authHash(r.salt,code,pass)!==r.hash){authMsg('密碼不正確。密碼忘記不能找回，也不能再建第二個。');return false}
+  authMsg('認證成功，進入全螢幕…');return true}
+ if(pass!==$('authPass2').value){authMsg('兩次密碼不一樣，請重新輸入。');return false}
+ if(!$('authAgree').checked){authMsg('請先勾選台灣網路、裝置與密碼規則。');return false}
+ var salt=(window.crypto&&crypto.getRandomValues)?Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,'0')}).join(''):String(Date.now())+Math.random();
+ r={type:'C',code:code,salt:salt,hash:await authHash(salt,code,pass),claimedAt:new Date().toISOString()};
+ try{localStorage.setItem(AUTHK,JSON.stringify(r))}catch(e){authMsg('這台電腦不能保存認證，請確認瀏覽器允許網站資料。');return false}
+ authInit();authMsg('C 類認證建立成功，進入全螢幕…');return true}
+authInit();
+$('fsBtn').onclick=async function(){if(!await authCheck())return;try{await document.documentElement.requestFullscreen()}catch(e){alert('認證成功，但無法進入全螢幕，請用電腦版 Chrome 或 Edge。')}};
 ['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(){sysExit=true;return f.apply(window,arguments)}});
 document.addEventListener('mousedown',function(){sysExit=false},true);
 document.addEventListener('click',function(e){if(e.target.closest('input[type=file],#impBtn,#revCsvBtn,#bakBtn,#csvBtn,#ordCsv,#auto,#top button:not([data-shift]):not([data-tab-btn])'))sysExit=true},true);
