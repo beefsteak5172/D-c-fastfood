@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-worker2">
+<meta name="abei-claim-version" content="2026.12.27-worker3">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -83,7 +83,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-worker2","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-worker3","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -128,11 +128,18 @@ function claimNow(){
 
     function parseBackend(t){
       try{return JSON.parse(t);}catch(e){}
-      // 後台偶爾回 HtmlService 包裝頁：把內嵌的 abei-claim-result 結果挖出來
-      var u=String(t||"").replace(/\\x22/g,'"').replace(/\\x7b/g,"{").replace(/\\x7d/g,"}").replace(/\\u003c/g,"<").replace(/\\"/g,'"');
-      var m=u.match(/abei-claim-result"\s*,\s*data\s*:\s*(\{[^}]*\})/)||u.match(/(\{"ok"\s*:[^}]*\})/)||u.match(/(\{"allowed"\s*:[^}]*\})/);
+      // 後台偶爾回 HtmlService 包裝頁：內嵌結果是多層跳脫（\\\x22 等），反覆解碼再挖
+      var u=String(t||"");
+      for(var i=0;i<4;i++){
+        var v=u.replace(/\\x22/g,'"').replace(/\\x7b/g,"{").replace(/\\x7d/g,"}").replace(/\\x3c/g,"<").replace(/\\u003c/g,"<").replace(/\\"/g,'"').replace(/\\\\/g,"\\");
+        if(v===u)break;u=v;
+      }
+      var m=u.match(/abei-claim-result"\s*,\s*data\s*:\s*(\{[\s\S]*?\})\s*\}/)||u.match(/(\{"ok"\s*:[\s\S]*?\})/)||u.match(/(\{"allowed"\s*:[\s\S]*?\})/);
       if(m){try{return JSON.parse(m[1]);}catch(e){}}
-      return null;
+      // 挖不到結果：把後台頁面標題/關鍵字帶回診斷，不要只說格式異常
+      var title=(u.match(/<title>([^<]{0,80})/)||[])[1]||"";
+      var kw=/授權|authorization|permission|錯誤|error/i.test(u)?"後台頁面含授權/錯誤字樣":"";
+      return {ok:false,allowed:false,reason:"後台回傳格式異常"+(title?"（"+title+"）":"")+(kw?"，"+kw:"")+"，請截圖本頁給管理者",_formatError:true};
     }
     function postClaim(){
       lastTransport="fetch";
