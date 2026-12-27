@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-sec1">
+<meta name="abei-claim-version" content="2026.12.27-dev1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -25,10 +25,10 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 </style></head><body>
 <main>
 <div class="grid" id="tools">
-<button class="tool" data-code="A"><b>A 小店點餐機</b></button>
-<button class="tool" data-code="B"><b>B 小店記帳本</b></button>
-<button class="tool" data-code="C"><b>C 小店損益表</b></button>
-<button class="tool" data-code="D"><b>D 配方表</b></button>
+<button class="tool" data-code="A"><b>A 小店點餐機</b><small>只能用手機</small></button>
+<button class="tool" data-code="B"><b>B 小店記帳本</b><small>只能用手機</small></button>
+<button class="tool" data-code="C"><b>C 小店損益表</b><small>只能用電腦</small></button>
+<button class="tool" data-code="D"><b>D 配方表</b><small>電腦為主・手機可查</small></button>
 </div>
 <div id="status" style="margin-top:12px"></div>
 <p id="result"></p><p class="note" id="diag"></p>
@@ -83,7 +83,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-sec1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-dev1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
