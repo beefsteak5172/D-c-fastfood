@@ -125,11 +125,14 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <label id="authPass2Wrap">再輸入一次密碼（第一次建立 C 類時）<input id="authPass2" type="password" autocomplete="new-password" maxlength="64"></label>
 <label class="agree" id="authAgreeWrap"><input id="authAgree" type="checkbox"><span>我人在台灣、使用台灣網路與自己的裝置；我知道 A、B、C 各只能建立一次，店家代號不能改，密碼忘記不能找回、也不能再建第二個。</span></label>
 <div id="authMsg" role="status"></div></div>
-<button id="fsBtn" type="button">認證後進入全螢幕開始記帳</button>
+<button id="fsBtn" type="button">正式版：認證後進入全螢幕</button>
+<button id="demoBtn" type="button" class="ghost">體驗版（免註冊・範例資料）</button>
+<p style="max-width:560px">體驗版只看流程，不能正式營業；範例資料不保存，重新整理就清除。正式版才認證 C 類一次。</p>
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
 <p>資料只存在這台電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一個認證分 A 訂餐、B 記帳、C 損益三種，各只能建立一次，限台灣網路與自己的裝置，店家代號不能改，密碼忘記不能找回、也不能再建第二個。C 損益是電腦本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立，請珍惜使用。禁止販售複製、移除署名冒充原作。資料歸店家，我們看不到你的帳。</p></details></div>
 <main>
 <h1>營業日報 POS<span class="sub">小店損益表・1–31 日自動計算</span></h1>
+<p id="demoBanner" hidden style="background:#fee2e2;border:2px solid #b91c1c;border-radius:10px;padding:12px;font-weight:700">體驗版：範例資料、不保存、不能正式營業。正式使用請回入口選正式版認證 C 類一次。</p>
 
 <details><summary>說明（點一下展開）</summary>
 <p>每天選日期，填收入和支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。食材和非食材項目名稱可以自己改。資料只存在這台裝置，不上傳；請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
@@ -211,12 +214,13 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 var FOOD=['牛肉','蔬菜','肉類','海鮮','蛋奶','糧食米麵','食用油','調料','乾貨','水果','飲品','雜項','主廚雜支','冷凍食品','其他食材'];
 var OTHER=['易耗品','維修費','工資福利','瓦斯','管理費','清潔費','折舊費','水電費','租賃費','補稅暫扣','辦公費','招待費','會計師費','伙食費','其他支出'];
 var INC=[['card','刷卡收入'],['cash','現金收入'],['otherInc','其他收入'],['people','用餐人數']];
-var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='';
+var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='',DEMO=new URLSearchParams(location.search).get('demo')==='1';
 function blankDay(){return{card:0,cash:0,otherInc:0,people:0,food:{},other:{},lines:[]}}
 function blankMonth(){var d={shop:'',foodNames:FOOD.slice(),otherNames:OTHER.slice(),days:{},orders:[]};for(var i=1;i<=31;i++)d.days[i]=blankDay();return d}
 try{var raw=localStorage.getItem(K);if(raw&&!localStorage.getItem(K+'_old'))localStorage.setItem(K+'_old',raw)}catch(e){}
 var DB={};try{DB=JSON.parse(localStorage.getItem(K))||{}}catch(e){DB={}}
 if(!DB||typeof DB!=='object')DB={};
+if(DEMO){DB={};var _dm=new Date(),_mk=_dm.getFullYear()+'-'+String(_dm.getMonth()+1).padStart(2,'0');DB[_mk]=blankMonth();DB[_mk].shop='體驗範例店（不能正式營業）';var _d=DB[_mk].days[Math.min(27,_dm.getDate())];_d.card=6800;_d.cash=4200;_d.otherInc=500;_d.people=46;_d.lines=[{g:'food',n:'牛肉',a:2600},{g:'food',n:'蔬菜',a:850},{g:'food',n:'調料',a:320},{g:'other',n:'瓦斯',a:450},{g:'other',n:'易耗品',a:280}];DB[_mk].orders=[{day:Math.min(27,_dm.getDate()),supplier:'範例廠商',category:'肉類',item:'牛肉',qty:10,unit:'公斤',price:320,status:'待叫貨',pay:'未付款',note:'體驗範例',moved:false}];}
 function nowMonth(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 curMonth=nowMonth();
 function M(){if(!DB[curMonth])DB[curMonth]=blankMonth();var m=DB[curMonth];
@@ -225,7 +229,7 @@ function M(){if(!DB[curMonth])DB[curMonth]=blankMonth();var m=DB[curMonth];
  if(!Array.isArray(m.orders))m.orders=[];
  if(!m.days)m.days={};for(var i=1;i<=31;i++){if(!m.days[i])m.days[i]=blankDay();if(!m.days[i].food)m.days[i].food={};if(!m.days[i].other)m.days[i].other={}}
  upgrade(m);return m}
-function save(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}autoSnapshot();autoBak()}
+function save(){if(DEMO)return;try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}autoSnapshot();autoBak()}
 function autoSnapshot(){try{var key=K+'_snap',arr=JSON.parse(localStorage.getItem(key))||[];
  var now=Date.now();if(arr.length&&now-arr[arr.length-1].t<6*3600*1000)return;
  arr.push({t:now,data:JSON.stringify(DB)});while(arr.length>7)arr.shift();
@@ -415,8 +419,9 @@ async function authCheck(){var code=$('authCode').value.trim(),pass=$('authPass'
  r={type:'C',code:code,salt:salt,hash:await authHash(salt,code,pass),claimedAt:new Date().toISOString()};
  try{localStorage.setItem(AUTHK,JSON.stringify(r))}catch(e){authMsg('這台電腦不能保存認證，請確認瀏覽器允許網站資料。');return false}
  authInit();authMsg('C 類認證建立成功，進入全螢幕…');return true}
-authInit();
-$('fsBtn').onclick=async function(){if(!await authCheck())return;try{await document.documentElement.requestFullscreen()}catch(e){alert('認證成功，但無法進入全螢幕，請用電腦版 Chrome 或 Edge。')}};
+authInit();if(DEMO){authMsg('體驗版：免註冊、範例資料、不保存，不能正式營業。');$('fsBtn').textContent='體驗版進入全螢幕看範例'}
+$('demoBtn').onclick=function(){location.href='profit.html?demo=1'};
+$('fsBtn').onclick=async function(){if(!DEMO&&!await authCheck())return;try{await document.documentElement.requestFullscreen()}catch(e){alert('認證成功，但無法進入全螢幕，請用電腦版 Chrome 或 Edge。')}};
 ['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(){sysExit=true;return f.apply(window,arguments)}});
 document.addEventListener('mousedown',function(){sysExit=false},true);
 document.addEventListener('click',function(e){if(e.target.closest('input[type=file],#impBtn,#revCsvBtn,#bakBtn,#csvBtn,#ordCsv,#auto,#top button:not([data-shift]):not([data-tab-btn])'))sysExit=true},true);
@@ -527,5 +532,5 @@ async function setupBak(){if(!window.showDirectoryPicker)return alert('這個瀏
  try{if(dir&&await dir.queryPermission({mode:'readwrite'})!=='granted'&&await dir.requestPermission({mode:'readwrite'})==='granted')return autoBak();
   dir=await window.showDirectoryPicker({mode:'readwrite'});(await store('readwrite')).put(dir,'dir');autoBak()}catch(e){}}
 store('readonly').then(function(o){var r=o.get('dir');r.onsuccess=function(){dir=r.result||null;if(dir)autoBak()}}).catch(function(){});
-render();showTab('in');
+if(DEMO)$('demoBanner').hidden=false;render();showTab('in');
 </script></body></html>
