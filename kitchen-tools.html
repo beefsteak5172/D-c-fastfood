@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廚房記錄工具箱｜畚旦阿北的廚藝站</title>
+<script src="fs-lock.js?v=fs2" data-unsupported="allow"></script>
+<script src="abei-guard.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#fff7ec;color:#3b2412}
+header{padding:18px;background:#fff;border-bottom:3px solid #f97316;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:28px}.sub{color:#7c4a21;margin-top:6px}.love{color:#c2410c;font-weight:700}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#ffedd5;position:sticky;top:92px;z-index:4}
+nav button{white-space:nowrap;border:2px solid #fdba74;background:#fff;border-radius:999px;padding:12px 16px;font-size:17px;cursor:pointer}
+nav button.on{background:#ea580c;color:#fff;border-color:#ea580c}
+main{max-width:1100px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #fed7aa;border-radius:18px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{font-weight:700;display:block}input,select,textarea{width:100%;padding:13px;margin-top:6px;border:2px solid #fdba74;border-radius:12px;font-size:17px;background:#fff}
+.btn{background:#ea580c;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:18px;cursor:pointer;margin:6px 6px 0 0}.btn2{background:#fff;color:#9a3412;border:2px solid #fdba74}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #fed7aa;padding:10px;text-align:left;vertical-align:top}th{background:#ffedd5}
+.warn{background:#fef2f2;color:#991b1b;font-weight:700}.ok{background:#f0fdf4}.small{color:#7c4a21}.del{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.stat{display:inline-block;background:#ffedd5;border-radius:12px;padding:10px 14px;margin:4px;font-weight:700}
+@media(max-width:640px){nav{top:104px}th,td{font-size:15px;padding:8px}h1{font-size:24px}}
+@media print{header,nav,.noprint{display:none}body{background:#fff}}
+</style></head><body>
+<header><h1>🧰 廚房記錄工具箱</h1><div class="sub"><span class="love">❤ 點燃生命之火・幫助需要幫助的人</span><br>免費無償供應，不收捐款。手機、電腦都能記錄追蹤，資料只存這台裝置，可匯出備份。</div></header>
+<nav id="nav"></nav>
+<main>
+<section class="card noprint"><h2 id="title"></h2><p id="desc" class="small"></p><div id="stats"></div><form id="form"><div class="grid" id="fields"></div>
+<button class="btn" type="submit">＋ 新增紀錄</button><button class="btn btn2" type="button" id="csv">匯出 CSV</button><button class="btn btn2" type="button" id="json">備份 JSON</button>
+<label class="btn btn2" style="display:inline-block">匯入備份<input id="imp" type="file" accept=".json" hidden></label>
+<button class="btn btn2" type="button" onclick="window.print()">列印</button></form></section>
+<section class="card"><input id="q" placeholder="搜尋紀錄…"><div style="overflow-x:auto;margin-top:12px"><table id="tbl"></table></div><p class="small">提醒：清瀏覽器資料會清掉紀錄，請定期匯出備份。保存期限、溫度標準請依食品安全法規與自己店的規定確認。</p>
+<p><a href="recipes.html">← 回主頁</a></p></section>
+</main>
+<script>
+var MODS=[
+{id:'stock',n:'📦 庫存盤點',d:'品名、數量、安全庫存，低於安全量自動標紅。',f:[['品名','text'],['分類','text'],['數量','number'],['單位','text'],['安全庫存','number'],['位置','text'],['備註','text']]},
+{id:'expiry',n:'⏳ 保存期限',d:'進貨日、到期日，3天內到期標紅提醒先用。',f:[['品名','text'],['數量','number'],['單位','text'],['進貨日','date'],['到期日','date'],['存放位置','text'],['處理','select:未處理,已用完,已丟棄,已捐出']]},
+{id:'prep',n:'🔪 備料清單',d:'今天要備什麼、備多少、誰負責、完成打勾。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['負責人','text'],['狀態','select:待備,備料中,完成'],['備註','text']]},
+{id:'temp',n:'🌡️ 溫度紀錄',d:'冷藏、冷凍、熱食中心溫度逐次記錄。',f:[['日期時間','datetime-local'],['設備/品項','text'],['溫度°C','number'],['標準','text'],['記錄人','text'],['異常處理','text']]},
+{id:'clean',n:'🧽 清潔排程',d:'每日、每週、每月清潔項目與負責人。',f:[['項目','text'],['頻率','select:每日,每週,每月,每季'],['負責人','text'],['上次完成','date'],['下次日期','date'],['狀態','select:待做,完成']]},
+{id:'allergen',n:'🏷️ 過敏原標籤',d:'菜名含哪些過敏原，列印貼在菜單或包裝。',f:[['菜名','text'],['過敏原','text'],['辣度','select:不辣,小辣,中辣,大辣'],['素食','select:葷,蛋奶素,全素,五辛素'],['備註','text']]},
+{id:'shift',n:'👥 員工班表',d:'日期、班別、人員、工時記錄。',f:[['日期','date'],['班別','select:早班,中班,晚班,全天,休假'],['人員','text'],['上班','time'],['下班','time'],['備註','text']]},
+{id:'waste',n:'🗑️ 耗損紀錄',d:'丟掉什麼、多少、原因，月底看哪裡浪費最多。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['原因','select:過期,變質,備太多,做壞,客人退回,其他'],['金額','number'],['備註','text']]},
+{id:'order',n:'🛒 叫貨清單',d:'要叫什麼、跟誰叫、叫了沒、到貨沒。',f:[['品項','text'],['數量','number'],['單位','text'],['供應商','text'],['叫貨日','date'],['狀態','select:待叫,已叫,已到貨'],['金額','number']]},
+{id:'open',n:'🌅 開店檢查',d:'開店前逐項檢查打勾。',f:[['日期','date'],['檢查項目','text'],['結果','select:正常,異常,已處理'],['檢查人','text'],['備註','text']]},
+{id:'close',n:'🌙 收店檢查',d:'收店關火、關電、冷藏、門窗逐項確認。',f:[['日期','date'],['檢查項目','text'],['結果','select:正常,異常,已處理'],['檢查人','text'],['備註','text']]},
+{id:'equip',n:'🔧 設備保養',d:'冰箱、爐具、抽油煙機保養與維修紀錄。',f:[['設備','text'],['保養/維修','text'],['日期','date'],['下次日期','date'],['費用','number'],['廠商','text'],['備註','text']]},
+{id:'supplier',n:'🚚 供應商',d:'廠商、聯絡人、電話、叫貨品項與付款方式。',f:[['廠商','text'],['聯絡人','text'],['電話','tel'],['品項','text'],['付款方式','select:現金,月結,匯款,其他'],['備註','text']]},
+{id:'taste',n:'👅 試味紀錄',d:'新菜試味、調整方向、定版確認。',f:[['日期','date'],['菜名','text'],['試味人','text'],['意見','text'],['調整','text'],['結果','select:再調整,定版,淘汰']]},
+{id:'complaint',n:'💬 客訴紀錄',d:'客人反應、處理方式、改善追蹤。',f:[['日期','date'],['內容','text'],['處理','text'],['負責人','text'],['狀態','select:待處理,處理中,已完成']]},
+{id:'leftover',n:'🍱 剩食紀錄',d:'剩多少、怎麼處理、惜食不浪費。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['處理','select:員工餐,捐出,冷藏再用,丟棄'],['備註','text']]}
+];
+var cur=MODS[0],KEY='abei-kitchen-tools-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var nav=document.getElementById('nav');
+MODS.forEach(function(m){var b=document.createElement('button');b.textContent=m.n;b.onclick=function(){cur=m;render()};b.dataset.id=m.id;nav.appendChild(b)});
+function today(){return new Date().toISOString().slice(0,10)}
+function render(){
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.id===cur.id)});
+ document.getElementById('title').textContent=cur.n;document.getElementById('desc').textContent=cur.d;
+ var f=document.getElementById('fields');f.innerHTML='';
+ cur.f.forEach(function(x,i){var l=document.createElement('label');l.textContent=x[0];var inp;
+  if(x[1].indexOf('select:')===0){inp=document.createElement('select');x[1].slice(7).split(',').forEach(function(o){var op=document.createElement('option');op.textContent=o;inp.appendChild(op)})}
+  else{inp=document.createElement('input');inp.type=x[1];if(x[1]==='number')inp.step='any';if(x[1]==='date')inp.value=today()}
+  inp.name='f'+i;l.appendChild(inp);f.appendChild(l)});
+ var data=load(),rows=data[cur.id]||[],q=document.getElementById('q').value.trim();
+ var soon=0,low=0;
+ rows.forEach(function(r){if(cur.id==='expiry'&&r[4]){var d=(new Date(r[4])-new Date(today()))/864e5;if(d<=3&&r[6]==='未處理')soon++}
+  if(cur.id==='stock'&&Number(r[4])&&Number(r[2])<Number(r[4]))low++});
+ document.getElementById('stats').innerHTML='<span class="stat">共 '+rows.length+' 筆</span>'+(soon?'<span class="stat warn">⚠ 3天內到期 '+soon+' 項</span>':'')+(low?'<span class="stat warn">⚠ 低於安全庫存 '+low+' 項</span>':'');
+ var h='<tr>'+cur.f.map(function(x){return '<th>'+esc(x[0])+'</th>'}).join('')+'<th class="noprint">刪除</th></tr>';
+ rows.forEach(function(r,idx){if(q&&r.join(' ').indexOf(q)<0)return;
+  var cls='';if(cur.id==='expiry'&&r[4]&&(new Date(r[4])-new Date(today()))/864e5<=3&&r[6]==='未處理')cls='warn';
+  if(cur.id==='stock'&&Number(r[4])&&Number(r[2])<Number(r[4]))cls='warn';
+  h+='<tr class="'+cls+'">'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'<td class="noprint"><button class="del" data-i="'+idx+'">刪</button></td></tr>'});
+ document.getElementById('tbl').innerHTML=h||'<tr><td>尚無紀錄</td></tr>';
+ document.querySelectorAll('.del').forEach(function(b){b.onclick=function(){if(!confirm('刪除這筆？'))return;var d=load();d[cur.id].splice(+b.dataset.i,1);save(d);render()}});
+}
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(e.target),row=cur.f.map(function(x,i){return fd.get('f'+i)||''});
+ if(!row.some(function(c){return String(c).trim()&&c!==today()})){alert('請先填內容');return}
+ var d=load();(d[cur.id]=d[cur.id]||[]).push(row);save(d);render()});
+document.getElementById('q').addEventListener('input',render);
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click()}
+document.getElementById('csv').onclick=function(){var rows=load()[cur.id]||[];var csv='\ufeff'+[cur.f.map(function(x){return x[0]})].concat(rows).map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');dl(cur.n+'.csv',csv,'text/csv')};
+document.getElementById('json').onclick=function(){dl('廚房工具箱備份.json',JSON.stringify(load(),null,2),'application/json')};
+document.getElementById('imp').addEventListener('change',function(e){var file=e.target.files[0];if(!file)return;file.text().then(function(t){var d=JSON.parse(t);if(typeof d!=='object')throw 0;save(d);render();alert('匯入完成')}).catch(function(){alert('備份檔不正確')})});
+render();
+</script></body></html>
