@@ -178,7 +178,7 @@ function claimNow(){
       st.className="ok";
       st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(resultExpiry||"3 個月後")+"。到期後可再領同一種或換另一種。";
       var url=(data&&data.openUrl)||cfg[selected]||"";if(data.claimToken){try{localStorage.setItem("abei-claim-token-"+selected,data.claimToken)}catch(e){}if(selected==="C"||selected==="D")url+=(url.indexOf("?")<0?"?":"&")+"t="+encodeURIComponent(data.claimToken)}
-      res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
+      res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_self" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
                        :'<span class="note">整備中</span>';
     }else if(data.currentToolName||resultTool){
       st.className="no";

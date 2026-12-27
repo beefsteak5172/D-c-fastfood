@@ -48,12 +48,12 @@ document.addEventListener('fullscreenchange',function(){
 /* 開新分頁、分享、站內換頁造成的退出：不關頁 */
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
-  if(a.target==='_blank')graceUntil=Date.now()+1500;
+  if(a.target==='_blank')a.target='_self';
   else if(a.origin===location.origin&&a.pathname!==location.pathname)nav=true;
 },true);
 window.addEventListener('pagehide',function(){nav=true});
 window.addEventListener('pageshow',function(){nav=false;if(!isFs())start()});
-var wo=window.open;window.open=function(){graceUntil=Date.now()+1500;return wo.apply(window,arguments)};
+window.open=function(u){if(u)location.href=u;return window};
 if(navigator.share){var sh=navigator.share.bind(navigator);navigator.share=function(d){busy++;return sh(d).finally(after)}}
 function start(){
   if(isFs())return;
