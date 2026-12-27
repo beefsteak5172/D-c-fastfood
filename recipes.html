@@ -1214,7 +1214,7 @@ function moaFetch(crop){
  return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
 var VIEWS={
-order:function(){return '<div class="ht-panel"><h4>🍜 小店點餐機（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>'
+order:function(){return '<div class="ht-panel"><h4>🍜 小店點餐機（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
 +'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
 +'<p><b>這是點餐系統，跟記帳本分開。</b>只想記帳、不想用點餐，請點旁邊「📒 小店記帳本」，不用先用點餐系統。</p>'
 +'<p><b>一人開店也能用。</b>客人掃桌上 QR 自己點餐，同桌多人自動合單，餐好了按叫號，客人手機會響鈴。還有菜單拍照、上架停售、紙本菜單、營業時間、外帶外送、每天記帳看損益。</p>'
@@ -1224,7 +1224,7 @@ order:function(){return '<div class="ht-panel"><h4>🍜 小店點餐機（獨立
 +'<p><b>免責聲明：</b>這是免費基本工具，不保證不中斷、沒有錯誤，重要訂單請店家自己再核對。資料記錄 3 天會清除，請自行備份。記帳損益只供參考，不能取代會計和稅務專業。菜單、價格、過敏原由店家負責確認正確。開店和營業決定由店家自己負責。地圖等第三方服務，以它們自己的條款為準。</p>'
 +'<p>按下去用滿版視窗開啟。老實講：瀏覽器規定全螢幕不能跨網站帶過去，這顆按鈕沒辦法讓點餐系統直接全屏；進系統後點入口「進入全螢幕」那一下，才是真的全螢幕。</p></details>'
 +'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU" target="_blank" rel="noopener">開啟免費點餐系統</a></div>'},
-profit:function(){return '<div class="ht-panel"><h4>🧾 小店損益表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>'
+profit:function(){return '<div class="ht-panel"><h4>🧾 小店損益表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
 +'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
 +'<p>不用 Excel，手機就能填。每天選日期，填刷卡、現金、其他收入和食材、非食材支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。資料只存在這台裝置，不上傳；可匯出 CSV 和備份檔。</p></details>'
 +'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="profit.html" target="_blank" rel="noopener">開啟小店損益表（全螢幕）</a></div>'},
@@ -1337,7 +1337,7 @@ budget:function(){
 +'<div class="kt-sec"><h4>🔟 我的菜單（整套成本備料）</h4><p>一行一道：菜名 每份成本 份數。收藏的菜先列在下面參考。</p><div class="ht-out" id="ktMenuFav"></div><textarea class="kt-ta" id="ktMenu" placeholder="滷雞腿 45 10&#10;炒青菜 18 10"></textarea><textarea class="kt-ta" id="ktPrep" placeholder="備料清單一行一樣，例如：雞腿 2公斤"></textarea><button type="button" class="ht-btn" id="ktMenuGo">算整套成本</button><button type="button" class="ht-btn ghost" id="ktPrepShop">備料加入購物清單</button><div class="ht-out" id="ktMenuOut"></div></div>'
 +'</div>'}
 
-,ledger:function(){return '<div class="ht-panel"><h4>📒 小店記帳本（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>'
+,ledger:function(){return '<div class="ht-panel"><h4>📒 小店記帳本（獨立系統）</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>'
 +'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
 +'<p><b>不用點餐系統，也能單獨用記帳本。</b>這是獨立記帳系統，不用 Google Sheet；每家店用自己的店家代號＋老闆密碼登入，帳目各店分開，別人看不到你的帳。跟點餐機是兩個分開的系統、兩個分開的連結。</p>'
 +'<p><b>怎麼使用，照順序做：</b></p><ol style="line-height:2;padding-left:22px"><li><b>建立帳號：</b>一人一帳號，用店家代號＋老闆密碼，一個網路只能建一家。店家代號不能改，密碼忘記不能找回、不能再建第二家，先寫下來再建。</li><li><b>每天記帳：</b>記收入、支出、採購，填日期、分類、金額、備註。</li><li><b>看損益：</b>日／月／年損益表，收入－支出－採購，一眼看賺賠。</li><li><b>備份：</b>CSV 匯出與備份檔下載，重要帳目自己留一份。</li></ol>'
