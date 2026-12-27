@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 <main>
 <section class="card" id="dash"></section>
 <section class="card noprint"><h2 id="title"></h2><p id="desc" class="small"></p><div id="stats"></div><form id="form"><div class="grid" id="fields"></div>
-<button class="btn" type="submit">＋ 新增紀錄</button><button class="btn btn2" type="button" id="csv">匯出 CSV</button><button class="btn btn2" type="button" id="json">備份 JSON</button>
+<button class="btn" type="submit">＋ 新增紀錄</button><button class="btn btn2" type="button" id="preset" hidden>一鍵帶入今日檢核</button><button class="btn btn2" type="button" id="csv">匯出 CSV</button><button class="btn btn2" type="button" id="json">備份 JSON</button>
 <label class="btn btn2" style="display:inline-block">匯入備份<input id="imp" type="file" accept=".json" hidden></label>
 <button class="btn btn2" type="button" onclick="window.print()">列印</button></form></section>
 <section class="card"><input id="q" placeholder="搜尋紀錄…"><div style="overflow-x:auto;margin-top:12px"><table id="tbl"></table></div><p class="small">提醒：清瀏覽器資料會清掉紀錄，請定期匯出備份。保存期限、溫度標準請依食品安全法規與自己店的規定確認。</p>
@@ -40,12 +40,13 @@ var MODS=[
 {id:'shift',n:'👥 員工班表',d:'日期、班別、人員、工時記錄。',f:[['日期','date'],['班別','select:早班,中班,晚班,全天,休假'],['人員','text'],['上班','time'],['下班','time'],['備註','text']]},
 {id:'waste',n:'🗑️ 耗損紀錄',d:'丟掉什麼、多少、原因，月底看哪裡浪費最多。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['原因','select:過期,變質,備太多,做壞,客人退回,其他'],['金額','number'],['備註','text']]},
 {id:'order',n:'🛒 叫貨清單',d:'要叫什麼、跟誰叫、叫了沒、到貨沒。',f:[['品項','text'],['數量','number'],['單位','text'],['供應商','text'],['叫貨日','date'],['狀態','select:待叫,已叫,已到貨'],['金額','number']]},
-{id:'open',n:'🌅 開店檢查',d:'開店前逐項檢查打勾。',f:[['日期','date'],['檢查項目','text'],['結果','select:正常,異常,已處理'],['檢查人','text'],['備註','text']]},
-{id:'close',n:'🌙 收店檢查',d:'收店關火、關電、冷藏、門窗逐項確認。',f:[['日期','date'],['檢查項目','text'],['結果','select:正常,異常,已處理'],['檢查人','text'],['備註','text']]},
+{id:'open',n:'🌅 開店檢查',d:'開店前逐項檢查打勾。',f:[['日期','date'],['檢查項目','text'],['結果','select:未檢查,正常,異常,已處理'],['檢查人','text'],['狀態','select:未完成,已完成']]},
+{id:'close',n:'🌙 收店檢查',d:'收店關火、關電、冷藏、門窗逐項確認。',f:[['日期','date'],['檢查項目','text'],['結果','select:未檢查,正常,異常,已處理'],['檢查人','text'],['狀態','select:未完成,已完成']]},
 {id:'equip',n:'🔧 設備保養',d:'冰箱、爐具、抽油煙機保養與維修紀錄。',f:[['設備','text'],['保養/維修','text'],['日期','date'],['下次日期','date'],['費用','number'],['廠商','text'],['備註','text']]},
 {id:'supplier',n:'🚚 供應商',d:'廠商、聯絡人、電話、叫貨品項與付款方式。',f:[['廠商','text'],['聯絡人','text'],['電話','tel'],['品項','text'],['付款方式','select:現金,月結,匯款,其他'],['備註','text']]},
 {id:'taste',n:'👅 試味紀錄',d:'新菜試味、調整方向、定版確認。',f:[['日期','date'],['菜名','text'],['試味人','text'],['意見','text'],['調整','text'],['結果','select:再調整,定版,淘汰']]},
 {id:'complaint',n:'💬 客訴紀錄',d:'客人反應、處理方式、改善追蹤。',f:[['日期','date'],['內容','text'],['處理','text'],['負責人','text'],['狀態','select:待處理,處理中,已完成']]},
+{id:'misc',n:'📌 雜項紀錄',d:'雜七雜八都記這裡，可設提醒日期，未完成紅色標示。',f:[['日期','date'],['事項','text'],['提醒日期','date'],['負責人','text'],['狀態','select:未完成,進行中,已完成'],['備註','text']]},
 {id:'bucket',n:'🌟 願望清單',d:'Bucket List：想做的菜、想學的技術、想去的地方，一項一項打勾完成。',f:[['想做的事','text'],['分類','select:想做的菜,想學的技術,想買的設備,想去的地方,人生目標,其他'],['目標日期','date'],['狀態','select:想做,進行中,已完成'],['備註','text']]},
 {id:'leftover',n:'🍱 剩食紀錄',d:'剩多少、怎麼處理、惜食不浪費。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['處理','select:員工餐,捐出,冷藏再用,丟棄'],['備註','text']]}
 ];
@@ -66,6 +67,9 @@ function renderDash(){
  (d.clean||[]).forEach(function(r){if(r[4]&&r[4]<=td&&r[5]!=='完成')rem.push('🧽 清潔到期：'+r[0]+'（'+r[4]+'）')});
  (d.equip||[]).forEach(function(r){if(r[3]&&r[3]<=td)rem.push('🔧 設備保養到期：'+r[0]+'（'+r[3]+'）')});
  (d.prep||[]).forEach(function(r){if(r[0]===td&&r[5]!=='完成')rem.push('🔪 今日備料未完成：'+r[1]+' '+r[2]+r[3])});
+ (d.open||[]).forEach(function(r){if(r[0]===td&&r[4]!=='已完成')rem.push('🌅 早上開店未完成：'+r[1])});
+ (d.close||[]).forEach(function(r){if(r[0]===td&&r[4]!=='已完成')rem.push('🌙 晚上關店未完成：'+r[1])});
+ (d.misc||[]).forEach(function(r){if(r[4]!=='已完成'&&r[2]&&r[2]<=td)rem.push('📌 雜項未完成：'+r[1])});
  (d.bucket||[]).forEach(function(r){if(r[3]!=='已完成'&&r[2]&&r[2]<=td)rem.push('🌟 願望清單到期：'+r[0])});
  var wasteAmt=0,wasteN=(d.waste||[]).length;(d.waste||[]).forEach(function(r){wasteAmt+=Number(r[5])||0});
  var bucketDone=(d.bucket||[]).filter(function(r){return r[3]==='已完成'}).length,bucketAll=(d.bucket||[]).length;
@@ -75,6 +79,14 @@ function renderDash(){
 function render(){
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.id===cur.id)});
  document.getElementById('title').textContent=cur.n;document.getElementById('desc').textContent=cur.d;
+ var PRESETS={open:['開燈開冷氣','冰箱溫度檢查','食材保存期限檢查','備料確認','瓦斯爐具檢查','收銀/點餐系統開啟','桌面地面清潔','洗手消毒','早餐食材就位','營業招牌開啟'],
+ close:['關瓦斯','關爐具烤箱','關冷氣電扇','關燈','冰箱冷凍確認通電','食材收好標日期','垃圾廚餘清出','桌面地面清潔','水龍頭關好','收銀結帳','門窗鎖好','總電源非必要關閉'],
+ misc:['檢查瓦斯桶','補衛生紙洗手乳','換抹布','倒回收']};
+ var pb=document.getElementById('preset');pb.hidden=!PRESETS[cur.id];
+ pb.onclick=function(){var d=load(),rows=d[cur.id]=d[cur.id]||[],td=today(),added=0;
+  PRESETS[cur.id].forEach(function(item){if(rows.some(function(r){return r[0]===td&&r[1]===item}))return;
+   if(cur.id==='misc')rows.push([td,item,td,'','未完成','']);else rows.push([td,item,'未檢查','','未完成']);added++});
+  save(d);render();alert(added?'已帶入 '+added+' 項':'今天已帶入過')};
  var f=document.getElementById('fields');f.innerHTML='';
  cur.f.forEach(function(x,i){var l=document.createElement('label');l.textContent=x[0];var inp;
   if(x[1].indexOf('select:')===0){inp=document.createElement('select');x[1].slice(7).split(',').forEach(function(o){var op=document.createElement('option');op.textContent=o;inp.appendChild(op)})}
@@ -89,11 +101,13 @@ function render(){
  renderDash();
  var h='<tr>'+cur.f.map(function(x){return '<th>'+esc(x[0])+'</th>'}).join('')+'<th class="noprint">刪除</th></tr>';
  rows.forEach(function(r,idx){if(q&&r.join(' ').indexOf(q)<0)return;
-  var cls='';if(cur.id==='expiry'&&r[4]&&(new Date(r[4])-new Date(today()))/864e5<=3&&r[6]==='未處理')cls='warn';
+  var cls='';var stIdx=cur.f.findIndex(function(x){return x[0]==='狀態'});if(stIdx>=0&&r[stIdx]&&r[stIdx]!=='已完成'&&r[stIdx]!=='完成')cls='warn';
+  if(cur.id==='expiry'&&r[4]&&(new Date(r[4])-new Date(today()))/864e5<=3&&r[6]==='未處理')cls='warn';
   if(cur.id==='stock'&&Number(r[4])&&Number(r[2])<Number(r[4]))cls='warn';
-  h+='<tr class="'+cls+'">'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'<td class="noprint"><button class="del" data-i="'+idx+'">刪</button></td></tr>'});
+  h+='<tr class="'+cls+'">'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'<td class="noprint">'+(stIdx>=0&&r[stIdx]!=='已完成'&&r[stIdx]!=='完成'?'<button class="del" style="background:#16a34a" data-done="'+idx+'">✓完成</button> ':'')+'<button class="del" data-i="'+idx+'">刪</button></td></tr>'});
  document.getElementById('tbl').innerHTML=h||'<tr><td>尚無紀錄</td></tr>';
  document.querySelectorAll('.del').forEach(function(b){b.onclick=function(){if(!confirm('刪除這筆？'))return;var d=load();d[cur.id].splice(+b.dataset.i,1);save(d);render()}});
+ document.querySelectorAll('[data-done]').forEach(function(b){b.onclick=function(){var d=load(),r=d[cur.id][+b.dataset.done],si=cur.f.findIndex(function(x){return x[0]==='狀態'});if(si>=0)r[si]=(cur.id==='prep'||cur.id==='clean')?'完成':'已完成';save(d);render()}});
 }
 document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(e.target),row=cur.f.map(function(x,i){return fd.get('f'+i)||''});
  if(!row.some(function(c){return String(c).trim()&&c!==today()})){alert('請先填內容');return}
