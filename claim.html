@@ -121,12 +121,20 @@ function claimNow(){
   }).then(function(idToken){
     if(!idToken)return null;
     st.textContent="身分確認完成，正在查領用登記…";
-    return fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({idToken:idToken,toolCode:selected,deviceId:deviceId()})})
-      .then(function(r){return r.text().then(function(t){
-        var data;try{data=JSON.parse(t);}catch(e){throw {code:"HTTP_"+r.status,message:"後台回傳不是 JSON："+t.slice(0,120)};}
-        if(!r.ok)throw {code:"HTTP_"+r.status,message:(data&&data.reason)||t.slice(0,120)};
-        return data;});});
+    var payload=JSON.stringify({idToken:idToken,toolCode:selected,deviceId:deviceId()});
+    function postClaim(attempt){
+      return fetch(cfg.endpoint,{method:"POST",mode:"cors",credentials:"omit",redirect:"follow",cache:"no-store",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload})
+        .then(function(r){return r.text().then(function(t){
+          var data;try{data=JSON.parse(t);}catch(e){throw {code:"HTTP_"+r.status,message:"後台回傳不是 JSON："+t.slice(0,120)};}
+          if(!r.ok)throw {code:"HTTP_"+r.status,message:(data&&data.reason)||t.slice(0,120)};
+          return data;});})
+        .catch(function(err){
+          if(attempt<2&&(!err||!err.code)){st.textContent="連線不穩，正在自動重試…";return new Promise(function(res){setTimeout(res,1200);}).then(function(){return postClaim(attempt+1);});}
+          throw {code:"FETCH_FAILED",message:"連不到領用後台（"+(err&&err.message?err.message:"failed to fetch")+"），請截圖本頁給管理者"};
+        });
+    }
+    return postClaim(1);
   }).then(function(data){
     if(!data)return;
     try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}
