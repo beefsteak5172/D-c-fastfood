@@ -32,9 +32,9 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 <main>
 <p class="love">❤ 點燃生命之火・幫助需要幫助的人</p>
 <h1>🎁 工具領用</h1>
-<p>免費無償供應，不收捐款。先選一種工具，再用 LINE 確認身分領用；<b>一次只能領一種，用 3 個月</b>，未到期不能再領第二種，到期後可續同一種或換另一種。線上體驗試玩不算領用。</p>
+<p>免費無償供應，不收捐款。點一種工具，按的同時就用 LINE 確認身分領用，不用再按第二次；<b>一次只能領一種，用 3 個月</b>，未到期不能再領第二種，到期後可續同一種或換另一種。線上體驗試玩不算領用。</p>
 <section>
-<h2>1️⃣ 選一種工具</h2>
+<h2>點一種工具，馬上 LINE 確認領用</h2>
 <div class="grid" id="tools">
 <button class="tool" data-code="A"><b>A 小店點餐機</b><small>手機使用・掃桌號 QR 點餐</small></button>
 <button class="tool" data-code="B"><b>B 小店記帳本</b><small>手機使用・收入支出損益</small></button>
@@ -43,16 +43,15 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 </div>
 </section>
 <section>
-<h2>2️⃣ LINE 確認身分並領用</h2>
+<h2>領用結果</h2>
 <p class="note">只確認身分，不加好友、不推播；登記簿只存身分雜湊，不存明文。工具登入仍用店家代號＋老闆密碼，與領用確認分開。</p>
-<div id="status">請先選一種工具，再按下面按鈕用 LINE 確認領用。</div>
-<p><button id="claimBtn" disabled>用 LINE 確認並領用</button></p>
+<div id="status">點上面任一種工具，按的同時就做 LINE 確認，不用再按第二次。</div>
 <p id="result"></p><p class="note" id="diag"></p>
 </section>
 <section>
 <details>
 <summary>管理設定（管理者填寫，一般使用者不用填）</summary>
-<p class="note">領用 LIFF「allinone」（claim4）與 Apps Script 領用後台已寫入正式預設。四種工具開啟／下載連結維持整備中，真 LINE 測試通過後再開放。</p>
+<p class="note">領用 LIFF「allinone」（claim6）與 Apps Script 領用後台已寫入正式預設。四種工具開啟／下載連結維持整備中，真 LINE 測試通過後再開放。</p>
 <label>LIFF ID<input id="cfgLiff" placeholder="例如 1234567890-xxxxxxxx"></label>
 <label>Apps Script 領用端點 URL<input id="cfgEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
 <label>A 點餐機開啟／下載連結<input id="cfgA"></label>
@@ -110,26 +109,25 @@ $("saveCfg").onclick=function(){
 // 選工具
 var selected="";try{selected=sessionStorage.getItem("abei-claim-tool")||"";}catch(e){}
 var NAMES={A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"};
+var busy=false;
+function setBusy(v){busy=v;document.querySelectorAll(".tool").forEach(function(b){b.disabled=v;});}
 document.querySelectorAll(".tool").forEach(function(btn){
   btn.onclick=function(){
+    if(busy)return;
     document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
-    btn.classList.add("sel");selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}refresh();
+    btn.classList.add("sel");selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
+    claimNow();
   };
 });
 
 function configured(){return !!(cfg.liffId&&cfg.endpoint);}
 function refresh(){
-  var st=$("status"),btn=$("claimBtn");
+  var st=$("status");
   if(!configured()){
     st.className="";st.textContent=cfg.liffId?"整備中：LINE 已設定，領用後台尚未部署，設定完成後開放領用。":"整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。";
-    btn.disabled=true;return;
+    return;
   }
-  if(!selected){
-    st.className="";st.textContent="請先選一種工具，再按下面按鈕用 LINE 確認領用。";
-    btn.disabled=true;return;
-  }
-  st.className="ok";st.textContent="已選："+NAMES[selected]+"。按下面按鈕用 LINE 確認身分，確認後登記領用 3 個月。";
-  btn.disabled=false;
+  st.className="";st.textContent="點上面任一種工具，按的同時就做 LINE 確認，不用再按第二次。";
 }
 if(selected){document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code===selected)b.classList.add("sel");});}
 refresh();
@@ -161,10 +159,12 @@ function initLiff(){
 // 頁面開啟就先初始化，錯誤立刻顯示實際 code/message
 initLiff().catch(function(err){showErr("LIFF初始化",err);});
 
-$("claimBtn").onclick=function(){
-  var btn=$("claimBtn"),st=$("status"),res=$("result");
-  btn.disabled=true;res.innerHTML="";
-  st.className="";st.textContent="正在開啟 LINE 身分確認…";
+function claimNow(){
+  if(busy||!selected)return;
+  if(!configured()){refresh();return;}
+  var st=$("status"),res=$("result");
+  setBusy(true);res.innerHTML="";
+  st.className="";st.className="";st.textContent="已選 "+NAMES[selected]+"，正在做 LINE 確認，請稍候，不要重複點…";
   initLiff().then(function(){
     diag("LIFF初始化完成");
     if(!liff.isLoggedIn()){
@@ -200,11 +200,16 @@ $("claimBtn").onclick=function(){
     }else{
       st.className="no";st.textContent=data.reason||"領用未完成，請稍後再試。";
     }
-    diag("領用檢查完成");btn.disabled=false;
+    diag("領用檢查完成");setBusy(false);
   }).catch(function(err){
-    showErr("領用檢查",err);btn.disabled=false;
+    showErr("領用檢查",err);setBusy(false);
   });
-};
+}
+// 登入返回自動接續：有pending與已選工具且已登入，不用再按直接送出
+initLiff().then(function(){
+  var pending="";try{pending=sessionStorage.getItem("abei-claim-pending")||"";}catch(e){}
+  if(pending&&selected&&typeof liff!=="undefined"&&liff.isLoggedIn()){try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}claimNow();}
+}).catch(function(){});
 })();
 </script>
 </body></html>
