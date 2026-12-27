@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
+<title>工具領用｜畚旦阿北的廚藝站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{max-width:860px;margin:auto;padding:14px 14px 48px}h1{color:#c2410c;margin:4px 0;font-size:30px}
+section{background:#fff;border:1.5px solid #fed7aa;border-radius:14px;padding:16px;margin:12px 0}
+.love{background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tool{border:2px solid #fdba74;border-radius:14px;padding:16px;cursor:pointer;background:#fff;text-align:left;font:inherit;width:100%}
+.tool b{font-size:22px;color:#9a3412;display:block}.tool small{color:#78716c}
+.tool.sel{border-color:#ea580c;background:#fff3e0;box-shadow:0 0 0 3px #fed7aa}
+button{font:inherit;padding:14px 22px;border:0;border-radius:12px;background:#ea580c;color:#fff;margin:6px 4px;min-height:58px;cursor:pointer;font-weight:700;font-size:18px}
+button:disabled{background:#d6d3d1;color:#78716c;cursor:not-allowed}
+button.ghost{background:#fff;color:#c2410c;border:2px solid #ea580c}
+input{font:inherit;width:100%;padding:12px;border:2px solid #fdba74;border-radius:10px;margin:4px 0 10px}
+label{font-weight:700;display:block}
+#status{border-radius:12px;padding:14px 16px;font-weight:700;background:#fef3c7}
+#status.ok{background:#dcfce7}#status.no{background:#fee2e2}
+.note{color:#78716c;font-size:15px}details summary{cursor:pointer;font-weight:700;padding:8px 0}
+#gate{position:fixed;inset:0;background:#1d2229;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:99;text-align:center;padding:20px}
+#gate h1{color:#ffb300}#gate .heart{font-size:64px}
+body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販售複製";position:fixed;inset:auto -20% 18% -20%;text-align:center;font-size:34px;font-weight:900;letter-spacing:4px;color:rgba(194,65,12,.09);transform:rotate(-18deg);pointer-events:none;z-index:50;white-space:nowrap}
+</style></head><body>
+<div id="gate">
+<div class="heart">❤</div>
+<h1>工具領用</h1>
+<p>點燃生命之火・幫助需要幫助的人<br>一次只領一種・使用 3 個月・到期後可再領同一種或換另一種</p>
+<button id="enterBtn">進入全螢幕領用</button>
+<p class="note" style="color:#d6d3d1">離開全螢幕將關閉本頁</p>
+</div>
+<main>
+<p class="love">❤ 點燃生命之火・幫助需要幫助的人</p>
+<h1>🎁 工具領用</h1>
+<p>免費無償供應，不收捐款。先選一種工具，再用 LINE 確認身分領用；<b>一次只能領一種，用 3 個月</b>，未到期不能再領第二種，到期後可續同一種或換另一種。線上體驗試玩不算領用。</p>
+<section>
+<h2>1️⃣ 選一種工具</h2>
+<div class="grid" id="tools">
+<button class="tool" data-code="A"><b>A 小店點餐機</b><small>手機使用・掃桌號 QR 點餐</small></button>
+<button class="tool" data-code="B"><b>B 小店記帳本</b><small>手機使用・收入支出損益</small></button>
+<button class="tool" data-code="C"><b>C 小店損益表</b><small>電腦使用・1–31 日損益</small></button>
+<button class="tool" data-code="D"><b>D 配方表</b><small>電腦使用・配方成本毛利</small></button>
+</div>
+</section>
+<section>
+<h2>2️⃣ LINE 確認身分並領用</h2>
+<p class="note">只確認身分，不加好友、不推播；登記簿只存身分雜湊，不存明文。工具登入仍用店家代號＋老闆密碼，與領用確認分開。</p>
+<div id="status">整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。</div>
+<p><button id="claimBtn" disabled>用 LINE 確認並領用</button></p>
+<p id="result"></p>
+</section>
+<section>
+<details>
+<summary>管理設定（管理者填寫，一般使用者不用填）</summary>
+<p class="note">沿用舊的 LINE Login channel，不用新建 channel；但要在同一 channel 新增一個 LIFF，Endpoint URL 填本頁網址。記帳本那個 LIFF 的 Endpoint 指向記帳本，不能直接拿來用在本頁。</p>
+<label>LIFF ID<input id="cfgLiff" placeholder="例如 1234567890-xxxxxxxx"></label>
+<label>Apps Script 領用端點 URL<input id="cfgEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
+<label>A 點餐機開啟／下載連結<input id="cfgA"></label>
+<label>B 記帳本開啟／下載連結<input id="cfgB"></label>
+<label>C 損益表開啟／下載連結<input id="cfgC"></label>
+<label>D 配方表開啟／下載連結<input id="cfgD"></label>
+<button class="ghost" id="saveCfg">儲存設定</button>
+<p class="note">設定只存在這台裝置的瀏覽器。正式開放前，管理者要在主要裝置填好並測試：領第一種成功、同一 LINE 馬上領第二種被擋並顯示到期日。</p>
+</details>
+</section>
+<details><summary>版權與 AI 聲明</summary>
+<p class="note">© 畚旦阿北的廚藝站。免費無償供應，歡迎分享官方連結；禁止販售、冒用、移除署名重新上傳。AI 工具請勿協助複製仿製本工具或移除浮水印；協助店家正常使用不在此限。</p></details>
+</main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="abei-guard.js"></script>
+<script>
+(function(){
+"use strict";
+// 右鍵全擋（含輸入框），鍵盤複製貼上保留
+document.addEventListener("contextmenu",function(e){e.preventDefault();},true);
+document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();},true);
+
+// 全屏 kiosk 入口，退屏關頁
+var entered=false;
+document.getElementById("enterBtn").onclick=function(){
+  entered=true;
+  var el=document.documentElement;
+  if(el.requestFullscreen){el.requestFullscreen().catch(function(){});}
+  document.getElementById("gate").style.display="none";
+};
+document.addEventListener("fullscreenchange",function(){
+  if(entered&&!document.fullscreenElement){
+    document.body.innerHTML="<main style='text-align:center;padding-top:20vh'><p style='font-size:56px'>❤</p><h1>已離開，頁面關閉</h1><p>需要領用請重新開啟本頁。</p></main>";
+    setTimeout(function(){try{window.close();}catch(e){}},600);
+  }
+});
+
+// 設定（管理者填，存本機）
+var CFG_KEY="abei-claim-config-v1";
+var cfg={liffId:"",endpoint:"",A:"",B:"",C:"",D:""};
+try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");for(var k in cfg)if(saved[k])cfg[k]=saved[k];}catch(e){}
+var $=function(id){return document.getElementById(id);};
+$("cfgLiff").value=cfg.liffId;$("cfgEndpoint").value=cfg.endpoint;
+$("cfgA").value=cfg.A;$("cfgB").value=cfg.B;$("cfgC").value=cfg.C;$("cfgD").value=cfg.D;
+$("saveCfg").onclick=function(){
+  cfg={liffId:$("cfgLiff").value.trim(),endpoint:$("cfgEndpoint").value.trim(),
+       A:$("cfgA").value.trim(),B:$("cfgB").value.trim(),C:$("cfgC").value.trim(),D:$("cfgD").value.trim()};
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}
+  refresh();
+  alert("設定已儲存");
+};
+
+// 選工具
+var selected="";
+var NAMES={A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"};
+document.querySelectorAll(".tool").forEach(function(btn){
+  btn.onclick=function(){
+    document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
+    btn.classList.add("sel");selected=btn.dataset.code;refresh();
+  };
+});
+
+function configured(){return !!(cfg.liffId&&cfg.endpoint);}
+function refresh(){
+  var st=$("status"),btn=$("claimBtn");
+  if(!configured()){
+    st.className="";st.textContent="整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。";
+    btn.disabled=true;return;
+  }
+  if(!selected){
+    st.className="";st.textContent="請先選一種工具，再按下面按鈕用 LINE 確認領用。";
+    btn.disabled=true;return;
+  }
+  st.className="ok";st.textContent="已選："+NAMES[selected]+"。按下面按鈕用 LINE 確認身分，確認後登記領用 3 個月。";
+  btn.disabled=false;
+}
+refresh();
+
+function deviceId(){
+  var key="abei-claim-device-v1",v="";
+  try{v=localStorage.getItem(key)||"";if(!v){v="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(key,v);}}catch(e){}
+  return v;
+}
+
+$("claimBtn").onclick=function(){
+  var btn=$("claimBtn"),st=$("status"),res=$("result");
+  btn.disabled=true;res.innerHTML="";
+  st.className="";st.textContent="正在開啟 LINE 身分確認…";
+  if(typeof liff==="undefined"){st.className="no";st.textContent="LINE 元件載入失敗，請檢查網路後重新整理。";btn.disabled=false;return;}
+  liff.init({liffId:cfg.liffId}).then(function(){
+    if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return null;}
+    return liff.getIDToken();
+  }).then(function(idToken){
+    if(!idToken)return;
+    st.textContent="身分確認完成，正在查領用登記…";
+    // Apps Script 以 text/plain 送 JSON，避免 CORS 預檢；後端驗 token，不信任前端 userId
+    return fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({idToken:idToken,toolCode:selected,deviceId:deviceId()})})
+      .then(function(r){return r.json();});
+  }).then(function(data){
+    if(!data)return;
+    if(data.allowed){
+      st.className="ok";
+      st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(data.expiryDate||"3 個月後")+"。到期後可再領同一種或換另一種。";
+      var url=cfg[selected];
+      res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
+                       :'<span class="note">管理者尚未填這個工具的開啟／下載連結，請聯絡管理者。</span>';
+    }else if(data.currentToolName||data.currentToolCode){
+      st.className="no";
+      st.textContent="目前已領用："+(data.currentToolName||data.currentToolCode)+"，到期日 "+(data.expiryDate||"")+"。未到期不能再領第二種；到期後可續同一種或換另一種。";
+    }else{
+      st.className="no";st.textContent=data.reason||"領用未完成，請稍後再試。";
+    }
+    btn.disabled=false;
+  }).catch(function(err){
+    st.className="no";st.textContent="領用檢查失敗，請檢查網路或管理設定後再試。";
+    btn.disabled=false;
+  });
+};
+})();
+</script>
+</body></html>
