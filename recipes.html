@@ -4324,33 +4324,6 @@ var qrcode = function() {
 </script>
 <!-- /mobileUxV1 -->
 
-<!-- abei-button-fullscreen-consent-v1 -->
-<script>
-/* 所有按鈕：按下去同一下就是同意全螢幕並進全螢幕，原本功能照跑，不分兩步、不吃掉這一下。
-   已在全螢幕就不重複要求；iPhone Safari 等不支援網頁全屏的瀏覽器照常操作不卡人。 */
-(function(){
- if(window.__abeiBtnFsConsent)return;window.__abeiBtnFsConsent=1;
- if(/Line\//i.test(navigator.userAgent))return;
- var el=document.documentElement;
- var req=el.requestFullscreen||el.webkitRequestFullscreen;
- if(!req||document.fullscreenEnabled===false)return;
- function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
- document.addEventListener("click",function(e){
-  if(fsEl())return;
-  var t=e.target;
-  var b=t&&t.closest?t.closest('button,a[href],[role="button"],input[type="button"],input[type="submit"],summary'):null;
-  if(!b)return;
-  if(b.hasAttribute("data-no-fullscreen")||b.hasAttribute("data-open-fullscreen"))return;
-  if(b.id==="fsEnterBtn"||b.id==="fsAgainBtn"||b.id==="kioskBtn"||b.id==="kioskAgain"||b.id==="sideFs")return;
-  if(b.closest&&b.closest("#fsEnter,#fsExit,#kioskEnter,#kioskExit,#abeiFsGate"))return;
-  var href=b.getAttribute&&b.getAttribute("href");
-  if(href&&/^(tel:|mailto:|javascript:)/i.test(href))return;
-  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){})}catch(_){}
-  /* 不 preventDefault、不 stopPropagation：按鈕原本要做的事同一下照做 */
- },true);
-})();
-</script>
-<!-- /abei-button-fullscreen-consent-v1 -->
 
 
 <!-- abei-notice-collapse-v1 -->
