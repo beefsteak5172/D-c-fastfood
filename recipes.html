@@ -825,7 +825,6 @@ gestureEl.addEventListener("touchend",function(e){
 <a href="recipes.html">🍳 食譜影片</a>
 <a href="qa.html">💬 Q&amp;A 討論區</a>
 <a href="signup.html">🍲 熱食接力報名</a>
-<button type="button" id="sideFs">⛶ 全螢幕</button>
 <div class="sideCatTitle">影片分類</div>
 <div id="sideCats" aria-label="影片分類選擇"></div>
 </nav>
@@ -871,13 +870,6 @@ gestureEl.addEventListener("touchend",function(e){
      menu.classList.remove('open');syncToggle();
    });
  }
- document.getElementById('sideFs').addEventListener('click',function(){
-   close();
-   var el=document.documentElement;
-   if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-   else if(el.requestFullscreen){el.requestFullscreen()}
-   else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}
- });
 })();
 </script>
 

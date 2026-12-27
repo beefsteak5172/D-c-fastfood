@@ -340,9 +340,8 @@ $("shareBtn").onclick=function(){
 #fsEnter h2,#fsExit h2{font-size:32px;margin:0 0 10px;color:#3a2415}
 #fsEnter p,#fsExit p{color:#7a5a44;font-size:16px;line-height:1.7;margin:0 0 22px}
 #fsEnter button,#fsExit button{border:0;border-radius:999px;padding:16px 34px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f59e0b,#e84e1b);box-shadow:0 16px 32px -12px rgba(232,78,27,.7);cursor:pointer}
-#fsEnter button.fs-skip{display:block;margin:14px auto 0;padding:12px 26px;font-size:16px;color:#9a4a12;background:#fff;border:2px solid #f2c49b;box-shadow:none}
 </style>
-<div id="fsEnter" hidden><div><h2>畚旦阿北的廚藝站</h2><p>❤ 用好味道，傳遞一份溫暖<br>按按鈕就是同意全螢幕並進入</p><button type="button" id="fsEnterBtn">同意全螢幕並進入</button><button type="button" id="fsSkipBtn" class="fs-skip">不用全螢幕，直接看</button></div></div>
+<div id="fsEnter" hidden><div><h2>畚旦阿北的廚藝站</h2><p>❤ 用好味道，傳遞一份溫暖<br>按按鈕就是同意全螢幕並進入</p><button type="button" id="fsEnterBtn">同意全螢幕並進入</button></div></div>
 <div id="fsExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="fsAgainBtn">同意全螢幕並重新進入</button></div></div>
 <!-- FS-KIOSK entrance, logic in fs-lock.js -->
 
@@ -361,7 +360,6 @@ $("shareBtn").onclick=function(){
 <a href="recipes.html">🍳 食譜影片</a>
 <a href="qa.html">💬 Q&amp;A 討論區</a>
 <a href="signup.html">🍲 熱食接力報名</a>
-<button type="button" id="sideFs">⛶ 全螢幕</button>
 </nav>
 <script>
 (function(){
@@ -376,13 +374,6 @@ $("shareBtn").onclick=function(){
  document.addEventListener('touchmove',function(e){if(sx!==null&&sx<=28&&e.touches[0].clientX-sx>36){open();sx=null}},{passive:true});
  document.addEventListener('touchend',function(e){if(menu.classList.contains('open')&&e.changedTouches[0].clientX>menu.offsetWidth+24)close();sx=null},{passive:true});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
- document.getElementById('sideFs').addEventListener('click',function(){
-   close();
-   var el=document.documentElement;
-   if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-   else if(el.requestFullscreen){el.requestFullscreen()}
-   else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}
- });
 })();
 </script>
 

@@ -391,7 +391,6 @@ var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilf
 <a href="recipes.html">🍳 食譜影片</a>
 <a href="qa.html">💬 Q&amp;A 討論區</a>
 <a href="signup.html">🍲 熱食接力報名</a>
-<button type="button" id="sideFs">⛶ 全螢幕</button>
 </nav>
 <script>
 (function(){
@@ -406,13 +405,6 @@ var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilf
  document.addEventListener('touchmove',function(e){if(sx!==null&&sx<=28&&e.touches[0].clientX-sx>36){open();sx=null}},{passive:true});
  document.addEventListener('touchend',function(e){if(menu.classList.contains('open')&&e.changedTouches[0].clientX>menu.offsetWidth+24)close();sx=null},{passive:true});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
- document.getElementById('sideFs').addEventListener('click',function(){
-   close();
-   var el=document.documentElement;
-   if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
-   else if(el.requestFullscreen){el.requestFullscreen()}
-   else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}
- });
 })();
 </script>
 
