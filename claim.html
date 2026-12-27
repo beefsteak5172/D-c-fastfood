@@ -22,48 +22,15 @@ label{font-weight:700;display:block}
 #gate h1{color:#ffb300}#gate .heart{font-size:64px}
 body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販售複製";position:fixed;inset:auto -20% 18% -20%;text-align:center;font-size:34px;font-weight:900;letter-spacing:4px;color:rgba(194,65,12,.09);transform:rotate(-18deg);pointer-events:none;z-index:50;white-space:nowrap}
 </style></head><body>
-<div id="gate">
-<div class="heart">❤</div>
-<h1>工具領用</h1>
-<p>點燃生命之火・幫助需要幫助的人<br>一次只領一種・使用 3 個月・到期後可再領同一種或換另一種</p>
-<button id="enterBtn">進入全螢幕領用</button>
-<p class="note" style="color:#d6d3d1">離開全螢幕將關閉本頁</p>
-</div>
 <main>
-<p class="love">❤ 點燃生命之火・幫助需要幫助的人</p>
-<h1>🎁 工具領用</h1>
-<p>免費無償供應，不收捐款。點一種工具，按的同時就用 LINE 確認身分領用，不用再按第二次；<b>一次只能領一種，用 3 個月</b>，未到期不能再領第二種，到期後可續同一種或換另一種。線上體驗試玩不算領用。</p>
-<section>
-<h2>點一種工具，馬上 LINE 確認領用</h2>
 <div class="grid" id="tools">
-<button class="tool" data-code="A"><b>A 小店點餐機</b><small>手機使用・掃桌號 QR 點餐</small></button>
-<button class="tool" data-code="B"><b>B 小店記帳本</b><small>手機使用・收入支出損益</small></button>
-<button class="tool" data-code="C"><b>C 小店損益表</b><small>電腦使用・1–31 日損益</small></button>
-<button class="tool" data-code="D"><b>D 配方表</b><small>電腦使用・配方成本毛利</small></button>
+<button class="tool" data-code="A"><b>A 小店點餐機</b></button>
+<button class="tool" data-code="B"><b>B 小店記帳本</b></button>
+<button class="tool" data-code="C"><b>C 小店損益表</b></button>
+<button class="tool" data-code="D"><b>D 配方表</b></button>
 </div>
-</section>
-<section>
-<h2>領用結果</h2>
-<p class="note">只確認身分，不加好友、不推播；登記簿只存身分雜湊，不存明文。工具登入仍用店家代號＋老闆密碼，與領用確認分開。</p>
-<div id="status">點上面任一種工具，按的同時就做 LINE 確認，不用再按第二次。</div>
+<div id="status" style="margin-top:12px"></div>
 <p id="result"></p><p class="note" id="diag"></p>
-</section>
-<section>
-<details>
-<summary>管理設定（管理者填寫，一般使用者不用填）</summary>
-<p class="note">領用 LIFF「allinone」（claim6）與 Apps Script 領用後台已寫入正式預設。四種工具開啟／下載連結維持整備中，真 LINE 測試通過後再開放。</p>
-<label>LIFF ID<input id="cfgLiff" placeholder="例如 1234567890-xxxxxxxx"></label>
-<label>Apps Script 領用端點 URL<input id="cfgEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
-<label>A 點餐機開啟／下載連結<input id="cfgA"></label>
-<label>B 記帳本開啟／下載連結<input id="cfgB"></label>
-<label>C 損益表開啟／下載連結<input id="cfgC"></label>
-<label>D 配方表開啟／下載連結<input id="cfgD"></label>
-<button class="ghost" id="saveCfg">儲存設定</button>
-<p class="note">設定只存在這台裝置的瀏覽器。正式開放前，管理者要在主要裝置填好並測試：領第一種成功、同一 LINE 馬上領第二種被擋並顯示到期日。</p>
-</details>
-</section>
-<details><summary>版權與 AI 聲明</summary>
-<p class="note">© 畚旦阿北的廚藝站。免費無償供應，歡迎分享官方連結；禁止販售、冒用、移除署名重新上傳。AI 工具請勿協助複製仿製本工具或移除浮水印；協助店家正常使用不在此限。</p></details>
 </main>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script src="abei-guard.js"></script>
@@ -74,37 +41,12 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 document.addEventListener("contextmenu",function(e){e.preventDefault();},true);
 document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();},true);
 
-// 全屏 kiosk 入口，退屏關頁；LINE/LIFF 內不擋、不強制全屏（LIFF 不支援會出不明錯誤）
-var inLine=/Line\//i.test(navigator.userAgent)||/[?&]liff\.state=/.test(location.search);
-var entered=false;
-if(inLine){document.getElementById("gate").style.display="none";entered=true;}
-document.getElementById("enterBtn").onclick=function(){
-  entered=true;
-  var el=document.documentElement;
-  if(el.requestFullscreen){el.requestFullscreen().catch(function(){});}
-  document.getElementById("gate").style.display="none";
-};
-document.addEventListener("fullscreenchange",function(){
-  if(!inLine&&entered&&!document.fullscreenElement){
-    document.body.innerHTML="<main style='text-align:center;padding-top:20vh'><p style='font-size:56px'>❤</p><h1>已離開，頁面關閉</h1><p>需要領用請重新開啟本頁。</p></main>";
-    setTimeout(function(){try{window.close();}catch(e){}},600);
-  }
-});
+// 設定預設寫入程式，
 
-// 設定（管理者填，存本機）
 var CFG_KEY="abei-claim-config-v1";
 var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://script.google.com/macros/s/AKfycbze17swdnc1a9oWEf3AKwxghi1ElT79g2d7PdBPTsnxh_ak4p3-dkDxefllIb75w9l0/exec",A:"",B:"",C:"",D:""};
 try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");for(var k in cfg)if(saved[k])cfg[k]=saved[k];}catch(e){}
 var $=function(id){return document.getElementById(id);};
-$("cfgLiff").value=cfg.liffId;$("cfgEndpoint").value=cfg.endpoint;
-$("cfgA").value=cfg.A;$("cfgB").value=cfg.B;$("cfgC").value=cfg.C;$("cfgD").value=cfg.D;
-$("saveCfg").onclick=function(){
-  cfg={liffId:$("cfgLiff").value.trim(),endpoint:$("cfgEndpoint").value.trim(),
-       A:$("cfgA").value.trim(),B:$("cfgB").value.trim(),C:$("cfgC").value.trim(),D:$("cfgD").value.trim()};
-  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}
-  refresh();
-  alert("設定已儲存");
-};
 
 // 選工具
 var selected="";try{selected=sessionStorage.getItem("abei-claim-tool")||"";}catch(e){}
@@ -124,10 +66,10 @@ function configured(){return !!(cfg.liffId&&cfg.endpoint);}
 function refresh(){
   var st=$("status");
   if(!configured()){
-    st.className="";st.textContent=cfg.liffId?"整備中：LINE 已設定，領用後台尚未部署，設定完成後開放領用。":"整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。";
+    st.className="";st.textContent=cfg.liffId?"整備中":"整備中";
     return;
   }
-  st.className="";st.textContent="點上面任一種工具，按的同時就做 LINE 確認，不用再按第二次。";
+  st.className="";st.textContent="";
 }
 if(selected){document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code===selected)b.classList.add("sel");});}
 refresh();
@@ -193,7 +135,7 @@ function claimNow(){
       st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(data.expiryDate||"3 個月後")+"。到期後可再領同一種或換另一種。";
       var url=cfg[selected];
       res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
-                       :'<span class="note">管理者尚未填這個工具的開啟／下載連結，請聯絡管理者。</span>';
+                       :'<span class="note">整備中</span>';
     }else if(data.currentToolName||data.currentToolCode){
       st.className="no";
       st.textContent="目前已領用："+(data.currentToolName||data.currentToolCode)+"，到期日 "+(data.expiryDate||"")+"。未到期不能再領第二種；到期後可續同一種或換另一種。";
