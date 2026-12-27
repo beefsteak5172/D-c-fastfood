@@ -45,14 +45,14 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 <section>
 <h2>2️⃣ LINE 確認身分並領用</h2>
 <p class="note">只確認身分，不加好友、不推播；登記簿只存身分雜湊，不存明文。工具登入仍用店家代號＋老闆密碼，與領用確認分開。</p>
-<div id="status">整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。</div>
+<div id="status">整備中：LINE 已設定，領用後台尚未部署，設定完成後開放領用。</div>
 <p><button id="claimBtn" disabled>用 LINE 確認並領用</button></p>
 <p id="result"></p>
 </section>
 <section>
 <details>
 <summary>管理設定（管理者填寫，一般使用者不用填）</summary>
-<p class="note">沿用舊的 LINE Login channel，不用新建 channel；但要在同一 channel 新增一個 LIFF，Endpoint URL 填本頁網址。記帳本那個 LIFF 的 Endpoint 指向記帳本，不能直接拿來用在本頁。</p>
+<p class="note">領用 LIFF「allinone」已建立並寫入正式預設（Size Full，Endpoint URL 為本頁網址）。尚待 Apps Script 領用後台部署完成，填入下方 /exec 端點後開放。</p>
 <label>LIFF ID<input id="cfgLiff" placeholder="例如 1234567890-xxxxxxxx"></label>
 <label>Apps Script 領用端點 URL<input id="cfgEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
 <label>A 點餐機開啟／下載連結<input id="cfgA"></label>
@@ -92,7 +92,7 @@ document.addEventListener("fullscreenchange",function(){
 
 // 設定（管理者填，存本機）
 var CFG_KEY="abei-claim-config-v1";
-var cfg={liffId:"",endpoint:"",A:"",B:"",C:"",D:""};
+var cfg={liffId:"2013284427-uvHEvVp2",endpoint:"",A:"",B:"",C:"",D:""};
 try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");for(var k in cfg)if(saved[k])cfg[k]=saved[k];}catch(e){}
 var $=function(id){return document.getElementById(id);};
 $("cfgLiff").value=cfg.liffId;$("cfgEndpoint").value=cfg.endpoint;
@@ -119,7 +119,7 @@ function configured(){return !!(cfg.liffId&&cfg.endpoint);}
 function refresh(){
   var st=$("status"),btn=$("claimBtn");
   if(!configured()){
-    st.className="";st.textContent="整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。";
+    st.className="";st.textContent=cfg.liffId?"整備中：LINE 已設定，領用後台尚未部署，設定完成後開放領用。":"整備中：管理者尚未設定 LINE 與領用後台，設定完成後開放領用。";
     btn.disabled=true;return;
   }
   if(!selected){
