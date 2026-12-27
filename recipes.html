@@ -1186,6 +1186,7 @@ sec.innerHTML=
 +'<button type="button" data-ht="budget">🍽️ 預算配菜單<small>填預算幾菜幾湯，配3組選</small></button>'
  +'<button type="button" data-ht="kitchen">⏱️ 廚房工具箱<small>份量縮放、計時、購物清單、替代食材</small></button>'
 +'<button type="button" data-ht="sop">👨‍🍳 廚房SOP<small>中廚西廚日廚，各職位標準流程</small></button>'
++'<button type="button" data-ht="soc">✅ 廚房SOC<small>檢核表勾選評分、異常紀錄</small></button>'
 +'</div><div id="htPanel"></div></div>';
 /* Home order: categories first, featured below them, help tools after featured */
 var featuredSec=document.getElementById('featured');
@@ -1232,6 +1233,7 @@ profit:function(){return '<div class="ht-panel"><h4>C｜小店損益表（限電
 +'<p><b>C 損益限電腦使用</b>，手機請用 A 訂餐或 B 記帳。不用 Excel，每天選日期，填刷卡、現金、其他收入和食材、非食材支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。資料只存在這台電腦，不上傳；可匯出 CSV 和備份檔。C 是本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立。</p></details>'
 +'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="profit.html" target="_blank" rel="noopener">開啟正式版 C 損益（全螢幕）</a> <a class="ht-btn ghost" style="display:inline-block;text-decoration:none" href="profit.html?demo=1" target="_blank" rel="noopener">體驗版（免註冊）</a><p><b>體驗版：</b>範例資料只看流程，不能正式營業，重新整理就清除、不保存；正式版才認證 C 類一次。體驗帳號：demoC，體驗密碼：1234；閒置 5 分鐘自動登出清除。</p></div>'},
 sop:function(){return '<div class="ht-panel"><h4>👨‍🍳 廚房SOP</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>中廚、西廚、日廚、烘焙、早餐、牛排、團膳共 9 種廚房、48 個職位，下拉選廚房類型、職位、班別，自動產生該職位 SOP，每篇一千字以上，含開班、備料、出餐、清潔、交接、安全與每日檢核表，可複製列印貼工作站。依據食品安全衛生法規、食品良好衛生規範與專業實務整理，請依自己店實際情況調整定版。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="sop.html" target="_blank" rel="noopener">開啟廚房SOP（全螢幕）</a></div>'},
+soc:function(){return '<div class="ht-panel"><h4>✅ 廚房SOC檢核表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>照 SOP 下拉選大類（中餐／西餐／日廚／義大利菜）、級別站台、班別，逐項勾選符合／不符合／不適用，自動評分，紅線項目不符合立即改善，含異常紀錄、改善期限、複查與簽名，可複製列印存 PDF。免費無償供應。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="soc.html" target="_blank" rel="noopener">開啟廚房SOC檢核表（全螢幕）</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱找食材</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
 rescue:function(){var items=[
 ['太鹹','先加水或無鹽高湯稀釋，再補一點糖和酸（檸檬汁／醋）平衡；湯類可加馬鈴薯塊一起煮吸鹽，起鍋前撈掉。不要只加糖硬蓋，會又鹹又甜。'],
