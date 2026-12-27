@@ -7,7 +7,7 @@ var isFs=function(){return !!document.fullscreenElement};
 function cover(msg,btn){
   var fe=document.getElementById('fsEnter');
   if(fe&&btn){fe.hidden=false;var fb=document.getElementById('fsEnterBtn');
-    if(fb&&!fb.__fsLock){fb.__fsLock=1;fb.onclick=function(){root.requestFullscreen().catch(function(){})}}
+    if(fb&&!fb.__fsLock){fb.__fsLock=1;fb.onclick=function(){var r;try{r=root.requestFullscreen()}catch(e){uncover();return}if(r&&r.catch)r.catch(function(){uncover()})}}
     if(document.body)document.body.inert=false;return}
   if(fe)fe.hidden=true;
   uncover();
@@ -16,15 +16,14 @@ function cover(msg,btn){
   var p=document.createElement('p');p.textContent=msg;box.appendChild(p);
   if(btn){var b=document.createElement('button');b.type='button';b.textContent=btn;
     b.style.cssText='font-size:22px;padding:18px 34px;border:0;border-radius:12px;background:#ffb300;color:#000';
-    b.onclick=function(){root.requestFullscreen().catch(function(){cover('進不了全螢幕，請改用電腦版 Chrome 或 Edge。')})};
+    b.onclick=function(){var r;try{r=root.requestFullscreen()}catch(e){if(allow)uncover();else cover('進不了全螢幕，請改用電腦版 Chrome 或 Edge。');return}if(r&&r.catch)r.catch(function(){if(allow)uncover();else cover('進不了全螢幕，請改用電腦版 Chrome 或 Edge。')})};
     box.appendChild(b);}
   var st=document.createElement('style');st.textContent='@media print{#fsLockBox{display:none!important}}';box.appendChild(st);root.appendChild(box);if(document.body)document.body.inert=true;
 }
-function uncover(){if(box){box.remove();box=null}var fe=document.getElementById('fsEnter');if(fe)fe.hidden=true;var fx=document.getElementById('fsExit');if(fx)fx.hidden=true;if(document.body)document.body.inert=false}
+function uncover(){entered=false;if(box){box.remove();box=null}var ke=document.getElementById('kioskEnter');if(ke)ke.hidden=true;var kx=document.getElementById('kioskExit');if(kx)kx.hidden=true;var fe=document.getElementById('fsEnter');if(fe)fe.hidden=true;var fx=document.getElementById('fsExit');if(fx)fx.hidden=true;if(document.body)document.body.inert=false}
 function leave(){
   try{document.activeElement.blur()}catch(e){} /* 讓輸入中的欄位先存檔 */
-  cover('已離開全螢幕，頁面關閉。');
-  setTimeout(function(){window.close();location.replace('about:blank')},150);
+  entered=false;cover('已離開全螢幕。','同意全螢幕並重新進入');
 }
 /* 系統視窗可能自己把全螢幕關掉：這種情況不關頁，只要求回全螢幕 */
 function after(){busy--;graceUntil=Date.now()+1500}
@@ -40,7 +39,7 @@ document.addEventListener('change',function(e){if(e.target.type==='file')picked(
 document.addEventListener('cancel',function(e){if(e.target.type==='file')picked()},true);
 document.addEventListener('pointerdown',picked,true);
 document.addEventListener('fullscreenchange',function(){
-  if(isFs()){entered=true;lastFs=document.fullscreenElement;uncover();if(window.__showLovePop&&lastFs===root)window.__showLovePop();return}
+  if(isFs()){lastFs=document.fullscreenElement;uncover();entered=true;if(window.__showLovePop&&lastFs===root)window.__showLovePop();return}
   if(!entered||nav)return;
   var nested=lastFs&&lastFs!==root&&lastFs.nodeType===1;lastFs=null; /* 影片全螢幕關閉不算離開 */
   if(nested||busy>0||picking||Date.now()<graceUntil)cover('請回到全螢幕繼續操作。','回全螢幕');
