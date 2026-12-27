@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-kitchenclaim1">
+<meta name="abei-claim-version" content="2026.12.27-kitchenfull1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -54,7 +54,7 @@ var $=function(id){return document.getElementById(id);};
 // 選工具
 var selected="";try{var qs=new URLSearchParams(location.search);selected=qs.get("tool")||"";if(!selected){var st=qs.get("liff.state")||"";try{st=decodeURIComponent(st);}catch(e){}var m=st.match(/[?&]tool=([ABCD]|K[0-9]{2})/);if(m)selected=m[1];}if(!selected){var hm=(location.hash||"").match(/tool=([ABCD]|K[0-9]{2})/);if(hm)selected=hm[1];}if(!selected)selected=sessionStorage.getItem("abei-claim-tool")||"";if(!/^([ABCD]|K[0-9]{2})$/.test(selected))selected="";if(selected)sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
 var inLine=/Line\//i.test(navigator.userAgent);
-function applySingle(){if(!selected)return;var g=$("tools");if(selected.charAt(0)==="K"&&!document.querySelector('[data-code="'+selected+'"]')){var b=document.createElement("button");b.className="tool";b.dataset.code=selected;b.innerHTML="<b></b><small>手機電腦可用・一次選一樣・3個月</small>";b.querySelector("b").textContent=(typeof NAMES!=="undefined"&&NAMES[selected])||selected;b.onclick=function(){if(busy)return;applySingle();if(needFs())showFsGate();else claimNow();};g.appendChild(b);}g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
+function applySingle(){if(!selected)return;var g=$("tools");if(selected.charAt(0)==="K"&&!document.querySelector('[data-code="'+selected+'"]')){var b=document.createElement("button");b.className="tool";b.dataset.code=selected;b.innerHTML="<b></b><small>手機電腦可用・每月3次・間隔7天・換新舊作廢</small>";b.querySelector("b").textContent=(typeof NAMES!=="undefined"&&NAMES[selected])||selected;b.onclick=function(){if(busy)return;applySingle();if(needFs())showFsGate();else claimNow();};g.appendChild(b);}g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
 function needFs(){return !inLine&&document.documentElement.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement;}
 function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent="進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow();};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
 document.addEventListener("fullscreenchange",function(){if(selected&&needFs()&&!busy)showFsGate();});
@@ -91,7 +91,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-kitchenclaim1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-kitchenfull1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -112,7 +112,8 @@ function initLiff(){
 // 頁面開啟就先初始化，錯誤立刻顯示實際 code/message
 initLiff().catch(function(err){showErr("LIFF初始化",err);});
 
-function claimNow(){
+var confirmReplaceFlag=false;
+function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
   if(busy||!selected)return;
   if(!configured()){refresh();return;}
   var st=$("status"),res=$("result");
@@ -132,7 +133,7 @@ function claimNow(){
   }).then(function(idToken){
     if(!idToken)return null;
     st.textContent="身分確認完成，正在查領用登記…";
-    var claimData={idToken:idToken,toolCode:selected,deviceId:deviceId(),transport:"json"};
+    var claimData={idToken:idToken,toolCode:selected,deviceId:deviceId(),transport:"json",confirmReplace:confirmReplaceFlag};
 
     function parseBackend(t){
       try{return JSON.parse(t);}catch(e){}
@@ -181,6 +182,7 @@ function claimNow(){
     var resultTool=data.tool||data.currentToolCode||data.toolCode||"";
     var resultExpiry=data.expiry||data.expiryDate||"";
     // 已領用的正是這一種（含重試查到同一筆）視同成功，不叫用戶重按
+    if(data.needConfirm){setBusy(false);var msg="警告：你目前領用的是「"+(data.currentToolName||NAMES[resultTool]||resultTool)+"」。再領新的「"+NAMES[selected]+"」，舊的會被刪除、不能再用。\n廚房工具每人一個月最多領／換 3 次，每次間隔至少 7 天，這次會算本月第 "+(data.monthCountNext||"")+" 次。\n按「確定」才換，按「取消」保留舊的、不扣次數。";if(window.confirm(msg)){claimNow(true);}else{st.className="no";st.textContent="已取消，保留目前的 "+(data.currentToolName||NAMES[resultTool]||resultTool)+"，沒有扣次數。";}diag("換領警告");return;}
     var sameTool=!data.allowed&&resultTool===selected&&!!resultExpiry;
     if(data.allowed||sameTool){
       st.className="ok";
@@ -190,7 +192,7 @@ function claimNow(){
                        :'<span class="note">整備中</span>';
     }else if(data.currentToolName||resultTool){
       st.className="no";
-      st.textContent="目前已領用："+(data.currentToolName||NAMES[resultTool]||resultTool)+"，到期日 "+resultExpiry+"。未到期不能再領第二種；到期後可續同一種或換另一種。";
+      st.textContent=data.reason||("目前已領用："+(data.currentToolName||NAMES[resultTool]||resultTool)+"，到期日 "+resultExpiry+"。");
     }else{
       st.className="no";st.textContent=data.reason||"領用未完成，請稍後再試。";
     }
