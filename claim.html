@@ -47,12 +47,12 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 <p class="note">只確認身分，不加好友、不推播；登記簿只存身分雜湊，不存明文。工具登入仍用店家代號＋老闆密碼，與領用確認分開。</p>
 <div id="status">請先選一種工具，再按下面按鈕用 LINE 確認領用。</div>
 <p><button id="claimBtn" disabled>用 LINE 確認並領用</button></p>
-<p id="result"></p>
+<p id="result"></p><p class="note" id="diag"></p>
 </section>
 <section>
 <details>
 <summary>管理設定（管理者填寫，一般使用者不用填）</summary>
-<p class="note">領用 LIFF「allinone」與 Apps Script 領用後台已寫入正式預設。四種工具開啟／下載連結維持整備中，真 LINE 測試通過後再開放。</p>
+<p class="note">領用 LIFF「allinone」（claim4）與 Apps Script 領用後台已寫入正式預設。四種工具開啟／下載連結維持整備中，真 LINE 測試通過後再開放。</p>
 <label>LIFF ID<input id="cfgLiff" placeholder="例如 1234567890-xxxxxxxx"></label>
 <label>Apps Script 領用端點 URL<input id="cfgEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
 <label>A 點餐機開啟／下載連結<input id="cfgA"></label>
@@ -75,8 +75,10 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 document.addEventListener("contextmenu",function(e){e.preventDefault();},true);
 document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();},true);
 
-// 全屏 kiosk 入口，退屏關頁
+// 全屏 kiosk 入口，退屏關頁；LINE/LIFF 內不擋、不強制全屏（LIFF 不支援會出不明錯誤）
+var inLine=/Line\//i.test(navigator.userAgent)||/[?&]liff\.state=/.test(location.search);
 var entered=false;
+if(inLine){document.getElementById("gate").style.display="none";entered=true;}
 document.getElementById("enterBtn").onclick=function(){
   entered=true;
   var el=document.documentElement;
@@ -84,7 +86,7 @@ document.getElementById("enterBtn").onclick=function(){
   document.getElementById("gate").style.display="none";
 };
 document.addEventListener("fullscreenchange",function(){
-  if(entered&&!document.fullscreenElement){
+  if(!inLine&&entered&&!document.fullscreenElement){
     document.body.innerHTML="<main style='text-align:center;padding-top:20vh'><p style='font-size:56px'>❤</p><h1>已離開，頁面關閉</h1><p>需要領用請重新開啟本頁。</p></main>";
     setTimeout(function(){try{window.close();}catch(e){}},600);
   }
@@ -106,12 +108,12 @@ $("saveCfg").onclick=function(){
 };
 
 // 選工具
-var selected="";
+var selected="";try{selected=sessionStorage.getItem("abei-claim-tool")||"";}catch(e){}
 var NAMES={A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"};
 document.querySelectorAll(".tool").forEach(function(btn){
   btn.onclick=function(){
     document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
-    btn.classList.add("sel");selected=btn.dataset.code;refresh();
+    btn.classList.add("sel");selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}refresh();
   };
 });
 
@@ -129,6 +131,7 @@ function refresh(){
   st.className="ok";st.textContent="已選："+NAMES[selected]+"。按下面按鈕用 LINE 確認身分，確認後登記領用 3 個月。";
   btn.disabled=false;
 }
+if(selected){document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code===selected)b.classList.add("sel");});}
 refresh();
 
 function deviceId(){
@@ -137,23 +140,54 @@ function deviceId(){
   return v;
 }
 
+function diag(stage,err){
+  var d=$("diag"),parts=["階段："+stage];
+  try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
+  if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
+  d.textContent="診斷｜"+parts.join("｜");
+}
+function showErr(stage,err){
+  var st=$("status");st.className="no";
+  st.textContent=stage+"失敗"+(err&&err.code?"（"+err.code+"）":"")+"："+(err&&err.message?err.message:String(err||"未知"))+"。請截圖本頁給管理者，不要反覆重按。";
+  diag(stage,err);
+}
+var liffReady=null;
+function initLiff(){
+  if(liffReady)return liffReady;
+  if(typeof liff==="undefined")return Promise.reject({code:"SDK_NOT_LOADED",message:"LINE 元件未載入，請檢查網路後重新整理"});
+  liffReady=liff.init({liffId:cfg.liffId}).then(function(){diag("LIFF初始化完成");});
+  return liffReady;
+}
+// 頁面開啟就先初始化，錯誤立刻顯示實際 code/message
+initLiff().catch(function(err){showErr("LIFF初始化",err);});
+
 $("claimBtn").onclick=function(){
   var btn=$("claimBtn"),st=$("status"),res=$("result");
   btn.disabled=true;res.innerHTML="";
   st.className="";st.textContent="正在開啟 LINE 身分確認…";
-  if(typeof liff==="undefined"){st.className="no";st.textContent="LINE 元件載入失敗，請檢查網路後重新整理。";btn.disabled=false;return;}
-  liff.init({liffId:cfg.liffId}).then(function(){
-    if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return null;}
-    return liff.getIDToken();
+  initLiff().then(function(){
+    diag("LIFF初始化完成");
+    if(!liff.isLoggedIn()){
+      st.textContent="尚未登入 LINE，正在前往 LINE 登入，登入後會自動回本頁…";
+      try{sessionStorage.setItem("abei-claim-pending","1");}catch(e){}
+      liff.login({redirectUri:location.origin+location.pathname});
+      return null;
+    }
+    var idToken=liff.getIDToken();
+    if(!idToken)throw {code:"NO_ID_TOKEN",message:"已登入但拿不到 ID token，請管理者確認 LIFF 已勾選 openid 權限"};
+    return idToken;
   }).then(function(idToken){
-    if(!idToken)return;
+    if(!idToken)return null;
     st.textContent="身分確認完成，正在查領用登記…";
-    // Apps Script 以 text/plain 送 JSON，避免 CORS 預檢；後端驗 token，不信任前端 userId
     return fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({idToken:idToken,toolCode:selected,deviceId:deviceId()})})
-      .then(function(r){return r.json();});
+      .then(function(r){return r.text().then(function(t){
+        var data;try{data=JSON.parse(t);}catch(e){throw {code:"HTTP_"+r.status,message:"後台回傳不是 JSON："+t.slice(0,120)};}
+        if(!r.ok)throw {code:"HTTP_"+r.status,message:(data&&data.reason)||t.slice(0,120)};
+        return data;});});
   }).then(function(data){
     if(!data)return;
+    try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}
     if(data.allowed){
       st.className="ok";
       st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(data.expiryDate||"3 個月後")+"。到期後可再領同一種或換另一種。";
@@ -166,10 +200,9 @@ $("claimBtn").onclick=function(){
     }else{
       st.className="no";st.textContent=data.reason||"領用未完成，請稍後再試。";
     }
-    btn.disabled=false;
+    diag("領用檢查完成");btn.disabled=false;
   }).catch(function(err){
-    st.className="no";st.textContent="領用檢查失敗，請檢查網路或管理設定後再試。";
-    btn.disabled=false;
+    showErr("領用檢查",err);btn.disabled=false;
   });
 };
 })();
