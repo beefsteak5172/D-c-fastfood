@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小店損益表｜畚旦阿北的廚藝站</title>
+<title>營業日報 POS｜小店損益表｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.55 "Microsoft JhengHei","PingFang TC",sans-serif}
 main{max-width:860px;margin:auto;padding:14px 14px 40px}h1{color:#c2410c;margin:4px 0;font-size:28px}
@@ -24,6 +24,30 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px
 th:first-child,td:first-child{text-align:left}.wrap{overflow-x:auto}
 .note{color:#78716c;font-size:15px}
 @media print{#fsGate,button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}}
+
+/* POS 操作介面版式 */
+body{background:#e8eaed;color:#1d2229}
+main{max-width:980px;padding:0 10px 40px}
+h1{background:#1d2229;color:#fff;margin:0 -10px;padding:16px 18px;font-size:26px;letter-spacing:2px}
+h1 .sub{display:block;font-size:14px;color:#ffb300;letter-spacing:1px;margin-top:2px}
+.love{background:#fff3d6;border:1.5px solid #ffb300}
+section{background:#fff;border:1px solid #ccc;border-radius:8px;box-shadow:0 1px 3px #0002}
+h2{border-left:8px solid #ffb300;padding-left:10px;color:#1d2229}
+button{background:#333b45;border-radius:8px;min-height:60px;font-size:18px}
+button:active{background:#ffb300;color:#000}
+button.ghost{color:#1d2229;border-color:#333b45}
+.days button{background:#eef0f3;color:#1d2229;border:1.5px solid #bbb;min-height:64px;font-size:19px}
+.days button.on{background:#ffb300;color:#000;border-color:#ffb300}
+input{border:1.5px solid #bbb;border-radius:8px;min-height:56px}
+input:focus{outline:3px solid #ffb300;border-color:#ffb300}
+.card{background:#1d2229;color:#e8eaed;border:0;border-radius:8px}
+.card b{font-size:27px;color:#7CFC00}
+.card .neg{color:#ff6b6b}
+#fsGate{background:#1d2229;color:#fff}
+#fsGate h2{color:#ffb300;border:0}
+#fsGate .love{color:#1d2229}
+#fsBtn{background:#ffb300;color:#000;font-size:22px;padding:18px 34px}
+th{background:#333b45;color:#fff}
 </style></head><body>
 <div id="fsGate"><h2>🧾 小店損益表</h2>
 <p class="love"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>
@@ -32,7 +56,7 @@ th:first-child,td:first-child{text-align:left}.wrap{overflow-x:auto}
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
 <p>資料只存在這台手機／電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。</p></details></div>
 <main>
-<h1>🧾 小店損益表</h1>
+<h1>營業日報 POS<span class="sub">小店損益表・1–31 日自動計算</span></h1>
 <p class="love"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>
 <details><summary>說明（點一下展開）</summary>
 <p>每天選日期，填收入和支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。食材和非食材項目名稱可以自己改。資料只存在這台裝置，不上傳；請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
