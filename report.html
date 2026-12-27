@@ -37,8 +37,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 <div id="out"></div>
 </main>
 <script>
-/* 資料位置：預設是本頁旁邊的 reports/index.json。要換位置可用 ?base=網址，例如 report.html?base=./data/ */
-const BASE=new URLSearchParams(location.search).get("base")||"./reports/";
+/* 資料位置固定本頁旁邊 reports/index.json，不接受網址參數 */
+const BASE="./reports/";
 const $=s=>document.querySelector(s),M=n=>"$"+Math.round(n||0).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DATA=null,SEL="";
@@ -56,8 +56,8 @@ function draw(){
   if(!L.length){$("#out").innerHTML='<div class="msg">這個月沒有資料</div>';return}
   const rev=L.reduce((s,d)=>s+d.rev,0),n=L.reduce((s,d)=>s+d.n,0),net=L.reduce((s,d)=>s+d.net,0),mx=Math.max(1,...L.map(d=>d.rev));
   if(!SEL||!SEL.startsWith(m))SEL=L[0].date;
-  $("#out").innerHTML=`<div class="stats"><div><b>${M(rev)}</b>${m} 營收</div><div><b>${n}</b>單數</div><div><b class="${net<0?"neg":"pos"}">${M(net)}</b>淨額</div></div>
-  <h2>每日營收</h2><div class="list">${L.map(d=>`<button class="day ${d.date===SEL?"on":""}" data-d="${d.date}"><span class="d">${d.date.slice(5)}</span><span class="bar" style="width:${Math.max(3,d.rev/mx*100)}%"></span><span class="v">${M(d.rev)}</span></button>`).join("")}</div>
+  $("#out").innerHTML=`<div class="stats"><div><b>${M(rev)}</b>${esc(m)} 營收</div><div><b>${n}</b>單數</div><div><b class="${net<0?"neg":"pos"}">${M(net)}</b>淨額</div></div>
+  <h2>每日營收</h2><div class="list">${L.map(d=>`<button class="day ${d.date===SEL?"on":""}" data-d="${esc(d.date)}"><span class="d">${esc(d.date.slice(5))}</span><span class="bar" style="width:${Math.max(3,d.rev/mx*100)}%"></span><span class="v">${M(d.rev)}</span></button>`).join("")}</div>
   <div id="det"></div>`;
   document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{SEL=b.dataset.d;draw();$("#det").scrollIntoView({behavior:"smooth",block:"start"})});
   detail(L.find(d=>d.date===SEL));
@@ -65,9 +65,9 @@ function draw(){
 function detail(d){
   if(!d)return;
   const rows=o=>Object.entries(o||{}).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><span>${M(v)}</span></div>`).join("")||'<div class="kv"><span>—</span><span></span></div>';
-  $("#det").innerHTML=`<h2>${d.date} 明細</h2><div class="stats"><div><b>${M(d.rev)}</b>營收</div><div><b>${d.n}</b>單數</div><div><b>${M(d.avg)}</b>客單價</div></div>
+  $("#det").innerHTML=`<h2>${esc(d.date)} 明細</h2><div class="stats"><div><b>${M(d.rev)}</b>營收</div><div><b>${d.n}</b>單數</div><div><b>${M(d.avg)}</b>客單價</div></div>
   <h2>付款方式</h2><div class="list">${rows(d.pay)}</div><h2>內用／外帶</h2><div class="list">${rows(d.type)}</div>
-  <h2>熱銷品項</h2><div class="list">${(d.top||[]).map(t=>`<div class="kv"><span>${esc(t.n)}</span><span>×${t.q}</span></div>`).join("")||'<div class="kv"><span>—</span><span></span></div>'}</div>
+  <h2>熱銷品項</h2><div class="list">${(d.top||[]).map(t=>`<div class="kv"><span>${esc(t.n)}</span><span>×${Number(t.q)||0}</span></div>`).join("")||'<div class="kv"><span>—</span><span></span></div>'}</div>
   <h2>收支</h2><div class="list"><div class="kv"><span>營收</span><span>${M(d.rev)}</span></div><div class="kv"><span>支出</span><span>${M(d.exp)}</span></div><div class="kv"><span>進貨</span><span>${M(d.buy)}</span></div><div class="kv"><span>淨額</span><span class="${d.net<0?"neg":"pos"}">${M(d.net)}</span></div></div>`;
 }
 init();

@@ -35,6 +35,7 @@ function findBlock(text) {
 function cleanText(s, maxLen) {
   s = String(s == null ? '' : s).replace(/<[^>]*>/g, '').trim();
   if (s.length > maxLen) s = s.slice(0, maxLen);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return s;
 }
 
@@ -101,7 +102,7 @@ function clearOld() {
   [s.posts, s.replies, s.likes, s.reports].forEach(function (sh) {
     var v = sh.getDataRange().getValues();
     for (var i = v.length - 1; i >= 1; i--) {
-      var ts = Number(v[i][sh === s.replies ? 2 : 1]) || 0;
+      var ts = Number(v[i][sh === s.posts ? 1 : 2]) || 0;
       if (ts && ts < cutoff) sh.deleteRow(i + 1);
     }
   });
