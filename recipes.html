@@ -1173,6 +1173,7 @@ sec.innerHTML=
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
 +'<button type="button" data-ht="order">🍜 小店點餐機<small>獨立系統：掃QR點餐、合單叫號</small></button>'
 +'<button type="button" data-ht="ledger">📒 小店記帳本<small>獨立系統：不用點餐也能單獨用</small></button>'
++'<button type="button" data-ht="profit">🧾 小店損益表<small>1–31日收入支出，自動算損益</small></button>'
 +'<button type="button" data-ht="fridge">🧊 冰箱找食材<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理急救站<small>太鹹、太油、肉太柴</small></button>'
 +'<button type="button" data-ht="cheap">💰 省錢家常菜<small>約 100 元煮兩人份</small></button>'
@@ -1223,6 +1224,10 @@ order:function(){return '<div class="ht-panel"><h4>🍜 小店點餐機（獨立
 +'<p><b>免責聲明：</b>這是免費基本工具，不保證不中斷、沒有錯誤，重要訂單請店家自己再核對。資料記錄 3 天會清除，請自行備份。記帳損益只供參考，不能取代會計和稅務專業。菜單、價格、過敏原由店家負責確認正確。開店和營業決定由店家自己負責。地圖等第三方服務，以它們自己的條款為準。</p>'
 +'<p>按下去用滿版視窗開啟。老實講：瀏覽器規定全螢幕不能跨網站帶過去，這顆按鈕沒辦法讓點餐系統直接全屏；進系統後點入口「進入全螢幕」那一下，才是真的全螢幕。</p></details>'
 +'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU" target="_blank" rel="noopener">開啟免費點餐系統</a></div>'},
+profit:function(){return '<div class="ht-panel"><h4>🧾 小店損益表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>'
++'<details data-abei-keep="1" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">說明（點一下展開）</summary>'
++'<p>不用 Excel，手機就能填。每天選日期，填刷卡、現金、其他收入和食材、非食材支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。資料只存在這台裝置，不上傳；可匯出 CSV 和備份檔。</p></details>'
++'<a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="profit.html" target="_blank" rel="noopener">開啟小店損益表（全螢幕）</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱找食材</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
 rescue:function(){var items=[
 ['太鹹','先加水或無鹽高湯稀釋，再補一點糖和酸（檸檬汁／醋）平衡；湯類可加馬鈴薯塊一起煮吸鹽，起鍋前撈掉。不要只加糖硬蓋，會又鹹又甜。'],

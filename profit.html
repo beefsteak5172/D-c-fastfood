@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小店損益表｜畚旦阿北的廚藝站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.55 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{max-width:860px;margin:auto;padding:14px 14px 40px}h1{color:#c2410c;margin:4px 0;font-size:28px}
+section{background:#fff;border:1.5px solid #fed7aa;border-radius:14px;padding:14px;margin:12px 0}
+h2{margin:2px 0 10px;font-size:21px}details summary{cursor:pointer;font-weight:700;padding:8px 0}
+button{font:inherit;padding:13px 18px;border:0;border-radius:12px;background:#ea580c;color:#fff;margin:4px;min-height:54px;cursor:pointer;font-weight:700}
+button.ghost{background:#fff;color:#c2410c;border:2px solid #ea580c}button.danger{background:#b91c1c}
+#fsGate{position:fixed;inset:0;background:#fff7ed;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#fsGate h2{color:#c2410c;font-size:30px;margin:0}.love{background:#ffedd5;border-radius:12px;padding:12px 16px;max-width:560px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.days button{background:#fff;color:#9a3412;border:2px solid #fdba74;padding:10px 2px;min-height:58px}
+.days button.on{background:#ea580c;color:#fff;border-color:#ea580c}.days button small{display:block;font-size:12px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-weight:700}input{font:inherit;width:100%;padding:12px;border:1.5px solid #fdba74;border-radius:10px;min-height:52px;background:#fff}
+input[type=number]{text-align:right;font-size:20px}
+.rows{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center}
+.rows input[type=text]{font-weight:400}.rows .amt{font-size:19px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:10px;text-align:center}
+.card b{display:block;font-size:24px}.pos{color:#15803d}.neg{color:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #ffedd5;padding:7px 4px;text-align:right}
+th:first-child,td:first-child{text-align:left}.wrap{overflow-x:auto}
+.note{color:#78716c;font-size:15px}
+@media print{#fsGate,button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}}
+</style></head><body>
+<div id="fsGate"><h2>🧾 小店損益表</h2>
+<p class="love"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>
+<p>1–31 日收入支出，自動算損益。<br>不用 Excel，手機就能填。</p>
+<button id="fsBtn" type="button">進入全螢幕開始記帳</button>
+<details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
+<p>資料只存在這台手機／電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。</p></details></div>
+<main>
+<h1>🧾 小店損益表</h1>
+<p class="love"><b>免費無償供應，不收捐款。希望這份工具把愛心傳下去，點燃生命之火，幫小店站穩，也溫暖需要的人。</b></p>
+<details><summary>說明（點一下展開）</summary>
+<p>每天選日期，填收入和支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。食材和非食材項目名稱可以自己改。資料只存在這台裝置，不上傳；請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
+<section><h2>月份與店名</h2><div class="grid">
+<label>店名<input id="shop" type="text" placeholder="例如：我的小店" autocomplete="off"></label>
+<label>月份<input id="month" type="month"></label></div></section>
+<section><h2>選日期</h2><div class="days" id="days"></div></section>
+<section><h2 id="dayTitle">第 1 日</h2>
+<h3>收入</h3><div class="grid" id="income"></div>
+<h3>食材支出</h3><div class="rows" id="food"></div>
+<h3>非食材支出</h3><div class="rows" id="other"></div>
+<h3>當日損益</h3><div class="sum" id="daySum"></div></section>
+<section><h2>本月總表</h2><div class="sum" id="monthSum"></div>
+<div class="wrap"><table id="monthTable"></table></div></section>
+<section class="noprint"><h2>備份與匯出</h2>
+<button type="button" id="csvBtn">匯出 CSV（Excel 可開）</button>
+<button type="button" class="ghost" id="bakBtn">匯出備份檔</button>
+<button type="button" class="ghost" id="impBtn">匯入備份</button>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+<button type="button" class="ghost" onclick="window.print()">列印／存 PDF</button>
+<button type="button" class="danger" id="resetBtn">本月歸零</button>
+<button type="button" class="ghost" id="backBtn">回到廚藝站</button>
+<p class="note">歸零只清目前選的月份，刪掉不能復原，先匯出備份再清。</p></section>
+</main>
+<script>
+var FOOD=['牛肉','蔬菜','肉類','海鮮','蛋奶','糧食米麵','食用油','調料','乾貨','水果','飲品','雜項','主廚雜支','好市多','其他食材'];
+var OTHER=['易耗品','維修費','工資福利','瓦斯','管理費','清潔費','折舊費','水電費','租賃費','補稅暫扣','辦公費','招待費','會計師費','伙食費','其他支出'];
+var INC=[['card','刷卡收入'],['cash','現金收入'],['otherInc','其他收入'],['people','用餐人數']];
+var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='';
+function blankDay(){return{card:0,cash:0,otherInc:0,people:0,food:{},other:{}}}
+function blankMonth(){var d={shop:'',foodNames:FOOD.slice(),otherNames:OTHER.slice(),days:{}};for(var i=1;i<=31;i++)d.days[i]=blankDay();return d}
+var DB={};try{DB=JSON.parse(localStorage.getItem(K))||{}}catch(e){DB={}}
+if(!DB||typeof DB!=='object')DB={};
+function nowMonth(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+curMonth=nowMonth();
+function M(){if(!DB[curMonth])DB[curMonth]=blankMonth();var m=DB[curMonth];
+ if(!Array.isArray(m.foodNames)||m.foodNames.length!==15)m.foodNames=FOOD.slice();
+ if(!Array.isArray(m.otherNames)||m.otherNames.length!==15)m.otherNames=OTHER.slice();
+ if(!m.days)m.days={};for(var i=1;i<=31;i++){if(!m.days[i])m.days[i]=blankDay();if(!m.days[i].food)m.days[i].food={};if(!m.days[i].other)m.days[i].other={}}
+ return m}
+function save(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
+function calc(d){var rev=num(d.card)+num(d.cash)+num(d.otherInc),food=0,other=0,i;
+ for(i=0;i<15;i++){food+=num(d.food[i]);other+=num(d.other[i])}
+ var tax=Math.round(rev*0.05),after=rev-tax,exp=food+other;
+ return{rev:rev,food:food,other:other,exp:exp,tax:tax,after:after,pre:rev-exp,post:after-exp,people:num(d.people)}}
+function monthCalc(upto){var m=M(),t={rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0};
+ for(var i=1;i<=(upto||31);i++){var c=calc(m.days[i]);for(var k in t)t[k]+=c[k]}return t}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function card(label,val,cls){return '<div class="card">'+label+'<b class="'+(cls||'')+'">'+val+'</b></div>'}
+function render(){
+ var m=M(),d=m.days[curDay];
+ $('shop').value=m.shop||'';$('month').value=curMonth;
+ var dh='';for(var i=1;i<=31;i++){var c=calc(m.days[i]);
+  dh+='<button type="button" data-day="'+i+'" class="'+(i===curDay?'on':'')+'">'+i+' 日<small>'+(c.rev?fmt(c.rev):'未填')+'</small></button>'}
+ $('days').innerHTML=dh;
+ $('dayTitle').textContent='第 '+curDay+' 日（'+curMonth+'）';
+ $('income').innerHTML=INC.map(function(x){return '<label>'+x[1]+'<input type="number" min="0" step="any" inputmode="decimal" data-inc="'+x[0]+'" value="'+(num(d[x[0]])||'')+'" placeholder="0"></label>'}).join('');
+ function rows(kind,names,vals){return names.map(function(n,i){
+  return '<input type="text" data-name="'+kind+':'+i+'" value="'+esc(n)+'" aria-label="項目名稱">'
+  +'<input class="amt" type="number" min="0" step="any" inputmode="decimal" data-amt="'+kind+':'+i+'" value="'+(num(vals[i])||'')+'" placeholder="0" aria-label="'+esc(n)+'金額">'}).join('')}
+ $('food').innerHTML=rows('food',m.foodNames,d.food);
+ $('other').innerHTML=rows('other',m.otherNames,d.other);
+ var c=calc(d),cum=monthCalc(curDay);
+ $('daySum').innerHTML=card('當日營業額',fmt(c.rev))+card('食材成本',fmt(c.food))+card('非食材成本',fmt(c.other))
+  +card('支出合計',fmt(c.exp))+card('稅金 5%',fmt(c.tax))+card('扣稅後收入',fmt(c.after))
+  +card('稅前利潤',fmt(c.pre),c.pre<0?'neg':'pos')+card('稅後利潤',fmt(c.post),c.post<0?'neg':'pos')
+  +card('食材成本率',c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
+  +card('客單價',c.people?fmt(c.rev/c.people):'—')
+  +card('本月累計營業額',fmt(cum.rev))+card('本月累計稅後利潤',fmt(cum.post),cum.post<0?'neg':'pos');
+ var t=monthCalc(31);
+ $('monthSum').innerHTML=card('月營業額',fmt(t.rev))+card('月食材成本',fmt(t.food))+card('月非食材成本',fmt(t.other))
+  +card('月支出合計',fmt(t.exp))+card('月稅金 5%',fmt(t.tax))+card('月稅後利潤',fmt(t.post),t.post<0?'neg':'pos')
+  +card('月食材成本率',t.rev?(t.food/t.rev*100).toFixed(1)+'%':'—')+card('月用餐人數',fmt(t.people));
+ var th='<tr><th>日期</th><th>營業額</th><th>食材</th><th>非食材</th><th>稅金</th><th>稅後利潤</th><th>累計稅後</th></tr>',run=0;
+ for(var j=1;j<=31;j++){var cc=calc(m.days[j]);run+=cc.post;
+  th+='<tr><td>'+j+' 日</td><td>'+fmt(cc.rev)+'</td><td>'+fmt(cc.food)+'</td><td>'+fmt(cc.other)+'</td><td>'+fmt(cc.tax)+'</td><td class="'+(cc.post<0?'neg':'pos')+'">'+fmt(cc.post)+'</td><td>'+fmt(run)+'</td></tr>'}
+ $('monthTable').innerHTML=th;
+}
+document.addEventListener('input',function(e){var t=e.target,m=M(),d=m.days[curDay];
+ if(t.id==='shop'){m.shop=t.value;save();return}
+ if(t.id==='month'){if(t.value){curMonth=t.value;render()}return}
+ if(t.dataset.inc){d[t.dataset.inc]=num(t.value);save();renderKeep(t);return}
+ if(t.dataset.amt){var p=t.dataset.amt.split(':');d[p[0]][p[1]]=num(t.value);save();renderKeep(t);return}
+ if(t.dataset.name){var q=t.dataset.name.split(':');m[q[0]+'Names'][q[1]]=t.value;save()}
+});
+function renderKeep(t){var key=t.dataset.inc?'inc:'+t.dataset.inc:'amt:'+t.dataset.amt;
+ var pos=t.selectionStart;render();
+ var sel=key.indexOf('inc:')===0?'[data-inc="'+key.slice(4)+'"]':'[data-amt="'+key.slice(4)+'"]';
+ var el=document.querySelector(sel);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-day]');
+ if(b){curDay=+b.dataset.day;render();window.scrollTo(0,$('dayTitle').offsetTop-10)}});
+function download(name,text,type){var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('csvBtn').onclick=function(){var m=M(),lines=['月份,店名,日期,刷卡,現金,其他收入,營業額,用餐人數,食材成本,非食材成本,支出合計,稅金5%,扣稅後收入,稅前利潤,稅後利潤'];
+ for(var i=1;i<=31;i++){var d=m.days[i],c=calc(d);
+  lines.push([curMonth,'"'+String(m.shop||'').replace(/"/g,'""')+'"',i,num(d.card),num(d.cash),num(d.otherInc),c.rev,c.people,c.food,c.other,c.exp,c.tax,c.after,c.pre,c.post].join(','))}
+ download('損益表-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
+$('bakBtn').onclick=function(){download('損益表備份-'+curMonth+'.json',JSON.stringify(DB,null,2),'application/json')};
+$('impBtn').onclick=function(){$('impFile').click()};
+$('impFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var data=JSON.parse(r.result);if(!data||typeof data!=='object')throw 0;
+  if(!confirm('匯入會覆蓋這台裝置現有的損益資料，確定？'))return;
+  DB=data;save();render();alert('匯入完成')}catch(e){alert('這個檔案讀不了，請選損益表備份檔。')}};
+ r.readAsText(f);this.value=''};
+$('resetBtn').onclick=function(){if(confirm('確定把 '+curMonth+' 全部歸零？刪掉不能復原。')){
+ DB[curMonth]=blankMonth();save();render()}};
+$('backBtn').onclick=function(){location.href='recipes.html'};
+$('fsBtn').onclick=function(){var g=$('fsGate');
+ function done(){g.style.display='none'}
+ try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  if(p&&p.then)p.then(done).catch(done);else done()}catch(e){done()}};
+render();
+</script></body></html>
