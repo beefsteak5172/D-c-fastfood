@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-dev1">
+<meta name="abei-claim-version" content="2026.12.27-single1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -11,6 +11,8 @@ section{background:#fff;border:1.5px solid #fed7aa;border-radius:14px;padding:16
 .tool{border:2px solid #fdba74;border-radius:14px;padding:16px;cursor:pointer;background:#fff;text-align:left;font:inherit;width:100%}
 .tool b{font-size:22px;color:#9a3412;display:block}.tool small{color:#78716c}
 .tool.sel{border-color:#ea580c;background:#fff3e0;box-shadow:0 0 0 3px #fed7aa}
+.grid.single{grid-template-columns:1fr;max-width:640px;margin:auto}.grid.single .tool{padding:34px 28px;text-align:center}.grid.single .tool b{font-size:34px}.grid.single .tool small{font-size:19px}
+#fsGate{position:fixed;inset:0;z-index:2147483646;background:#1d2229;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}#fsGate .heart{font-size:64px}#fsGate h1{color:#ffb300;margin:0}#fsGate button{font-size:24px;padding:20px 36px}
 button{font:inherit;padding:14px 22px;border:0;border-radius:12px;background:#ea580c;color:#fff;margin:6px 4px;min-height:58px;cursor:pointer;font-weight:700;font-size:18px}
 button:disabled{background:#d6d3d1;color:#78716c;cursor:not-allowed}
 button.ghost{background:#fff;color:#c2410c;border:2px solid #ea580c}
@@ -50,7 +52,12 @@ var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehon
 var $=function(id){return document.getElementById(id);};
 
 // 選工具
-var selected="";try{selected=new URLSearchParams(location.search).get("tool")||sessionStorage.getItem("abei-claim-tool")||"";if(!/^[ABCD]$/.test(selected))selected="";}catch(e){}
+var selected="";try{var qs=new URLSearchParams(location.search);selected=qs.get("tool")||"";if(!selected){var st=qs.get("liff.state")||"";try{st=decodeURIComponent(st);}catch(e){}var m=st.match(/[?&]tool=([ABCD])/);if(m)selected=m[1];}if(!selected){var hm=(location.hash||"").match(/tool=([ABCD])/);if(hm)selected=hm[1];}if(!selected)selected=sessionStorage.getItem("abei-claim-tool")||"";if(!/^[ABCD]$/.test(selected))selected="";if(selected)sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
+var inLine=/Line\//i.test(navigator.userAgent);
+function applySingle(){if(!selected)return;var g=$("tools");g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
+function needFs(){return !inLine&&document.documentElement.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement;}
+function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent="進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow();};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
+document.addEventListener("fullscreenchange",function(){if(selected&&needFs()&&!busy)showFsGate();});
 var NAMES={A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"};
 var busy=false;
 function setBusy(v){busy=v;document.querySelectorAll(".tool").forEach(function(b){b.disabled=v;});}
@@ -59,7 +66,7 @@ document.querySelectorAll(".tool").forEach(function(btn){
     if(busy)return;
     document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
     btn.classList.add("sel");selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
-    claimNow();
+    applySingle();if(needFs())showFsGate();else claimNow();
   };
 });
 
@@ -72,7 +79,7 @@ function refresh(){
   }
   st.className="";st.textContent="";
 }
-if(selected){document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code===selected)b.classList.add("sel");});}
+applySingle();showFsGate();
 refresh();
 
 function deviceId(){
@@ -83,7 +90,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-dev1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-single1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -115,7 +122,7 @@ function claimNow(){
     if(!liff.isLoggedIn()){
       st.textContent="尚未登入 LINE，正在前往 LINE 登入，登入後會自動回本頁…";
       try{sessionStorage.setItem("abei-claim-pending","1");}catch(e){}
-      liff.login({redirectUri:location.origin+location.pathname});
+      liff.login({redirectUri:location.origin+location.pathname+"?tool="+selected});
       return null;
     }
     var idToken=liff.getIDToken();
@@ -194,7 +201,7 @@ function claimNow(){
 // 登入返回自動接續：有pending與已選工具且已登入，不用再按直接送出
 initLiff().then(function(){
   var pending="";try{pending=sessionStorage.getItem("abei-claim-pending")||"";}catch(e){}
-  if(pending&&selected&&typeof liff!=="undefined"&&liff.isLoggedIn()){try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}claimNow();}
+  if(pending&&selected&&typeof liff!=="undefined"&&liff.isLoggedIn()){try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}if(needFs())showFsGate();else claimNow();}
 }).catch(function(){});
 })();
 </script>
