@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-worker3">
+<meta name="abei-claim-version" content="2026.12.27-links1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -45,8 +45,8 @@ document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.ta
 // 設定預設寫入程式，
 
 var CFG_KEY="abei-claim-config-v1";
-var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehonesttw.workers.dev/",A:"",B:"",C:"",D:""};
-try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");["A","B","C","D"].forEach(function(k){if(saved[k])cfg[k]=saved[k];});}catch(e){}
+var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehonesttw.workers.dev/",A:"https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU",B:"https://muse.ai/s/xiao-dian-ji-zhang-ben-yxr7epyssxt76/x49uaPTWb1_qLY98usRNwcaQl4YQ_Y_DA-MjJL3qRAM",C:"https://beefsteak5172.github.io/D-c-fastfood/profit.html",D:"https://beefsteak5172.github.io/D-c-fastfood/recipe-table.html"};
+
 var $=function(id){return document.getElementById(id);};
 
 // 選工具
@@ -83,7 +83,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-worker3","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-links1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}

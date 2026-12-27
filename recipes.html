@@ -1171,7 +1171,7 @@ var sec=document.createElement('section');sec.id='helpTools';sec.className='';se
 sec.innerHTML=
 '<button type="button" class="ht-head" id="htToggle" aria-expanded="true" aria-controls="htBody"><h3>🧰 生活幫手</h3><span class="ht-sub">找菜、急救、省錢、評估、換算，都在這裡</span><span class="ht-arr" id="htArr">收起 ⌃</span></button>'
 +'<div class="ht-body" id="htBody"><div class="ht-grid" role="tablist">'
-+'<button type="button" data-ht="toolsDown">🧰 小店工具整備中<small>設定完成再開放</small></button>'
++'<button type="button" data-ht="toolsClaim">🧰 小店工具領用<small>一次一種・3個月</small></button>'
 +'<button type="button" data-ht="fridge">🧊 冰箱找食材<small>點食材，找能煮的影片</small></button>'
 +'<button type="button" data-ht="rescue">🆘 料理急救站<small>太鹹、太油、肉太柴</small></button>'
 +'<button type="button" data-ht="cheap">💰 省錢家常菜<small>約 100 元煮兩人份</small></button>'
@@ -1214,7 +1214,7 @@ function moaFetch(crop){
  return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
 var VIEWS={
-toolsDown:function(){return '<div class="ht-panel"><h4>🧰 小店工具整備中</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p><b>工具整備中，設定完成再開放。</b></p><p>A 訂餐、B 記帳、C 損益、D 配方表目前暫停公開領用，正在設定領用登記與期限。一次只選一種，使用期限 3 個月；到期後可再領同一種，或換另一種。設定完成後會在這裡重新開放，其他生活幫手與影片照常使用。</p></div>'},
+toolsClaim:function(){return '<div class="ht-panel"><h4>🧰 小店工具領用</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>A 小店點餐機、B 小店記帳本、C 小店損益表、D 配方表，一次只選一種，使用期限 3 個月；到期後可再領同一種，或換另一種。用手機 LINE 開啟領用，選哪一個就同時做 LINE 確認。</p><a class="ht-btn" style="display:inline-block;text-decoration:none" href="https://liff.line.me/2013284427-uvHEVvp2" target="_blank" rel="noopener">用 LINE 領用工具</a></div>'},
 sop:function(){return '<div class="ht-panel"><h4>👨‍🍳 廚房SOP</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>中廚、西廚、日廚、烘焙、早餐、牛排、團膳共 9 種廚房、48 個職位，下拉選廚房類型、職位、班別，自動產生該職位 SOP，每篇一千字以上，含開班、備料、出餐、清潔、交接、安全與每日檢核表，可複製列印貼工作站。依據食品安全衛生法規、食品良好衛生規範與專業實務整理，請依自己店實際情況調整定版。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="sop.html" target="_blank" rel="noopener">開啟廚房SOP（全螢幕）</a></div>'},
 soc:function(){return '<div class="ht-panel"><h4>✅ 廚房SOC檢核表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>照 SOP 下拉選大類（中餐／西餐／日廚／義大利菜）、級別站台、班別，逐項勾選符合／不符合／不適用，自動評分，紅線項目不符合立即改善，含異常紀錄、改善期限、複查與簽名，可複製列印存 PDF。免費無償供應。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="soc.html" target="_blank" rel="noopener">開啟廚房SOC檢核表（全螢幕）</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱找食材</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
