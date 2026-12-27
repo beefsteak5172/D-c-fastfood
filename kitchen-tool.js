@@ -1,3 +1,14 @@
+
+var CLAIM_CODES={"stock": "K01", "expiry": "K02", "prep": "K03", "temp": "K04", "clean": "K05", "allergen": "K06", "shift": "K07", "waste": "K08", "order": "K09", "open": "K10", "close": "K11", "equip": "K12", "supplier": "K13", "taste": "K14", "complaint": "K15", "misc": "K16", "bucket": "K17", "leftover": "K18", "production": "K19", "sales": "K20", "receive": "K21", "oil": "K22", "license": "K23", "repair": "K24", "haccp": "K25", "utility": "K26", "peak": "K27"};
+(function(){var code=CLAIM_CODES[window.MOD_ID];if(!code)return;
+ var qs=new URLSearchParams(location.search),t=qs.get('t')||'';
+ if(t){try{localStorage.setItem('abei-claim-token-'+code,t)}catch(e){}}
+ var tok='';try{tok=localStorage.getItem('abei-claim-token-'+code)||''}catch(e){}
+ if(!tok){location.replace('claim.html?tool='+code);return}
+ fetch('https://abei-claim-proxy.tobehonesttw.workers.dev/',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',toolCode:code,claimToken:tok})})
+ .then(function(r){return r.json()}).then(function(d){if(!(d&&d.ok&&d.allowed))location.replace('claim.html?tool='+code)})
+ .catch(function(){/*連不上不擋已領用者操作*/});
+})();
 var MODS=[
 {id:'stock',n:'📦 庫存盤點',d:'品名、數量、安全庫存，低於安全量自動標紅。',f:[['品名','text'],['分類','text'],['數量','number'],['單位','text'],['安全庫存','number'],['位置','text'],['備註','text']]},
 {id:'expiry',n:'⏳ 保存期限',d:'進貨日、到期日，3天內到期標紅提醒先用。',f:[['品名','text'],['數量','number'],['單位','text'],['進貨日','date'],['到期日','date'],['存放位置','text'],['處理','select:未處理,已用完,已丟棄,已捐出']]},
