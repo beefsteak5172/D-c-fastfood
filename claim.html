@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-iframe1">
+<meta name="abei-claim-version" content="2026.12.27-worker1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -45,8 +45,8 @@ document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.ta
 // 設定預設寫入程式，
 
 var CFG_KEY="abei-claim-config-v1";
-var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://script.google.com/macros/s/AKfycbze17swdnc1a9oWEf3AKwxghi1ElT79g2d7PdBPTsnxh_ak4p3-dkDxefllIb75w9l0/exec",A:"",B:"",C:"",D:""};
-try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");for(var k in cfg)if(saved[k])cfg[k]=saved[k];}catch(e){}
+var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehonesttw.workers.dev/",A:"",B:"",C:"",D:""};
+try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");["A","B","C","D"].forEach(function(k){if(saved[k])cfg[k]=saved[k];});}catch(e){}
 var $=function(id){return document.getElementById(id);};
 
 // 選工具
@@ -83,7 +83,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-iframe1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-worker1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -125,49 +125,6 @@ function claimNow(){
     if(!idToken)return null;
     st.textContent="身分確認完成，正在查領用登記…";
     var claimData={idToken:idToken,toolCode:selected,deviceId:deviceId()};
-    // 備援傳送：隱藏 form + iframe POST 到 Apps Script，後端以 HtmlService postMessage 回
-    // {allowed,tool,expiry,reason}。LINE 內建瀏覽器 fetch 常 failed to fetch（跨網域轉址），
-    // form 導覽不受 CORS 限制。只接受自己 iframe 送來、且來自 Google 網域的訊息。
-    function postViaIframe(){
-      return new Promise(function(resolve,reject){
-        lastTransport="iframe備援";
-        st.textContent="一般連線失敗，正在改用備援方式送出，請稍候，不要重複點…";
-        var name="abei-claim-frame-"+Date.now();
-        var iframe=document.createElement("iframe");
-        iframe.name=name;iframe.style.display="none";iframe.setAttribute("aria-hidden","true");
-        var form=document.createElement("form");
-        form.method="POST";form.action=cfg.endpoint;form.target=name;form.style.display="none";
-        var fields={transport:"iframe",idToken:claimData.idToken,toolCode:claimData.toolCode,deviceId:claimData.deviceId};
-        Object.keys(fields).forEach(function(k){
-          var input=document.createElement("input");
-          input.type="hidden";input.name=k;input.value=fields[k];form.appendChild(input);
-        });
-        var done=false;
-        function cleanup(){
-          window.removeEventListener("message",onMsg);
-          if(form.parentNode)form.parentNode.removeChild(form);
-          if(iframe.parentNode)iframe.parentNode.removeChild(iframe);
-        }
-        function onMsg(ev){
-          if(done)return;
-          if(ev.source!==iframe.contentWindow)return;
-          if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/.test(ev.origin||""))return;
-          var msg=ev.data;
-          if(!msg||msg.type!=="abei-claim-result"||!msg.data)return;
-          done=true;clearTimeout(timer);cleanup();
-          resolve({allowed:msg.data.allowed===true,tool:String(msg.data.tool||""),
-                   expiry:String(msg.data.expiry||""),reason:String(msg.data.reason||"")});
-        }
-        var timer=setTimeout(function(){
-          if(done)return;done=true;cleanup();
-          reject({code:"IFRAME_TIMEOUT",message:"備援送出後 30 秒未收到後台回覆，請截圖本頁給管理者，不要反覆重按"});
-        },30000);
-        window.addEventListener("message",onMsg);
-        document.body.appendChild(iframe);
-        document.body.appendChild(form);
-        form.submit();
-      });
-    }
     function postClaim(){
       lastTransport="fetch";
       return fetch(cfg.endpoint,{method:"POST",mode:"cors",credentials:"omit",redirect:"follow",cache:"no-store",
@@ -177,23 +134,29 @@ function claimNow(){
           if(!r.ok)throw {code:"HTTP_"+r.status,message:(data&&data.reason)||t.slice(0,120)};
           return data;});})
         .catch(function(err){
-          // 後台已回應（有 code）就不重送，避免重複登記；只有連不上（failed to fetch）才走備援。
-          // 注意：fetch 也可能已送達後台只是回應被擋，備援會查到「已領用同一種」，下方會當成功處理。
           if(err&&err.code)throw err;
-          return postViaIframe().catch(function(err2){
-            if(err2&&err2.code)throw err2;
-            throw {code:"FETCH_FAILED",message:"連不到領用後台（"+(err&&err.message?err.message:"failed to fetch")+"），請截圖本頁給管理者"};
-          });
+          // 連不上才重試一次；若第一次其實已送達，第二次會查到已領用同一種，下方當成功處理。
+          lastTransport="fetch重試";
+          return fetch(cfg.endpoint,{method:"POST",mode:"cors",credentials:"omit",redirect:"follow",cache:"no-store",
+            headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(claimData)})
+            .then(function(r){return r.text().then(function(t){
+              var data;try{data=JSON.parse(t);}catch(e){throw {code:"HTTP_"+r.status,message:"後台回傳不是 JSON："+t.slice(0,120)};}
+              if(!r.ok)throw {code:"HTTP_"+r.status,message:(data&&data.reason)||t.slice(0,120)};
+              return data;});})
+            .catch(function(err2){
+              if(err2&&err2.code)throw err2;
+              throw {code:"FETCH_FAILED",message:"連不到領用後台（"+(err2&&err2.message?err2.message:"failed to fetch")+"），請截圖本頁給管理者"};
+            });
         });
     }
     return postClaim();
   }).then(function(data){
     if(!data)return;
     try{sessionStorage.removeItem("abei-claim-pending");}catch(e){}
-    // 正規化 fetch JSON 與 iframe {allowed,tool,expiry,reason} 兩種回傳
+    // 正規化後台 JSON 回傳
     var resultTool=data.tool||data.currentToolCode||data.toolCode||"";
     var resultExpiry=data.expiry||data.expiryDate||"";
-    // 已領用的正是這一種（含 fetch 已送達、備援查到同一筆）視同成功，不叫用戶重按
+    // 已領用的正是這一種（含重試查到同一筆）視同成功，不叫用戶重按
     var sameTool=!data.allowed&&resultTool===selected&&!!resultExpiry;
     if(data.allowed||sameTool){
       st.className="ok";
