@@ -373,6 +373,7 @@ main{background:#fff}
    <p id="rmDone"></p>
    <h3>保存</h3>
    <p id="rmStore"></p>
+   <h3>我的筆記</h3><textarea id="rmNote" rows="3" style="width:100%;box-sizing:border-box" placeholder="記下自己試做的調整，存在這台手機／電腦"></textarea><button type="button" class="rm-share" id="rmNoteSave">保存筆記</button> <button type="button" class="rm-share" id="rmSuccess">我做成功了</button><p id="rmNoteOut"></p>
    <button type="button" class="rm-share" id="rmShare">分享這道菜</button>
   </div>
  </div>
@@ -626,6 +627,7 @@ function openRecipe(r,card){
  document.getElementById("rmSteps").innerHTML=(r.steps||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
  document.getElementById("rmDone").textContent=r.done||"";
  document.getElementById("rmStore").textContent=r.store||"";
+ try{var _notes=JSON.parse(localStorage.getItem("beidan_notes")||"{}");document.getElementById("rmNote").value=_notes[r.id||r.t]||"";var _succ=JSON.parse(localStorage.getItem("beidan_success")||"{}");document.getElementById("rmNoteOut").textContent=_succ[r.id||r.t]?("已回報做成功 "+_succ[r.id||r.t]+" 次（存在這台裝置）"):""}catch(e){}
  recipeModalEl.hidden=false;
  document.body.classList.add("rm-open");document.documentElement.classList.add("rm-open");
  try{history.replaceState(null,"","?r="+r.id)}catch(e){}
@@ -641,6 +643,8 @@ function closeRecipe(){
 document.getElementById("rmClose").addEventListener("click",closeRecipe);
 recipeModalEl.querySelector("[data-rm-close]").addEventListener("click",closeRecipe);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!recipeModalEl.hidden){e.preventDefault();closeRecipe()}});
+document.getElementById("rmNoteSave").addEventListener("click",function(){if(!rmCurrent)return;try{var n=JSON.parse(localStorage.getItem("beidan_notes")||"{}");n[rmCurrent.id||rmCurrent.t]=document.getElementById("rmNote").value;localStorage.setItem("beidan_notes",JSON.stringify(n));document.getElementById("rmNoteOut").textContent="筆記已保存（這台裝置）"}catch(e){toast("這台裝置不能保存筆記")}});
+document.getElementById("rmSuccess").addEventListener("click",function(){if(!rmCurrent)return;try{var n=JSON.parse(localStorage.getItem("beidan_success")||"{}");var k=rmCurrent.id||rmCurrent.t;n[k]=(n[k]||0)+1;localStorage.setItem("beidan_success",JSON.stringify(n));document.getElementById("rmNoteOut").textContent="已回報做成功 "+n[k]+" 次，恭喜！"}catch(e){}});
 document.getElementById("rmShare").addEventListener("click",function(){
  if(!rmCurrent)return;
  var url=location.origin+location.pathname+"?r="+rmCurrent.id;
@@ -1311,7 +1315,7 @@ budget:function(){
  +'<p class="ht-note">金額是照預算分配的<b>預估區間，僅供參考，以市場／店家市價為準</b>，季節、地區、份量不同差很多。忌口一定避開、素食仍素食；其他條件太嚴湊不滿時，會先用站內現有菜補齊並註明放寬了什麼，每組一定湊滿、換一道永遠有下一道。選定一組後可列印／另存 PDF 到手機，也可掃 QR 碼看整份菜單。</p></div>'}
 
 ,kitchen:function(){return '<div class="ht-panel"><h4>⏱️ 廚房工具箱</h4><p>份量放大縮小、烹飪計時、購物清單、飲食篩選、替代食材、步驟模式，都在這裡。資料只存在這台手機／電腦。</p>'
-+'<div class="kt-sec"><h4>1️⃣ 份量放大／縮小</h4><p>把材料一行一行貼進來，例如「麵粉 200克」「雞蛋 2個」「牛奶 100毫升」。只換算有單位的數字，溫度時間不會亂改。</p><div class="ht-form"><label>原本幾人份<input id="ktFrom" type="number" min="0.1" step="any" value="4"></label><label>要做幾人份<input id="ktTo" type="number" min="0.1" step="any" value="2"></label></div><textarea class="kt-ta" id="ktIng" placeholder="一行一樣材料，例如：&#10;麵粉 200克&#10;雞蛋 2個&#10;牛奶 100毫升&#10;糖 1/2杯"></textarea><button type="button" class="ht-btn" id="ktScale">換算份量</button><button type="button" class="ht-btn ghost" id="ktScaleShop">換算後加入購物清單</button><div class="ht-out" id="ktScaleOut"></div></div>'
++'<div class="kt-sec"><h4>1️⃣ 份量放大／縮小</h4><p>把材料一行一行貼進來，例如「麵粉 200克」「雞蛋 2個」「牛奶 100毫升」「肉 1台斤（600克）」「薑 2台兩（75克）」。只換算有單位的數字，溫度時間不會亂改。</p><div class="ht-form"><label>原本幾人份<input id="ktFrom" type="number" min="0.1" step="any" value="4"></label><label>要做幾人份<input id="ktTo" type="number" min="0.1" step="any" value="2"></label></div><textarea class="kt-ta" id="ktIng" placeholder="一行一樣材料，例如：&#10;麵粉 200克&#10;雞蛋 2個&#10;牛奶 100毫升&#10;糖 1/2杯"></textarea><button type="button" class="ht-btn" id="ktScale">換算份量</button><button type="button" class="ht-btn ghost" id="ktScaleShop">換算後加入購物清單</button><div class="ht-out" id="ktScaleOut"></div></div>'
 +'<div class="kt-sec"><h4>2️⃣ 烹飪計時器（3 個同時用）</h4><div class="kt-timer" id="ktTimers"></div><p class="ht-note">時間到會響鈴＋震動（手機支援時）。請保持這個頁面開著，關掉頁面計時會停。</p></div>'
 +'<div class="kt-sec"><h4>3️⃣ 購物清單</h4><div class="ht-form"><label>要買什麼<input id="ktShopIn" type="text" placeholder="例如：高麗菜 1顆" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktShopAdd">加入清單</button><button type="button" class="ht-btn ghost" id="ktShopCopy">複製清單</button><button type="button" class="ht-btn ghost" id="ktShopPrint">列印清單</button><button type="button" class="ht-btn ghost" id="ktShopClear">清除已買</button><ul class="kt-list" id="ktShopList"></ul></div>'
 +'<div class="kt-sec"><h4>4️⃣ 飲食篩選找菜</h4><p><b>先講清楚：</b>本站影片只有菜名資料，這裡用菜名排除肉、海鮮、蛋、奶、麩質等字眼，只能當候選參考，<b>不能保證無過敏原</b>。過敏或特殊體質，點開影片確認材料再做。</p><div class="ht-form"><label>飲食需求<select id="ktDiet"><option value="nomeat">無肉無海鮮候選</option><option value="vegan">全素候選（再避蛋奶蜂蜜）</option><option value="nobeef">不吃牛肉</option><option value="nopork">不吃豬肉</option><option value="nosea">不吃海鮮</option><option value="noegg">不吃蛋</option><option value="nomilk">不吃奶</option><option value="nogluten">無麩質候選</option><option value="nospicy">不辣候選</option></select></label><label>想吃的食材（可空）<input id="ktDietQ" type="text" placeholder="例如：高麗菜、豆腐、菇" autocomplete="off"></label></div><button type="button" class="ht-btn" id="ktDietGo">篩選找菜</button><div id="ktDietOut"></div></div>'
@@ -1320,7 +1324,7 @@ budget:function(){
 
 +'<div class="kt-sec"><h4>7️⃣ 烘焙百分比</h4><p>麵粉當 100%，其他材料自動算百分比。一行一樣：名稱 克數。</p><div class="ht-form"><label>麵粉總克數<input id="ktFlour" type="number" min="1" step="any" value="500"></label></div><textarea class="kt-ta" id="ktBake" placeholder="水 325克&#10;鹽 10克&#10;酵母 5克"></textarea><button type="button" class="ht-btn" id="ktBakeGo">算烘焙百分比</button><div class="ht-out" id="ktBakeOut"></div></div>'
 +'<div class="kt-sec"><h4>8️⃣ 中心溫度與保存</h4><p><b>中心溫度參考：</b>雞肉 74°C、絞肉 71°C、豬肉 63°C 後靜置 3 分鐘、魚肉 63°C、剩菜復熱 74°C。溫度計插最厚處，沒到溫度不要只看顏色。</p><p><b>冷藏保存參考：</b>熟食冷藏 3–4 天、冷凍 2–3 個月；生雞肉冷藏 1–2 天、生牛肉 3–5 天。放涼後盡快冷藏，超過時間或有異味就不要吃。</p></div>'
-+'<div class="kt-sec"><h4>9️⃣ 單道成本與建議售價</h4><p>一行一樣：名稱 用量克 每公斤進價 耗損%（耗損可空）。例如「雞腿 200 180 10」。</p><textarea class="kt-ta" id="ktCost" placeholder="雞腿 200 180 10&#10;醬油 30 120 0"></textarea><div class="ht-form"><label>這鍋做幾份<input id="ktPortions" type="number" min="1" step="any" value="4"></label><label>目標食材成本率%<input id="ktRate" type="number" min="1" max="100" step="any" value="35"></label><label>包材瓦斯每份元<input id="ktExtra" type="number" min="0" step="any" value="0"></label></div><button type="button" class="ht-btn" id="ktCostGo">算每份成本售價</button><div class="ht-out" id="ktCostOut"></div></div>'
++'<div class="kt-sec"><h4>9️⃣ 單道成本與建議售價</h4><p>一行一樣：名稱 用量克 每公斤進價 耗損%（耗損可空）。例如「雞腿 200 180 10」。</p><textarea class="kt-ta" id="ktCost" placeholder="雞腿 200 180 10&#10;醬油 30 120 0"></textarea><div class="ht-form"><label>這鍋做幾份<input id="ktPortions" type="number" min="1" step="any" value="4"></label><label>目標食材成本率%<input id="ktRate" type="number" min="1" max="100" step="any" value="35"></label><label>成品出成率%<input id="ktYield" type="number" min="1" max="200" step="any" value="100"></label><label>包材瓦斯每份元<input id="ktExtra" type="number" min="0" step="any" value="0"></label></div><button type="button" class="ht-btn" id="ktCostGo">算每份成本售價</button><div class="ht-out" id="ktCostOut"></div></div>'
 +'<div class="kt-sec"><h4>🔟 我的菜單（整套成本備料）</h4><p>一行一道：菜名 每份成本 份數。收藏的菜先列在下面參考。</p><div class="ht-out" id="ktMenuFav"></div><textarea class="kt-ta" id="ktMenu" placeholder="滷雞腿 45 10&#10;炒青菜 18 10"></textarea><textarea class="kt-ta" id="ktPrep" placeholder="備料清單一行一樣，例如：雞腿 2公斤"></textarea><button type="button" class="ht-btn" id="ktMenuGo">算整套成本</button><button type="button" class="ht-btn ghost" id="ktPrepShop">備料加入購物清單</button><div class="ht-out" id="ktMenuOut"></div></div>'
 +'</div>'}
 
@@ -1851,7 +1855,7 @@ function openView(name){
       var from=parseFloat(q('#ktFrom').value)||0,to=parseFloat(q('#ktTo').value)||0;
       if(from<=0||to<=0)return null;
       var ratio=to/from;
-      var units='克|公斤|g|kg|毫升|ml|公升|個|顆|粒|匙|大匙|小匙|茶匙|湯匙|杯|碗|片|條|根|把|包|罐|盒|斤|兩|磅|盎司';
+      var units='台斤|台兩|克|公斤|g|kg|毫升|ml|公升|個|顆|粒|匙|大匙|小匙|茶匙|湯匙|杯|碗|片|條|根|把|包|罐|盒|斤|兩|磅|盎司';
       var fmt=function(n){return (Math.round(n*100)/100).toString().replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1')};
       return q('#ktIng').value.split(/\n/).map(function(line){
         line=line.trim();if(!line)return '';
@@ -1962,7 +1966,7 @@ function openView(name){
 
     /* baking percent, dish cost, my menu */
     q('#ktBakeGo').addEventListener('click',function(){var f=parseFloat(q('#ktFlour').value)||0;if(f<=0){q('#ktBakeOut').innerHTML='先填麵粉總克數。';return}var rows=q('#ktBake').value.split(/\n/).map(function(l){var m=l.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)/);return m?esc2(m[1])+' '+m[2]+'克＝<b>'+(parseFloat(m[2])/f*100).toFixed(1)+'%</b>':''}).filter(Boolean);q('#ktBakeOut').innerHTML=rows.length?('麵粉 '+f+'克＝100%<br>'+rows.join('<br>')):'一行一樣填名稱和克數。';});
-    q('#ktCostGo').addEventListener('click',function(){var total=0,rows=[];q('#ktCost').value.split(/\n/).forEach(function(l){var m=l.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)(?:\s+(\d+(?:\.\d+)?))?/);if(!m)return;var loss=Math.min(95,parseFloat(m[4])||0);var c=parseFloat(m[2])/1000*parseFloat(m[3])/(1-loss/100);total+=c;rows.push(esc2(m[1])+' $'+c.toFixed(1))});var portions=Math.max(1,parseFloat(q('#ktPortions').value)||1),rate=Math.max(1,parseFloat(q('#ktRate').value)||35),extra=parseFloat(q('#ktExtra').value)||0;var per=total/portions+extra;var price=per/(rate/100);q('#ktCostOut').innerHTML=rows.length?(rows.join('<br>')+'<br>食材總成本 <b>$'+total.toFixed(1)+'</b>，每份成本 <b>$'+per.toFixed(1)+'</b>，照 '+rate+'% 成本率建議售價約 <b>$'+Math.ceil(price)+'</b>。大量製作調味發粉先下七成試味。'):'一行一樣填名稱、用量克、每公斤進價。';});
+    q('#ktCostGo').addEventListener('click',function(){var total=0,rows=[];q('#ktCost').value.split(/\n/).forEach(function(l){var m=l.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)(?:\s+(\d+(?:\.\d+)?))?/);if(!m)return;var loss=Math.min(95,parseFloat(m[4])||0);var c=parseFloat(m[2])/1000*parseFloat(m[3])/(1-loss/100);total+=c;rows.push(esc2(m[1])+' $'+c.toFixed(1))});var portions=Math.max(1,parseFloat(q('#ktPortions').value)||1),rate=Math.max(1,parseFloat(q('#ktRate').value)||35),extra=parseFloat(q('#ktExtra').value)||0;var yieldRate=Math.max(1,parseFloat(q('#ktYield').value)||100);var per=total/portions/(yieldRate/100)+extra;var price=per/(rate/100);q('#ktCostOut').innerHTML=rows.length?(rows.join('<br>')+'<br>食材總成本 <b>$'+total.toFixed(1)+'</b>，每份成本 <b>$'+per.toFixed(1)+'</b>，出成率 '+yieldRate+'%，照 '+rate+'% 成本率建議售價約 <b>$'+Math.ceil(price)+'</b>。大量製作調味發粉先下七成試味。'):'一行一樣填名稱、用量克、每公斤進價。';});
     var favs2=(typeof loadFavs==='function')?loadFavs():[];q('#ktMenuFav').innerHTML=favs2.length?('<b>我的收藏：</b>'+favs2.map(function(k){return esc2(k.split('|')[0])}).join('、')):'還沒有收藏，點菜卡愛心收藏後會列在這裡。';
     q('#ktMenuGo').addEventListener('click',function(){var total=0,rows=[];q('#ktMenu').value.split(/\n/).forEach(function(l){var m=l.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)/);if(!m)return;var c=parseFloat(m[2])*parseFloat(m[3]);total+=c;rows.push(esc2(m[1])+' '+m[3]+'份 $'+c.toFixed(0))});q('#ktMenuOut').innerHTML=rows.length?(rows.join('<br>')+'<br>整套食材成本約 <b>$'+total.toFixed(0)+'</b>'):'一行一道填菜名、每份成本、份數。';});
     q('#ktPrepShop').addEventListener('click',function(){var lines=q('#ktPrep').value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean);if(!lines.length){q('#ktMenuOut').innerHTML='先填備料清單。';return}lines.slice().reverse().forEach(shopAdd);q('#ktMenuOut').innerHTML='<b>已加入購物清單 '+lines.length+' 項</b>，往上看清單。';});
