@@ -240,11 +240,12 @@ function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
 /* 前端殼：損益邏輯在後端 Worker，算完回傳不保存；前端只顯示 */
 var CALC_URL='https://abei-claim-proxy.tobehonesttw.workers.dev/';
 var _calcCache={perDay:{},month:null},_calcTimer=null,_calcBusy=false,_calcHash='';
-function calc(d){return _calcCache.perDay[curDay]||{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
-function monthCalc(upto){return _calcCache.month||{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
+function zero(){return{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
+function calc(d){var m=M().days,i=Object.keys(m).filter(function(k){return m[k]===d})[0];return(_calcCache.perDay||{})[i]||zero()}
+function monthCalc(upto){var t=zero(),p=_calcCache.perDay||{};for(var i=1;i<=(upto||31);i++)for(var k in t)t[k]+=(p[i]&&p[i][k])||0;return t}
 function requestCalc(){clearTimeout(_calcTimer);_calcTimer=setTimeout(function(){
  if(_calcBusy){requestCalc();return}_calcBusy=true;
- var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:d.lines}}
+ var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:(d.lines||[]).map(function(l){return{g:l.g,a:l.a}})}}
  var h=JSON.stringify(days);if(h===_calcHash){_calcBusy=false;return}_calcHash=h;
  fetch(CALC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcProfit',claimToken:window.__claimToken||'',data:{days:days}})})
  .then(function(r){return r.json()}).then(function(j){_calcBusy=false;
