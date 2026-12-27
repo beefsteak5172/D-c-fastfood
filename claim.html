@@ -50,7 +50,7 @@ var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehon
 var $=function(id){return document.getElementById(id);};
 
 // 選工具
-var selected="";try{selected=sessionStorage.getItem("abei-claim-tool")||"";}catch(e){}
+var selected="";try{selected=new URLSearchParams(location.search).get("tool")||sessionStorage.getItem("abei-claim-tool")||"";if(!/^[ABCD]$/.test(selected))selected="";}catch(e){}
 var NAMES={A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"};
 var busy=false;
 function setBusy(v){busy=v;document.querySelectorAll(".tool").forEach(function(b){b.disabled=v;});}
