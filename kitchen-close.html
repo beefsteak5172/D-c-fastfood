@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌙 收店檢查｜廚房記錄工具箱</title><script src="fs-lock.js?v=fs2" data-unsupported="allow"></script><script src="abei-guard.js" defer></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#fff7ec;color:#3b2412}header{padding:18px;background:#fff;border-bottom:3px solid #f97316}h1{margin:0;font-size:28px}.sub{color:#7c4a21;margin-top:6px}.love{color:#c2410c;font-weight:700}main{max-width:1100px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #fed7aa;border-radius:18px;padding:16px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{font-weight:700;display:block}input,select{width:100%;padding:13px;margin-top:6px;border:2px solid #fdba74;border-radius:12px;font-size:17px}.btn{background:#ea580c;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:18px;cursor:pointer;margin:6px 6px 0 0}.btn2{background:#fff;color:#9a3412;border:2px solid #fdba74}table{width:100%;border-collapse:collapse}th,td{border:1px solid #fed7aa;padding:10px;text-align:left}th{background:#ffedd5}.warn{background:#fef2f2;color:#991b1b;font-weight:700}.small{color:#7c4a21}.del{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}.stat{display:inline-block;background:#ffedd5;border-radius:12px;padding:10px 14px;margin:4px;font-weight:700}@media print{header,.noprint{display:none}}</style></head><body>
+<header><h1>🌙 收店檢查</h1><div class="sub"><span class="love">❤ 點燃生命之火・幫助需要幫助的人</span><br>免費無償供應，不收捐款。一類別一頁，資料只存這台裝置，可匯出備份。</div></header>
+<main><section class="card" id="dash"></section>
+<section class="card noprint"><h2 id="title"></h2><p id="desc" class="small"></p><div id="stats"></div><form id="form"><div class="grid" id="fields"></div>
+<button class="btn" type="submit">＋ 新增紀錄</button><button class="btn btn2" type="button" id="preset" hidden>一鍵帶入今日檢核</button><button class="btn btn2" type="button" id="toOrder" hidden>低庫存轉叫貨清單</button>
+<button class="btn btn2" type="button" id="csv">匯出 CSV</button><button class="btn btn2" type="button" id="json">備份 JSON</button>
+<label class="btn btn2" style="display:inline-block">匯入備份<input id="imp" type="file" accept=".json" hidden></label>
+<button class="btn btn2" type="button" onclick="window.print()">列印</button></form></section>
+<section class="card"><input id="q" placeholder="搜尋紀錄…"><div style="overflow-x:auto;margin-top:12px"><table id="tbl"></table></div>
+<p class="small">清瀏覽器資料會清掉紀錄，請定期備份。期限與溫度標準依食品安全法規與自己店規定確認。</p>
+<p><a href="kitchen-tools.html">← 回工具箱分類</a>　<a href="recipes.html">回主頁</a></p></section></main>
+<script>window.MOD_ID='close'</script><script src="kitchen-tool.js?v=kt4"></script></body></html>
