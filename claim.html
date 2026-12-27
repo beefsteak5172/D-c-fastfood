@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-links1">
+<meta name="abei-claim-version" content="2026.12.27-sec1">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -83,7 +83,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-links1","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.27-sec1","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -177,7 +177,7 @@ function claimNow(){
     if(data.allowed||sameTool){
       st.className="ok";
       st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(resultExpiry||"3 個月後")+"。到期後可再領同一種或換另一種。";
-      var url=cfg[selected];
+      var url=cfg[selected];if(data.claimToken){try{localStorage.setItem("abei-claim-token-"+selected,data.claimToken)}catch(e){}if(selected==="C"||selected==="D")url+=(url.indexOf("?")<0?"?":"&")+"t="+encodeURIComponent(data.claimToken)}
       res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
                        :'<span class="note">整備中</span>';
     }else if(data.currentToolName||resultTool){

@@ -113,7 +113,7 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 #ordForm{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
 #ordForm label{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:nowrap}#ordForm input,#ordForm select{height:52px;min-height:52px;padding:8px 10px;text-align:left}
 .acts{grid-template-columns:repeat(3,minmax(0,1fr))}#ordSum{grid-template-columns:repeat(4,minmax(0,1fr))}.acts button{margin:0}
-</style></head><body>
+</style><script>(function(){var TOOL="C",W="https://abei-claim-proxy.tobehonesttw.workers.dev/";var t=new URLSearchParams(location.search).get("t")||"";try{if(t)localStorage.setItem("abei-claim-token-"+TOOL,t);else t=localStorage.getItem("abei-claim-token-"+TOOL)||""}catch(e){}window.__claimToken=t;var d=document.createElement("div");d.id="claimGate";d.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>正在確認領用資格…</p>";document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)});function deny(m){d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>"+m+"</p><a href=\"https://liff.line.me/2013284427-uvHEVvp2\" style=\"background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none\">用 LINE 領用</a>"}if(!t){document.addEventListener("DOMContentLoaded",function(){deny("這個工具需要先領用，一次一種、使用期限 3 個月。")});return}fetch(W,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",toolCode:TOOL,claimToken:t})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.allowed){d.remove()}else deny("領用資格已到期或不符，請重新領用。")}).catch(function(){deny("領用確認連不上，請檢查網路後重新整理。")})})();</script></head><body>
 <div id="fsGate"><h2>🧾 小店損益表</h2>
 <p class="love"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>
 <p>1–31 日收入支出，自動算損益。<br>不用 Excel，限電腦版使用。</p>
@@ -246,7 +246,7 @@ function requestCalc(){clearTimeout(_calcTimer);_calcTimer=setTimeout(function()
  if(_calcBusy){requestCalc();return}_calcBusy=true;
  var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:d.lines}}
  var h=JSON.stringify(days);if(h===_calcHash){_calcBusy=false;return}_calcHash=h;
- fetch(CALC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcProfit',data:{days:days}})})
+ fetch(CALC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcProfit',claimToken:window.__claimToken||'',data:{days:days}})})
  .then(function(r){return r.json()}).then(function(j){_calcBusy=false;
    if(j&&j.ok){_calcCache={perDay:j.perDay,month:j.month};render(true)}
    else{var e=$('daySum');if(e)e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>'}})
