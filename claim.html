@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-claim-proxy.tobehonesttw.workers.dev https://liff.line.me https://api.line.me https://access.line.me; object-src 'none'; base-uri 'none'">
 <meta name="copyright" content="© 畚旦阿北的廚藝站. All rights reserved.">
-<meta name="abei-claim-version" content="2026.12.27-trial5">
+<meta name="abei-claim-version" content="2026.12.28-trial6">
 <title>工具領用｜畚旦阿北的廚藝站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#2b2118;font:17px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
@@ -89,7 +89,7 @@ function refresh(){
 }
 applySingle();if(!PENDING&&!LOGIN_RETURN)showFsGate();
 (function(){if(!selected)return;var box=$("trialBox");
-box.innerHTML='<button type="button" class="ghost" id="trialBtn">▶ 先體驗（LINE 登入登記・每天限2次）</button><p class="note">體驗也要 LINE 登入登記：來幾次、體驗哪個都記在 Google，每天每個工具只能體驗 2 次，後端管次數。體驗不算領用、不扣領用次數。'+(selected==="A"||selected==="B"?"體驗帳號登記後顯示。":"")+'</p>';
+box.innerHTML='<button type="button" class="ghost" id="trialBtn">▶ 先體驗（LINE 登入登記・每人每天總共限2次）</button><p class="note">體驗也要 LINE 登入登記：來幾次、體驗哪個都記在 Google，每人每天總共只能體驗 2 次、不管選哪個工具，後端管次數；體驗憑證只能開一次，重新整理要重新登記、再算一次。體驗不算領用、不扣領用次數。'+(selected==="A"||selected==="B"?"體驗帳號登記後顯示。":"")+'</p>';
 var tb=$("trialBtn");if(tb)tb.onclick=function(){if(busy)return;MODE="trial";if(needFs())showFsGate();else claimNow();};
 if(MODE==="trial"&&!needFs()){/*登入返回由pending接續；首次帶trial進來等使用者點體驗鈕或全螢幕鈕*/}})();
 refresh();
@@ -102,7 +102,7 @@ function deviceId(){
 
 var lastTransport="";
 function diag(stage,err){
-  var d=$("diag"),parts=["版本：2026.12.27-trial5","階段："+stage];
+  var d=$("diag"),parts=["版本：2026.12.28-trial6","階段："+stage];
   if(lastTransport)parts.push("傳送："+lastTransport);
   try{if(typeof liff!=="undefined"){parts.push("LINE內："+(liff.isInClient&&liff.isInClient()?"是":"否"));parts.push("已登入："+(liff.isLoggedIn&&liff.isLoggedIn()?"是":"否"));parts.push("ID token："+(liff.getIDToken&&liff.getIDToken()?"有":"無"));}}catch(e){}
   if(err){parts.push("錯誤碼："+(err.code||err.name||"無"));parts.push("訊息："+(err.message||String(err)));}
@@ -142,14 +142,6 @@ function storedTrial(){try{return sessionStorage.getItem("abei-trial-token-"+sel
 var confirmReplaceFlag=false;
 function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
   if(busy||!selected)return;
-  if(MODE==="trial"&&cfg[selected]){var _tt=storedTrial();
-    if(_tt){setBusy(true);var _st=$("status");_st.className="";_st.textContent="今天已登記體驗，正在開啟，不會重複扣次…";
-      fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",toolCode:selected,claimToken:_tt})})
-      .then(function(r){return r.json();}).then(function(x){
-        if(x&&x.ok&&x.allowed&&x.trial){leaving=true;var tu=cfg[selected];location.href=tu+(tu.indexOf("?")<0?"?":"&")+"trial=1&tt="+encodeURIComponent(_tt)+"&tc="+(x.trialCount||"");}
-        else{try{(sessionStorage.removeItem("abei-trial-token-"+selected),localStorage.removeItem("abei-trial-token-"+selected));}catch(e){}setBusy(false);claimNow();}
-      }).catch(function(){try{(sessionStorage.removeItem("abei-trial-token-"+selected),localStorage.removeItem("abei-trial-token-"+selected));}catch(e){}setBusy(false);claimNow();});
-      return;}}
   if(!configured()){refresh();return;}
   var st=$("status"),res=$("result");
   setBusy(true);res.innerHTML="";
@@ -221,7 +213,7 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
     if(!data.allowed&&/LINE.*(過期|驗證失敗)/.test(String(data.reason||""))&&reloginOnce(String(data.reason||"LINE 登入已過期")))return;
     // 已領用的正是這一種（含重試查到同一筆）視同成功，不叫用戶重按
     if(MODE==="trial"){setBusy(false);try{sessionStorage.removeItem("abei-claim-mode");}catch(e){}
-      if(data.allowed&&data.trialToken){st.className="ok";st.textContent=data.reason||"體驗登記完成，正在開啟…";done=true;try{sessionStorage.setItem("abei-trial-token-"+selected,data.trialToken);localStorage.setItem("abei-trial-token-"+selected,data.trialToken);sessionStorage.removeItem("abei-trial-req-"+selected);localStorage.removeItem("abei-trial-req-"+selected);}catch(e){}
+      if(data.allowed&&data.trialToken){st.className="ok";st.textContent=data.reason||"體驗登記完成，正在開啟…";done=true;try{sessionStorage.removeItem("abei-trial-token-"+selected);localStorage.removeItem("abei-trial-token-"+selected);sessionStorage.removeItem("abei-trial-req-"+selected);localStorage.removeItem("abei-trial-req-"+selected);}catch(e){}
         if(selected==="A"||selected==="B"){res.innerHTML='<p class="note">體驗登記完成（今天第 '+(data.trialCount||"")+'／2 次）。體驗帳號：'+(selected==="A"?"a-try／2026":"try-ledger／try123456")+'，請先正式領用開啟後用體驗帳號登入試玩，閒置 5 分鐘自動登出。</p>';}
         else{var tu=cfg[selected]||"";if(tu){leaving=true;setBusy(true);location.href=tu+(tu.indexOf("?")<0?"?":"&")+"trial=1&tt="+encodeURIComponent(data.trialToken)+"&tc="+(data.trialCount||"");}}
       }else{st.className="no";st.textContent=data.reason||"體驗登記未完成，請稍後再試。";}
