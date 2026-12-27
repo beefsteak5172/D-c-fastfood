@@ -341,7 +341,7 @@ main{background:#fff}
     <div class="p-shade"></div>
     <div class="gesture" id="gesture" tabindex="-1" aria-label="上滑下一支，下滑上一支"></div>
     <div class="p-hint">上滑下一支 · 下滑上一支</div>
-    <div class="p-end" id="pEnd">畚旦阿北的廚藝站 <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html" target="_blank" rel="noopener">看全部配方</a></div>
+    <div class="p-end" id="pEnd">畚旦阿北的廚藝站 <a href="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">看全部配方</a></div>
     <button type="button" class="p-btn p-close" id="pClose" aria-label="關閉播放器"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="p-nav">
       <button type="button" class="p-btn" id="pPrev" aria-label="上一支"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
@@ -1152,9 +1152,9 @@ function moaFetch(crop){
  return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).catch(function(e){if(timer)clearTimeout(timer);throw e});
 }
 var VIEWS={
-toolsClaim:function(){return '<div class="ht-panel"><h4>🧰 小店工具領用</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>A 小店點餐機、B 小店記帳本、C 小店損益表、D 配方表，一次只選一種，使用期限 3 個月；到期後可再領同一種，或換另一種。用手機 LINE 開啟領用，選哪一個就同時做 LINE 確認。</p><a class="ht-btn" style="display:inline-block;text-decoration:none" href="https://liff.line.me/2013284427-uvHEVvp2" target="_blank" rel="noopener">用 LINE 領用工具</a></div>'},
-sop:function(){return '<div class="ht-panel"><h4>👨‍🍳 廚房SOP</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>中廚、西廚、日廚、烘焙、早餐、牛排、團膳共 9 種廚房、48 個職位，下拉選廚房類型、職位、班別，自動產生該職位 SOP，每篇一千字以上，含開班、備料、出餐、清潔、交接、安全與每日檢核表，可複製列印貼工作站。依據食品安全衛生法規、食品良好衛生規範與專業實務整理，請依自己店實際情況調整定版。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="sop.html" target="_blank" rel="noopener">開啟廚房SOP（全螢幕）</a></div>'},
-soc:function(){return '<div class="ht-panel"><h4>✅ 廚房SOC檢核表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>照 SOP 下拉選大類（中餐／西餐／日廚／義大利菜）、級別站台、班別，逐項勾選符合／不符合／不適用，自動評分，紅線項目不符合立即改善，含異常紀錄、改善期限、複查與簽名，可複製列印存 PDF。免費無償供應。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="soc.html" target="_blank" rel="noopener">開啟廚房SOC檢核表（全螢幕）</a></div>'},
+toolsClaim:function(){return '<div class="ht-panel"><h4>🧰 小店工具領用</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>A 小店點餐機、B 小店記帳本、C 小店損益表、D 配方表，一次只選一種，使用期限 3 個月；到期後可再領同一種，或換另一種。用手機 LINE 開啟領用，選哪一個就同時做 LINE 確認。</p><a class="ht-btn" style="display:inline-block;text-decoration:none" href="https://liff.line.me/2013284427-uvHEVvp2">用 LINE 領用工具</a></div>'},
+sop:function(){return '<div class="ht-panel"><h4>👨‍🍳 廚房SOP</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>中廚、西廚、日廚、烘焙、早餐、牛排、團膳共 9 種廚房、48 個職位，下拉選廚房類型、職位、班別，自動產生該職位 SOP，每篇一千字以上，含開班、備料、出餐、清潔、交接、安全與每日檢核表，可複製列印貼工作站。依據食品安全衛生法規、食品良好衛生規範與專業實務整理，請依自己店實際情況調整定版。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="sop.html">開啟廚房SOP（全螢幕）</a></div>'},
+soc:function(){return '<div class="ht-panel"><h4>✅ 廚房SOC檢核表</h4><p data-abei-keep="1" style="background:#fff3e0;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.7"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p><p>照 SOP 下拉選大類（中餐／西餐／日廚／義大利菜）、級別站台、班別，逐項勾選符合／不符合／不適用，自動評分，紅線項目不符合立即改善，含異常紀錄、改善期限、複查與簽名，可複製列印存 PDF。免費無償供應。</p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="soc.html">開啟廚房SOC檢核表（全螢幕）</a></div>'},
 fridge:function(){return '<div class="ht-panel"><h4>🧊 冰箱找食材</h4><p>點選你家裡有的食材（可多選），下面會列出本站能做的影片。先用掉快過期的，省錢又不浪費。</p><div class="ht-chips" id="htIng">'+ING.map(function(x){return '<button type="button" data-ing="'+x[0]+'" class="'+(sel[x[0]]?'on':'')+'" aria-pressed="'+!!sel[x[0]]+'">'+x[0]+'</button>'}).join('')+'</div><button type="button" class="ht-btn ghost" id="htClear">清除重選</button><div id="htResult"></div><p class="ht-note">說明：先用菜名比對食材，點開影片看完整克數與作法，確認還缺什麼再決定。食材變質、有異味就不要用，惜食也要顧食品安全。</p></div>'},
 rescue:function(){var items=[
 ['太鹹','先加水或無鹽高湯稀釋，再補一點糖和酸（檸檬汁／醋）平衡；湯類可加馬鈴薯塊一起煮吸鹽，起鍋前撈掉。不要只加糖硬蓋，會又鹹又甜。'],
@@ -1189,13 +1189,13 @@ startup:function(){return '<div class="ht-panel"><h4>⚠️ 開店算風險</h4>
 +'<li><b>衛生與法規：</b>食品業者登記、衛生管理、標示與稅務規定各縣市不同，開店前先向當地衛生局／區公所確認，不要聽人家說。</li>'
 +'<li><b>先小量試賣：</b>用市集、預訂、外帶先測口味和份量，客人回購再租店面，風險小很多。</li>'
 +'<li><b>常見的坑：</b>房租佔營收太高、菜單太長備料報廢、沒算自己的薪資、促銷打折沒先算毛利。</li></ul>'
-+'<p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="risk.html" target="_blank" rel="noopener">🥩 牛排店開店 360 度風險評估（全螢幕）</a></p>'
++'<p><a class="ht-btn" data-open-fullscreen="1" style="display:inline-block;text-decoration:none" href="risk.html">🥩 牛排店開店 360 度風險評估（全螢幕）</a></p>'
 +'<p class="ht-note">65 題自我檢查＋損益兩平＋雷達圖，可列印，資料只存在這台裝置。按下去進評估頁，再點「進入全螢幕」開始。有開店問題歡迎到 <a href="qa.html">Q&amp;A 討論區</a> 提問。以上是經驗分享，不取代會計、法規專業意見。</p></div>'},
 aid:function(){return '<div class="ht-panel"><h4>🤲 惜食與求助</h4>'
 +'<p>手頭緊、吃飯有困難，不用不好意思，先打電話問清楚再出門，免得白跑。</p><ul>'
 +'<li><b>1957 福利諮詢專線：</b>免付費，每日上午 8 點到晚上 10 點、全年無休，社工協助急難救助、食物與福利轉介。</li>'
-+'<li><b>各縣市實（食）物銀行：</b>政府窗口與申請電話在衛福部頁面 <a href="https://dep.mohw.gov.tw/DOSAASW/cp-569-61374-103.html" target="_blank" rel="noopener">各縣市實(食)物銀行捐贈及申請窗口</a>。</li>'
-+'<li><b>台灣食物銀行：</b><a href="https://good119.org.tw/activity/free-meals" target="_blank" rel="noopener">免費供餐資訊</a>，供餐地點時間會變動，出發前先確認。</li>'
++'<li><b>各縣市實（食）物銀行：</b>政府窗口與申請電話在衛福部頁面 <a href="https://dep.mohw.gov.tw/DOSAASW/cp-569-61374-103.html">各縣市實(食)物銀行捐贈及申請窗口</a>。</li>'
++'<li><b>台灣食物銀行：</b><a href="https://good119.org.tw/activity/free-meals">免費供餐資訊</a>，供餐地點時間會變動，出發前先確認。</li>'
 +'<li><b>里長／區公所／社福中心：</b>最知道你家附近的供餐點和待用餐店家，直接去問最快。</li>'
 +'<li><b>本站熱食接力：</b>籌備中，暫定 2027 年 3 月 1 號開始每天發放（台北市南港區（詳細地點報名後通知），晚上 10 點發放），不收捐款、不收物資。想當志工或看最新消息到 <a href="signup.html">熱食接力頁</a>。</li></ul>'
 +'<p class="ht-note">資料查核日期：2026-12-25。開放時間、資格與地點可能變動，請先電話確認。緊急狀況請打 110／119。</p></div>'},
@@ -1220,7 +1220,7 @@ elder:function(){var on=document.documentElement.classList.contains('elder');ret
 +'<div id="sLinks" style="margin-top:10px"></div><div class="ht-out" id="sOut"></div><div id="sRelated"></div>'
 +'<p class="ht-note">批發行情是農業部開放資料「農產品交易行情」的批發市場價格（元／公斤），不是超市零售價，零售通常比較高。<b>行情未標產地</b>，同品名價格不能分台灣本地或哪一國進口，不可猜；產地選擇只用在網路比價搜尋，實際購買看標示。近7天哪個最便宜：查到行情後會顯示最近交易日與前幾天平均，漲跌一眼看。網路電商價格以查詢當下為準，本站不編造價格。</p>'
 +'<h4 style="margin:16px 0 8px">📅 今年 vs 去年同期</h4>'
-+'<p>歷史行情請到下面兩個公開站查去年同月價格，再填進來算漲跌：<a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://ag.shuhao.idv.tw/content/ag/Default" target="_blank" rel="noopener">台灣農業市場行情資料庫</a>（資料來源都是農業部）。</p>'
++'<p>歷史行情請到下面兩個公開站查去年同月價格，再填進來算漲跌：<a href="https://twagri.com/">台灣農產品批發價格</a>、<a href="https://ag.shuhao.idv.tw/content/ag/Default">台灣農業市場行情資料庫</a>（資料來源都是農業部）。</p>'
 +'<div class="ht-form"><label>目前價格（元／公斤）<input id="sNow" type="number" min="0" step="any" placeholder="查到的目前價"></label><label>去年同期價格（元／公斤）<input id="sLast" type="number" min="0" step="any" placeholder="查到的去年價"></label></div>'
 +'<button type="button" class="ht-btn ghost" id="sCmp">算漲跌</button><div class="ht-out" id="sCmpOut"></div>'
 +'</div>'},
@@ -1478,10 +1478,10 @@ function openView(name){
      var q=(sName.value||'').trim();renderOrigin();if(!q){sLinks.innerHTML='';return}
      var e=encodeURIComponent(q+(sOrigin.value?' '+sOrigin.value:''));
      sLinks.innerHTML='<p><b>網路比價（價格以查詢當下為準）：</b></p>'
-     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=shop&q='+e+'">Google 購物比價</a>'
-     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://shopee.tw/search?keyword='+e+'">蝦皮搜尋</a>'
-     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://ecshweb.pchome.com.tw/search/v3.3/?q='+e+'">PChome 搜尋</a>'
-     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" target="_blank" rel="noopener" href="https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+e+'">momo 搜尋</a>';
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" href="https://www.google.com/search?tbm=shop&q='+e+'">Google 購物比價</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" href="https://shopee.tw/search?keyword='+e+'">蝦皮搜尋</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" href="https://ecshweb.pchome.com.tw/search/v3.3/?q='+e+'">PChome 搜尋</a>'
+     +'<a class="ht-btn ghost" style="display:inline-block;text-decoration:none;margin:4px" href="https://www.momoshop.com.tw/search/searchShop.jsp?keyword='+e+'">momo 搜尋</a>';
    };
    sName.addEventListener('input',function(){renderLinks();renderRelated()});sOrigin.addEventListener('change',renderLinks);renderOrigin();renderRelated();
    panel.querySelector('#sWholesale').addEventListener('click',function(){
@@ -1497,7 +1497,7 @@ function openView(name){
          if(!byDate[d])byDate[d]={sum:0,vol:0,n:0};
          byDate[d].sum+=avg*vol;byDate[d].vol+=vol;byDate[d].n++;}
        var dates=Object.keys(byDate).sort();
-       if(!dates.length){sOut.innerHTML='批發行情裡查不到「'+esc2(q)+'」（可能品名寫法不同，試試甘藍、番石榴這類正式名），請用上面網路比價，或到 <a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a> 搜尋。';return}
+       if(!dates.length){sOut.innerHTML='批發行情裡查不到「'+esc2(q)+'」（可能品名寫法不同，試試甘藍、番石榴這類正式名），請用上面網路比價，或到 <a href="https://twagri.com/">台灣農產品批發價格</a> 搜尋。';return}
        var html='<b>「'+esc2(q)+'」批發行情（農業部開放資料，元／公斤）</b>';
        dates.forEach(function(d){var x=byDate[d];html+='<br>'+esc2(d)+'：加權平均 <b>'+(x.sum/x.vol).toFixed(1)+' 元／公斤</b>（'+x.n+' 個市場報價，交易量 '+Math.round(x.vol).toLocaleString()+' 公斤）'});
        if(dates.length>1){var a=byDate[dates[0]],b=byDate[dates[dates.length-1]],pa=a.sum/a.vol,pb=b.sum/b.vol;
@@ -1505,7 +1505,7 @@ function openView(name){
        html+='<br><span class="ht-note">這是批發價不是零售價；<b>行情未標產地</b>，不能分台灣本地或哪一國進口，不可猜，購買看標示。休市日無新資料，顯示最近交易日。</span>';
        sOut.innerHTML=html;
      })
-     .catch(function(e){sOut.innerHTML=((e&&e.name==='AbortError')?'查詢超過8秒已停止，農業部連不上。':'農業部行情連不上（可能休市或網路擋下）。')+'，請改用上面網路比價，或到 <a href="https://twagri.com/" target="_blank" rel="noopener">台灣農產品批發價格</a>、<a href="https://data.gov.tw/dataset/8066" target="_blank" rel="noopener">政府資料開放平臺「農產品交易行情」</a> 查詢。價格以查詢當下為準。';});
+     .catch(function(e){sOut.innerHTML=((e&&e.name==='AbortError')?'查詢超過8秒已停止，農業部連不上。':'農業部行情連不上（可能休市或網路擋下）。')+'，請改用上面網路比價，或到 <a href="https://twagri.com/">台灣農產品批發價格</a>、<a href="https://data.gov.tw/dataset/8066">政府資料開放平臺「農產品交易行情」</a> 查詢。價格以查詢當下為準。';});
    });
    panel.querySelector('#sCmp').addEventListener('click',function(){
      var now=parseFloat(panel.querySelector('#sNow').value),last=parseFloat(panel.querySelector('#sLast').value);
@@ -1944,10 +1944,7 @@ panel.addEventListener('click',function(e){
     recipes.html behind the new tab, so the system looked non-fullscreen.
     Open a screen-sized popup instead; real fullscreen is the system's own
     entry tap. Button text says this honestly. */
- var feat='popup=yes,left=0,top=0,width='+(screen.availWidth||screen.width)+',height='+(screen.availHeight||screen.height)+',noopener';
- var w=window.open(url,'_blank',feat);
- if(!w)w=window.open(url,'_blank','noopener');
- if(!w)location.href=url;
+ location.href=url;
 });
 try{if(localStorage.getItem('beidan_elder')==='1')document.documentElement.classList.add('elder')}catch(e){}
 /* side menu entry */
