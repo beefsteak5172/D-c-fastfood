@@ -1,6 +1,6 @@
 /*(c)2026 畚旦阿北的廚藝站 版權與AI聲明見terms.html 本程式只能拖慢複製,不能完全防止複製,懂技術者仍可能複製。歡迎分享官方連結。*/
 (function(){var _0x=function(a){return a.map(function(c){return String.fromCharCode(c)}).join('')};
-var _t=_0x([30062,26092,38463,21271,30340,24326,34256,31449]);
+var _t=_0x([30042,26086,38463,21271,30340,24282,34269,31449]);
 var _s=document.createElement('style');
 _s.textContent='body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img,video{-webkit-user-drag:none;user-drag:none}input,textarea,select,[contenteditable="true"]{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}.abei-wm{position:fixed;inset:-20%;z-index:2147483000;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg);opacity:.045;font:700 22px sans-serif;color:#000}.abei-wm span{margin:48px}.abei-note{max-width:720px;margin:10px auto;padding:4px 12px;text-align:center;font-size:13px;color:#6b5a4a}.abei-note summary{cursor:pointer;list-style:none}@media print{.abei-wm{display:none}}';
 (document.head||document.documentElement).appendChild(_s);
