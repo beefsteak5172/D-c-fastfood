@@ -45,7 +45,7 @@ document.addEventListener("dragstart",function(e){if(!/INPUT|TEXTAREA/.test(e.ta
 // 設定預設寫入程式，
 
 var CFG_KEY="abei-claim-config-v1";
-var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehonesttw.workers.dev/",A:"https://muse.ai/s/xiao-chi-dian-shou-ji-dian-can-xi-tong-xwo7ed9nxvhq0/YcyPuY98SQ29sZE780TLGXoRfVdGycy--4CIgzLBTnU",B:"https://muse.ai/s/xiao-dian-ji-zhang-ben-yxr7epyssxt76/x49uaPTWb1_qLY98usRNwcaQl4YQ_Y_DA-MjJL3qRAM",C:"https://beefsteak5172.github.io/D-c-fastfood/profit.html",D:"https://beefsteak5172.github.io/D-c-fastfood/recipe-table.html"};
+var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://abei-claim-proxy.tobehonesttw.workers.dev/",C:"https://beefsteak5172.github.io/D-c-fastfood/profit.html",D:"https://beefsteak5172.github.io/D-c-fastfood/recipe-table.html"};
 
 var $=function(id){return document.getElementById(id);};
 
@@ -177,7 +177,7 @@ function claimNow(){
     if(data.allowed||sameTool){
       st.className="ok";
       st.textContent="領用成功："+(data.toolName||NAMES[selected])+"，啟用日 "+(data.startDate||"今天")+"，到期日 "+(resultExpiry||"3 個月後")+"。到期後可再領同一種或換另一種。";
-      var url=cfg[selected];if(data.claimToken){try{localStorage.setItem("abei-claim-token-"+selected,data.claimToken)}catch(e){}if(selected==="C"||selected==="D")url+=(url.indexOf("?")<0?"?":"&")+"t="+encodeURIComponent(data.claimToken)}
+      var url=(data&&data.openUrl)||cfg[selected]||"";if(data.claimToken){try{localStorage.setItem("abei-claim-token-"+selected,data.claimToken)}catch(e){}if(selected==="C"||selected==="D")url+=(url.indexOf("?")<0?"?":"&")+"t="+encodeURIComponent(data.claimToken)}
       res.innerHTML=url?('<a href="'+url.replace(/"/g,"&quot;")+'" target="_blank" rel="noopener"><button>開啟／下載 '+NAMES[selected]+'</button></a>')
                        :'<span class="note">整備中</span>';
     }else if(data.currentToolName||resultTool){
