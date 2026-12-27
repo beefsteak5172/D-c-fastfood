@@ -21,6 +21,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 <header><h1>🧰 廚房記錄工具箱</h1><div class="sub"><span class="love">❤ 點燃生命之火・幫助需要幫助的人</span><br>免費無償供應，不收捐款。手機、電腦都能記錄追蹤，資料只存這台裝置，可匯出備份。</div></header>
 <nav id="nav"></nav>
 <main>
+<section class="card" id="dash"></section>
 <section class="card noprint"><h2 id="title"></h2><p id="desc" class="small"></p><div id="stats"></div><form id="form"><div class="grid" id="fields"></div>
 <button class="btn" type="submit">＋ 新增紀錄</button><button class="btn btn2" type="button" id="csv">匯出 CSV</button><button class="btn btn2" type="button" id="json">備份 JSON</button>
 <label class="btn btn2" style="display:inline-block">匯入備份<input id="imp" type="file" accept=".json" hidden></label>
@@ -45,6 +46,7 @@ var MODS=[
 {id:'supplier',n:'🚚 供應商',d:'廠商、聯絡人、電話、叫貨品項與付款方式。',f:[['廠商','text'],['聯絡人','text'],['電話','tel'],['品項','text'],['付款方式','select:現金,月結,匯款,其他'],['備註','text']]},
 {id:'taste',n:'👅 試味紀錄',d:'新菜試味、調整方向、定版確認。',f:[['日期','date'],['菜名','text'],['試味人','text'],['意見','text'],['調整','text'],['結果','select:再調整,定版,淘汰']]},
 {id:'complaint',n:'💬 客訴紀錄',d:'客人反應、處理方式、改善追蹤。',f:[['日期','date'],['內容','text'],['處理','text'],['負責人','text'],['狀態','select:待處理,處理中,已完成']]},
+{id:'bucket',n:'🌟 願望清單',d:'Bucket List：想做的菜、想學的技術、想去的地方，一項一項打勾完成。',f:[['想做的事','text'],['分類','select:想做的菜,想學的技術,想買的設備,想去的地方,人生目標,其他'],['目標日期','date'],['狀態','select:想做,進行中,已完成'],['備註','text']]},
 {id:'leftover',n:'🍱 剩食紀錄',d:'剩多少、怎麼處理、惜食不浪費。',f:[['日期','date'],['品項','text'],['數量','number'],['單位','text'],['處理','select:員工餐,捐出,冷藏再用,丟棄'],['備註','text']]}
 ];
 var cur=MODS[0],KEY='abei-kitchen-tools-v1';
@@ -54,6 +56,22 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 var nav=document.getElementById('nav');
 MODS.forEach(function(m){var b=document.createElement('button');b.textContent=m.n;b.onclick=function(){cur=m;render()};b.dataset.id=m.id;nav.appendChild(b)});
 function today(){return new Date().toISOString().slice(0,10)}
+function renderDash(){
+ var d=load(),td=today(),rem=[],total=0;
+ MODS.forEach(function(m){total+=(d[m.id]||[]).length});
+ (d.expiry||[]).forEach(function(r){if(r[6]!=='未處理'||!r[4])return;var dd=Math.round((new Date(r[4])-new Date(td))/864e5);
+  if(dd<0)rem.push('🔴 已過期：'+r[0]+'（到期 '+r[4]+'）');else if(dd<=3)rem.push('🟠 '+dd+' 天內到期：'+r[0]+'（'+r[4]+'）')});
+ (d.stock||[]).forEach(function(r){if(Number(r[4])&&Number(r[2])<Number(r[4]))rem.push('🛒 訂貨提醒：'+r[0]+' 只剩 '+r[2]+r[3]+'，安全庫存 '+r[4]+r[3])});
+ (d.order||[]).forEach(function(r){if(r[5]==='待叫')rem.push('🛒 還沒叫貨：'+r[0]+' '+r[1]+r[2]);if(r[5]==='已叫')rem.push('🚚 已叫未到貨：'+r[0])});
+ (d.clean||[]).forEach(function(r){if(r[4]&&r[4]<=td&&r[5]!=='完成')rem.push('🧽 清潔到期：'+r[0]+'（'+r[4]+'）')});
+ (d.equip||[]).forEach(function(r){if(r[3]&&r[3]<=td)rem.push('🔧 設備保養到期：'+r[0]+'（'+r[3]+'）')});
+ (d.prep||[]).forEach(function(r){if(r[0]===td&&r[5]!=='完成')rem.push('🔪 今日備料未完成：'+r[1]+' '+r[2]+r[3])});
+ (d.bucket||[]).forEach(function(r){if(r[3]!=='已完成'&&r[2]&&r[2]<=td)rem.push('🌟 願望清單到期：'+r[0])});
+ var wasteAmt=0,wasteN=(d.waste||[]).length;(d.waste||[]).forEach(function(r){wasteAmt+=Number(r[5])||0});
+ var bucketDone=(d.bucket||[]).filter(function(r){return r[3]==='已完成'}).length,bucketAll=(d.bucket||[]).length;
+ document.getElementById('dash').innerHTML='<h2>📊 累計統計與提醒</h2><span class="stat">全部紀錄 '+total+' 筆</span><span class="stat">耗損累計 '+wasteN+' 筆／$'+Math.round(wasteAmt)+'</span><span class="stat">🌟 願望清單完成 '+bucketDone+'／'+bucketAll+'</span>'
+ +(rem.length?'<div class="warn" style="padding:12px;border-radius:12px;margin-top:10px">'+rem.map(esc).join('<br>')+'</div>':'<p class="small">目前沒有到期、過期或訂貨提醒。</p>');
+}
 function render(){
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.id===cur.id)});
  document.getElementById('title').textContent=cur.n;document.getElementById('desc').textContent=cur.d;
@@ -66,7 +84,9 @@ function render(){
  var soon=0,low=0;
  rows.forEach(function(r){if(cur.id==='expiry'&&r[4]){var d=(new Date(r[4])-new Date(today()))/864e5;if(d<=3&&r[6]==='未處理')soon++}
   if(cur.id==='stock'&&Number(r[4])&&Number(r[2])<Number(r[4]))low++});
- document.getElementById('stats').innerHTML='<span class="stat">共 '+rows.length+' 筆</span>'+(soon?'<span class="stat warn">⚠ 3天內到期 '+soon+' 項</span>':'')+(low?'<span class="stat warn">⚠ 低於安全庫存 '+low+' 項</span>':'');
+ var sums={};cur.f.forEach(function(x,i){if(x[1]==='number'){var t=0;rows.forEach(function(r){t+=Number(r[i])||0});if(t)sums[x[0]]=Math.round(t*100)/100}});
+ document.getElementById('stats').innerHTML='<span class="stat">共 '+rows.length+' 筆</span>'+Object.keys(sums).map(function(k){return '<span class="stat">累計'+esc(k)+'：'+sums[k]+'</span>'}).join('')+(soon?'<span class="stat warn">⚠ 3天內到期 '+soon+' 項</span>':'')+(low?'<span class="stat warn">⚠ 低於安全庫存 '+low+' 項</span>':'');
+ renderDash();
  var h='<tr>'+cur.f.map(function(x){return '<th>'+esc(x[0])+'</th>'}).join('')+'<th class="noprint">刪除</th></tr>';
  rows.forEach(function(r,idx){if(q&&r.join(' ').indexOf(q)<0)return;
   var cls='';if(cur.id==='expiry'&&r[4]&&(new Date(r[4])-new Date(today()))/864e5<=3&&r[6]==='未處理')cls='warn';
