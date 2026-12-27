@@ -126,9 +126,9 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.
 $('bak').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='配方表備份_'+new Date().toLocaleDateString('sv')+'.json';a.click()};
 $('res').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.r||!j.m||typeof j.r!=='object'||typeof j.m!=='object')throw 0;
- const clean=(v,l)=>String(v??'').slice(0,l||200),num=v=>isFinite(+v)?+v:0,R={},M={};
+ const clean=(v,l)=>String(v??'').slice(0,l||200),num=v=>v===''||v==null?'':(isFinite(+v)?+v:''),R={},M={};
  for(const[id,r]of Object.entries(j.r)){if(!r)continue;const sid=String(id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);if(!sid)continue;
-  R[sid]={id:sid,n:clean(r.n),c:clean(r.c,60),p:num(r.p)||1,s:clean(r.s,30),t:clean(r.t,20000),i:(Array.isArray(r.i)?r.i:[]).slice(0,200).map(x=>[clean(x&&x[0],100),clean(x&&x[1],30),UNITS.includes(x&&x[2])?x[2]:'g',clean(x&&x[3],30),clean(x&&x[4],30)])}}
+  R[sid]={id:sid,n:clean(r.n),c:clean(r.c,60),p:num(r.p),s:clean(r.s,30),t:clean(r.t,50000),i:(Array.isArray(r.i)?r.i:[]).slice(0,200).map(x=>[clean(x&&x[0],100),clean(x&&x[1],30),UNITS.includes(x&&x[2])?x[2]:'g',clean(x&&x[3],30),clean(x&&x[4],30)])}}
  for(const[nm,m]of Object.entries(j.m)){if(!m)continue;M[clean(nm,100)]={p:num(m.p),u:UNITS.includes(m.u)?m.u:'g',l:clean(m.l,30)}}
  j.r=R;j.m=M;if(confirm('用備份取代目前的修改？')){S=j;tab='my';save();cats();open(get(cur.id)||all()[0]||empty())}}catch(x){alert('這不是配方表備份檔')}e.target.value=''};
 $('mats').innerHTML=DATA.m.map(m=>`<option value="${esc(m[0])}">`).join('');cats();open(all()[0]||empty());
