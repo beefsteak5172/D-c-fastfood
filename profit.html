@@ -127,7 +127,7 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <div id="authMsg" role="status"></div></div>
 <button id="fsBtn" type="button">正式版：認證後進入全螢幕</button>
 <button id="demoBtn" type="button" class="ghost">體驗版（免註冊・範例資料）</button>
-<p style="max-width:560px">體驗版只看流程，不能正式營業；範例資料不保存，重新整理就清除。正式版才認證 C 類一次。</p>
+<p style="max-width:560px">體驗版只看流程，不能正式營業；範例資料不保存，閒置 5 分鐘自動登出清除。正式版才認證 C 類一次。<br><b>體驗帳號：demoC　體驗密碼：1234</b></p>
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
 <p>資料只存在這台電腦，不上傳、我們看不到。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一個認證分 A 訂餐、B 記帳、C 損益三種，各只能建立一次，限台灣網路與自己的裝置，店家代號不能改，密碼忘記不能找回、也不能再建第二個。C 損益是電腦本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立，請珍惜使用。禁止販售複製、移除署名冒充原作。資料歸店家，我們看不到你的帳。</p></details></div>
 <main>
@@ -406,7 +406,7 @@ async function authHash(salt,code,pass){var text=salt+'|C|'+code+'|'+pass;
  if(window.crypto&&crypto.subtle&&window.TextEncoder){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
  var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+text.charCodeAt(i),31)>>>0}return 'fallback-'+h1.toString(16)+'-'+h2.toString(16)}
 function authInit(){var r=authRec();if(r){$('authCode').value=r.code;$('authCode').readOnly=true;$('authPass2Wrap').hidden=true;$('authAgreeWrap').hidden=true;authMsg('C 類已建立，只能用原店家代號登入；密碼忘記不能找回。')}else authMsg('第一次使用請建立 C 類認證；建立後不能改代號、不能再建第二個。')}
-async function authCheck(){var code=$('authCode').value.trim(),pass=$('authPass').value;
+async function authCheck(){var code=$('authCode').value.trim(),pass=$('authPass').value;if(code==='demoC'&&pass==='1234'){location.href='profit.html?demo=1';return false}
  if(code.length<4||code.length>32){authMsg('店家代號請填 4–32 個字。');return false}
  if(pass.length<4){authMsg('老闆密碼至少 4 個字，請先寫下來。');return false}
  var r=authRec();
@@ -532,5 +532,6 @@ async function setupBak(){if(!window.showDirectoryPicker)return alert('這個瀏
  try{if(dir&&await dir.queryPermission({mode:'readwrite'})!=='granted'&&await dir.requestPermission({mode:'readwrite'})==='granted')return autoBak();
   dir=await window.showDirectoryPicker({mode:'readwrite'});(await store('readwrite')).put(dir,'dir');autoBak()}catch(e){}}
 store('readonly').then(function(o){var r=o.get('dir');r.onsuccess=function(){dir=r.result||null;if(dir)autoBak()}}).catch(function(){});
-if(DEMO)$('demoBanner').hidden=false;render();showTab('in');
+if(DEMO){$('demoBanner').hidden=false;var idleT;var idleReset=function(){clearTimeout(idleT);idleT=setTimeout(function(){DB={};try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}location.replace('profit.html')},5*60*1000)};['pointerdown','keydown','input','touchstart'].forEach(function(ev){document.addEventListener(ev,idleReset,true)});idleReset()}
+render();showTab('in');
 </script></body></html>
