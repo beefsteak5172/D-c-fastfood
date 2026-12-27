@@ -94,7 +94,7 @@ document.addEventListener("fullscreenchange",function(){
 
 // 設定（管理者填，存本機）
 var CFG_KEY="abei-claim-config-v1";
-var cfg={liffId:"2013284427-uvHEvVp2",endpoint:"https://script.google.com/macros/s/AKfycbze17swdnc1a9oWEf3AKwxghi1ElT79g2d7PdBPTsnxh_ak4p3-dkDxefllIb75w9l0/exec",A:"",B:"",C:"",D:""};
+var cfg={liffId:"2013284427-uvHEVvp2",endpoint:"https://script.google.com/macros/s/AKfycbze17swdnc1a9oWEf3AKwxghi1ElT79g2d7PdBPTsnxh_ak4p3-dkDxefllIb75w9l0/exec",A:"",B:"",C:"",D:""};
 try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"{}");for(var k in cfg)if(saved[k])cfg[k]=saved[k];}catch(e){}
 var $=function(id){return document.getElementById(id);};
 $("cfgLiff").value=cfg.liffId;$("cfgEndpoint").value=cfg.endpoint;
