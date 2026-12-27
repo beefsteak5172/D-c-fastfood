@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開店算風險｜牛排店開店 360 度風險評估</title>
+<style>
+body{margin:0;background:#f7f4f0;color:#222;font:17px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{max-width:720px;margin:auto;padding:14px}h1{color:#8c1c13;margin:6px 0;font-size:26px}
+details,section{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{font-weight:700;font-size:20px;cursor:pointer;padding:6px 0}
+.q{border-top:1px solid #eee;padding:10px 0}.q label{display:inline-block;margin:6px 14px 0 0;min-height:44px}
+input[type=number]{font:inherit;width:100%;box-sizing:border-box;padding:10px;min-height:48px}
+button{font:inherit;padding:14px 18px;border:0;border-radius:10px;background:#8c1c13;color:#fff;margin:4px;min-height:52px;cursor:pointer}
+button.ghost{background:#fff;color:#8c1c13;border:2px solid #8c1c13}
+.bar{height:12px;background:#eee;border-radius:6px}.bar i{display:block;height:100%;border-radius:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+svg{width:100%;max-width:520px;display:block;margin:auto;font-size:13px}
+#fsGate{position:fixed;inset:0;background:#fff7ed;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#fsGate h2{color:#8c1c13;margin:0}
+@media print{#fsGate,button{display:none!important}details,section{break-inside:avoid}details{display:block}details>*{display:block}}
+</style></head><body>
+<div id="fsGate"><h2>⚠️ 開店算風險</h2><p>牛排店開店 360 度風險評估<br>不要輕易開店，先算清楚再決定。</p>
+<button id="fsBtn" type="button">進入全螢幕開始評估</button>
+<details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
+<p>每題選一個，沒回答當作「還沒做」。★ 是開店前一定要解決的。資料只存在這台裝置，不上傳。這是自我檢查，不能代替會計師、律師或醫師。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。</p></details></div>
+<main>
+<h1>🥩 牛排店開店 360° 風險評估</h1>
+<details><summary>說明（點一下展開）</summary><p>每題選一個。沒回答的當作「還沒做」。★ 是開店前一定要解決的。資料只存在這台裝置。這是自我檢查，不能代替醫師、會計師或律師。</p></details>
+<div id="f"></div>
+<section><h2>💰 損益與撐多久</h2><div class="g" id="c"></div><div id="cr"></div></section>
+<section id="r"></section>
+<button type="button" id="printBtn">列印／存 PDF</button><button type="button" class="ghost" id="reset">全部重填</button>
+<button type="button" class="ghost" id="backBtn">回到廚藝站</button>
+<section>心情低落、睡不著或喘不過氣超過兩週，請找身心科或心理師。撐不住時，打衛福部安心專線 <a href="tel:1925">1925</a>（24 小時）。</section>
+</main>
+<script>
+"use strict";
+var D={"資金財務":"*備有至少 6 個月房租薪水的預備金|開店錢沒有用高利借款|裝潢設備有三家以上報價|公帳與私人錢分開|每天記帳、每月看損益",
+"地點租約":"*租約已看清楚押金、租期、解約條件|*用途、水電容量、排煙管道確認可做餐飲|不同時段實地算過人流|鄰居對油煙噪音無明顯問題|停車與外送取餐方便",
+"市場客群":"清楚主要客人是誰|查過附近同價位對手的價格|有一句話講得出的特色|試賣過並收集意見|不只靠單一時段或客群",
+"成本供貨":"每道菜算過成本|食材成本率有設上限|牛肉至少兩家供應商|漲價時有替代菜色|每週盤點、記錄損耗",
+"食品安全":"*冷藏冷凍溫度每天記錄|*生熟食分開、重組肉煮到全熟|過敏原有標示|食材先進先出、有效期有標|食品業者登錄與衛生規定已確認",
+"消防工安":"*滅火器、瓦斯偵測與遮斷已裝|*油煙管道有定期清洗計畫|地面防滑、鐵板熱油有防燙作法|員工會用滅火器、知道逃生路線|有急救箱與燙傷處理方法",
+"法規保險":"*商業或公司登記、稅籍辦好|*公共意外責任險、產品責任險已確認投保|員工勞健保與職災保險依法辦理|發票與稅務有人處理|招牌、建物使用符合規定",
+"人力管理":"主廚請假時有人能頂|有標準作業流程|排班工時合法、有休息|新人有訓練期|薪資與獎金規則寫清楚",
+"營運行銷":"尖峰出餐時間測試過|停水停電、設備故障有備案|負評有處理方式|Google 商家與社群有人維護|每月檢討營業數字",
+"身體健康":"*近一年做過健康檢查|每天能睡 6 小時以上|腰、膝、手腕能負荷久站久拿|每週至少休一天|有固定吃飯喝水時間",
+"心理壓力":"能接受頭半年可能沒賺錢|壓力大時有紓解方法|不會因一兩則負評整夜睡不著|有可以商量的前輩或朋友|遇到爭執能先冷靜再處理",
+"家庭支持":"*家人知道投入金額並同意|家庭生活費另外準備|照顧小孩長輩的時間已安排|合夥人權責與拆夥方式寫成書面|家人知道忙碌時段怎麼聯絡",
+"退場計畫":"*設定虧到多少就停損|知道設備可轉賣的價格|知道解約要付多少|有遣散與員工通知的準備|失敗後的收入來源想過"};
+var C=[["cap","手上預備金",500000],["rent","月房租",40000],["pay","月薪資含勞健保",120000],["oth","月水電瓦斯雜支",50000],["food","食材成本 %",40],["price","平均客單價",250],["days","每月營業天數",26],["cust","預估每天客人",50]];
+var K="steak_risk",S={a:{},c:{}};
+try{var raw=JSON.parse(localStorage.getItem(K));if(raw&&typeof raw==="object"){if(raw.a&&typeof raw.a==="object")S.a=raw.a;if(raw.c&&typeof raw.c==="object")S.c=raw.c;}}catch(e){}
+function el(tag,text){var n=document.createElement(tag);if(text!=null)n.textContent=text;return n;}
+var Q=Object.keys(D).map(function(n){return[n,D[n].split("|")];});
+var fBox=document.getElementById("f");
+Q.forEach(function(pair,i){
+ var det=el("details");if(i===0)det.open=true;
+ det.appendChild(el("summary",pair[0]));
+ pair[1].forEach(function(t,j){
+  var div=el("div");div.className="q";
+  div.appendChild(el("div",(t[0]==="*"?"★ ":"")+t.replace("*","")));
+  ["做到了","部分","還沒"].forEach(function(l,v){
+   var lab=el("label"),inp=document.createElement("input");
+   inp.type="radio";inp.name=i+"-"+j;inp.value=String(v);
+   if(S.a[i+"-"+j]===v)inp.checked=true;
+   lab.appendChild(inp);lab.appendChild(document.createTextNode(" "+l));
+   div.appendChild(lab);
+  });
+  det.appendChild(div);
+ });
+ fBox.appendChild(det);
+});
+var cBox=document.getElementById("c");
+C.forEach(function(row){
+ var lab=el("label",row[1]),inp=document.createElement("input");
+ inp.type="number";inp.min="0";inp.dataset.c=row[0];
+ var v=S.c[row[0]];inp.value=(typeof v==="number"&&isFinite(v)&&v>=0)?v:row[2];
+ lab.appendChild(inp);cBox.appendChild(lab);
+});
+function col(p){return p>=60?"#c62828":p>=30?"#ef8f00":"#2e7d32";}
+function num(k,d){var v=Number(S.c[k]);return(isFinite(v)&&v>=0)?v:d;}
+function draw(){
+ var done=0,all=0,red=[],todo=[];
+ var sc=Q.map(function(pair,i){var s=0;
+  pair[1].forEach(function(t,j){
+   var v=S.a[i+"-"+j];v=(v===0||v===1||v===2)?v:undefined;
+   var x=(v===undefined)?2:v,star=t[0]==="*";all++;
+   if(v!==undefined)done++;s+=x;
+   if(x){var item=pair[0]+"："+t.replace("*","");(star&&x===2?red:todo).push(item);}
+  });
+  return[pair[0],Math.round(s/pair[1].length*50)];
+ });
+ var tot=Math.round(sc.reduce(function(a,x){return a+x[1];},0)/sc.length);
+ var c={};C.forEach(function(row){c[row[0]]=num(row[0],row[2]);});
+ var fix=c.rent+c.pay+c.oth,m=1-c.food/100,rev=c.price*c.cust*c.days,profit=rev*m-fix;
+ function fmt(n){return Math.round(n).toLocaleString();}
+ var cr=document.getElementById("cr");cr.textContent="";
+ var p=el("p");
+ if(m>0&&c.price>0&&c.days>0){
+  p.textContent="損益兩平：每月營業額 $"+fmt(fix/m)+"，每天約 "+Math.ceil(fix/m/c.price/c.days)+" 位客人。照預估客人數，每月"+(profit>=0?"賺 ":"虧 ")+"$"+fmt(Math.abs(profit))+"（未含稅、折舊、裝潢回本）。完全沒收入可撐 "+(fix?(c.cap/fix).toFixed(1):"—")+" 個月。";
+ }else{p.textContent="請檢查食材成本率、客單價和天數。";}
+ cr.appendChild(p);
+ var runway=fix?c.cap/fix:99;
+ if(runway<6)red.unshift("資金：預備金撐不到 6 個月");
+ if(profit<0)red.unshift("損益：照預估客人數會虧錢");
+ var r=document.getElementById("r");r.textContent="";
+ r.appendChild(el("h2","📊 評估結果"));
+ var verdict=red.length?"🔴 先解決紅燈，不建議現在開":done<all?"請答完再判斷":tot>=30?"🟡 補強後再開":"🟢 準備相對充分，仍要持續追蹤";
+ var head=el("p","已答 "+done+"／"+all+" 題。整體風險 ");
+ var big=el("b",tot+"%");big.style.fontSize="32px";big.style.color=col(tot);
+ head.appendChild(big);head.appendChild(document.createTextNode("　"+verdict));
+ r.appendChild(head);
+ var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
+ svg.setAttribute("viewBox","0 0 520 440");
+ function pt(i,rad){var a=i/sc.length*2*Math.PI-Math.PI/2;return[260+rad*Math.cos(a),220+rad*Math.sin(a)];}
+ function poly(fn){return sc.map(function(x,i){return pt(i,fn(x)).join(",");}).join(" ");}
+ [55,110,165].forEach(function(rad){
+  var pg=document.createElementNS(NS,"polygon");
+  pg.setAttribute("points",poly(function(){return rad;}));
+  pg.setAttribute("fill","none");pg.setAttribute("stroke","#ccc");svg.appendChild(pg);
+ });
+ var main=document.createElementNS(NS,"polygon");
+ main.setAttribute("points",poly(function(x){return x[1]*1.65;}));
+ main.setAttribute("fill","#8c1c1355");main.setAttribute("stroke","#8c1c13");main.setAttribute("stroke-width","2");
+ svg.appendChild(main);
+ sc.forEach(function(x,i){
+  var t=document.createElementNS(NS,"text"),pos=pt(i,192);
+  t.setAttribute("x",pos[0]);t.setAttribute("y",pos[1]);t.setAttribute("text-anchor","middle");
+  t.textContent=x[0];svg.appendChild(t);
+ });
+ r.appendChild(svg);
+ r.appendChild(el("p","圖越往外，風險越高。"));
+ sc.slice().sort(function(a,b){return b[1]-a[1];}).forEach(function(x){
+  var row=el("div",x[0]+" "+x[1]+"%"),bar=el("div"),fill=el("i");
+  bar.className="bar";fill.style.width=x[1]+"%";fill.style.background=col(x[1]);
+  bar.appendChild(fill);row.appendChild(bar);r.appendChild(row);
+ });
+ function list(title,items){
+  r.appendChild(el("h3",title+"（"+items.length+"）"));
+  var ul=el("ul");
+  (items.length?items:["無"]).forEach(function(x){ul.appendChild(el("li",x));});
+  r.appendChild(ul);
+ }
+ list("🔴 紅燈",red);list("🟡 待加強",todo);
+}
+document.addEventListener("input",function(e){
+ var t=e.target;
+ if(t.type==="radio"){var v=Number(t.value);if(v===0||v===1||v===2)S.a[t.name]=v;else return;}
+ else if(t.dataset&&t.dataset.c){var n=Number(t.value);S.c[t.dataset.c]=(isFinite(n)&&n>=0)?n:0;}
+ else return;
+ try{localStorage.setItem(K,JSON.stringify(S));}catch(x){}
+ draw();
+});
+document.getElementById("printBtn").addEventListener("click",function(){
+ document.querySelectorAll("details").forEach(function(d){d.open=true;});window.print();
+});
+document.getElementById("reset").addEventListener("click",function(){
+ if(confirm("清掉全部答案？")){try{localStorage.removeItem(K);}catch(e){}location.reload();}
+});
+document.getElementById("backBtn").addEventListener("click",function(){location.href="recipes.html";});
+document.getElementById("fsBtn").addEventListener("click",function(){
+ var gate=document.getElementById("fsGate");gate.style.display="none";
+ var elx=document.documentElement;
+ var req=elx.requestFullscreen||elx.webkitRequestFullscreen;
+ if(req){try{var pr=req.call(elx);if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+ window.scrollTo(0,0);
+});
+draw();
+</script></body></html>
