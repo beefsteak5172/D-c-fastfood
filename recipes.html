@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="畚旦阿北的廚藝站">
 <meta property="og:title" content="畚旦阿北的廚藝站｜用好味道，傳遞一份溫暖">
-<meta property="og:description" content="公益網站：3,801 支直式配方影片，完整克數與作法，點一下全螢幕播放。分享料理與畚旦阿北三十多年私房配方。">
+<meta property="og:description" content="公益網站：3,832 支直式配方影片，完整克數與作法，點一下全螢幕播放。分享料理與畚旦阿北三十多年私房配方。">
 <meta property="og:url" content="https://beefsteak5172.github.io/D-c-fastfood/recipes.html">
 <meta property="og:image" content="https://drive.google.com/thumbnail?id=1r2VMxAYYvIRBA5uu18nDjjEFOY4b8MWh&sz=w1200">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="畚旦阿北的廚藝站｜用好味道，傳遞一份溫暖">
-<meta name="twitter:description" content="公益網站：3,801 支直式配方影片，完整克數與作法，點一下全螢幕播放。">
+<meta name="twitter:description" content="公益網站：3,832 支直式配方影片，完整克數與作法，點一下全螢幕播放。">
 <meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1r2VMxAYYvIRBA5uu18nDjjEFOY4b8MWh&sz=w1200">
 <title>畚旦阿北的廚藝站</title>
 <!--
@@ -380,7 +380,7 @@ main{background:#fff}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="kiosk" id="kioskEnter"><div><img src="https://drive.google.com/thumbnail?id=1HcR-sPmkLNF-l-7z5gWcD9rPo9sqbBOC&sz=w512" alt="畚旦阿北的廚藝站" draggable="false" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #ffb38a;margin-bottom:14px"><h2>畚旦阿北的廚藝站<span class="public-badge">公益網站</span></h2><p>3801 支直式影片<br>❤ 用好味道，傳遞一份溫暖<br>按按鈕就是同意全螢幕並進入</p><button type="button" id="kioskBtn">同意全螢幕並進入</button></div></div>
+<div class="kiosk" id="kioskEnter"><div><img src="https://drive.google.com/thumbnail?id=1HcR-sPmkLNF-l-7z5gWcD9rPo9sqbBOC&sz=w512" alt="畚旦阿北的廚藝站" draggable="false" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #ffb38a;margin-bottom:14px"><h2>畚旦阿北的廚藝站<span class="public-badge">公益網站</span></h2><p>3832 支直式影片<br>❤ 用好味道，傳遞一份溫暖<br>按按鈕就是同意全螢幕並進入</p><button type="button" id="kioskBtn">同意全螢幕並進入</button></div></div>
 <div class="kiosk" id="kioskExit" hidden><div><h2>已離開全螢幕</h2><p>網頁即將關閉。<br>若沒有自動關閉，請直接關閉這個分頁。</p><button type="button" id="kioskAgain">同意全螢幕並重新進入</button></div></div>
 <script>var DATA=[];var TEXT=[];</script>
 <script src="data/chunk-00.js?v=protect2"></script>
@@ -392,7 +392,7 @@ main{background:#fff}
 <script src="data/chunk-06.js?v=protect2"></script>
 <script src="data/chunk-07.js?v=protect2"></script>
 <script src="data/chunk-08.js?v=protect2"></script>
-<script src="data/chunk-09.js?v=protect2"></script>
+<script src="data/chunk-09.js?v=protect3"></script>
 <script src="data/chunk-text.js?v=rw3"></script>
 <script>
 var CATS=[
@@ -529,7 +529,7 @@ function renderGrid(){
    relatedTitle.innerHTML=state.q?("🍳 「"+esc(state.q)+"」相關做法 <small>"+(list.length?("本站 "+list.length+" "+unit+"，點卡看做法"):"暫無站內相關做法")+"</small>"):"";
  }
  var shown=list.slice(0,state.limit);
- if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 3,801 支影片與材料卡裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
+ if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 3,832 支影片與材料卡裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
  else gridEl.innerHTML=shown.map(function(r,i){return cardHtml(r,i,"data-i")}).join("");
  var lm=document.getElementById("loadMore");
  lm.hidden=list.length<=state.limit;
@@ -1516,7 +1516,7 @@ function openView(name){
      var all=(typeof window.relatedRecipes==='function')?window.relatedRecipes(q):[];
      sRelatedList=all.slice(0,24);
      if(!all.length){
-       sRelated.innerHTML='<h4 style="margin:16px 0 8px">🍳 「'+esc2(q)+'」相關做法</h4><p class="ht-note">暫無站內相關做法：本站 3,801 支影片裡，菜名沒有「'+esc2(q)+'」。換個寫法試試，例如高麗菜、番茄。</p>';
+       sRelated.innerHTML='<h4 style="margin:16px 0 8px">🍳 「'+esc2(q)+'」相關做法</h4><p class="ht-note">暫無站內相關做法：本站 3,832 支影片裡，菜名沒有「'+esc2(q)+'」。換個寫法試試，例如高麗菜、番茄。</p>';
        return;
      }
      sRelated.innerHTML='<h4 style="margin:16px 0 8px">🍳 「'+esc2(q)+'」相關做法（本站 '+all.length+' 支）</h4>'
@@ -1578,7 +1578,7 @@ function openView(name){
  }
 
  if(cur==='budget'){
-   /* 菜單池只用本站 3801 張影片卡實際有的菜名（DATA），逐道對應站內搜尋，
+   /* 菜單池只用本站 3832 張影片卡實際有的菜名（DATA），逐道對應站內搜尋，
       不用站外想像菜名，避免客人點作法找不到這一道。 */
    function siteDish(r){
      var t=r.t,c=r.c||'';
