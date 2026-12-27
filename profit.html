@@ -54,7 +54,7 @@ body::after{content:"畚旦阿北的廚藝站・免費無償供應・禁止販�
 @media print{body::after{color:rgba(0,0,0,.12)}}
 select,textarea{font:inherit;width:100%;padding:12px;border:1.5px solid #bbb;border-radius:8px;min-height:56px;background:#fff}
 input[type=checkbox]{width:28px;height:28px;min-height:28px;vertical-align:middle}
-.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;font-weight:400}
+.hint{color:#78716c;font-size:14px;font-weight:400}.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;font-weight:400}
 #bakWarn{background:#fee2e2;border:2px solid #b91c1c;border-radius:10px;padding:12px;margin:10px 0;font-weight:700}
 </style></head><body>
 <div id="fsGate"><h2>🧾 小店損益表</h2>
@@ -73,7 +73,7 @@ input[type=checkbox]{width:28px;height:28px;min-height:28px;vertical-align:middl
 <label>月份<input id="month" type="month"></label></div></section>
 <section><h2>選日期</h2><div class="days" id="days"></div></section>
 <section><h2 id="dayTitle">第 1 日</h2>
-<h3>收入</h3><div class="grid" id="income"></div>
+<h3>收入</h3><p class="note">收入類型已分好：刷卡、現金、其他收入；支出項目名稱點一下可選常用分類，也可自己改。</p><div class="grid" id="income"></div><datalist id="expenseList"><option value="牛肉"><option value="豬肉"><option value="雞肉"><option value="海鮮"><option value="蔬菜"><option value="蛋奶"><option value="米麵"><option value="食用油"><option value="調料"><option value="乾貨"><option value="水果"><option value="飲品"><option value="冷凍食品"><option value="包材"><option value="瓦斯"><option value="水電費"><option value="租金"><option value="工資福利"><option value="清潔費"><option value="維修費"><option value="會計師費"><option value="其他支出"></datalist>
 <h3>食材支出</h3><div class="rows" id="food"></div>
 <h3>非食材支出</h3><div class="rows" id="other"></div>
 <h3>當日損益</h3><div class="sum" id="daySum"></div></section>
@@ -83,12 +83,19 @@ input[type=checkbox]{width:28px;height:28px;min-height:28px;vertical-align:middl
 <p class="note">廠商名稱預設空白，自己填或不填都可以，不會放任何預設廠商。</p>
 <div class="grid">
 <label>日期（幾日）<input id="ordDay" type="number" min="1" max="31"></label>
-<label>廠商（可空白）<input id="ordSupplier" type="text" placeholder="自行填寫，可空白" autocomplete="off"></label>
-<label>品項<input id="ordItem" type="text" placeholder="例如：牛肉" autocomplete="off"></label>
+<label>廠商類型／名稱（可空白）<input id="ordSupplier" type="text" list="supplierList" placeholder="點選或自己填，可空白" autocomplete="off"><span class="hint">下拉選常用類型，也可直接打廠商名</span></label>
+<label>分類<select id="ordCategory"><option>肉類</option><option>海鮮</option><option>蔬菜水果</option><option>蛋奶</option><option>米麵糧食</option><option>油品調料</option><option>乾貨</option><option>冷凍食品</option><option>飲品</option><option>包材耗材</option><option>清潔用品</option><option>瓦斯水電</option><option>其他</option></select></label>
+<label>品項<input id="ordItem" type="text" list="itemList" placeholder="點選或自己填" autocomplete="off"></label>
 <label>數量<input id="ordQty" type="number" min="0" step="any" inputmode="decimal"></label>
-<label>單位<input id="ordUnit" type="text" placeholder="公斤／箱／包" autocomplete="off"></label>
+<label>單位<input id="ordUnit" type="text" list="unitList" placeholder="點選或自己填" autocomplete="off"></label>
 <label>單價<input id="ordPrice" type="number" min="0" step="any" inputmode="decimal"></label>
-<label>備註<input id="ordNote" type="text" autocomplete="off"></label>
+<label>狀態<select id="ordStatus"><option>待叫貨</option><option>已叫貨</option><option>已到貨</option><option>已付款</option></select></label>
+<label>付款方式<select id="ordPay"><option>未付款</option><option>現金</option><option>轉帳</option><option>刷卡</option><option>月結</option><option>貨到付款</option></select></label>
+<label>備註<input id="ordNote" type="text" list="noteList" placeholder="點選或自己填" autocomplete="off"></label>
+<datalist id="supplierList"><option value="肉品廠商"><option value="海鮮廠商"><option value="蔬菜廠商"><option value="蛋奶廠商"><option value="乾貨調料行"><option value="冷凍食品廠商"><option value="飲品廠商"><option value="包材廠商"><option value="清潔用品廠商"><option value="市場攤商"><option value="量販批發"><option value="網路訂購"></datalist>
+<datalist id="itemList"><option value="牛肉"><option value="豬肉"><option value="雞肉"><option value="羊肉"><option value="魚類"><option value="蝦類"><option value="雞蛋"><option value="牛奶"><option value="起司"><option value="白米"><option value="麵粉"><option value="麵條"><option value="食用油"><option value="醬油"><option value="鹽"><option value="糖"><option value="高麗菜"><option value="洋蔥"><option value="馬鈴薯"><option value="番茄"><option value="蔥"><option value="蒜頭"><option value="薑"><option value="辣椒"><option value="冷凍薯條"><option value="餐盒"><option value="塑膠袋"><option value="衛生紙"><option value="洗碗精"><option value="瓦斯"></datalist>
+<datalist id="unitList"><option value="公斤"><option value="台斤"><option value="公克"><option value="箱"><option value="包"><option value="袋"><option value="罐"><option value="瓶"><option value="桶"><option value="盒"><option value="盤"><option value="條"><option value="隻"><option value="顆"><option value="把"><option value="把（束）"><option value="公升"><option value="打"><option value="件"><option value="組"></datalist>
+<datalist id="noteList"><option value="急用"><option value="明天送"><option value="貨到付款"><option value="月結"><option value="先確認價格"><option value="品質要好"><option value="冷凍保存"><option value="冷藏保存"><option value="缺貨改替代品"></datalist>
 </div>
 <button type="button" id="ordAdd">加入叫貨清單</button>
 <button type="button" class="ghost" id="ordCopy">複製叫貨單文字</button>
@@ -177,7 +184,7 @@ function render(){
  $('dayTitle').textContent='第 '+curDay+' 日（'+curMonth+'）';
  $('income').innerHTML=INC.map(function(x){return '<label>'+x[1]+'<input type="number" min="0" step="any" inputmode="decimal" data-inc="'+x[0]+'" value="'+(num(d[x[0]])||'')+'" placeholder="0"></label>'}).join('');
  function rows(kind,names,vals){return names.map(function(n,i){
-  return '<input type="text" data-name="'+kind+':'+i+'" value="'+esc(n)+'" aria-label="項目名稱">'
+  return '<input type="text" list="expenseList" data-name="'+kind+':'+i+'" value="'+esc(n)+'" aria-label="項目名稱">'
   +'<input class="amt" type="number" min="0" step="any" inputmode="decimal" data-amt="'+kind+':'+i+'" value="'+(num(vals[i])||'')+'" placeholder="0" aria-label="'+esc(n)+'金額">'}).join('')}
  $('food').innerHTML=rows('food',m.foodNames,d.food);
  $('other').innerHTML=rows('other',m.otherNames,d.other);
@@ -201,12 +208,12 @@ function render(){
 function ordAmt(o){return num(o.qty)*num(o.price)}
 function renderOrders(){var m=M();if(!$('ordDay').value)$('ordDay').value=curDay;
  var tot=0,pending=0,unpaid=0;
- var h='<tr><th>勾選</th><th>日期</th><th>廠商</th><th>品項</th><th>數量</th><th>單價</th><th>金額</th><th>狀態</th><th>操作</th></tr>';
+ var h='<tr><th>勾選</th><th>日期</th><th>廠商</th><th>分類</th><th>品項</th><th>數量</th><th>單價</th><th>金額</th><th>狀態</th><th>操作</th></tr>';
  m.orders.forEach(function(o,i){var a=ordAmt(o);tot+=a;if(o.status==='待叫貨'||o.status==='已叫貨')pending+=a;if(o.status!=='已付款')unpaid+=a;
-  h+='<tr><td><input type="checkbox" data-ord-chk="'+i+'"></td><td>'+esc(o.day)+' 日</td><td>'+esc(o.supplier||'')+'</td><td>'+esc(o.item)+'</td><td>'+esc(o.qty)+' '+esc(o.unit||'')+'</td><td>'+fmt(num(o.price))+'</td><td>'+fmt(a)+'</td>'
+  h+='<tr><td><input type="checkbox" data-ord-chk="'+i+'"></td><td>'+esc(o.day)+' 日</td><td>'+esc(o.supplier||'')+'</td><td>'+esc(o.category||'')+'</td><td>'+esc(o.item)+'</td><td>'+esc(o.qty)+' '+esc(o.unit||'')+'</td><td>'+fmt(num(o.price))+'</td><td>'+fmt(a)+'</td>'
   +'<td><select data-ord-status="'+i+'">'+['待叫貨','已叫貨','已到貨','已付款'].map(function(x){return '<option'+(o.status===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'
   +'<td>'+(o.posted?'已轉支出':'<button type="button" data-ord-post="'+i+'">轉入食材支出</button>')+'</td></tr>'});
- if(!m.orders.length)h+='<tr><td colspan="9">尚無叫貨紀錄</td></tr>';
+ if(!m.orders.length)h+='<tr><td colspan="10">尚無叫貨紀錄</td></tr>';
  $('ordTable').innerHTML=h;
  $('ordSum').innerHTML=card('叫貨總金額',fmt(tot))+card('待到貨金額',fmt(pending))+card('未付款金額',fmt(unpaid))+card('叫貨筆數',m.orders.length);}
 function dailyText(){var m=M(),d=m.days[curDay],c=calc(d),cum=monthCalc(curDay);
@@ -268,14 +275,14 @@ $('resetBtn').onclick=function(){if(confirm('確定把 '+curMonth+' 全部歸零
  DB[curMonth]=blankMonth();save();render()}};
 $('ordAdd').onclick=function(){var item=$('ordItem').value.trim();if(!item){alert('請填品項');return}
  M().orders.push({day:Math.min(31,Math.max(1,num($('ordDay').value)||curDay)),supplier:$('ordSupplier').value.trim(),item:item,
- qty:num($('ordQty').value),unit:$('ordUnit').value.trim(),price:num($('ordPrice').value),note:$('ordNote').value.trim(),status:'待叫貨',posted:false});
+ qty:num($('ordQty').value),unit:$('ordUnit').value.trim(),price:num($('ordPrice').value),note:$('ordNote').value.trim(),category:$('ordCategory').value,pay:$('ordPay').value,status:$('ordStatus').value,posted:false});
  $('ordItem').value='';$('ordQty').value='';$('ordPrice').value='';$('ordNote').value='';save();render()};
 $('ordCopy').onclick=function(){var m=M();
  var lines=m.orders.filter(function(o){return o.status==='待叫貨'||o.status==='已叫貨'}).map(function(o){
   return o.day+'日 '+(o.supplier?o.supplier+' ':'')+o.item+' '+o.qty+(o.unit||'')+(o.note?'（'+o.note+'）':'')});
  copyText(lines.length?('叫貨單 '+curMonth+'\n'+lines.join('\n')):'目前沒有待叫貨品項')};
-$('ordCsv').onclick=function(){var lines=['月份,日期,廠商,品項,數量,單位,單價,金額,狀態,備註'];
- M().orders.forEach(function(o){lines.push([curMonth,o.day,'"'+String(o.supplier||'').replace(/"/g,'""')+'"','"'+String(o.item).replace(/"/g,'""')+'"',num(o.qty),o.unit||'',num(o.price),ordAmt(o),o.status,'"'+String(o.note||'').replace(/"/g,'""')+'"'].join(','))});
+$('ordCsv').onclick=function(){var lines=['月份,日期,廠商,分類,品項,數量,單位,單價,金額,狀態,付款方式,備註'];
+ M().orders.forEach(function(o){lines.push([curMonth,o.day,'"'+String(o.supplier||'').replace(/"/g,'""')+'"',o.category||'','"'+String(o.item).replace(/"/g,'""')+'"',num(o.qty),o.unit||'',num(o.price),ordAmt(o),o.status,o.pay||'','"'+String(o.note||'').replace(/"/g,'""')+'"'].join(','))});
  download('叫貨清單-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
 $('ordDelSel').onclick=function(){var idx=[].map.call(document.querySelectorAll('[data-ord-chk]:checked'),function(x){return +x.dataset.ordChk});
  if(!idx.length){alert('先勾選要刪除的叫貨');return}
