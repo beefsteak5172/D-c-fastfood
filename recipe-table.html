@@ -48,11 +48,11 @@ document.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation
 document.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('DOMContentLoaded',renderTrial);
 </script>
-<header><b>配方表 Recipe Book・體驗版</b><span id="trialBadge" style="background:#ffb300;color:#222;border-radius:8px;padding:6px 10px;font-weight:700"></span><div id="tabs" style="display:flex;gap:6px;margin-right:12px"><button data-tab="my" style="flex:1">我的配方 Mine</button><button data-tab="db" style="flex:1">資料庫 Library</button><button data-tab="price">材料價格 Prices</button></div><button id="new" class="on">＋ 新配方 New</button><button id="copy">複製 Copy</button><button id="del">刪除 Delete</button><button id="bak">備份 Backup</button><button id="res">還原 Restore</button><input type="file" id="file" accept=".json" hidden></header>
+<header><b>配方表・體驗版</b><span id="trialBadge" style="background:#ffb300;color:#222;border-radius:8px;padding:6px 10px;font-weight:700"></span><div id="tabs" style="display:flex;gap:6px;margin-right:12px"><button data-tab="my" style="flex:1">我的配方</button><button data-tab="db" style="flex:1">資料庫</button><button data-tab="price">材料價格</button></div><button id="new" class="on">＋ 新配方</button><button id="copy">複製</button><button id="del">刪除</button><button id="bak">備份</button><button id="res">還原</button><input type="file" id="file" accept=".json" hidden></header>
 <main><aside><input id="q" placeholder="搜尋 Search：菜名或材料"><select id="cat"></select><div id="list"></div></aside>
-<section><div id="rec"><div class="row"><label style="flex:3">菜名 Name<input id="name"></label><label>分類 Category<input id="c" list="cats"></label><label>份數 Portions<input id="pax" type="number" min="1"></label><label>每份售價 Price<input id="price" type="number" min="0"></label></div>
-<table><thead><tr><th style="width:38%">材料 Ingredient<th>用量 Qty<th>單位 Unit<th>單價 Unit cost<th>損耗 Loss%<th>小計 Total<th></tr></thead><tbody id="ings"></tbody></table>
-<div class="row"><label>原文（可修改）Original<textarea id="text"></textarea></label></div></div><div id="pv" hidden></div></section></main><footer id="f"></footer>
+<section><div id="rec"><div class="row"><label style="flex:3">菜名<input id="name"></label><label>分類<input id="c" list="cats"></label><label>份數<input id="pax" type="number" min="1"></label><label>每份售價<input id="price" type="number" min="0"></label></div>
+<table><thead><tr><th style="width:38%">材料<th>用量<th>單位<th>單價<th>損耗%<th>小計<th></tr></thead><tbody id="ings"></tbody></table>
+<div class="row"><label>原文（可修改）<textarea id="text"></textarea></label></div></div><div id="pv" hidden></div></section></main><footer id="f"></footer>
 <datalist id="mats"></datalist><datalist id="cats"></datalist>
 <script>
 const DATA={"r": [{"id": "demo1", "n": "示範：空白成本試算（請改成自己的菜）", "c": "示範", "p": 1, "s": "", "t": "這是體驗版示範，不是正式配方。\n1. 改菜名與份數。\n2. 在材料表填材料、用量、單位、單價、損耗%。\n3. 下方自動算整份成本、每份成本、成本率與毛利。\n4. 作法寫在這裡：前置、步驟、溫度時間、完成判斷、保存。", "i": [["（範例材料，請改）", "", "g", "", ""]]}, {"id": "demo2", "n": "示範：自建配方範本", "c": "示範", "p": 4, "s": "", "t": "前置：\n步驟：\n溫度／時間：\n完成判斷：\n保存：", "i": []}], "m": [["麵粉", 0, "g", ""], ["糖", 0, "g", ""], ["鹽", 0, "g", ""], ["蛋", 0, "g", ""], ["牛奶", 0, "g", ""], ["奶油", 0, "g", ""], ["雞肉", 0, "g", ""], ["豬肉", 0, "g", ""], ["牛肉", 0, "g", ""], ["洋蔥", 0, "g", ""], ["蒜頭", 0, "g", ""], ["醬油", 0, "g", ""], ["米", 0, "g", ""], ["青菜", 0, "g", ""]]};
@@ -79,7 +79,7 @@ function prices(){const used={};for(const r of Object.values(S.r))if(r)for(const
  const names=[...new Set([...Object.keys(used),...Object.keys(S.m)])].sort();
  const line=nm=>{const m=nm?info(nm):{p:0,u:'kg',l:''},big={g:'kg',ml:'L'}[m.u],u=big||m.u,p=big?+(m.p*1000).toFixed(2):m.p;
   return `<tr data-n="${esc(nm)}"><td>${nm?esc(nm):'<input data-f="n" list="mats" placeholder="＋ 新增材料">'}<td><input data-f="p" type="number" step="any" value="${p||''}"><td><select data-f="u">${UNITS.map(o=>`<option${o===u?' selected':''}>${o}</option>`).join('')}</select><td><input data-f="l" type="number" value="${esc(m.l)}"><td>${used[nm]||''}<td class="old">${nm&&!m.ok?'未確認':''}`};
- $('pv').innerHTML='<h3>材料價格 Prices</h3><p>填現在的進價。「未確認」的可能是舊資料庫價格。</p><table><tr><th>材料 Ingredient<th>進價 Price<th>每（單位）Per<th>損耗 Loss%<th>幾道菜用到<th>狀態</tr>'+[...names,''].map(line).join('')+'</table>'}
+ $('pv').innerHTML='<h3>材料價格</h3><p>填現在的進價。「未確認」的可能是舊資料庫價格。</p><table><tr><th>材料<th>進價<th>每（單位）<th>損耗%<th>幾道菜用到<th>狀態</tr>'+[...names,''].map(line).join('')+'</table>'}
 $('pv').onchange=e=>{const tr=e.target.closest('tr'),v=f=>tr.querySelector(`[data-f="${f}"]`).value,nm=tr.dataset.n||v('n').trim();if(!nm)return;
  if(e.target.dataset.f==='n'){const m=info(nm);S.m[nm]={p:m.p,u:m.u,l:m.l}}else S.m[nm]={p:n(v('p')),u:v('u'),l:v('l')};
  for(const r of Object.values(S.r))if(r)sync(r);save();prices()};
@@ -88,7 +88,7 @@ function row(x,i){return `<tr data-i="${i}"><td><input data-k="0" list="mats" va
 const blank=()=>['','','g','',''];
 function ings(){$('ings').innerHTML=[...cur.i,blank()].map(row).join('')}
 function lock(){const ro=tab==='db';document.querySelectorAll('section input,section select,#ings button').forEach(e=>e.disabled=ro);$('text').readOnly=ro;
- $('copy').textContent=ro?'＋ 收到我的配方 Add':'複製 Copy';$('copy').className=ro?'on':'';$('del').hidden=ro;
+ $('copy').textContent=ro?'＋ 收到我的配方 Add':'複製';$('copy').className=ro?'on':'';$('del').hidden=ro;
  document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab===tab?'on':'')}
 function show(){if(tab!=='db')sync(cur);view();for(const [id,k] of [['name','n'],['c','c'],['pax','p'],['price','s'],['text','t']])$(id).value=cur[k]??'';ings();lock();totals();list()}
 /* 前端殼：配方成本邏輯在後端 Worker，算完回傳不保存 */
@@ -100,7 +100,7 @@ function totals(){const items=cur.i.map(x=>({name:x[0],qty:n(x[1]),unitPrice:n(x
  fetch('https://abei-claim-proxy.tobehonesttw.workers.dev/',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
  .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;
   document.querySelectorAll('#ings .s').forEach((td,i)=>{if(j.subs&&j.subs[i]!=null)td.textContent=(+j.subs[i]).toFixed(1)});
-  $('f').innerHTML=[['整份成本 Batch cost',(+j.totalCost).toFixed(0)],['每份成本 Per portion',(+j.perPortion).toFixed(1)],['成本率 Food cost %',n(cur.s)?(+j.costRate).toFixed(1)+'%':'—'],['每份毛利 Margin',n(cur.s)?(+j.margin).toFixed(1):'—'],['缺單價 No price',j.missPrice+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')})
+  $('f').innerHTML=[['整份成本',(+j.totalCost).toFixed(0)],['每份成本',(+j.perPortion).toFixed(1)],['成本率',n(cur.s)?(+j.costRate).toFixed(1)+'%':'—'],['每份毛利',n(cur.s)?(+j.margin).toFixed(1):'—'],['缺單價',j.missPrice+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')})
  .catch(()=>{$('f').innerHTML='<div>後端計算連不上，請檢查網路後再輸入一次</div>';_rhash=''});
  },350)}
 function keep(){S.r[cur.id]=cur;save();totals()}
