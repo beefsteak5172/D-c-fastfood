@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-claim-proxy.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-tool-shell-test.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'">
 <script>
 /* 只給電腦版：手機、平板直接跳開。Windows 觸控螢幕放行 */
 (function(){var u=navigator.userAgent,mm=function(q){return window.matchMedia&&matchMedia(q).matches};
@@ -113,29 +113,122 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 #ordForm{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
 #ordForm label{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:nowrap}#ordForm input,#ordForm select{height:52px;min-height:52px;padding:8px 10px;text-align:left}
 .acts{grid-template-columns:repeat(3,minmax(0,1fr))}#ordSum{grid-template-columns:repeat(4,minmax(0,1fr))}.acts button{margin:0}
-</style><script>(function(){var TOOL="C",W="https://abei-claim-proxy.tobehonesttw.workers.dev/";var _qs=new URLSearchParams(location.search);var t=_qs.get("t")||"",_tt=_qs.get('tt')||'',_isTrial=_qs.get('trial')==='1'||_qs.get('demo')==='1',_tc=_qs.get('tc')||'0';try{if(t)localStorage.setItem("abei-claim-token-"+TOOL,t);else if(!_isTrial)t=localStorage.getItem("abei-claim-token-"+TOOL)||""}catch(e){}window.__claimToken=t;try{if(_qs.get('t')||_qs.get('tt')){_qs.delete('t');_qs.delete('tt');history.replaceState(null,'',location.pathname+(_qs.toString()?'?'+_qs.toString():''))}}catch(e){}if(_isTrial){try{if(_tt)sessionStorage.setItem('abei-trial-token-'+TOOL,_tt)}catch(e){}if(!_tt){location.replace('claim.html?tool='+TOOL+'&trial=1');return}var _used=parseInt(_tc||'0',10)||0;window.__trial=true;window.__claimToken=_tt;var _gd=document.createElement('div');_gd.style.cssText='position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:18px sans-serif';_gd.textContent='正在確認 LINE 體驗登記…登記完成才能使用，每人每天總共限 2 次。';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(_gd)});fetch(W,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',toolCode:TOOL,claimToken:_tt})}).then(function(r){return r.json()}).then(function(x){if(x&&x.ok&&x.allowed&&x.trial){_gd.remove()}else{location.replace('claim.html?tool='+TOOL+'&trial=1')}}).catch(function(){location.replace('claim.html?tool='+TOOL+'&trial=1')});document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='background:#fee2e2;border:2px solid #b91c1c;padding:12px;font-weight:700;text-align:center';b.textContent='體驗版：今天第 '+_used+'／2 次體驗（每人每天總共 2 次、不管哪個工具；重新整理要重新登記），範例資料不保存、不能正式營業。';document.body.insertBefore(b,document.body.firstChild)});return}var d=document.createElement("div");d.id="claimGate";d.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>正在確認領用資格…</p>";document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)});function deny(m){d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>"+m+"</p><a href=\"https://liff.line.me/2013284427-uvHEVvp2\" style=\"background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none\">用 LINE 領用</a>"}if(!t){document.addEventListener("DOMContentLoaded",function(){deny("這個工具需要先領用，一次一種、使用期限 3 個月。")});return}fetch(W,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",toolCode:TOOL,claimToken:t})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.allowed&&!j.trial){d.remove()}else{try{localStorage.removeItem('abei-claim-token-'+TOOL)}catch(e){}deny("領用資格已到期或不符，請重新領用。")}}).catch(function(){deny("領用確認連不上，請檢查網路後重新整理。")})})();</script><script src="fs-lock.js?v=fs1"></script></head><body>
+</style><script src="backend-config.js?v=bc2"></script><script>
+/* 前端只有畫面：內容、計算、資格判斷都在後端。
+   未部署新測試後端前不可合併上線；部署後把 BACKEND_URL 與上方 CSP connect-src 一起改成新測試部署網址。
+   不要指向線上 Worker 冒充新版。前端不放密鑰。 */
+(function(){
+var TOOL="C",RECORD_KEY="abei_profit_v1",EXPORT_NAME="損益表備份";
+var BACKEND_URL=window.ABEI_BACKEND_URL||""; /* 網址集中在 backend-config.js */
+var qs=new URLSearchParams(location.search);
+var t=qs.get("t")||"",tt=qs.get("tt")||"";
+var trialMode=qs.get("trial")==="1"||qs.get("demo")==="1"||!!tt;
+/* 先讀憑證，再用 replaceState 把憑證從網址移除（沿用 security 合併後做法） */
+try{
+  if(t&&!trialMode)localStorage.setItem("abei-claim-token-"+TOOL,t);
+  else if(!trialMode)t=localStorage.getItem("abei-claim-token-"+TOOL)||"";
+  sessionStorage.removeItem("abei-trial-token-"+TOOL);/* 體驗憑證不存裝置 */
+}catch(e){}
+try{
+  if(qs.get("t")||qs.get("tt")||qs.get("tc")){
+    qs.delete("t");qs.delete("tt");qs.delete("tc");
+    history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs.toString():""));
+  }
+}catch(e){}
+var token=trialMode?tt:t;
+var callbacks=[],content=null,authType=null,blocked=false;
+var trialSession="",trialChain=Promise.resolve();/* shell-trial-session v2:工作階段只存記憶體 */
+var gate=document.createElement("div");
+gate.id="shellGate";
+gate.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";
+function claimHref(){return "claim.html?tool="+TOOL+(trialMode?"&trial=1":"")}
+function exportBackup(){
+  var raw=null;
+  try{raw=localStorage.getItem(RECORD_KEY)}catch(e){}
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([raw||"{}"],{type:"application/json"}));
+  a.download=EXPORT_NAME+"_"+new Date().toLocaleDateString("sv")+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function showGate(html){
+  gate.innerHTML=html;
+  var b=document.getElementById("shellExport");
+  if(b)b.onclick=exportBackup;
+  if(!gate.isConnected){
+    if(document.body)document.body.appendChild(gate);
+    else document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
+  }
+}
+function blockTrialReregister(){
+  if(blocked)return;blocked=true;
+  showGate('<div style="font-size:64px;color:#ff6b81">❤</div>'
+    +'<p>體驗已結束：重新整理後體驗憑證不會保留，<br>請重新登記體驗才能繼續（每人每天總共 2 次）。<br>舊紀錄還在這台裝置，沒有被刪除。</p>'
+    +'<a href="claim.html?tool='+TOOL+'&trial=1" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新登記體驗</a>'
+    +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>');
+}
+function block(){
+  if(trialMode){blockTrialReregister();return}
+  if(blocked)return;blocked=true;
+  /* 拿不到內容／資格不符：停在擋住畫面，只給匯出備份＋重新領用。
+     舊本機紀錄不刪，匯出後可再匯入。 */
+  showGate('<div style="font-size:64px;color:#ff6b81">❤</div>'
+    +'<p>資格確認失敗，或後端內容載入不到，工具不能使用。<br>舊紀錄還在這台裝置，沒有被刪除。</p>'
+    +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>'
+    +'<a href="'+claimHref()+'" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新領用</a>');
+}
+function postOnce(action,data){
+  var payload={action:action,toolCode:TOOL,data:data||{}};
+  if(trialMode){if(trialSession)payload.trialSession=trialSession;else payload.trialToken=token}
+  else payload.claimToken=token;
+  return fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){
+      return r.json().catch(function(){return null}).then(function(j){
+        if(trialMode&&j&&j.trialSession){trialSession=j.trialSession;token="";
+          try{sessionStorage.removeItem("abei-trial-token-"+TOOL)}catch(e){}}
+        if(r.status===403||!j||!j.ok){block();throw new Error("shell-blocked")}
+        return j;
+      });
+    });
+}
+function post(action,data){
+  if(!trialMode)return postOnce(action,data);
+  var p=trialChain.then(function(){return postOnce(action,data)},function(){return postOnce(action,data)});
+  trialChain=p.then(function(){},function(){});
+  return p;
+}
+window.__shell={tool:TOOL,backendUrl:BACKEND_URL,trialMode:trialMode,post:post,block:block,
+  get content(){return content},get authType(){return authType}};
+window.__onShellContent=function(fn){
+  if(content)fn(content,authType);else callbacks.push(fn);
+};
+showGate('<div style="font-size:64px;color:#ff6b81">❤</div><p>正在向後端確認資格並載入內容…</p>');
+document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
+if(!token){if(trialMode)blockTrialReregister();else block();return}
+setTimeout(function(){if(!content)block()},20000);
+post("toolContent",{clientDay:new Date().getDate()}).then(function(j){
+  content=j.content;authType=j.authType;
+  gate.remove();
+  callbacks.forEach(function(fn){fn(content,authType)});
+  callbacks=[];
+}).catch(function(){block()});
+})();
+</script><script src="fs-lock.js?v=fs1"></script></head><body>
 <div id="fsGate"><h2>🧾 小店損益表</h2>
 <p class="love"><b>❤ 點燃生命之火・幫助需要幫助的人</b></p>
 <p>1–31 日收入支出，自動算損益。<br>不用 Excel，限電腦版使用。</p>
-<div class="auth" aria-label="C類損益認證">
-<b style="color:#ffb300;font-size:20px">一個認證・三種工具各用一次</b>
-<span style="color:#fff">A 訂餐｜B 記帳｜C 損益（本頁）</span>
-<label>店家代號<input id="authCode" type="text" autocomplete="username" maxlength="32" placeholder="請用跟 A／B 相同的店家代號"></label>
-<label>老闆密碼<input id="authPass" type="password" autocomplete="current-password" maxlength="64" placeholder="密碼忘記不能找回，請先寫下來"></label>
-<label id="authPass2Wrap">再輸入一次密碼（第一次建立 C 類時）<input id="authPass2" type="password" autocomplete="new-password" maxlength="64"></label>
-<label class="agree" id="authAgreeWrap"><input id="authAgree" type="checkbox"><span>我人在台灣、使用台灣網路與自己的裝置；我知道 A、B、C 各只能建立一次，店家代號不能改，密碼忘記不能找回、也不能再建第二個。</span></label>
-<div id="authMsg" role="status"></div></div>
-<button id="fsBtn" type="button">正式版：認證後進入全螢幕</button>
-<button id="demoBtn" type="button" class="ghost">體驗版（免註冊・範例資料）</button>
-<p style="max-width:560px">體驗版只看流程，不能正式營業；範例資料不保存，閒置 5 分鐘自動登出清除。正式版才認證 C 類一次。<br><b>體驗帳號：demoC　體驗密碼：1234</b></p>
+<div id="shellStatus" role="status" style="max-width:560px"></div>
+<button id="fsBtn" type="button" disabled>載入中…</button>
+<button id="demoBtn" type="button" class="ghost">體驗版（先登記體驗）</button>
+<p style="max-width:560px">體驗版只看流程，不能正式營業；範例資料不保存，閒置 5 分鐘自動登出清除。每人每天總共限 2 次體驗。</p>
 <details style="max-width:560px;text-align:left"><summary>說明（點一下展開）</summary>
-<p>資料存在這台電腦；計算時會把營收、支出等數字送到後端計算，後端算完回傳、不保存、不記錄。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進；離開全螢幕畫面還在，不會卡住。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一個認證分 A 訂餐、B 記帳、C 損益三種，各只能建立一次，限台灣網路與自己的裝置，店家代號不能改，密碼忘記不能找回、也不能再建第二個。C 損益是電腦本機版，認證只存在這台電腦的瀏覽器，不能像 A／B 後台一樣強制一人一店，也不能驗證台灣 IP；清除瀏覽器資料或換電腦可能重新建立，請珍惜使用。禁止販售複製、移除署名冒充原作。資料歸店家，後端不保存你的帳。</p></details></div>
+<p>資料存在這台電腦；分類、範例與計算都在後端，每次使用都向後端確認領用或體驗資格，後端算完回傳、不保存、不記錄你的帳。換裝置或清除瀏覽器資料會不見，請定期用「匯出備份」存一份。瀏覽器規定全螢幕要你點一下才能進。損益只供參考，不能取代會計和稅務專業。免費無償供應，不收捐款；一次只領一種、使用期限 3 個月，體驗每人每天總共 2 次。禁止販售複製、移除署名冒充原作。資料歸店家。</p></details></div>
 <main>
 <h1>營業日報 POS<span class="sub">小店損益表・1–31 日自動計算</span></h1>
 <p id="demoBanner" hidden style="background:#fee2e2;border:2px solid #b91c1c;border-radius:10px;padding:12px;font-weight:700">體驗版：範例資料、不保存、不能正式營業。正式使用請回入口選正式版認證 C 類一次。</p>
 
 <details><summary>說明（點一下展開）</summary>
-<p>每天選日期，填收入和支出，稅金 5%、稅前利潤、稅後利潤、本月累計自動算。食材和非食材項目名稱可以自己改。資料存在這台裝置；計算時數字送後端算完回傳、後端不保存。請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
+<p>每天選日期，填收入和支出，稅金、稅前利潤、稅後利潤、本月累計由後端計算。食材和非食材項目名稱可以自己改。資料存在這台裝置；計算時數字送後端算完回傳、後端不保存。請定期匯出備份。損益只供參考，不能取代會計和稅務專業。</p></details>
 <nav class="tabs"><button type="button" data-tab-btn="in">記帳</button><button type="button" data-tab-btn="pl">損益表</button><button type="button" data-tab-btn="ord">叫貨</button><button type="button" data-tab-btn="set">設定</button></nav>
 <section data-tab="in"><h2>店名</h2><div class="grid">
 <label>店名<input id="shop" type="text" placeholder="例如：我的小店" autocomplete="off"></label>
@@ -152,18 +245,18 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <div id="ordForm">
 <label>日期<input id="ordDay" type="number" min="1" max="31"></label>
 <label>廠商<input id="ordSupplier" type="text" list="supplierList" placeholder="選或填" autocomplete="off"></label>
-<label>分類<select id="ordCategory"><option>肉類</option><option>海鮮</option><option>蔬菜水果</option><option>蛋奶</option><option>米麵糧食</option><option>油品調料</option><option>乾貨</option><option>冷凍食品</option><option>飲品</option><option>包材耗材</option><option>清潔用品</option><option>瓦斯水電</option><option>其他</option></select></label>
+<label>分類<select id="ordCategory"></select></label>
 <label>品項<input id="ordItem" type="text" list="itemList" placeholder="選或填" autocomplete="off"></label>
 <label>數量<input id="ordQty" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>單位<input id="ordUnit" type="text" list="unitList" placeholder="選或填" autocomplete="off"></label>
 <label>單價<input id="ordPrice" type="number" min="0" step="any" inputmode="decimal"></label>
-<label>狀態<select id="ordStatus"><option>待叫貨</option><option>已叫貨</option><option>已到貨</option><option>已付款</option></select></label>
-<label>付款<select id="ordPay"><option>未付款</option><option>現金</option><option>轉帳</option><option>刷卡</option><option>月結</option><option>貨到付款</option></select></label>
+<label>狀態<select id="ordStatus"></select></label>
+<label>付款<select id="ordPay"></select></label>
 <label>備註<input id="ordNote" type="text" list="noteList" placeholder="選或填" autocomplete="off"></label>
-<datalist id="supplierList"><option value="肉品廠商"><option value="海鮮廠商"><option value="蔬菜廠商"><option value="蛋奶廠商"><option value="乾貨調料行"><option value="冷凍食品廠商"><option value="飲品廠商"><option value="包材廠商"><option value="清潔用品廠商"><option value="市場攤商"><option value="量販批發"><option value="網路訂購"></datalist>
-<datalist id="itemList"><option value="牛肉"><option value="豬肉"><option value="雞肉"><option value="羊肉"><option value="魚類"><option value="蝦類"><option value="雞蛋"><option value="牛奶"><option value="起司"><option value="白米"><option value="麵粉"><option value="麵條"><option value="食用油"><option value="醬油"><option value="鹽"><option value="糖"><option value="高麗菜"><option value="洋蔥"><option value="馬鈴薯"><option value="番茄"><option value="蔥"><option value="蒜頭"><option value="薑"><option value="辣椒"><option value="冷凍薯條"><option value="餐盒"><option value="塑膠袋"><option value="衛生紙"><option value="洗碗精"><option value="瓦斯"></datalist>
-<datalist id="unitList"><option value="公斤"><option value="台斤"><option value="公克"><option value="箱"><option value="包"><option value="袋"><option value="罐"><option value="瓶"><option value="桶"><option value="盒"><option value="盤"><option value="條"><option value="隻"><option value="顆"><option value="把"><option value="把（束）"><option value="公升"><option value="打"><option value="件"><option value="組"></datalist>
-<datalist id="noteList"><option value="急用"><option value="明天送"><option value="貨到付款"><option value="月結"><option value="先確認價格"><option value="品質要好"><option value="冷凍保存"><option value="冷藏保存"><option value="缺貨改替代品"></datalist>
+<datalist id="supplierList"></datalist>
+<datalist id="itemList"></datalist>
+<datalist id="unitList"></datalist>
+<datalist id="noteList"></datalist>
 </div>
 <div class="acts"><button type="button" id="ordAdd">加入叫貨清單</button>
 <button type="button" class="ghost" id="ordCopy">複製叫貨單文字</button>
@@ -193,7 +286,7 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <section data-tab="set" class="noprint"><h2>備份與匯出</h2>
 <div id="bakWarn" hidden></div>
 <label>自動備份提醒間隔
-<select id="bakEvery"><option value="1">每天</option><option value="3">每 3 天</option><option value="7">每 7 天</option><option value="0">不提醒</option></select></label>
+<select id="bakEvery"></select></label>
 <p class="note" id="bakStatus"></p>
 <button type="button" id="snapBtn" class="ghost">還原最近自動快照</button>
 <button type="button" id="csvBtn">匯出 CSV（Excel 可開）</button>
@@ -211,21 +304,18 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 <div id="bar"></div>
 </main><script src="abei-guard.js?v=2"></script>
 <script>
-var FOOD=['牛肉','蔬菜','肉類','海鮮','蛋奶','糧食米麵','食用油','調料','乾貨','水果','飲品','雜項','主廚雜支','冷凍食品','其他食材'];
-var OTHER=['易耗品','維修費','工資福利','瓦斯','管理費','清潔費','折舊費','水電費','租賃費','補稅暫扣','辦公費','招待費','會計師費','伙食費','其他支出'];
-var INC=[['card','刷卡收入'],['cash','現金收入'],['otherInc','其他收入'],['people','用餐人數']];
-var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='',DEMO=new URLSearchParams(location.search).get('demo')==='1';
+var FOOD=[],OTHER=[],INC=[],PICK=[],CONTENT=null,TAX_LABEL='稅金',TAX_SHORT='稅金';
+var K='abei_profit_v1',curDay=new Date().getDate(),curMonth='',DEMO=false;
 function blankDay(){return{card:0,cash:0,otherInc:0,people:0,food:{},other:{},lines:[]}}
 function blankMonth(){var d={shop:'',foodNames:FOOD.slice(),otherNames:OTHER.slice(),days:{},orders:[]};for(var i=1;i<=31;i++)d.days[i]=blankDay();return d}
 try{var raw=localStorage.getItem(K);if(raw&&!localStorage.getItem(K+'_old'))localStorage.setItem(K+'_old',raw)}catch(e){}
 var DB={};try{DB=JSON.parse(localStorage.getItem(K))||{}}catch(e){DB={}}
 if(!DB||typeof DB!=='object')DB={};
-if(DEMO){DB={};var _dm=new Date(),_mk=_dm.getFullYear()+'-'+String(_dm.getMonth()+1).padStart(2,'0');DB[_mk]=blankMonth();DB[_mk].shop='體驗範例店（不能正式營業）';var _d=DB[_mk].days[Math.min(27,_dm.getDate())];_d.card=6800;_d.cash=4200;_d.otherInc=500;_d.people=46;_d.lines=[{g:'food',n:'牛肉',a:2600},{g:'food',n:'蔬菜',a:850},{g:'food',n:'調料',a:320},{g:'other',n:'瓦斯',a:450},{g:'other',n:'易耗品',a:280}];DB[_mk].orders=[{day:Math.min(27,_dm.getDate()),supplier:'範例廠商',category:'肉類',item:'牛肉',qty:10,unit:'公斤',price:320,status:'待叫貨',pay:'未付款',note:'體驗範例',moved:false}];}
 function nowMonth(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 curMonth=nowMonth();
 function M(){if(!DB[curMonth])DB[curMonth]=blankMonth();var m=DB[curMonth];
- if(!Array.isArray(m.foodNames)||m.foodNames.length!==15)m.foodNames=FOOD.slice();
- if(!Array.isArray(m.otherNames)||m.otherNames.length!==15)m.otherNames=OTHER.slice();
+ if(!Array.isArray(m.foodNames)||m.foodNames.length!==FOOD.length)m.foodNames=FOOD.slice();
+ if(!Array.isArray(m.otherNames)||m.otherNames.length!==OTHER.length)m.otherNames=OTHER.slice();
  if(!Array.isArray(m.orders))m.orders=[];
  if(!m.days)m.days={};for(var i=1;i<=31;i++){if(!m.days[i])m.days[i]=blankDay();if(!m.days[i].food)m.days[i].food={};if(!m.days[i].other)m.days[i].other={}}
  upgrade(m);return m}
@@ -238,21 +328,21 @@ function meta(){if(!DB._meta)DB._meta={lastDownload:0,every:3};return DB._meta}
 function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
 function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
 /* 前端殼：損益邏輯在後端 Worker，算完回傳不保存；前端只顯示 */
-var CALC_URL='https://abei-claim-proxy.tobehonesttw.workers.dev/';
-var _calcCache={perDay:{},month:null},_calcTimer=null,_calcBusy=false,_calcHash='';
-function zero(){return{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0}}
+var CALC_URL=window.__shell.backendUrl;
+var _calcCache={perDay:{},month:null,cumulative:null,cumulativePost:{},orderAmounts:[],orderFlags:[],orderSummary:null,byNameDay:null,byNameMonth:null,incomeDay:null,incomeMonth:null},_calcTimer=null,_calcBusy=false,_calcHash='';
+function zero(){return{rev:0,food:0,other:0,exp:0,tax:0,after:0,pre:0,post:0,people:0,foodRate:0,avgTicket:0}}
 function calc(d){var m=M().days,i=Object.keys(m).filter(function(k){return m[k]===d})[0];return(_calcCache.perDay||{})[i]||zero()}
-function monthCalc(upto){var t=zero(),p=_calcCache.perDay||{};for(var i=1;i<=(upto||31);i++)for(var k in t)t[k]+=(p[i]&&p[i][k])||0;return t}
-function requestCalc(){clearTimeout(_calcTimer);_calcTimer=setTimeout(function(){
- if(_calcBusy){requestCalc();return}_calcBusy=true;
- var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:(d.lines||[]).map(function(l){return{g:l.g,a:l.a}})}}
- var h=JSON.stringify(days);if(h===_calcHash){_calcBusy=false;return}_calcHash=h;
- fetch(CALC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcProfit',claimToken:window.__claimToken||'',data:{days:days}})})
- .then(function(r){return r.json()}).then(function(j){_calcBusy=false;
-   if(j&&j.ok){_calcCache={perDay:j.perDay,month:j.month};render(true)}
-   else{var e=$('daySum');if(e)e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>'}})
- .catch(function(){_calcBusy=false;var e=$('daySum');if(e)e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>'});
-},350)}
+function monthCalc(upto){return (upto&&upto<31?_calcCache.cumulative:_calcCache.month)||zero()}
+function doCalc(){return new Promise(function(resolve){
+  if(_calcBusy){setTimeout(function(){doCalc().then(resolve)},100);return}_calcBusy=true;
+  var m=M(),days={};for(var i=1;i<=31;i++){var d=m.days[i];days[i]={card:d.card,cash:d.cash,otherInc:d.otherInc,people:d.people,lines:(d.lines||[]).map(function(l){return{g:l.g,n:l.n,a:l.a}})}}
+  var payload={days:days,orders:m.orders,curDay:curDay};
+  var h=JSON.stringify(payload);if(h===_calcHash&&_calcCache.month){_calcBusy=false;resolve();return}_calcHash=h;
+  window.__shell.post('calcProfit',payload)
+  .then(function(j){_calcBusy=false;_calcCache=j;render(true);resolve()})
+  .catch(function(){_calcBusy=false;_calcHash='';var e=$('daySum');if(e&&!document.getElementById('shellGate'))e.innerHTML='<div class="card">後端計算連不上，請檢查網路後再輸入一次</div>';resolve()});
+})}
+function requestCalc(){clearTimeout(_calcTimer);_calcTimer=setTimeout(function(){doCalc()},350)}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function card(label,val,cls){return '<div class="card">'+label+'<b class="'+(cls||'')+'">'+val+'</b></div>'}
@@ -264,38 +354,39 @@ function render(keep){requestCalc();
  if(!keep){$('income').innerHTML=INC.map(function(x){return '<label>'+x[1]+'<input type="number" min="0" step="any" inputmode="decimal" data-inc="'+x[0]+'" value="'+(num(d[x[0]])||'')+'" placeholder="0"></label>'}).join('');renderEntry()}
  var c=calc(d),cum=monthCalc(curDay);
  $('daySum').innerHTML=card('當日營業額',fmt(c.rev))+card('食材成本',fmt(c.food))+card('非食材成本',fmt(c.other))
-  +card('支出合計',fmt(c.exp))+card('稅金 5%',fmt(c.tax))+card('扣稅後收入',fmt(c.after))
+  +card('支出合計',fmt(c.exp))+card(TAX_LABEL,fmt(c.tax))+card('扣稅後收入',fmt(c.after))
   +card('稅前利潤',fmt(c.pre),c.pre<0?'neg':'pos')+card('稅後利潤',fmt(c.post),c.post<0?'neg':'pos')
-  +card('食材成本率',c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
-  +card('客單價',c.people?fmt(c.rev/c.people):'—')
+  +card('食材成本率',c.rev?(+c.foodRate).toFixed(1)+'%':'—')
+  +card('客單價',c.people?fmt(c.avgTicket):'—')
   +card('本月累計營業額',fmt(cum.rev))+card('本月累計稅後利潤',fmt(cum.post),cum.post<0?'neg':'pos');
  var t=monthCalc(31);
  $('monthSum').innerHTML=card('月營業額',fmt(t.rev))+card('月食材成本',fmt(t.food))+card('月非食材成本',fmt(t.other))
-  +card('月支出合計',fmt(t.exp))+card('月稅金 5%',fmt(t.tax))+card('月稅後利潤',fmt(t.post),t.post<0?'neg':'pos')
-  +card('月食材成本率',t.rev?(t.food/t.rev*100).toFixed(1)+'%':'—')+card('月用餐人數',fmt(t.people));
- var th='<tr><th>日期</th><th>營業額</th><th>食材</th><th>非食材</th><th>稅金</th><th>稅後利潤</th><th>累計稅後</th></tr>',run=0;
- for(var j=1;j<=31;j++){var cc=calc(m.days[j]);run+=cc.post;if(!cc.rev&&!cc.exp)continue;
-  th+='<tr><td>'+j+' 日</td><td>'+fmt(cc.rev)+'</td><td>'+fmt(cc.food)+'</td><td>'+fmt(cc.other)+'</td><td>'+fmt(cc.tax)+'</td><td class="'+(cc.post<0?'neg':'pos')+'">'+fmt(cc.post)+'</td><td>'+fmt(run)+'</td></tr>'}
+  +card('月支出合計',fmt(t.exp))+card('月'+TAX_LABEL,fmt(t.tax))+card('月稅後利潤',fmt(t.post),t.post<0?'neg':'pos')
+  +card('月食材成本率',t.rev?(+t.foodRate).toFixed(1)+'%':'—')+card('月用餐人數',fmt(t.people));
+ var th='<tr><th>日期</th><th>營業額</th><th>食材</th><th>非食材</th><th>稅金</th><th>稅後利潤</th><th>累計稅後</th></tr>';
+ for(var j=1;j<=31;j++){var cc=calc(m.days[j]);if(!cc.rev&&!cc.exp)continue;
+  th+='<tr><td>'+j+' 日</td><td>'+fmt(cc.rev)+'</td><td>'+fmt(cc.food)+'</td><td>'+fmt(cc.other)+'</td><td>'+fmt(cc.tax)+'</td><td class="'+(cc.post<0?'neg':'pos')+'">'+fmt(cc.post)+'</td><td>'+fmt((_calcCache.cumulativePost||{})[j]||0)+'</td></tr>'}
  $('monthTable').innerHTML=th;
  renderPL();renderBar();renderOrders();renderDaily();renderBatch();renderBackup();
 }
-function ordAmt(o){return num(o.qty)*num(o.price)}
+function ordAmt(o,i){return (_calcCache.orderAmounts||[])[i]||0}
 function renderOrders(){var m=M();if(!$('ordDay').value)$('ordDay').value=curDay;
- var tot=0,pending=0,unpaid=0;
+ var s=_calcCache.orderSummary||{total:0,pending:0,unpaid:0,count:m.orders.length};
  var h='<tr><th>勾選</th><th>日期</th><th>廠商</th><th>分類</th><th>品項</th><th>數量</th><th>單價</th><th>金額</th><th>狀態</th><th>操作</th></tr>';
- m.orders.forEach(function(o,i){var a=ordAmt(o);tot+=a;if(o.status==='待叫貨'||o.status==='已叫貨')pending+=a;if(o.status!=='已付款')unpaid+=a;
+ m.orders.forEach(function(o,i){var a=ordAmt(o,i);
   h+='<tr><td><input type="checkbox" data-ord-chk="'+i+'"></td><td>'+esc(o.day)+' 日</td><td>'+esc(o.supplier||'')+'</td><td>'+esc(o.category||'')+'</td><td>'+esc(o.item)+'</td><td>'+esc(o.qty)+' '+esc(o.unit||'')+'</td><td>'+fmt(num(o.price))+'</td><td>'+fmt(a)+'</td>'
-  +'<td><select data-ord-status="'+i+'">'+['待叫貨','已叫貨','已到貨','已付款'].map(function(x){return '<option'+(o.status===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'
-  +'<td>'+(o.posted?'已轉支出':'<button type="button" data-ord-post="'+i+'">轉入食材支出</button>')+'</td></tr>'});
+  +'<td><select data-ord-status="'+i+'">'+(CONTENT?CONTENT.orderStatuses:[]).map(function(x){return '<option'+(o.status===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></td>'
+  +'<td>'+(o.posted?'已轉支出':'<button type="button" data-ord-post="'+i+'">轉入食材支出</button>')+'</td></tr'});
  if(!m.orders.length)h+='<tr><td colspan="10">尚無叫貨紀錄</td></tr>';
  $('ordTable').innerHTML=h;
- $('ordSum').innerHTML=card('叫貨總金額',fmt(tot))+card('待到貨金額',fmt(pending))+card('未付款金額',fmt(unpaid))+card('叫貨筆數',m.orders.length);}
+ $('ordSum').innerHTML=card('叫貨總金額',fmt(s.total))+card('待到貨金額',fmt(s.pending))+card('未付款金額',fmt(s.unpaid))+card('叫貨筆數',s.count);}
 function dailyText(){var m=M(),d=m.days[curDay],c=calc(d),cum=monthCalc(curDay);
- return (m.shop||'小店')+' 日報表 '+curMonth+'-'+curDay+'\n營業額 '+fmt(c.rev)+'（刷卡 '+fmt(num(d.card))+'／現金 '+fmt(num(d.cash))+'／其他 '+fmt(num(d.otherInc))+'）\n用餐人數 '+fmt(c.people)+' 客單價 '+(c.people?fmt(c.rev/c.people):'—')
+ var bn=_calcCache.byNameDay||{food:[],other:[]};
+ return (m.shop||'小店')+' 日報表 '+curMonth+'-'+curDay+'\n營業額 '+fmt(c.rev)+'（刷卡 '+fmt(num(d.card))+'／現金 '+fmt(num(d.cash))+'／其他 '+fmt(num(d.otherInc))+'）\n用餐人數 '+fmt(c.people)+' 客單價 '+(c.people?fmt(c.avgTicket):'—')
  +'\n食材成本 '+fmt(c.food)+' 非食材成本 '+fmt(c.other)+' 支出合計 '+fmt(c.exp)
- +'\n稅金5% '+fmt(c.tax)+' 稅前利潤 '+fmt(c.pre)+' 稅後利潤 '+fmt(c.post)
- +'\n食材成本率 '+(c.rev?(c.food/c.rev*100).toFixed(1)+'%':'—')
- +byName([d],'food').concat(byName([d],'other')).map(function(x){return '\n  '+x[0]+' '+fmt(x[1])}).join('')
+ +'\n'+TAX_SHORT+' '+fmt(c.tax)+' 稅前利潤 '+fmt(c.pre)+' 稅後利潤 '+fmt(c.post)
+ +'\n食材成本率 '+(c.rev?(+c.foodRate).toFixed(1)+'%':'—')
+ +bn.food.concat(bn.other).map(function(x){return '\n  '+x[0]+' '+fmt(x[1])}).join('')
  +'\n本月累計營業額 '+fmt(cum.rev)+' 累計稅後利潤 '+fmt(cum.post);}
 function renderDaily(){$('dailyReport').innerHTML='<pre style="white-space:pre-wrap;font:inherit">'+esc(dailyText())+'</pre>'}
 function renderBatch(){var dh='';for(var i=1;i<=31;i++){var x=calc(M().days[i]);if(x.rev||x.exp||x.people)dh+='<label class="chk"><input type="checkbox" data-batch-day="'+i+'">'+i+' 日</label>'}
@@ -317,19 +408,19 @@ document.addEventListener('input',function(e){var t=e.target,m=M(),d=m.days[curD
  if(t.dataset.ordStatus!=null){m.orders[+t.dataset.ordStatus].status=t.value;save();render();return}
  if(t.id==='bakEvery'){meta().every=+t.value;save();renderBackup();return}
 });
-document.addEventListener('click',function(e){var b=e.target.closest('[data-day]');
+document.addEventListener('click',async function(e){var b=e.target.closest('[data-day]');
  if(b){curDay=+b.dataset.day;render();window.scrollTo(0,$('dayTitle').offsetTop-10);return}
  var post=e.target.closest('[data-ord-post]');
- if(post){var m=M(),o=m.orders[+post.dataset.ordPost];if(o&&!o.posted){
+ if(post){await doCalc();var m=M(),o=m.orders[+post.dataset.ordPost];if(o&&!o.posted){
    var day=Math.min(31,Math.max(1,num(o.day)||curDay));
-   m.days[day].lines.push({g:'food',n:o.item,a:ordAmt(o)});addItem('food',o.item);
-   o.posted=true;if(o.status==='待叫貨'||o.status==='已叫貨')o.status='已到貨';
+   m.days[day].lines.push({g:'food',n:o.item,a:ordAmt(o,+post.dataset.ordPost)});addItem('food',o.item);
+   o.posted=true;if((_calcCache.orderFlags||[])[+post.dataset.ordPost]&&_calcCache.orderFlags[+post.dataset.ordPost].pending&&CONTENT)o.status=CONTENT.postedStatus;
    save();render();alert('已轉入 '+day+' 日食材支出')}}});
 function csvCell(v){var t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
 function download(name,text,type){var a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
-$('csvBtn').onclick=function(){var m=M(),lines=['月份,店名,日期,刷卡,現金,其他收入,營業額,用餐人數,食材成本,非食材成本,支出合計,稅金5%,扣稅後收入,稅前利潤,稅後利潤'];
+$('csvBtn').onclick=async function(){await doCalc();var m=M(),lines=['月份,店名,日期,刷卡,現金,其他收入,營業額,用餐人數,食材成本,非食材成本,支出合計,'+TAX_SHORT+',扣稅後收入,稅前利潤,稅後利潤'];
  for(var i=1;i<=31;i++){var d=m.days[i],c=calc(d);
   lines.push([csvCell(curMonth),csvCell(m.shop||''),i,num(d.card),num(d.cash),num(d.otherInc),c.rev,c.people,c.food,c.other,c.exp,c.tax,c.after,c.pre,c.post].join(','))}
  download('損益表-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
@@ -351,17 +442,17 @@ $('ordAdd').onclick=function(){var item=$('ordItem').value.trim();if(!item){aler
  qty:num($('ordQty').value),unit:$('ordUnit').value.trim(),price:num($('ordPrice').value),note:$('ordNote').value.trim(),category:$('ordCategory').value,pay:$('ordPay').value,status:$('ordStatus').value,posted:false});
  $('ordItem').value='';$('ordQty').value='';$('ordPrice').value='';$('ordNote').value='';save();render()};
 $('ordCopy').onclick=function(){var m=M();
- var lines=m.orders.filter(function(o){return o.status==='待叫貨'||o.status==='已叫貨'}).map(function(o){
+ var lines=m.orders.filter(function(o,i){return (_calcCache.orderFlags||[])[i]&&_calcCache.orderFlags[i].pending}).map(function(o){
   return o.day+'日 '+(o.supplier?o.supplier+' ':'')+o.item+' '+o.qty+(o.unit||'')+(o.note?'（'+o.note+'）':'')});
  copyText(lines.length?('叫貨單 '+curMonth+'\n'+lines.join('\n')):'目前沒有待叫貨品項')};
-$('ordCsv').onclick=function(){var lines=['月份,日期,廠商,分類,品項,數量,單位,單價,金額,狀態,付款方式,備註'];
- M().orders.forEach(function(o){lines.push([csvCell(curMonth),o.day,csvCell(o.supplier||''),csvCell(o.category||''),csvCell(o.item),num(o.qty),csvCell(o.unit||''),num(o.price),ordAmt(o),csvCell(o.status),csvCell(o.pay||''),csvCell(o.note||'')].join(','))});
+$('ordCsv').onclick=async function(){await doCalc();var lines=['月份,日期,廠商,分類,品項,數量,單位,單價,金額,狀態,付款方式,備註'];
+ M().orders.forEach(function(o,i){lines.push([csvCell(curMonth),o.day,csvCell(o.supplier||''),csvCell(o.category||''),csvCell(o.item),num(o.qty),csvCell(o.unit||''),num(o.price),ordAmt(o,i),csvCell(o.status),csvCell(o.pay||''),csvCell(o.note||'')].join(','))});
  download('叫貨清單-'+curMonth+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
 $('ordDelSel').onclick=function(){var idx=[].map.call(document.querySelectorAll('[data-ord-chk]:checked'),function(x){return +x.dataset.ordChk});
  if(!idx.length){alert('先勾選要刪除的叫貨');return}
  if(!confirm('確定批次刪除 '+idx.length+' 筆叫貨？'))return;
  var m=M();m.orders=m.orders.filter(function(_,i){return idx.indexOf(i)<0});save();render()};
-$('dailyCopy').onclick=function(){copyText(dailyText())};
+$('dailyCopy').onclick=async function(){await doCalc();copyText(dailyText())};
 $('delDaysBtn').onclick=function(){var idx=[].map.call(document.querySelectorAll('[data-batch-day]:checked'),function(x){return +x.dataset.batchDay});
  if(!idx.length){alert('先勾選日期');return}
  if(!confirm('確定刪除 '+idx.length+' 天資料？刪掉不能復原。'))return;
@@ -387,7 +478,7 @@ $('revCsvFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new F
    other:col(['其他收入','other']),rev:col(['營業額','總收入','收入','revenue','total']),people:col(['人數','people','客人'])};
   if(ci.date<0||(ci.card<0&&ci.cash<0&&ci.other<0&&ci.rev<0))throw 0;
   var overwrite=confirm('匯入訂餐營業額：按「確定」覆蓋當日收入，按「取消」累加到當日收入。');
-  var n=0,total=0;
+  var n=0;
   for(var i=1;i<lines.length;i++){var c=cells(lines[i]),raw=c[ci.date]||'',month=curMonth,day=0;
    var m=raw.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
    if(m){month=m[1]+'-'+String(+m[2]).padStart(2,'0');day=+m[3]}else day=parseInt(raw,10);
@@ -398,41 +489,15 @@ $('revCsvFile').onchange=function(){var f=this.files[0];if(!f)return;var r=new F
    if(ci.card<0&&ci.cash<0&&ci.other<0&&ci.rev>=0)other=num(c[ci.rev]);
    if(overwrite){d.card=card;d.cash=cash;d.otherInc=other;if(people)d.people=people}
    else{d.card=num(d.card)+card;d.cash=num(d.cash)+cash;d.otherInc=num(d.otherInc)+other;d.people=num(d.people)+people}
-   n++;total+=card+cash+other}
+   n++;}
   if(!n)throw 0;
-  save();render();$('revCsvStatus').textContent='已匯入 '+n+' 天，營業額合計 '+fmt(total)+'。';
-  alert('匯入完成：'+n+' 天，合計 '+fmt(total));
+  save();render();$('revCsvStatus').textContent='已匯入 '+n+' 天，金額由後端重新計算。';
+  alert('匯入完成：'+n+' 天');
  }catch(e){alert('CSV 讀不了，請確認有日期和營業額欄位。')}};
  r.readAsText(f);this.value=''};
 $('backBtn').onclick=function(){location.href='recipes.html'};
 /* 只能全螢幕操作：自己按掉全螢幕就關閉。系統對話框造成的離開，回到開場畫面 */
 var sysExit=false;
-/* C類本機認證：只存代號、鹽與密碼雜湊，不存明文密碼。
-   本機版不能強制一人一店、不能驗台灣IP；清除瀏覽器資料或換電腦可能重新建立。 */
-var AUTHK='abei_profit_auth_v1';
-function authRec(){try{var r=JSON.parse(localStorage.getItem(AUTHK));return r&&r.type==='C'&&r.code&&r.salt&&r.hash?r:null}catch(e){return null}}
-function authMsg(t){$('authMsg').textContent=t||''}
-async function authHash(salt,code,pass){var text=salt+'|C|'+code+'|'+pass;
- if(window.crypto&&crypto.subtle&&window.TextEncoder){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
- var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+text.charCodeAt(i),31)>>>0}return 'fallback-'+h1.toString(16)+'-'+h2.toString(16)}
-function authInit(){var r=authRec();if(r){$('authCode').value=r.code;$('authCode').readOnly=true;$('authPass2Wrap').hidden=true;$('authAgreeWrap').hidden=true;authMsg('C 類已建立，只能用原店家代號登入；密碼忘記不能找回。')}else authMsg('第一次使用請建立 C 類認證；建立後不能改代號、不能再建第二個。')}
-async function authCheck(){var code=$('authCode').value.trim(),pass=$('authPass').value;if(code==='demoC'&&pass==='1234'){location.href='profit.html?demo=1';return false}
- if(code.length<4||code.length>32){authMsg('店家代號請填 4–32 個字。');return false}
- if(pass.length<4){authMsg('老闆密碼至少 4 個字，請先寫下來。');return false}
- var r=authRec();
- if(r){if(code!==r.code){authMsg('C 類已建立，不能換店家代號再建第二個。');return false}
-  if(await authHash(r.salt,code,pass)!==r.hash){authMsg('密碼不正確。密碼忘記不能找回，也不能再建第二個。');return false}
-  authMsg('認證成功，進入全螢幕…');return true}
- if(pass!==$('authPass2').value){authMsg('兩次密碼不一樣，請重新輸入。');return false}
- if(!$('authAgree').checked){authMsg('請先勾選台灣網路、裝置與密碼規則。');return false}
- var salt=(window.crypto&&crypto.getRandomValues)?Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,'0')}).join(''):String(Date.now())+Math.random();
- r={type:'C',code:code,salt:salt,hash:await authHash(salt,code,pass),claimedAt:new Date().toISOString()};
- try{localStorage.setItem(AUTHK,JSON.stringify(r))}catch(e){authMsg('這台電腦不能保存認證，請確認瀏覽器允許網站資料。');return false}
- authInit();authMsg('C 類認證建立成功，進入全螢幕…');return true}
-authInit();if(DEMO){authMsg('體驗版：免註冊、範例資料、不保存，不能正式營業。');$('fsBtn').textContent='體驗版進入全螢幕看範例'}
-$('demoBtn').onclick=function(){location.href='profit.html?demo=1'};
-$('fsBtn').onclick=async function(){if(!DEMO&&!await authCheck())return;try{await document.documentElement.requestFullscreen()}catch(e){alert('認證成功，但無法進入全螢幕，請用電腦版 Chrome 或 Edge。')}};
-['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(){sysExit=true;return f.apply(window,arguments)}});
 document.addEventListener('mousedown',function(){sysExit=false},true);
 document.addEventListener('click',function(e){if(e.target.closest('input[type=file],#impBtn,#revCsvBtn,#bakBtn,#csvBtn,#ordCsv,#auto,#top button:not([data-shift]):not([data-tab-btn])'))sysExit=true},true);
 document.addEventListener('fullscreenchange',function(){
@@ -441,7 +506,6 @@ document.addEventListener('fullscreenchange',function(){
  if(document.activeElement)document.activeElement.blur();
  document.documentElement.style.display='none';window.close();location.replace('recipes.html')});
 
-var PICK=['牛肉','豬肉','雞肉','海鮮','蔬菜','水果','蛋奶','米麵糧食','食用油','調料','乾貨','冷凍食品','飲品','主廚雜支','其他食材'];
 function items(g){if(!DB._items)DB._items={food:PICK.slice(),other:OTHER.slice()};return DB._items[g]}
 function addItem(g,n){if(n&&items(g).indexOf(n)<0)items(g).push(n)}
 function upgrade(m){for(var i=1;i<=31;i++){var d=m.days[i];if(!d.lines)d.lines=[];['food','other'].forEach(function(g){var v=d[g]||{};Object.keys(v).forEach(function(k){if(num(v[k])){var n=m[g+'Names'][k]||'未命名';d.lines.push({g:g,n:n,a:num(v[k])});addItem(g,n)}});d[g]={}})}}
@@ -473,18 +537,20 @@ document.addEventListener('change',function(e){if(e.target.matches('.line .amt')
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('.line .amt'))e.target.blur()});
 function showTab(t){document.querySelectorAll('section[data-tab]').forEach(function(x){x.hidden=x.dataset.tab!==t});
  document.querySelectorAll('[data-tab-btn]').forEach(function(x){x.className=x.dataset.tabBtn===t?'on':''})}
-function byName(days,g){var o=new Map();days.forEach(function(d){d.lines.forEach(function(l){if(l.g===g)o.set(l.n,(o.get(l.n)||0)+num(l.a))})});return Array.from(o)}
-function renderPL(){var m=M(),d=m.days[curDay],all=Object.values(m.days),c=calc(d),t=monthCalc(31);
- function tr(n,a,b,cls){return '<tr class="'+(cls||'')+'"><td>'+esc(n)+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+(t.rev?(b/t.rev*100).toFixed(1)+'%':'—')+'</td></tr>'}
+function renderPL(){var m=M(),d=m.days[curDay],c=calc(d),t=monthCalc(31);
+ var incD=_calcCache.incomeDay||{},incM=_calcCache.incomeMonth||{};
+ var bnD=_calcCache.byNameDay||{food:[],other:[]},bnM=_calcCache.byNameMonth||{food:[],other:[]},sh=_calcCache.shares||{};
+ function tr(n,a,b,share,cls){return '<tr class="'+(cls||'')+'"><td>'+esc(n)+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+(t.rev?(+share).toFixed(1)+'%':'—')+'</td></tr>'}
  function head(n){return '<tr class="h"><td>'+n+'</td><td>'+curDay+' 日</td><td>本月累計</td><td>占營收</td></tr>'}
- var h=head('營業收入');[['刷卡','card'],['現金','cash'],['其他收入','otherInc']].forEach(function(x){h+=tr(x[0],num(d[x[1]]),all.reduce(function(s,y){return s+num(y[x[1]])},0))});
- h+=tr('收入合計',c.rev,t.rev,'t');
- [['food','食材支出'],['other','非食材支出']].forEach(function(x){var day=new Map(byName([d],x[0]));h+=head(x[1]);
-  byName(all,x[0]).sort(function(a,b){return b[1]-a[1]}).forEach(function(y){h+=tr(y[0],day.get(y[0])||0,y[1])});h+=tr(x[1]+'合計',c[x[0]],t[x[0]],'t')});
- h+=head('損益')+tr('支出合計',c.exp,t.exp)+tr('稅前利潤',c.pre,t.pre)+tr('稅金 5%',c.tax,t.tax)+tr('稅後利潤',c.post,t.post,'t');
+ var h=head('營業收入');
+ INC.filter(function(x){return x[0]!=='people'}).forEach(function(x){h+=tr(x[1],num(incD[x[0]]),num(incM[x[0]]),sh[x[0]]||0)});
+ h+=tr('收入合計',c.rev,t.rev,sh.rev||0,'t');
+ [['food','食材支出'],['other','非食材支出']].forEach(function(x){var day=new Map(bnD[x[0]].map(function(y){return [y[0],y[1]]}));h+=head(x[1]);
+  bnM[x[0]].forEach(function(y){h+=tr(y[0],day.get(y[0])||0,y[1],y[2])});h+=tr(x[1]+'合計',c[x[0]],t[x[0]],sh[x[0]]||0,'t')});
+ h+=head('損益')+tr('支出合計',c.exp,t.exp,sh.exp||0)+tr('稅前利潤',c.pre,t.pre,sh.pre||0)+tr(TAX_LABEL,c.tax,t.tax,sh.tax||0)+tr('稅後利潤',c.post,t.post,sh.post||0,'t');
  $('plTable').innerHTML=h}
 function renderBar(){var c=calc(M().days[curDay]),t=monthCalc(31);
- $('bar').innerHTML=[['今日營業額',c.rev],['食材支出',c.food],['非食材支出',c.other],['稅金 5%',c.tax],['稅前利潤',c.pre],['稅後利潤',c.post],['本月稅後累計',t.post]].map(function(x){return '<div>'+x[0]+'<b>'+fmt(x[1])+'</b></div>'}).join('')}
+ $('bar').innerHTML=[['今日營業額',c.rev],['食材支出',c.food],['非食材支出',c.other],[TAX_LABEL,c.tax],['稅前利潤',c.pre],['稅後利潤',c.post],['本月稅後累計',t.post]].map(function(x){return '<div>'+x[0]+'<b>'+fmt(x[1])+'</b></div>'}).join('')}
 function goDate(y,m,d){curMonth=y+'-'+String(m).padStart(2,'0');curDay=d;closeMenu();render()}
 $('date').onchange=function(){var p=this.value.split('-').map(Number);if(p[0]>=2000)goDate(p[0],p[1],p[2])};
 document.querySelectorAll('[data-shift]').forEach(function(b){b.onclick=function(){var p=curMonth.split('-').map(Number),x=new Date(p[0],p[1]-1,curDay+Number(b.dataset.shift));goDate(x.getFullYear(),x.getMonth()+1,x.getDate())}});
@@ -541,7 +607,28 @@ function autoBak(){if(chain)chain=chain.then(writeBak)}
 async function setupBak(){if(!window.showDirectoryPicker)return alert('這個瀏覽器不支援，請用電腦版 Chrome 或 Edge。');
  try{if(dir&&await dir.queryPermission({mode:'readwrite'})!=='granted'&&await dir.requestPermission({mode:'readwrite'})==='granted')return autoBak();
   dir=await window.showDirectoryPicker({mode:'readwrite'});(await store('readwrite')).put(dir,'dir');autoBak()}catch(e){}}
-store('readonly').then(function(o){var r=o.get('dir');r.onsuccess=function(){dir=r.result||null;if(dir)autoBak()}}).catch(function(){});
-if(DEMO){$('demoBanner').hidden=false;var idleT;var idleReset=function(){clearTimeout(idleT);idleT=setTimeout(function(){DB={};try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}location.replace('profit.html')},5*60*1000)};['pointerdown','keydown','input','touchstart'].forEach(function(ev){document.addEventListener(ev,idleReset,true)});idleReset()}
-render();showTab('in');
+function fillOptions(id,values){var el=$(id);if(el)el.innerHTML=values.map(function(v){return '<option value="'+esc(v)+'">'}).join('')}
+function fillSelect(id,values){var el=$(id);if(el)el.innerHTML=values.map(function(v){var x=Array.isArray(v)?v:[v,v];return '<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join('')}
+window.__onShellContent(function(content,authType){
+ CONTENT=content;FOOD=content.foodNames;OTHER=content.otherNames;INC=content.incomeFields;PICK=content.pickFood;
+ TAX_LABEL=content.labels.tax;TAX_SHORT=content.labels.taxShort;
+ DEMO=authType==='trial';
+ fillSelect('ordCategory',content.orderCategories);fillSelect('ordStatus',content.orderStatuses);
+ fillSelect('ordPay',content.orderPayMethods);fillSelect('bakEvery',content.backupIntervals);
+ fillOptions('supplierList',content.suppliers);fillOptions('itemList',content.orderItems);
+ fillOptions('unitList',content.orderUnits);fillOptions('noteList',content.orderNotes);
+ $('shellStatus').textContent=DEMO?content.labels.statusTrial:content.labels.statusFormal;
+ var fs=$('fsBtn');fs.disabled=false;fs.textContent=DEMO?content.labels.enterTrial:content.labels.enterFormal;
+ $('demoBtn').hidden=DEMO;
+ if(DEMO&&content.demo){DB={};var _mk=nowMonth();DB[_mk]=blankMonth();DB[_mk].shop=content.demo.shop;
+  var _d=DB[_mk].days[content.demo.dayOfMonth];Object.assign(_d,JSON.parse(JSON.stringify(content.demo.day)));
+  DB[_mk].orders=[Object.assign({day:content.demo.dayOfMonth},JSON.parse(JSON.stringify(content.demo.order)))];
+  $('demoBanner').hidden=false;$('demoBanner').textContent=content.labels.trialBanner;
+  var idleT;var idleReset=function(){clearTimeout(idleT);idleT=setTimeout(function(){DB={};try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}location.replace('claim.html?tool=C&trial=1')},5*60*1000)};
+  ['pointerdown','keydown','input','touchstart'].forEach(function(ev){document.addEventListener(ev,idleReset,true)});idleReset()}
+ store('readonly').then(function(o){var r=o.get('dir');r.onsuccess=function(){dir=r.result||null;if(dir&&!DEMO)autoBak()}}).catch(function(){});
+ render();showTab('in');
+});
+$('demoBtn').onclick=function(){location.href='claim.html?tool=C&trial=1'};
+$('fsBtn').onclick=async function(){try{await document.documentElement.requestFullscreen()}catch(e){alert('無法進入全螢幕，請用電腦版 Chrome 或 Edge。')}};
 </script></body></html>

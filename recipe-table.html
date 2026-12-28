@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-claim-proxy.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'"><title>配方表・體驗版（3個月）</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-tool-shell-test.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'"><title>配方表・體驗版（3個月）</title><style>
 *{box-sizing:border-box}body{margin:0;font:16px "Microsoft JhengHei",sans-serif;background:#1d2229;color:#222;height:100vh;display:flex;flex-direction:column}
 header,footer{display:flex;gap:8px;padding:8px;align-items:center;color:#fff}header b{flex:1;font-size:20px}
 button,input,select,textarea{font:inherit;border:1px solid #ccc;border-radius:8px;padding:8px;background:#fff;width:100%}
@@ -9,44 +9,121 @@ section{flex:1;overflow:auto;background:#eef0f3;border-radius:10px;padding:12px}
 .row{display:flex;gap:8px;margin-bottom:8px}.row label{flex:1}
 table{width:100%;border-collapse:collapse;background:#fff}th{background:#e8eaed}td,th{border:1px solid #ccc;padding:3px}td input,td select{border:0}
 textarea{height:46vh;white-space:pre-wrap;tab-size:12}
-footer div{flex:1;background:#333b45;border-radius:8px;padding:6px 10px}footer b{display:block;font-size:24px}label{min-width:0}[hidden]{display:none!important}#pv h3{margin-top:0}.old{color:#b45309}</style><script>(function(){var TOOL="D",W="https://abei-claim-proxy.tobehonesttw.workers.dev/";var _qs=new URLSearchParams(location.search);var t=_qs.get("t")||"",_tt=_qs.get('tt')||'',_isTrial=_qs.get('trial')==='1'||_qs.get('demo')==='1',_tc=_qs.get('tc')||'0';try{if(t)localStorage.setItem("abei-claim-token-"+TOOL,t);else if(!_isTrial)t=localStorage.getItem("abei-claim-token-"+TOOL)||""}catch(e){}window.__claimToken=t;try{if(_qs.get('t')||_qs.get('tt')){_qs.delete('t');_qs.delete('tt');history.replaceState(null,'',location.pathname+(_qs.toString()?'?'+_qs.toString():''))}}catch(e){}if(_isTrial){try{if(_tt)sessionStorage.setItem('abei-trial-token-'+TOOL,_tt)}catch(e){}if(!_tt){location.replace('claim.html?tool='+TOOL+'&trial=1');return}var _used=parseInt(_tc||'0',10)||0;window.__trial=true;window.__claimToken=_tt;var _gd=document.createElement('div');_gd.style.cssText='position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:18px sans-serif';_gd.textContent='正在確認 LINE 體驗登記…登記完成才能使用，每人每天總共限 2 次。';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(_gd)});fetch(W,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'check',toolCode:TOOL,claimToken:_tt})}).then(function(r){return r.json()}).then(function(x){if(x&&x.ok&&x.allowed&&x.trial){_gd.remove()}else{location.replace('claim.html?tool='+TOOL+'&trial=1')}}).catch(function(){location.replace('claim.html?tool='+TOOL+'&trial=1')});document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.style.cssText='background:#fee2e2;border:2px solid #b91c1c;padding:12px;font-weight:700;text-align:center';b.textContent='體驗版：今天第 '+_used+'／2 次體驗（每人每天總共 2 次、不管哪個工具；重新整理要重新登記），範例資料不保存、不能正式營業。';document.body.insertBefore(b,document.body.firstChild)});return}var d=document.createElement("div");d.id="claimGate";d.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>正在確認領用資格…</p>";document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)});function deny(m){d.innerHTML="<div style=\"font-size:64px;color:#ff6b81\">❤</div><p>"+m+"</p><a href=\"https://liff.line.me/2013284427-uvHEVvp2\" style=\"background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none\">用 LINE 領用</a>"}if(!t){document.addEventListener("DOMContentLoaded",function(){deny("這個工具需要先領用，一次一種、使用期限 3 個月。")});return}fetch(W,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"check",toolCode:TOOL,claimToken:t})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.allowed&&!j.trial){d.remove()}else{try{localStorage.removeItem('abei-claim-token-'+TOOL)}catch(e){}deny("領用資格已到期或不符，請重新領用。")}}).catch(function(){deny("領用確認連不上，請檢查網路後重新整理。")})})();</script><script src="fs-lock.js?v=fs1"></script></head><body><style>#gate{position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}#gate button{background:#ffb300;font-size:22px;padding:16px 34px;border-radius:12px;border:0;cursor:pointer}.wm{position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(-30deg,transparent 0 180px,rgba(255,179,0,.06) 180px 182px)}#love{position:fixed;right:12px;bottom:12px;z-index:9997;background:rgba(0,0,0,.65);color:#fff;padding:8px 12px;border-radius:20px;font-size:14px}</style>
+footer div{flex:1;background:#333b45;border-radius:8px;padding:6px 10px}footer b{display:block;font-size:24px}label{min-width:0}[hidden]{display:none!important}#pv h3{margin-top:0}.old{color:#b45309}</style><script src="backend-config.js?v=bc2"></script><script>
+/* 前端只有畫面：內容、計算、資格判斷都在後端。
+   未部署新測試後端前不可合併上線；部署後把 BACKEND_URL 與上方 CSP connect-src 一起改成新測試部署網址。
+   不要指向線上 Worker 冒充新版。前端不放密鑰。 */
+(function(){
+var TOOL="D",RECORD_KEY="recipe_book_trial_v1",EXPORT_NAME="配方表備份";
+var BACKEND_URL=window.ABEI_BACKEND_URL||""; /* 網址集中在 backend-config.js */
+var qs=new URLSearchParams(location.search);
+var t=qs.get("t")||"",tt=qs.get("tt")||"";
+var trialMode=qs.get("trial")==="1"||qs.get("demo")==="1"||!!tt;
+/* 先讀憑證，再用 replaceState 把憑證從網址移除（沿用 security 合併後做法） */
+try{
+  if(t&&!trialMode)localStorage.setItem("abei-claim-token-"+TOOL,t);
+  else if(!trialMode)t=localStorage.getItem("abei-claim-token-"+TOOL)||"";
+  sessionStorage.removeItem("abei-trial-token-"+TOOL);/* 體驗憑證不存裝置 */
+}catch(e){}
+try{
+  if(qs.get("t")||qs.get("tt")||qs.get("tc")){
+    qs.delete("t");qs.delete("tt");qs.delete("tc");
+    history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs.toString():""));
+  }
+}catch(e){}
+var token=trialMode?tt:t;
+var callbacks=[],content=null,authType=null,blocked=false;
+var trialSession="",trialChain=Promise.resolve();/* shell-trial-session v2:工作階段只存記憶體 */
+var gate=document.createElement("div");
+gate.id="shellGate";
+gate.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";
+function claimHref(){return "claim.html?tool="+TOOL+(trialMode?"&trial=1":"")}
+function exportBackup(){
+  var raw=null;
+  try{raw=localStorage.getItem(RECORD_KEY)}catch(e){}
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([raw||"{}"],{type:"application/json"}));
+  a.download=EXPORT_NAME+"_"+new Date().toLocaleDateString("sv")+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function showGate(html){
+  gate.innerHTML=html;
+  var b=document.getElementById("shellExport");
+  if(b)b.onclick=exportBackup;
+  if(!gate.isConnected){
+    if(document.body)document.body.appendChild(gate);
+    else document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
+  }
+}
+function blockTrialReregister(){
+  if(blocked)return;blocked=true;
+  showGate('<div style="font-size:64px;color:#ff6b81">❤</div>'
+    +'<p>體驗已結束：重新整理後體驗憑證不會保留，<br>請重新登記體驗才能繼續（每人每天總共 2 次）。<br>舊紀錄還在這台裝置，沒有被刪除。</p>'
+    +'<a href="claim.html?tool='+TOOL+'&trial=1" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新登記體驗</a>'
+    +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>');
+}
+function block(){
+  if(trialMode){blockTrialReregister();return}
+  if(blocked)return;blocked=true;
+  /* 拿不到內容／資格不符：停在擋住畫面，只給匯出備份＋重新領用。
+     舊本機紀錄不刪，匯出後可再匯入。 */
+  showGate('<div style="font-size:64px;color:#ff6b81">❤</div>'
+    +'<p>資格確認失敗，或後端內容載入不到，工具不能使用。<br>舊紀錄還在這台裝置，沒有被刪除。</p>'
+    +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>'
+    +'<a href="'+claimHref()+'" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新領用</a>');
+}
+function postOnce(action,data){
+  var payload={action:action,toolCode:TOOL,data:data||{}};
+  if(trialMode){if(trialSession)payload.trialSession=trialSession;else payload.trialToken=token}
+  else payload.claimToken=token;
+  return fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){
+      return r.json().catch(function(){return null}).then(function(j){
+        if(trialMode&&j&&j.trialSession){trialSession=j.trialSession;token="";
+          try{sessionStorage.removeItem("abei-trial-token-"+TOOL)}catch(e){}}
+        if(r.status===403||!j||!j.ok){block();throw new Error("shell-blocked")}
+        return j;
+      });
+    });
+}
+function post(action,data){
+  if(!trialMode)return postOnce(action,data);
+  var p=trialChain.then(function(){return postOnce(action,data)},function(){return postOnce(action,data)});
+  trialChain=p.then(function(){},function(){});
+  return p;
+}
+window.__shell={tool:TOOL,backendUrl:BACKEND_URL,trialMode:trialMode,post:post,block:block,
+  get content(){return content},get authType(){return authType}};
+window.__onShellContent=function(fn){
+  if(content)fn(content,authType);else callbacks.push(fn);
+};
+showGate('<div style="font-size:64px;color:#ff6b81">❤</div><p>正在向後端確認資格並載入內容…</p>');
+document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
+if(!token){if(trialMode)blockTrialReregister();else block();return}
+setTimeout(function(){if(!content)block()},20000);
+post("toolContent",{clientDay:new Date().getDate()}).then(function(j){
+  content=j.content;authType=j.authType;
+  gate.remove();
+  callbacks.forEach(function(fn){fn(content,authType)});
+  callbacks=[];
+}).catch(function(){block()});
+})();
+</script><script src="fs-lock.js?v=fs1"></script></head><body><style>#gate{position:fixed;inset:0;background:#1d2229;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}#gate button{background:#ffb300;font-size:22px;padding:16px 34px;border-radius:12px;border:0;cursor:pointer}.wm{position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(-30deg,transparent 0 180px,rgba(255,179,0,.06) 180px 182px)}#love{position:fixed;right:12px;bottom:12px;z-index:9997;background:rgba(0,0,0,.65);color:#fff;padding:8px 12px;border-radius:20px;font-size:14px}</style>
 <div id="gate"><div style="font-size:64px">❤</div><h1>點燃生命之火・幫助需要幫助的人</h1>
 <p>免費無償供應，不收捐款。禁止販售複製、禁止AI訓練複製。離開全螢幕將關閉頁面。</p>
 <div id="trialInfo" style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;max-width:760px;line-height:1.7;text-align:left"></div>
-<button id="enterBtn" onclick="enterFS()">進入全螢幕使用</button>
+<button id="enterBtn" onclick="enterFS()" disabled>載入中…</button>
 <details style="max-width:760px;text-align:left;line-height:1.7"><summary>下載規則：一次只選一種，3個月到期再選</summary>
-<p>A 訂餐／B 記帳／C 損益／D 配方表，一次只選一種下載使用，期限 3 個月。未到期不能同時領第二種，也不能重新啟用延長。到期後可再下載同一種，或換另一種。線上體驗試玩與下載正式使用分開：線上試玩不算領用，下載啟用才開始算 3 個月。</p>
-<p>誠實說明：這是離線 HTML，啟用紀錄存在這台裝置瀏覽器。改系統時間、清瀏覽器資料或換裝置，可能繞過到期鎖定，不能宣稱 100% 鎖死。真正做到一人同時只領一種，需要線上認證後台登記啟用日與到期日，發放時核對。</p>
+<p>A 訂餐／B 記帳／C 損益／D 配方表，一次只選一種下載使用，期限 3 個月。未到期不能同時領第二種。到期後可再下載同一種，或換另一種。線上體驗試玩與下載正式使用分開：體驗每人每天總共 2 次。</p>
+<p>分類、範例與成本計算都在後端，每次使用都向後端確認領用或體驗資格，後端算完回傳、不保存你的配方。你的配方存在這台裝置，請定期用「備份」存一份。</p>
 <p>版權與 AI 聲明：本站工具與示範內容禁止販售、冒用、移除署名，禁止用於 AI 訓練複製。使用者自建配方資料歸使用者自己，請自行備份。</p></details></div><div class="wm"></div><div id="love">❤ 點燃生命之火</div>
 <script>
-/*TRIAL-LOGIC-START*/
-const TRIAL_CYCLE='D-2026-12-27-1',TRIAL_KEY='recipe_trial_activation_v1',TRIAL_MONTHS=3;
-function addMonthsClamped(d,m){const x=new Date(d.getTime()),day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+m);const last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(day,last));return x}
-function fmtDate(d){return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}
-function trialState(now,rec,cycle){
-  if(!rec||!rec.activatedAt||!rec.expiresAt){const a=new Date(now),e=addMonthsClamped(a,TRIAL_MONTHS);return{action:'activate',rec:{tool:'D配方表',cycle:cycle,activatedAt:a.toISOString(),expiresAt:e.toISOString()},expired:false}}
-  const exp=new Date(rec.expiresAt);
-  if(now<exp)return{action:'keep',rec:rec,expired:false}; /* 未到期：不延長、不重啟用 */
-  if(rec.cycle!==cycle){const a=new Date(now),e=addMonthsClamped(a,TRIAL_MONTHS);return{action:'reactivate-new-issue',rec:{tool:'D配方表',cycle:cycle,activatedAt:a.toISOString(),expiresAt:e.toISOString()},expired:false}}
-  return{action:'locked',rec:rec,expired:true};
-}
-function daysLeft(now,exp){return Math.max(0,Math.ceil((exp-now)/86400000))}
-/*TRIAL-LOGIC-END*/
-let TRIAL=null;
-try{const raw=localStorage.getItem(TRIAL_KEY);const st=trialState(new Date(),raw?JSON.parse(raw):null,TRIAL_CYCLE);TRIAL=st;if(st.action!=='keep'&&st.action!=='locked')localStorage.setItem(TRIAL_KEY,JSON.stringify(st.rec));}catch(e){TRIAL={expired:false,rec:null,storageError:true}}
-function renderTrial(){
-  const info=document.getElementById('trialInfo'),btn=document.getElementById('enterBtn'),badge=document.getElementById('trialBadge');
-  if(!TRIAL||!TRIAL.rec){info.innerHTML='這台裝置無法保存啟用紀錄（瀏覽器封鎖儲存）。請換瀏覽器或允許網站資料，否則到期日無法計算。';return}
-  const a=new Date(TRIAL.rec.activatedAt),e=new Date(TRIAL.rec.expiresAt),left=daysLeft(new Date(),e);
-  if(TRIAL.expired){info.innerHTML='<b>已到期，配方表體驗版已鎖定。</b><br>啟用日：'+fmtDate(a)+'　到期日：'+fmtDate(e)+'<br>到期後可再下載同一種（D 配方表），或換另一種（A 訂餐／B 記帳／C 損益）。一次只選一種。';btn.style.display='none';if(badge)badge.textContent='已到期';}
-  else{info.innerHTML='<b>D 配方表・體驗版（3個月）</b><br>啟用日：'+fmtDate(a)+'　到期日：'+fmtDate(e)+'　剩餘 '+left+' 天<br>未到期不能重新啟用延長，也不能同時領第二種；到期後可續同一種或換另一種。';if(badge)badge.textContent='剩餘 '+left+' 天・到期 '+fmtDate(e);}
-}
 let entered=false;
-async function enterFS(){if(TRIAL&&TRIAL.expired)return;try{await document.documentElement.requestFullscreen()}catch(e){} entered=true;document.getElementById('gate').style.display='none'}
+async function enterFS(){try{await document.documentElement.requestFullscreen()}catch(e){} entered=true;document.getElementById('gate').style.display='none'}
 document.addEventListener('fullscreenchange',()=>{if(entered&&!document.fullscreenElement){document.body.innerHTML='<h1 style="color:#fff;text-align:center;margin-top:20vh">已離開全螢幕，頁面關閉中…</h1>';setTimeout(()=>{window.close();location.href='about:blank'},600)}});
 document.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation()},true);
 document.addEventListener('dragstart',e=>e.preventDefault());
-document.addEventListener('DOMContentLoaded',renderTrial);
 </script>
 <header><b>配方表・體驗版</b><span id="trialBadge" style="background:#ffb300;color:#222;border-radius:8px;padding:6px 10px;font-weight:700"></span><div id="tabs" style="display:flex;gap:6px;margin-right:12px"><button data-tab="my" style="flex:1">我的配方</button><button data-tab="db" style="flex:1">資料庫</button><button data-tab="price">材料價格</button></div><button id="new" class="on">＋ 新配方</button><button id="copy">複製</button><button id="del">刪除</button><button id="bak">備份</button><button id="res">還原</button><input type="file" id="file" accept=".json" hidden></header>
 <main><aside><input id="q" placeholder="搜尋 Search：菜名或材料"><select id="cat"></select><div id="list"></div></aside>
@@ -55,67 +132,69 @@ document.addEventListener('DOMContentLoaded',renderTrial);
 <div class="row"><label>原文（可修改）<textarea id="text"></textarea></label></div></div><div id="pv" hidden></div></section></main><footer id="f"></footer>
 <datalist id="mats"></datalist><datalist id="cats"></datalist>
 <script>
-const DATA={"r": [{"id": "demo1", "n": "示範：空白成本試算（請改成自己的菜）", "c": "示範", "p": 1, "s": "", "t": "這是體驗版示範，不是正式配方。\n1. 改菜名與份數。\n2. 在材料表填材料、用量、單位、單價、損耗%。\n3. 下方自動算整份成本、每份成本、成本率與毛利。\n4. 作法寫在這裡：前置、步驟、溫度時間、完成判斷、保存。", "i": [["（範例材料，請改）", "", "g", "", ""]]}, {"id": "demo2", "n": "示範：自建配方範本", "c": "示範", "p": 4, "s": "", "t": "前置：\n步驟：\n溫度／時間：\n完成判斷：\n保存：", "i": []}], "m": [["麵粉", 0, "g", ""], ["糖", 0, "g", ""], ["鹽", 0, "g", ""], ["蛋", 0, "g", ""], ["牛奶", 0, "g", ""], ["奶油", 0, "g", ""], ["雞肉", 0, "g", ""], ["豬肉", 0, "g", ""], ["牛肉", 0, "g", ""], ["洋蔥", 0, "g", ""], ["蒜頭", 0, "g", ""], ["醬油", 0, "g", ""], ["米", 0, "g", ""], ["青菜", 0, "g", ""]]};
+let DATA={r:[],m:[]},CONTENT=null,UNITS=[],DEFAULT_UNIT='g';
 const K='recipe_book_trial_v1',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),n=v=>+v||0;
 let S={r:{},m:{}};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('存不起來，請按「備份」')}};
-const base=new Map(DATA.r.map(r=>[r.id,r])),mats=new Map(DATA.m.map(m=>[m[0],m]));
+let base=new Map(),mats=new Map();
 let tab='my';
 const all=()=>tab==='db'?DATA.r:Object.values(S.r).filter(Boolean);
 const get=id=>tab==='db'?base.get(id):S.r[id];
 const empty=()=>({id:'u'+Date.now(),n:'',c:'',p:1,s:'',t:'',i:[]});
-const UNITS=['g','kg','ml','L','個','片','罐','湯匙','少許'];
 let cur=null;
 function list(){const q=$('q').value.toLowerCase(),c=$('cat').value;
  const a=all().filter(r=>(!c||r.c===c)&&(!q||(r.n+' '+r.t+' '+r.i.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
  $('list').innerHTML='<p>'+a.length+' 筆'+(tab==='my'&&!a.length?'。按「＋ 新配方」，或到「資料庫」挑一道收進來。':'')+'</p>'+a.slice(0,300).map(r=>`<button data-id="${esc(r.id)}" class="${cur&&r.id===cur.id?'on':''}">${esc(r.n||'（未命名）')}${r.t||r.i.length?'':'（空白）'}</button>`).join('')+(a.length>300?'<p>只列前 300 筆，請用搜尋</p>':'')}
-function cats(){const c=[...new Set(all().map(r=>r.c).filter(Boolean))].sort(),v=$('cat').value;$('cat').innerHTML='<option value="">全部分類</option>'+c.map(x=>`<option>${esc(x)}</option>`).join('');$('cat').value=v;$('cats').innerHTML=c.map(x=>`<option value="${esc(x)}">`).join('')}
-function sync(r){for(const x of r.i){const m=S.m[x[0]];if(m){const v=conv(m.p,m.u,x[2]);if(v!==''){x[3]=v?+v.toFixed(4):'';x[4]=m.l??''}}}}
+function cats(){const c=[...new Set([...(CONTENT?CONTENT.categories:[]),...all().map(r=>r.c).filter(Boolean)])].sort(),v=$('cat').value;$('cat').innerHTML='<option value="">全部分類</option>'+c.map(x=>`<option>${esc(x)}</option>`).join('');$('cat').value=v;$('cats').innerHTML=c.map(x=>`<option value="${esc(x)}">`).join('')}
 function view(){const pv=tab==='price';$('pv').hidden=!pv;$('rec').hidden=pv;for(const e of [document.querySelector('aside'),$('f'),$('new'),$('copy'),$('del')])e.hidden=pv;
  document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab===tab?'on':'')}
-/* 材料價格頁：改一次，全部配方跟著算 */
-function info(name){if(S.m[name])return{...S.m[name],ok:1};for(const r of Object.values(S.r))for(const x of r?r.i:[])if(x[0]===name&&n(x[3]))return{p:n(x[3]),u:x[2],l:x[4]};const m=mats.get(name);return m?{p:m[1],u:m[2],l:m[3]}:{p:0,u:'kg',l:''}}
-function prices(){const used={};for(const r of Object.values(S.r))if(r)for(const nm of new Set(r.i.map(x=>x[0]).filter(Boolean)))used[nm]=(used[nm]||0)+1;
- const names=[...new Set([...Object.keys(used),...Object.keys(S.m)])].sort();
- const line=nm=>{const m=nm?info(nm):{p:0,u:'kg',l:''},big={g:'kg',ml:'L'}[m.u],u=big||m.u,p=big?+(m.p*1000).toFixed(2):m.p;
-  return `<tr data-n="${esc(nm)}"><td>${nm?esc(nm):'<input data-f="n" list="mats" placeholder="＋ 新增材料">'}<td><input data-f="p" type="number" step="any" value="${p||''}"><td><select data-f="u">${UNITS.map(o=>`<option${o===u?' selected':''}>${o}</option>`).join('')}</select><td><input data-f="l" type="number" value="${esc(m.l)}"><td>${used[nm]||''}<td class="old">${nm&&!m.ok?'未確認':''}`};
- $('pv').innerHTML='<h3>材料價格</h3><p>填現在的進價。「未確認」的可能是舊資料庫價格。</p><table><tr><th>材料<th>進價<th>每（單位）<th>損耗%<th>幾道菜用到<th>狀態</tr>'+[...names,''].map(line).join('')+'</table>'}
-$('pv').onchange=e=>{const tr=e.target.closest('tr'),v=f=>tr.querySelector(`[data-f="${f}"]`).value,nm=tr.dataset.n||v('n').trim();if(!nm)return;
- if(e.target.dataset.f==='n'){const m=info(nm);S.m[nm]={p:m.p,u:m.u,l:m.l}}else S.m[nm]={p:n(v('p')),u:v('u'),l:v('l')};
- for(const r of Object.values(S.r))if(r)sync(r);save();prices()};
-const sub=x=>n(x[1])*n(x[3])/(1-Math.min(n(x[4]),95)/100);
-function row(x,i){return `<tr data-i="${i}"><td><input data-k="0" list="mats" value="${esc(x[0])}"><td><input data-k="1" type="number" step="any" value="${esc(x[1])}"><td><select data-k="2">${UNITS.map(u=>`<option${u===x[2]?' selected':''}>${u}</option>`).join('')}</select><td><input data-k="3" type="number" step="any" value="${esc(x[3])}"><td><input data-k="4" type="number" step="any" value="${esc(x[4])}"><td class="s">${sub(x).toFixed(1)}<td>${x[0]||x[1]?'<button data-x>✕</button>':''}`}
-const blank=()=>['','','g','',''];
+/* 材料價格頁：用量、顯示換算、全部配方跟著算，都送後端 */
+async function prices(){
+ try{const j=await window.__shell.post('calcRecipe',{mode:'priceBook',recipes:Object.values(S.r).filter(Boolean),priceBook:S.m});
+  const line=r=>`<tr data-n="${esc(r.name)}"><td>${esc(r.name)}<td><input data-f="p" type="number" step="any" value="${r.displayPrice||''}"><td><select data-f="u">${UNITS.map(o=>`<option${o===r.displayUnit?' selected':''}>${o}</option>`).join('')}</select><td><input data-f="l" type="number" value="${esc(r.lossRate)}"><td>${r.used||''}<td class="old">${r.confirmed?'':'未確認'}`;
+  $('pv').innerHTML='<h3>材料價格</h3><p>填現在的進價。「未確認」的可能是舊資料庫價格。</p><table><tr><th>材料<th>進價<th>每（單位）<th>損耗%<th>幾道菜用到<th>狀態</tr>'
+   +j.rows.map(line).join('')
+   +`<tr data-n=""><td><input data-f="n" list="mats" placeholder="＋ 新增材料"><td><input data-f="p" type="number" step="any"><td><select data-f="u">${UNITS.map(o=>`<option${o===j.blank.displayUnit?' selected':''}>${o}</option>`).join('')}</select><td><input data-f="l" type="number"><td><td></tr>`
+   +'</table>';
+ }catch(e){if(!document.getElementById('shellGate'))$('pv').innerHTML='<p>後端計算連不上，請檢查網路後再試一次</p>'}}
+$('pv').onchange=async e=>{const tr=e.target.closest('tr'),v=f=>tr.querySelector(`[data-f="${f}"]`).value,nm=tr.dataset.n||v('n').trim();if(!nm)return;
+ if(e.target.dataset.f==='n'){try{const j=await window.__shell.post('calcRecipe',{mode:'materialDefault',name:nm,priceBook:S.m});S.m[nm]={p:j.entry.p,u:j.entry.u,l:j.entry.l}}catch(err){return}}
+ else S.m[nm]={p:n(v('p')),u:v('u'),l:v('l')};
+ try{const j=await window.__shell.post('calcRecipe',{mode:'resolveRecipes',recipes:S.r,priceBook:S.m});
+  for(const[id,rows]of Object.entries(j.resolved||{})){const r=S.r[id];if(!r)continue;rows.forEach((x,i)=>{if(x&&r.i[i]){r.i[i][3]=x.unitPrice;r.i[i][4]=x.lossRate}})}}
+ catch(err){return}
+ save();prices()};
+function row(x,i){return `<tr data-i="${i}"><td><input data-k="0" list="mats" value="${esc(x[0])}"><td><input data-k="1" type="number" step="any" value="${esc(x[1])}"><td><select data-k="2">${UNITS.map(u=>`<option${u===x[2]?' selected':''}>${u}</option>`).join('')}</select><td><input data-k="3" type="number" step="any" value="${esc(x[3])}"><td><input data-k="4" type="number" step="any" value="${esc(x[4])}"><td class="s">—<td>${x[0]||x[1]?'<button data-x>✕</button>':''}`}
+const blank=()=>['','',DEFAULT_UNIT,'',''];
 function ings(){$('ings').innerHTML=[...cur.i,blank()].map(row).join('')}
 function lock(){const ro=tab==='db';document.querySelectorAll('section input,section select,#ings button').forEach(e=>e.disabled=ro);$('text').readOnly=ro;
  $('copy').textContent=ro?'＋ 收到我的配方 Add':'複製';$('copy').className=ro?'on':'';$('del').hidden=ro;
  document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab===tab?'on':'')}
-function show(){if(tab!=='db')sync(cur);view();for(const [id,k] of [['name','n'],['c','c'],['pax','p'],['price','s'],['text','t']])$(id).value=cur[k]??'';ings();lock();totals();list()}
-/* 前端殼：配方成本邏輯在後端 Worker，算完回傳不保存 */
-let _rt=null,_rhash='';
-function totals(){const items=cur.i.map(x=>({name:x[0],qty:n(x[1]),unitPrice:n(x[3]),lossRate:n(x[4])}));
- const payload={action:'calcRecipe',claimToken:window.__claimToken||'',data:{items,portions:n(cur.p)||1,sellPrice:n(cur.s)}};
+function show(){view();for(const [id,k] of [['name','n'],['c','c'],['pax','p'],['price','s'],['text','t']])$(id).value=cur[k]??'';ings();lock();totals(tab!=='db');list()}
+/* 前端只有畫面：配方成本與價格換算在後端，算完回傳不保存 */
+let _rt=null,_rhash='';const _resolveIdx=new Set();
+function totals(resolveAll){const items=cur.i.map((x,i)=>({name:x[0],qty:n(x[1]),unit:x[2],unitPrice:n(x[3]),lossRate:x[4],resolve:_resolveIdx.has(i)}));
+ const payload={items,portions:n(cur.p)||1,sellPrice:n(cur.s),priceBook:S.m,resolveAll:!!resolveAll};
  const h=JSON.stringify(payload);if(h===_rhash)return;_rhash=h;
  clearTimeout(_rt);_rt=setTimeout(()=>{
- fetch('https://abei-claim-proxy.tobehonesttw.workers.dev/',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
- .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;
+ window.__shell.post('calcRecipe',payload)
+ .then(j=>{_resolveIdx.clear();
+  (j.resolvedItems||[]).forEach((r,i)=>{if(r&&cur.i[i]){cur.i[i][2]=r.unit;cur.i[i][3]=r.unitPrice;cur.i[i][4]=r.lossRate;
+   const tr=document.querySelector(`#ings tr[data-i="${i}"]`);if(tr)tr.querySelectorAll('[data-k]').forEach(el=>el.value=cur.i[i][el.dataset.k])}});
+  if(tab!=='db')save();
   document.querySelectorAll('#ings .s').forEach((td,i)=>{if(j.subs&&j.subs[i]!=null)td.textContent=(+j.subs[i]).toFixed(1)});
-  $('f').innerHTML=[['整份成本',(+j.totalCost).toFixed(0)],['每份成本',(+j.perPortion).toFixed(1)],['成本率',n(cur.s)?(+j.costRate).toFixed(1)+'%':'—'],['每份毛利',n(cur.s)?(+j.margin).toFixed(1):'—'],['缺單價',j.missPrice+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')})
- .catch(()=>{$('f').innerHTML='<div>後端計算連不上，請檢查網路後再輸入一次</div>';_rhash=''});
+  $('f').innerHTML=[['整份成本',(+j.totalCost).toFixed(0)],['每份成本',(+j.perPortion).toFixed(1)],['成本率',j.hasSellPrice?(+j.costRate).toFixed(1)+'%':'—'],['每份毛利',j.hasSellPrice?(+j.margin).toFixed(1):'—'],['缺單價',j.missPrice+' 項']].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')})
+ .catch(()=>{if(!document.getElementById('shellGate'))$('f').innerHTML='<div>後端計算連不上，請檢查網路後再輸入一次</div>';_rhash=''});
  },350)}
 function keep(){S.r[cur.id]=cur;save();totals()}
 const open=r=>{cur=JSON.parse(JSON.stringify(r));show()};
 const create=r=>{tab='my';r.id='u'+Date.now();S.r[r.id]=r;save();$('q').value='';$('cat').value='';cats();open(r);$('name').focus()};
 for(const [id,k] of [['name','n'],['c','c'],['pax','p'],['price','s'],['text','t']]){$(id).oninput=()=>{cur[k]=$(id).value;keep()};$(id).onchange=()=>{cats();list()}}
-/* 單位換算：價格按材料基準單位存 */
-const F={g:['w',1],kg:['w',1000],ml:['v',1],L:['v',1000]};
-const conv=(p,from,to)=>from===to?p:F[from]&&F[to]&&F[from][0]===F[to][0]?p*F[to][1]/F[from][1]:'';
-function price(x){const m=S.m[x[0]]||mats.get(x[0]);if(!m)return;const p=Array.isArray(m)?{p:m[1],u:m[2],l:m[3]}:m;const v=conv(p.p,p.u,x[2]);x[3]=v===''||!v?'':+v.toFixed(4);if(x[4]==='')x[4]=p.l||''}
 $('ings').addEventListener('change',e=>{const tr=e.target.closest('tr'),i=+tr.dataset.i,k=+e.target.dataset.k,fresh=i===cur.i.length,x=fresh?blank():cur.i[i];
- x[k]=e.target.value;if(k===0){x[3]='';x[4]='';const m=S.m[x[0]]||mats.get(x[0]);if(m)x[2]=Array.isArray(m)?m[2]:m.u;price(x)}if(k===2)price(x);
+ x[k]=e.target.value;if(k===0){x[3]='';x[4]='';_resolveIdx.add(i)}if(k===2)_resolveIdx.add(i);
  if((k===3||k===4)&&x[0]&&n(x[3]))S.m[x[0]]={p:n(x[3]),u:x[2],l:x[4]};
  if(fresh){cur.i.push(x);tr.insertAdjacentHTML('afterend',row(blank(),cur.i.length))}
- tr.querySelectorAll('[data-k]').forEach(el=>el.value=x[el.dataset.k]);tr.querySelector('.s').textContent=sub(x).toFixed(1);tr.lastElementChild.innerHTML='<button data-x>✕</button>';keep()});
+ tr.querySelectorAll('[data-k]').forEach(el=>el.value=x[el.dataset.k]);tr.querySelector('.s').textContent='—';tr.lastElementChild.innerHTML='<button data-x>✕</button>';keep()});
 $('ings').onclick=e=>{if(e.target.dataset.x===undefined)return;cur.i.splice(+e.target.closest('tr').dataset.i,1);keep();ings()};
 $('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(get(b.dataset.id))};
 $('q').oninput=$('cat').onchange=list;
@@ -128,8 +207,17 @@ $('res').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.r||!j.m||typeof j.r!=='object'||typeof j.m!=='object')throw 0;
  const clean=(v,l)=>String(v??'').slice(0,l||200),num=v=>v===''||v==null?'':(isFinite(+v)?+v:''),R={},M={};
  for(const[id,r]of Object.entries(j.r)){if(!r)continue;const sid=String(id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);if(!sid)continue;
-  R[sid]={id:sid,n:clean(r.n),c:clean(r.c,60),p:num(r.p),s:clean(r.s,30),t:clean(r.t,50000),i:(Array.isArray(r.i)?r.i:[]).slice(0,200).map(x=>[clean(x&&x[0],100),clean(x&&x[1],30),UNITS.includes(x&&x[2])?x[2]:'g',clean(x&&x[3],30),clean(x&&x[4],30)])}}
- for(const[nm,m]of Object.entries(j.m)){if(!m)continue;M[clean(nm,100)]={p:num(m.p),u:UNITS.includes(m.u)?m.u:'g',l:clean(m.l,30)}}
+  R[sid]={id:sid,n:clean(r.n),c:clean(r.c,60),p:num(r.p),s:clean(r.s,30),t:clean(r.t,50000),i:(Array.isArray(r.i)?r.i:[]).slice(0,200).map(x=>[clean(x&&x[0],100),clean(x&&x[1],30),UNITS.includes(x&&x[2])?x[2]:DEFAULT_UNIT,clean(x&&x[3],30),clean(x&&x[4],30)])}}
+ for(const[nm,m]of Object.entries(j.m)){if(!m)continue;M[clean(nm,100)]={p:num(m.p),u:UNITS.includes(m.u)?m.u:DEFAULT_UNIT,l:clean(m.l,30)}}
  j.r=R;j.m=M;if(confirm('用備份取代目前的修改？')){S=j;tab='my';save();cats();open(get(cur.id)||all()[0]||empty())}}catch(x){alert('這不是配方表備份檔')}e.target.value=''};
-$('mats').innerHTML=DATA.m.map(m=>`<option value="${esc(m[0])}">`).join('');cats();open(all()[0]||empty());
+window.__onShellContent((content,authType)=>{
+ CONTENT=content;DATA={r:content.recipes,m:content.materials};UNITS=content.units;DEFAULT_UNIT=content.defaultUnit;
+ base=new Map(DATA.r.map(r=>[r.id,r]));mats=new Map(DATA.m.map(m=>[m[0],m]));
+ const trial=authType==='trial';
+ document.getElementById('trialInfo').innerHTML=trial?content.labels.statusTrial:content.labels.statusFormal;
+ const btn=document.getElementById('enterBtn');btn.disabled=false;btn.textContent=trial?content.labels.enterTrial:content.labels.enterFormal;
+ const badge=document.getElementById('trialBadge');if(badge)badge.textContent=trial?'體驗版':'';
+ if(trial){const b=document.createElement('div');b.style.cssText='background:#fee2e2;border:2px solid #b91c1c;padding:12px;font-weight:700;text-align:center';b.textContent=content.labels.trialBanner;document.body.insertBefore(b,document.body.firstChild)}
+ $('mats').innerHTML=DATA.m.map(m=>`<option value="${esc(m[0])}">`).join('');cats();open(all()[0]||empty());
+});
 </script></body></html>
