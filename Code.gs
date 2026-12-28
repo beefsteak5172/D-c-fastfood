@@ -209,6 +209,13 @@ function signup_(body) {
     var now = new Date();
     var added = 0;
     var cancelCode = uid_().slice(0, 10).toUpperCase();
+    var prevCode = cleanText_(body.prevCancelCode, 32).toUpperCase();
+    if (prevCode) {
+      for (var pv = 1; pv < values.length; pv++) {
+        if (normContact_(values[pv][3]) === contact && values[pv][10] &&
+            String(values[pv][10]) === cancelCodeHash_(prevCode)) { cancelCode = prevCode; break; }
+      }
+    }
     dates.forEach(function (d) {
       d = String(d);
       if (existing[normContact_(contact) + '|' + d + '|' + role]) return;
@@ -249,13 +256,14 @@ function cancel_(body, deleteAll) {
     var changed = 0;
     for (var i = 1; i < values.length; i++) {
       var r = values[i];
-      if (normContact_(r[3]) !== contact) continue; // 同一人＝同聯絡方式，全部一起處理
+      if (normContact_(r[3]) !== contact) continue;
+      if (!r[10] || String(r[10]) !== cancelCodeHash_(cancelCode)) continue; // 只處理取消碼雜湊相符的列
       var dStr = r[4] instanceof Date
         ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
         : String(r[4]);
       if (deleteAll) {
         if (String(r[9] || 'active') === 'deleted' && !r[2] && !r[3]) continue;
-        // 一次刪乾淨：所有日期/角色/暱稱寫法/不同取消碼批次，個資欄全清
+        // 只刪取消碼相符列（所有日期/角色/暱稱寫法），個資欄全清
         sh.getRange(i + 1, 3).setValue('');
         sh.getRange(i + 1, 4).setValue('');
         sh.getRange(i + 1, 7).setValue('');
@@ -272,7 +280,16 @@ function cancel_(body, deleteAll) {
       changed++;
     }
     if (!changed) return jsonOut_({ ok: false, error: '找不到符合的報名，請確認暱稱和聯絡方式與報名時相同' });
-    return jsonOut_({ ok: true, changed: changed });
+    var noCode = 0;
+    if (deleteAll) {
+      for (var n = 1; n < values.length; n++) {
+        if (normContact_(values[n][3]) === contact && !values[n][10] &&
+            !(String(values[n][9] || 'active') === 'deleted' && !values[n][2] && !values[n][3])) noCode++;
+      }
+    }
+    return jsonOut_({ ok: true, changed: changed, deleted: deleteAll ? changed : 0,
+      remainingNoCode: noCode,
+      message: deleteAll ? ('已刪除 ' + changed + ' 筆。' + (noCode ? '另有 ' + noCode + ' 筆沒有取消碼，未刪除，請本人聯絡站長處理。' : '')) : '' });
   } finally {
     lock.releaseLock();
   }

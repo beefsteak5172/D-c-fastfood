@@ -161,6 +161,8 @@ th{color:var(--muted);font-size:13px}
       <label class="check"><input type="checkbox" id="agreeRules"> <span>我已閱讀並同意執行規則（必填）</span></label>
       <label class="check"><input type="checkbox" id="agreeContact"> <span>同意聯絡資料僅用於排班聯絡（必填）</span></label>
 
+      <label for="prevCancelCode">原取消碼 <span class="hint">（選填：之前報名過，填了且相符就沿用同一組碼）</span></label>
+      <input type="text" id="prevCancelCode" maxlength="32" autocomplete="off">
       <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 
       <div id="turnstileBox"></div><button class="btn submit" type="submit" id="submitBtn">送出報名</button>
@@ -274,7 +276,7 @@ $("signupForm").addEventListener("submit",function(ev){
   if(!SIGNUP_API_URL){showMsg("formMsg","報名系統部署中，目前還不能送出。開放後歡迎大家一起來！","err");return}
   var btn=$("submitBtn");btn.disabled=true;btn.textContent="送出中…";
   apiPost({action:"signup",nickname:nickname,contact:contact,dates:dates,role:role,meal:meal,portions:portions,
-           agreeRules:true,agreeContact:true,elapsedMs:Date.now()-startedAt})
+           agreeRules:true,agreeContact:true,prevCancelCode:$("prevCancelCode").value.trim(),elapsedMs:Date.now()-startedAt})
   .then(function(res){
     if(res&&res.ok){
       showMsg("formMsg","報名送出成功，謝謝你！你的取消碼是："+(res.cancelCode||"")+"，請記下來，取消或刪除個資時要用。管理者確認後，你的暱稱會出現在下方名單。聯絡方式不會公開。","ok");
@@ -338,7 +340,7 @@ function cancelAction(action){
   if(!SIGNUP_API_URL){showMsg("cancelMsg","報名系統部署中，目前還不能送出。","err");return}
   if(action==="deleteAll"&&!confirm("確定要刪除你的全部報名與個人資料嗎？刪除後無法復原。"))return;
   apiPost({action:action,nickname:nickname,contact:contact,date:date,cancelCode:cancelCode}).then(function(res){
-    if(res&&res.ok){showMsg("cancelMsg",action==="deleteAll"?"已刪除你的全部個人資料。":"已取消這一天的排班，謝謝你提前通知。","ok");loadRoster()}
+    if(res&&res.ok){showMsg("cancelMsg",action==="deleteAll"?(res.message||("已刪除 "+(res.deleted||res.changed||0)+" 筆。")):"已取消這一天的排班，謝謝你提前通知。","ok");loadRoster()}
     else showMsg("cancelMsg",(res&&res.error)||"處理失敗，請稍後再試。","err");
   }).catch(function(){showMsg("cancelMsg","處理失敗，請檢查網路後再試。","err")});
 }
