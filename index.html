@@ -663,7 +663,7 @@ let tab="menu",tapN=0,tapT;
 const tap=()=>{tapN++;clearTimeout(tapT);tapT=setTimeout(()=>tapN=0,2500);if(tapN>=5){tapN=0;openPin()}};$("#hot").onclick=tap;
 function openPin(){$("#pin").classList.add("on");$("#pinI").value="";$("#pinE").textContent="";setTimeout(()=>$("#pinI").focus(),50)}
 $("#pinNo").onclick=()=>$("#pin").classList.remove("on");
-$("#pinOk").onclick=()=>{if($("#pinI").value===String(CONFIG.pin)){$("#pin").classList.remove("on");tab="menu";R={from:ymd(new Date()),to:ymd(new Date())};renderAdmin();show("admin");if(afterPin){const f=afterPin;afterPin=null;f()}}else $("#pinE").textContent="密碼錯誤"};
+$("#pinOk").onclick=()=>{var lockUntil=+localStorage.getItem("pinLockUntil")||0;if(Date.now()<lockUntil){$("#pinE").textContent="嘗試太多次，請等 10 分鐘再試";return}if($("#pinI").value===String(CONFIG.pin)){localStorage.removeItem("pinFail");if(String(CONFIG.pin)==="0000"){var np=prompt("第一次使用請先改後台密碼（至少 4 個字，不能是 0000）");if(!np||np.length<4||np==="0000"){$("#pinE").textContent="請先改掉預設密碼 0000";return}CONFIG.pin=np;try{save()}catch(e){}}$("#pin").classList.remove("on");tab="menu";R={from:ymd(new Date()),to:ymd(new Date())};renderAdmin();show("admin");if(afterPin){const f=afterPin;afterPin=null;f()}}else{var n=(+localStorage.getItem("pinFail")||0)+1;localStorage.setItem("pinFail",n);if(n>=5){localStorage.setItem("pinLockUntil",Date.now()+600000);localStorage.removeItem("pinFail")}$("#pinE").textContent="密碼錯誤"}};
 $("#pinI").onkeydown=e=>{if(e.key==="Enter")$("#pinOk").click()};
 let afterPin=null;if(location.hash==="#admin")openPin();if(location.hash==="#staff"){afterPin=startStaff;openPin()}
 addEventListener("hashchange",()=>{if(location.hash==="#admin")openPin();if(location.hash==="#staff"){afterPin=startStaff;openPin()}});
