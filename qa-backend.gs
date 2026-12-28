@@ -179,6 +179,7 @@ function workerGate_(p) {
   var props = PropertiesService.getScriptProperties();
   var secret = props.getProperty('WORKER_SECRET');
   if (secret && p.workerSecret !== secret) return '請由網站送出。';
+  if (secret && p.workerSecret === secret) return ''; // Worker 已驗 Turnstile（token 只能驗一次，不重驗）
   var ts = props.getProperty('TURNSTILE_SECRET');
   if (ts) {
     if (!p.turnstileToken) return '請完成驗證再送出。';

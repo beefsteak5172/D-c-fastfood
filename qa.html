@@ -137,7 +137,7 @@ footer a{font-weight:700;text-decoration:none}
     <label class="f" for="pbody">你的問題</label>
     <textarea id="pbody" maxlength="1000" placeholder="寫清楚做到哪一步、材料各多少克、溫度時間、失敗狀況，師傅比較好回答。"></textarea>
     <div class="btnrow">
-      <button type="button" class="btn" id="postBtn">送出提問</button>
+      <div id="turnstileBox"></div><button type="button" class="btn" id="postBtn">送出提問</button>
       <button type="button" class="btn ghost" id="refreshBtn">重新整理討論</button>
     </div>
     <div id="qaMsg" aria-live="polite"></div>
@@ -235,6 +235,8 @@ footer a{font-weight:700;text-decoration:none}
 <script>
 /* Q&A 後端網址：部署 qa-backend.gs 後，把網頁應用程式網址（.../exec）填在這裡 */
 var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilfboPn0_5d_D5ztEUiQtJk38f_yjmBZlhOKnyK2_s1DQO5QsA/exec";
+var QA_WORKER_URL = ""; // 部署 security-worker.js 後填 https://<worker>/qa；填了就經 Worker（Turnstile+IP限速）
+var TURNSTILE_SITE_KEY = ""; // Cloudflare Turnstile site key（公開值）；填了才顯示驗證，須與後端/Worker 密鑰成對設定
 (function(){
   var listEl=document.getElementById("qaList"),statusEl=document.getElementById("qaStatus"),msgEl=document.getElementById("qaMsg");
   var clientId=localStorage.getItem("qaClientId");
@@ -243,10 +245,27 @@ var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilf
   function blocked(t){for(var i=0;i<BLOCK.length;i++)if(BLOCK[i].test(t))return true;return false}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function ago(ts){var m=Math.floor((Date.now()-ts)/60000);if(m<1)return"剛剛";if(m<60)return m+" 分鐘前";var h=Math.floor(m/60);if(h<24)return h+" 小時前";return Math.floor(h/24)+" 天前"}
+  var tsWidget=null,tsWait=null;
+  function turnstileToken(){
+    if(!TURNSTILE_SITE_KEY)return Promise.resolve("");
+    return new Promise(function(resolve){
+      function run(){
+        if(tsWidget===null){tsWidget=window.turnstile.render("#turnstileBox",{sitekey:TURNSTILE_SITE_KEY,callback:function(t){if(tsWait){var w=tsWait;tsWait=null;w(t)}},'error-callback':function(){if(tsWait){var w=tsWait;tsWait=null;w("")}}});}
+        else window.turnstile.reset(tsWidget);
+        tsWait=resolve;setTimeout(function(){if(tsWait===resolve){tsWait=null;resolve("")}},30000);
+      }
+      if(window.turnstile)run();
+      else{var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.onload=run;sc.onerror=function(){resolve("")};document.head.appendChild(sc)}
+    });
+  }
   function api(data){
-    var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])});
-    fd.append("client",clientId);
-    return fetch(QA_API_URL,{method:"POST",body:fd}).then(function(r){return r.json()});
+    var needTs=(data.action==="post"||data.action==="reply");
+    return (needTs?turnstileToken():Promise.resolve("")).then(function(token){
+      if(needTs&&TURNSTILE_SITE_KEY&&!token)throw new Error("turnstile");
+      var fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])});
+      fd.append("client",clientId);if(token)fd.append("turnstileToken",token);
+      return fetch(QA_WORKER_URL||QA_API_URL,{method:"POST",body:fd}).then(function(r){return r.json()});
+    });
   }
   function acts(id,isPost){
     return '<div class="acts">'
