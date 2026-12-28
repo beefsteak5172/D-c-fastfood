@@ -7,7 +7,7 @@
  * 使用方式（每家店在自己的試算表副本裡做一次）：
  * 1. 先領取小店帳本並「建立副本」，在副本裡點「擴充功能 → Apps Script」。
  * 2. 把這整份程式貼上，取代原本內容。
- * 3. 把下面 TOKEN 改成你自己的密碼（至少 8 個字，不要用範例值，不要告訴別人）。
+ * 3. 把下面 TOKEN 改成你自己的密碼（至少 20 個字，不要用範例值，不要告訴別人）。
  * 4. 點「部署 → 新增部署作業 → 網頁應用程式」：
  *    執行身分選「我」，誰可以存取選「所有人」，按部署並完成授權。
  * 5. 複製部署後的 /exec 網址，回到網頁版「連試算表」頁籤，
@@ -48,7 +48,7 @@ function handle_(e, body) {
 function authGate_(token) {
   // F5：Apps Script 拿不到來源 IP，無法依來源鎖定；全域鎖會讓陌生人輸錯就鎖住店家，故移除。
   // 改為正確密碼永遠放行（先比對），錯誤嘗試逐次延遲回覆，拖慢猜測且不鎖店家。
-  if (String(TOKEN).length < 8) return '店家密碼至少要 8 個字，請先在 Apps Script 改好再重新部署。';
+  if (String(TOKEN).length < 20) return '店家密碼至少要 20 個字，請先在 Apps Script 改好再重新部署。';
   if (token === TOKEN) {
     try { CacheService.getScriptCache().remove('auth_fail'); } catch (e) {}
     return '';
