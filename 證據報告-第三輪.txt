@@ -1,5 +1,0 @@
-第三輪 F3/F5/F2，未合併、未部署。本機無 git，分支 commit 待父代理以 GitHub 推送（一項一 commit）。
-F3 Code.gs/signup.html：取消/刪除只處理取消碼雜湊相符列；再次報名選填 prevCancelCode，相符沿用同碼否則發新碼；刪除回 deleted 筆數與 remainingNoCode，無碼列訊息「請本人聯絡站長」，不顯示全部已刪除。
-  測試（模擬）：壞人用受害人電話報名得 BADGUY1，刪除只刪自己1筆，受害人2筆與無碼1筆 intact；受害人用 VICTIM1 刪2筆，無碼列仍在。實機/正式後端未測試。
-F5 qr-order-backend.gs/shop-cost-backend.gs：TOKEN 至少20字，未達拒絕啟用，說明同步。語法檢查通過。未部署實測。
-F2 SECURITY-F2-部署順序.md：先部署Worker設密鑰→網頁填Worker URL與site key確認能送→最後後端設WORKER_SECRET更新部署→驗收。未部署實測。
