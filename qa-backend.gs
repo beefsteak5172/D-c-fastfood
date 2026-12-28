@@ -8,14 +8,16 @@
  *    執行身分選「我」、存取權選「所有人」→ 部署 → 複製網頁應用程式網址（.../exec）。
  * 4. 把網址填進 qa.html 裡的 QA_API_URL，重新推上 GitHub，討論區就活了。
  *
- * 功能：提問、回答、按「有幫助」、檢舉（3 次檢舉自動下架）、
+ * 功能：提問、回答、按「有幫助」、檢舉（只標記待審，由站長決定下架）、
  *       伺服器端擋連結/QR/LINE/電話/推銷字眼、只保留 3 天（每天自動清空過期）。
  * 管理員刪文：POST action=adminDelete&id=...&key=管理員密鑰
  *   （密鑰在 setup() 時自動產生，存在指令碼屬性 ADMIN_KEY，可在專案設定查看/修改）
  */
 
 var MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // 只保留 3 天
-var REPORT_HIDE_THRESHOLD = 3;            // 檢舉滿 3 次自動下架
+var REPORT_HIDE_THRESHOLD = Infinity;     // F2：檢舉只標待審，不自動下架
+var QA_CATS = ['配方問題','創業問題','弱勢與生活料理','其他問題'];
+var GLOBAL_PER_MIN = 30; // 全站每分鐘寫入上限
 var SHEET_NAME = '畚旦主廚Q&A討論區資料';
 
 // ---------- 內容過濾（伺服器端，客人改前端也擋得住） ----------
@@ -120,7 +122,6 @@ function listData_() {
   rows_(s.replies).forEach(function (r) {
     var id = r[0], postId = r[1], ts = Number(r[2]);
     if (r[5] || ts < cutoff) return;
-    if ((reportCount[id] || 0) >= REPORT_HIDE_THRESHOLD) return;
     (repliesByPost[postId] = repliesByPost[postId] || []).push({
       id: id, ts: ts, name: r[3], body: r[4],
       likes: likeCount[id] || 0, reports: reportCount[id] || 0
@@ -131,7 +132,6 @@ function listData_() {
   rows_(s.posts).forEach(function (r) {
     var id = r[0], ts = Number(r[1]);
     if (r[6] || ts < cutoff) return;
-    if ((reportCount[id] || 0) >= REPORT_HIDE_THRESHOLD) return;
     var reps = (repliesByPost[id] || []).sort(function (a, b) { return a.ts - b.ts; });
     posts.push({
       id: id, ts: ts, cat: r[2], name: r[3], title: r[4], body: r[5],
@@ -153,7 +153,7 @@ function listData_() {
 
 // ---------- 寫入 ----------
 function rateLimit_(client) {
-  if (!client) return false;
+  if (!client) return true; // F2：沒有 client 一律拒絕
   var cache = CacheService.getScriptCache();
   var key = 'rl_' + client;
   if (cache.get(key)) return true;
@@ -168,6 +168,28 @@ function markDeleted_(sh, id, deletedCol) {
   return false;
 }
 
+function globalLimit_() {
+  var cache = CacheService.getScriptCache();
+  var key = 'qa_global_' + Math.floor(Date.now() / 60000);
+  var n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 70);
+  return n > GLOBAL_PER_MIN;
+}
+function workerGate_(p) {
+  var props = PropertiesService.getScriptProperties();
+  var secret = props.getProperty('WORKER_SECRET');
+  if (secret && p.workerSecret !== secret) return '請由網站送出。';
+  var ts = props.getProperty('TURNSTILE_SECRET');
+  if (ts) {
+    if (!p.turnstileToken) return '請完成驗證再送出。';
+    try {
+      var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'post', payload: { secret: ts, response: String(p.turnstileToken) }, muteHttpExceptions: true });
+      if (!JSON.parse(res.getContentText()).success) return '驗證未通過，請再試一次。';
+    } catch (e) { return '驗證服務忙碌，請稍後再試。'; }
+  }
+  return '';
+}
 function doGet(e) {
   return json_(listData_());
 }
@@ -182,17 +204,20 @@ function doPost(e) {
     var client = cleanText(p.client, 64);
 
     if (action === 'post' || action === 'reply') {
+      var gate = workerGate_(p); if (gate) return json_({ ok: false, error: gate });
+      if (!client) return json_({ ok: false, error: '資料不完整。' });
+      if (globalLimit_()) return json_({ ok: false, error: '現在送出的人很多，請等一分鐘再試。' });
       if (rateLimit_(client)) return json_({ ok: false, error: '送太快了，請等 20 秒再送。' });
       var name = cleanText(p.name, 20) || '熱心朋友';
       var body = cleanText(p.body, 1000);
       if (!body) return json_({ ok: false, error: '內容不能空白。' });
-      if (findBlock(name + ' ' + body + ' ' + (p.title || ''))) {
+      if (findBlock(name + ' ' + body + ' ' + (p.title || '') + ' ' + (p.cat || ''))) {
         return json_({ ok: false, error: '內容含有連結、LINE、電話或推銷字眼，討論區只能用文字討論喔。' });
       }
       if (action === 'post') {
         var title = cleanText(p.title, 80);
         if (!title) return json_({ ok: false, error: '請填菜名或主題。' });
-        var cat = cleanText(p.cat, 20) || '其他問題';
+        var cat = cleanText(p.cat, 20); if (QA_CATS.indexOf(cat) < 0) cat = '其他問題';
         s.posts.appendRow([uid_(), Date.now(), cat, name, title, body, '']);
       } else {
         var postId = cleanText(p.postId, 32);
@@ -215,7 +240,7 @@ function doPost(e) {
       if (!rid || !client) return json_({ ok: false, error: '資料不完整。' });
       var rdup = rows_(s.reports).some(function (r) { return r[1] === rid && r[4] === client; });
       if (!rdup) s.reports.appendRow([uid_(), rid, Date.now(), cleanText(p.reason, 100), client]);
-      return json_({ ok: true, message: '謝謝你的檢舉，保護自己也保護別人。檢舉滿 3 次會自動下架。' });
+      return json_({ ok: true, message: '謝謝你的檢舉，保護自己也保護別人。我們會查看處理。' });
     }
 
     if (action === 'adminDelete') {

@@ -122,7 +122,7 @@ footer a{font-weight:700;text-decoration:none}
 
   <h3 class="sec-title">💬 討論區（提問與回答）</h3>
   <section class="box">
-    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">直接在下面提問，專業師傅與熱心朋友會在這裡回答。只能用文字，<b>不能貼連結、QR Code，不能留 LINE 或電話，不能推銷</b>，系統會自動擋下。看到推銷請按「檢舉」，檢舉滿 3 次自動下架。熱門問題會置頂。討論只保留 3 天，每 3 天清空一次。</p>
+    <p style="margin:0 0 6px;color:#5b4632;font-size:15px">直接在下面提問，專業師傅與熱心朋友會在這裡回答。只能用文字，<b>不能貼連結、QR Code，不能留 LINE 或電話，不能推銷</b>，系統會自動擋下。看到推銷請按「檢舉」，檢舉後由我們查看處理。熱門問題會置頂。討論只保留 3 天，每 3 天清空一次。</p>
     <label class="f" for="pname">你的稱呼（可不填）</label>
     <input type="text" id="pname" maxlength="20" placeholder="例如：想開早餐店的阿明">
     <label class="f" for="pcat">問題類別</label>
@@ -308,7 +308,7 @@ var QA_API_URL = "https://script.google.com/macros/s/AKfycbyDObcSKHcKQBzT_eirilf
     var t=ev.target;
     if(t.dataset.like){send({action:"like",targetId:t.dataset.like},"謝謝你的鼓勵 ❤")}
     else if(t.dataset.report){
-      if(confirm("檢舉這則內容？檢舉滿 3 次會自動下架。保護自己，也保護別人。"))
+      if(confirm("檢舉這則內容？我們會查看處理。保護自己，也保護別人。"))
         send({action:"report",targetId:t.dataset.report,reason:"客人檢舉"},"謝謝你的檢舉，保護自己也保護別人。");
     }
     else if(t.dataset.replyToggle){
