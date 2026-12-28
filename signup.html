@@ -161,9 +161,11 @@ th{color:var(--muted);font-size:13px}
       <label class="check"><input type="checkbox" id="agreeRules"> <span>我已閱讀並同意執行規則（必填）</span></label>
       <label class="check"><input type="checkbox" id="agreeContact"> <span>同意聯絡資料僅用於排班聯絡（必填）</span></label>
 
+      <label for="prevCancelCode">原取消碼 <span class="hint">（選填：之前報名過，填了且相符就沿用同一組碼）</span></label>
+      <input type="text" id="prevCancelCode" maxlength="32" autocomplete="off">
       <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <button class="btn submit" type="submit" id="submitBtn">送出報名</button>
+      <div id="turnstileBox"></div><button class="btn submit" type="submit" id="submitBtn">送出報名</button>
       <div class="msg" id="formMsg" role="status"></div>
     </form>
   </section>
@@ -184,15 +186,17 @@ th{color:var(--muted);font-size:13px}
 
   <section class="card" aria-label="取消報名與刪除個資">
     <h2>取消報名／刪除個資</h2>
-    <p>臨時不能來，請至少前一天取消，由候補接手。用報名時的暱稱和聯絡方式即可取消；想刪除全部個人資料，也可以一次刪完。</p>
+    <p>臨時不能來，請至少前一天取消，由候補接手。用報名時的暱稱、聯絡方式和取消碼取消；想刪除全部個人資料，也可以一次刪完。</p>
     <label for="cancelNickname">暱稱</label>
     <input type="text" id="cancelNickname" maxlength="30">
     <label for="cancelContact">聯絡電話或 LINE</label>
     <input type="text" id="cancelContact" maxlength="60">
+    <label for="cancelCode">取消碼（報名成功時給你的那一組）</label>
+    <input type="text" id="cancelCode" maxlength="32" autocomplete="off">
     <label for="cancelDate">要取消的日期 <span class="hint">（刪除全部個資時不用填）</span></label>
     <input type="date" id="cancelDate" min="2027-03-01">
     <div class="sharebar">
-      <button class="btn ghost" type="button" id="cancelBtn">取消這一天</button>
+      <div id="turnstileBox2"></div><button class="btn ghost" type="button" id="cancelBtn">取消這一天</button>
       <button class="btn ghost" type="button" id="deleteBtn">刪除我的全部個資</button>
     </div>
     <div class="msg" id="cancelMsg" role="status"></div>
@@ -206,6 +210,8 @@ th{color:var(--muted);font-size:13px}
 <script>
 // 後端部署後，把 Google Apps Script 網頁應用程式網址（.../exec）填在這裡。
 var SIGNUP_API_URL = "https://script.google.com/macros/s/AKfycbw5Wsbgz1M1xhv-dx3nlug_l7KVP8ACOhNd4KrdMtMcVHCCNSV1-oj3W5WhCJapu4zBcw/exec";
+var SIGNUP_WORKER_URL = ""; // 部署 security-worker.js 後填 https://<worker>/signup
+var TURNSTILE_SITE_KEY = ""; // 與後端/Worker 密鑰成對設定，填了才顯示驗證
 var startedAt = Date.now();
 var dates = [];
 
@@ -235,9 +241,27 @@ renderChips();
 
 if(!SIGNUP_API_URL){$("backendNote").hidden=false}
 
+var tsWidgets={},tsWait=null;
+function turnstileToken(boxId){
+  if(!TURNSTILE_SITE_KEY)return Promise.resolve("");
+  return new Promise(function(resolve){
+    function run(){
+      if(!tsWidgets[boxId]){tsWidgets[boxId]=window.turnstile.render("#"+boxId,{sitekey:TURNSTILE_SITE_KEY,callback:function(t){if(tsWait){var w=tsWait;tsWait=null;w(t)}},'error-callback':function(){if(tsWait){var w=tsWait;tsWait=null;w("")}}});}
+      else window.turnstile.reset(tsWidgets[boxId]);
+      tsWait=resolve;setTimeout(function(){if(tsWait===resolve){tsWait=null;resolve("")}},30000);
+    }
+    if(window.turnstile)run();
+    else{var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.onload=run;sc.onerror=function(){resolve("")};document.head.appendChild(sc)}
+  });
+}
 function apiPost(payload){
-  return fetch(SIGNUP_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-    .then(function(r){return r.json()});
+  var boxId=(payload.action==="signup")?"turnstileBox":"turnstileBox2";
+  return turnstileToken(boxId).then(function(token){
+    if(TURNSTILE_SITE_KEY&&!token)return{ok:false,error:"請完成驗證再送出"};
+    if(token)payload.turnstileToken=token;
+    return fetch(SIGNUP_WORKER_URL||SIGNUP_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json()});
+  });
 }
 
 $("signupForm").addEventListener("submit",function(ev){
@@ -252,10 +276,10 @@ $("signupForm").addEventListener("submit",function(ev){
   if(!SIGNUP_API_URL){showMsg("formMsg","報名系統部署中，目前還不能送出。開放後歡迎大家一起來！","err");return}
   var btn=$("submitBtn");btn.disabled=true;btn.textContent="送出中…";
   apiPost({action:"signup",nickname:nickname,contact:contact,dates:dates,role:role,meal:meal,portions:portions,
-           agreeRules:true,agreeContact:true,elapsedMs:Date.now()-startedAt})
+           agreeRules:true,agreeContact:true,prevCancelCode:$("prevCancelCode").value.trim(),elapsedMs:Date.now()-startedAt})
   .then(function(res){
     if(res&&res.ok){
-      showMsg("formMsg","報名送出成功，謝謝你！管理者確認後，你的暱稱會出現在下方名單。聯絡方式不會公開。","ok");
+      showMsg("formMsg","報名送出成功，謝謝你！你的取消碼是："+(res.cancelCode||"")+"，請記下來，取消或刪除個資時要用。管理者確認後，你的暱稱會出現在下方名單。聯絡方式不會公開。","ok");
       dates=[];renderChips();loadRoster();
     }else{
       showMsg("formMsg",(res&&res.error)||"送出失敗，請稍後再試。","err");
@@ -310,13 +334,13 @@ $("reloadRoster").onclick=loadRoster;
 loadRoster();
 
 function cancelAction(action){
-  var nickname=$("cancelNickname").value.trim(), contact=$("cancelContact").value.trim(), date=$("cancelDate").value;
-  if(!nickname||!contact){showMsg("cancelMsg","請填暱稱和聯絡方式。","err");return}
+  var nickname=$("cancelNickname").value.trim(), contact=$("cancelContact").value.trim(), date=$("cancelDate").value, cancelCode=$("cancelCode").value.trim();
+  if(!nickname||!contact||!cancelCode){showMsg("cancelMsg","請填暱稱、聯絡方式和取消碼。","err");return}
   if(action==="cancel"&&!date){showMsg("cancelMsg","請選要取消的日期。","err");return}
   if(!SIGNUP_API_URL){showMsg("cancelMsg","報名系統部署中，目前還不能送出。","err");return}
   if(action==="deleteAll"&&!confirm("確定要刪除你的全部報名與個人資料嗎？刪除後無法復原。"))return;
-  apiPost({action:action,nickname:nickname,contact:contact,date:date}).then(function(res){
-    if(res&&res.ok){showMsg("cancelMsg",action==="deleteAll"?"已刪除你的全部個人資料。":"已取消這一天的排班，謝謝你提前通知。","ok");loadRoster()}
+  apiPost({action:action,nickname:nickname,contact:contact,date:date,cancelCode:cancelCode}).then(function(res){
+    if(res&&res.ok){showMsg("cancelMsg",action==="deleteAll"?(res.message||("已刪除 "+(res.deleted||res.changed||0)+" 筆。")):"已取消這一天的排班，謝謝你提前通知。","ok");loadRoster()}
     else showMsg("cancelMsg",(res&&res.error)||"處理失敗，請稍後再試。","err");
   }).catch(function(){showMsg("cancelMsg","處理失敗，請檢查網路後再試。","err")});
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW"><head><!-- abei-force-fullscreen-v3-head --><style id="abeiFsLockStyle">html.abei-fs-locked body{visibility:hidden!important}html.abei-fs-locked #abeiFsGate{visibility:visible!important}</style><script>(function(){var el=document.documentElement;var req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&document.fullscreenEnabled!==false&&!(document.fullscreenElement||document.webkitFullscreenElement)){el.classList.add("abei-fs-locked")}})();</script><!-- /abei-force-fullscreen-v3-head --><meta charset="UTF-8">
+<html lang="zh-TW"><head><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com"><!-- abei-force-fullscreen-v3-head --><style id="abeiFsLockStyle">html.abei-fs-locked body{visibility:hidden!important}html.abei-fs-locked #abeiFsGate{visibility:visible!important}</style><script>(function(){var el=document.documentElement;var req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&document.fullscreenEnabled!==false&&!(document.fullscreenElement||document.webkitFullscreenElement)){el.classList.add("abei-fs-locked")}})();</script><!-- /abei-force-fullscreen-v3-head --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0b0a">
 <title>店家｜總看板</title>
@@ -191,7 +191,7 @@ function cls(o){
 function ageMin(o){return Math.max(0,Math.floor((Date.now()-Date.parse(o.createdAt))/60000))}
 function card(o,c){
   var no=String(o.orderNo||'').split('-').pop(),a=ageMin(o),late=(c==='wait'||c==='prep')&&a>=15;
-  var items=(o.lines||[]).map(function(l){return esc(l.name)+' ×'+l.qty+((l.detail&&l.detail.length)?' <i>'+esc(l.detail.join('、'))+'</i>':'')}).join('<br>');
+  var items=(o.lines||[]).map(function(l){var q=l.qty,bad=!(Number.isInteger(Number(q))&&Number(q)>=1&&Number(q)<=99);return esc(l.name)+' ×'+esc(String(q==null?'':q))+(bad?' <b style="color:#b91c1c">⚠異常數量，請人工確認</b>':'')+((l.detail&&l.detail.length)?' <i>'+esc(l.detail.join('、'))+'</i>':'')}).join('<br>');
   var h='<div class="card'+(late?' late':'')+'"><div class="h"><span class="no">#'+esc(no)+'</span><span class="ty">'+typeTxt(o)+'</span></div>'
    +'<div class="meta">'+esc(o.name||'')+(o.pickup&&typeOf(o)!=='dine'?'・取餐 '+esc(o.pickup):'')+(o.courierCompany?'・'+esc(o.courierCompany):'')+'</div>'
    +'<div class="it">'+items+'</div>'+(o.note?'<div class="note">備註：'+esc(o.note)+'</div>':'')

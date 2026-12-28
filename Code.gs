@@ -37,7 +37,7 @@ function safeCell_(s) {
   return s;
 }
 function normContact_(s) {
-  return cleanText_(s, 60).toLowerCase().replace(/[\s\-()]/g, '');
+  return cleanText_(s, 60).toLowerCase().replace(/^'/, '').replace(/[\s\-()]/g, '');
 }
 function validDate_(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -51,7 +51,7 @@ function uid_() {
 }
 
 // ---------- 試算表 ----------
-var HEADERS = ['id', '報名時間', '暱稱', '聯絡方式(不公開)', '日期', '角色', '預計餐點', '預計份數', '公開核准', '狀態'];
+var HEADERS = ['id', '報名時間', '暱稱', '聯絡方式(不公開)', '日期', '角色', '預計餐點', '預計份數', '公開核准', '狀態', '取消碼雜湊(不公開)'];
 function getBook_() {
   var props = PropertiesService.getScriptProperties();
   var id = props.getProperty('SIGNUP_SHEET_ID');
@@ -71,7 +71,9 @@ function getSheet_() {
     sh.setFrozenRows(1);
     // 公開核准欄（I）設為核取方塊
     sh.getRange('I2:I1000').insertCheckboxes();
+    sh.getRange('D2:D1000').setNumberFormat('@'); // F4 聯絡方式純文字，保留開頭 0
   }
+  try { sh.getRange('D2:D1000').setNumberFormat('@'); } catch (e) {}
   return sh;
 }
 
@@ -96,10 +98,10 @@ function doGet(e) {
       var r = values[i];
       var status = String(r[9] || 'active');
       if (status === 'cancelled' || status === 'deleted') continue;
-      var contactKey = normContact_(r[3]);
-      if (contactKey) people[contactKey] = true;
       var approved = (r[8] === true || String(r[8]).toUpperCase() === 'TRUE');
       if (!approved) continue;
+      var contactKey = normContact_(r[3]);
+      if (contactKey) people[contactKey] = true; // F3：累積只算已核准
       var dateStr = r[4] instanceof Date
         ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
         : String(r[4]);
@@ -134,9 +136,35 @@ function doPost(e) {
   }
 }
 
+function cancelCodeHash_(code) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(code), Utilities.Charset.UTF_8);
+  return bytes.map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+function globalLimit_() {
+  var cache = CacheService.getScriptCache();
+  var key = 'signup_global_' + Math.floor(Date.now() / 60000);
+  var n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 70);
+  return n > 30;
+}
+function turnstileGate_(body) {
+  var ws = PropertiesService.getScriptProperties().getProperty('WORKER_SECRET');
+  if (ws && body.workerSecret !== ws) return '請由網站送出';
+  if (ws && body.workerSecret === ws) return ''; // Worker 已驗 Turnstile（token 只能驗一次，不重驗）
+  var ts = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!ts) return '';
+  if (!body.turnstileToken) return '請完成驗證再送出';
+  try {
+    var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post', payload: { secret: ts, response: String(body.turnstileToken) }, muteHttpExceptions: true });
+    return JSON.parse(res.getContentText()).success ? '' : '驗證未通過，請再試一次';
+  } catch (e) { return '驗證服務忙碌，請稍後再試'; }
+}
 function signup_(body) {
   // 防垃圾：蜜罐 + 填太快
   if (body.website) return jsonOut_({ ok: true }); // 機器人，假裝成功不寫入
+  var gate = turnstileGate_(body); if (gate) return jsonOut_({ ok: false, error: gate });
+  if (globalLimit_()) return jsonOut_({ ok: false, error: '現在報名的人很多，請等一分鐘再試' });
   if (body.elapsedMs != null && Number(body.elapsedMs) < 3000) {
     return jsonOut_({ ok: false, error: '送出太快了，請確認內容後再送一次' });
   }
@@ -180,27 +208,37 @@ function signup_(body) {
     }
     var now = new Date();
     var added = 0;
+    var cancelCode = uid_().slice(0, 10).toUpperCase();
+    var prevCode = cleanText_(body.prevCancelCode, 32).toUpperCase();
+    if (prevCode) {
+      for (var pv = 1; pv < values.length; pv++) {
+        if (normContact_(values[pv][3]) === contact && values[pv][10] &&
+            String(values[pv][10]) === cancelCodeHash_(prevCode)) { cancelCode = prevCode; break; }
+      }
+    }
     dates.forEach(function (d) {
       d = String(d);
       if (existing[normContact_(contact) + '|' + d + '|' + role]) return;
       sh.appendRow([
-        uid_(), now, safeCell_(nickname), safeCell_(contact), d,
-        role, safeCell_(meal), portions, false, 'active'
+        uid_(), now, safeCell_(nickname), "'" + safeCell_(contact), d, // F4 純文字前綴
+        role, safeCell_(meal), portions, false, 'active', cancelCodeHash_(cancelCode)
       ]);
       added++;
     });
     if (!added) return jsonOut_({ ok: false, error: '這些日期你已經報名過了，不用重複送' });
-    return jsonOut_({ ok: true, added: added });
+    return jsonOut_({ ok: true, added: added, cancelCode: cancelCode });
   } finally {
     lock.releaseLock();
   }
 }
 
 function cancel_(body, deleteAll) {
+  var gate = turnstileGate_(body); if (gate) return jsonOut_({ ok: false, error: gate });
   var nickname = cleanText_(body.nickname, 30);
   var contact = normContact_(body.contact);
   var date = String(body.date || '');
-  if (!nickname || !contact) return jsonOut_({ ok: false, error: '請填暱稱和聯絡方式' });
+  var cancelCode = cleanText_(body.cancelCode, 32).toUpperCase();
+  if (!nickname || !contact || !cancelCode) return jsonOut_({ ok: false, error: '請填暱稱、聯絡方式和報名時給你的取消碼' });
   if (!deleteAll && !validDate_(date)) return jsonOut_({ ok: false, error: '請選要取消的日期' });
 
   var lock = LockService.getScriptLock();
@@ -208,30 +246,50 @@ function cancel_(body, deleteAll) {
   try {
     var sh = getSheet_();
     var values = sh.getDataRange().getValues();
+    // 先驗證：取消碼須對上同聯絡方式任一筆（舊報名無取消碼不放行，待站長選方案，見 SECURITY-F3.md）
+    var verified = false;
+    for (var v = 1; v < values.length; v++) {
+      if (normContact_(values[v][3]) === contact && values[v][10] &&
+          String(values[v][10]) === cancelCodeHash_(cancelCode)) { verified = true; break; }
+    }
+    if (!verified) return jsonOut_({ ok: false, error: '找不到符合的報名，請確認暱稱、聯絡方式和取消碼與報名時相同' });
     var changed = 0;
     for (var i = 1; i < values.length; i++) {
       var r = values[i];
-      if (String(r[9] || 'active') !== 'active') continue;
       if (normContact_(r[3]) !== contact) continue;
-      if (String(r[2]) !== nickname) continue;
+      if (!r[10] || String(r[10]) !== cancelCodeHash_(cancelCode)) continue; // 只處理取消碼雜湊相符的列
       var dStr = r[4] instanceof Date
         ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
         : String(r[4]);
-      if (!deleteAll && dStr !== date) continue;
       if (deleteAll) {
-        // 刪除個資：清空暱稱與聯絡方式，標記 deleted
+        if (String(r[9] || 'active') === 'deleted' && !r[2] && !r[3]) continue;
+        // 只刪取消碼相符列（所有日期/角色/暱稱寫法），個資欄全清
         sh.getRange(i + 1, 3).setValue('');
         sh.getRange(i + 1, 4).setValue('');
+        sh.getRange(i + 1, 7).setValue('');
         sh.getRange(i + 1, 9).setValue(false);
         sh.getRange(i + 1, 10).setValue('deleted');
+        sh.getRange(i + 1, 11).setValue('');
       } else {
+        if (String(r[9] || 'active') !== 'active') continue;
+        if (String(r[2]) !== nickname) continue;
+        if (dStr !== date) continue;
         sh.getRange(i + 1, 9).setValue(false);
         sh.getRange(i + 1, 10).setValue('cancelled');
       }
       changed++;
     }
     if (!changed) return jsonOut_({ ok: false, error: '找不到符合的報名，請確認暱稱和聯絡方式與報名時相同' });
-    return jsonOut_({ ok: true, changed: changed });
+    var noCode = 0;
+    if (deleteAll) {
+      for (var n = 1; n < values.length; n++) {
+        if (normContact_(values[n][3]) === contact && !values[n][10] &&
+            !(String(values[n][9] || 'active') === 'deleted' && !values[n][2] && !values[n][3])) noCode++;
+      }
+    }
+    return jsonOut_({ ok: true, changed: changed, deleted: deleteAll ? changed : 0,
+      remainingNoCode: noCode,
+      message: deleteAll ? ('已刪除 ' + changed + ' 筆。' + (noCode ? '另有 ' + noCode + ' 筆沒有取消碼，未刪除，請本人聯絡站長處理。' : '')) : '' });
   } finally {
     lock.releaseLock();
   }
