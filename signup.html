@@ -163,7 +163,7 @@ th{color:var(--muted);font-size:13px}
 
       <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <button class="btn submit" type="submit" id="submitBtn">送出報名</button>
+      <div id="turnstileBox"></div><button class="btn submit" type="submit" id="submitBtn">送出報名</button>
       <div class="msg" id="formMsg" role="status"></div>
     </form>
   </section>
@@ -194,7 +194,7 @@ th{color:var(--muted);font-size:13px}
     <label for="cancelDate">要取消的日期 <span class="hint">（刪除全部個資時不用填）</span></label>
     <input type="date" id="cancelDate" min="2027-03-01">
     <div class="sharebar">
-      <button class="btn ghost" type="button" id="cancelBtn">取消這一天</button>
+      <div id="turnstileBox2"></div><button class="btn ghost" type="button" id="cancelBtn">取消這一天</button>
       <button class="btn ghost" type="button" id="deleteBtn">刪除我的全部個資</button>
     </div>
     <div class="msg" id="cancelMsg" role="status"></div>
@@ -208,6 +208,8 @@ th{color:var(--muted);font-size:13px}
 <script>
 // 後端部署後，把 Google Apps Script 網頁應用程式網址（.../exec）填在這裡。
 var SIGNUP_API_URL = "https://script.google.com/macros/s/AKfycbw5Wsbgz1M1xhv-dx3nlug_l7KVP8ACOhNd4KrdMtMcVHCCNSV1-oj3W5WhCJapu4zBcw/exec";
+var SIGNUP_WORKER_URL = ""; // 部署 security-worker.js 後填 https://<worker>/signup
+var TURNSTILE_SITE_KEY = ""; // 與後端/Worker 密鑰成對設定，填了才顯示驗證
 var startedAt = Date.now();
 var dates = [];
 
@@ -237,9 +239,27 @@ renderChips();
 
 if(!SIGNUP_API_URL){$("backendNote").hidden=false}
 
+var tsWidgets={},tsWait=null;
+function turnstileToken(boxId){
+  if(!TURNSTILE_SITE_KEY)return Promise.resolve("");
+  return new Promise(function(resolve){
+    function run(){
+      if(!tsWidgets[boxId]){tsWidgets[boxId]=window.turnstile.render("#"+boxId,{sitekey:TURNSTILE_SITE_KEY,callback:function(t){if(tsWait){var w=tsWait;tsWait=null;w(t)}},'error-callback':function(){if(tsWait){var w=tsWait;tsWait=null;w("")}}});}
+      else window.turnstile.reset(tsWidgets[boxId]);
+      tsWait=resolve;setTimeout(function(){if(tsWait===resolve){tsWait=null;resolve("")}},30000);
+    }
+    if(window.turnstile)run();
+    else{var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.onload=run;sc.onerror=function(){resolve("")};document.head.appendChild(sc)}
+  });
+}
 function apiPost(payload){
-  return fetch(SIGNUP_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-    .then(function(r){return r.json()});
+  var boxId=(payload.action==="signup")?"turnstileBox":"turnstileBox2";
+  return turnstileToken(boxId).then(function(token){
+    if(TURNSTILE_SITE_KEY&&!token)return{ok:false,error:"請完成驗證再送出"};
+    if(token)payload.turnstileToken=token;
+    return fetch(SIGNUP_WORKER_URL||SIGNUP_API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json()});
+  });
 }
 
 $("signupForm").addEventListener("submit",function(ev){

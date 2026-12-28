@@ -34,6 +34,13 @@ export default{async fetch(req,env){
     const r=await fetch(env.QA_GAS_URL,{method:'POST',body:fd});
     return new Response(await r.text(),{status:r.status,headers:{'Content-Type':'application/json;charset=utf-8','Access-Control-Allow-Origin':'https://beefsteak5172.github.io'}});
   }
-  // F3 signup 路由在下一 commit 補上
+  if(url.pathname==='/signup'){
+    if(!rateOk(req,'signup',20))return json({ok:false,error:'送太快了，請等一分鐘再試'},429);
+    const body=await req.json().catch(()=>null);if(!body)return json({ok:false,error:'資料格式錯誤'},400);
+    if(!(await verifyTurnstile(env,String(body.turnstileToken||''),req)))return json({ok:false,error:'請完成驗證再送出'},403);
+    delete body.turnstileToken;body.workerSecret=env.WORKER_SECRET||'';
+    const r=await fetch(env.SIGNUP_GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    return new Response(await r.text(),{status:r.status,headers:{'Content-Type':'application/json;charset=utf-8','Access-Control-Allow-Origin':'https://beefsteak5172.github.io'}});
+  }
   return json({ok:false,error:'找不到路徑'},404);
 }};

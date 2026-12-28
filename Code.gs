@@ -148,6 +148,9 @@ function globalLimit_() {
   return n > 30;
 }
 function turnstileGate_(body) {
+  var ws = PropertiesService.getScriptProperties().getProperty('WORKER_SECRET');
+  if (ws && body.workerSecret !== ws) return '請由網站送出';
+  if (ws && body.workerSecret === ws) return ''; // Worker 已驗 Turnstile（token 只能驗一次，不重驗）
   var ts = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
   if (!ts) return '';
   if (!body.turnstileToken) return '請完成驗證再送出';
@@ -223,6 +226,7 @@ function signup_(body) {
 }
 
 function cancel_(body, deleteAll) {
+  var gate = turnstileGate_(body); if (gate) return jsonOut_({ ok: false, error: gate });
   var nickname = cleanText_(body.nickname, 30);
   var contact = normContact_(body.contact);
   var date = String(body.date || '');
@@ -235,24 +239,33 @@ function cancel_(body, deleteAll) {
   try {
     var sh = getSheet_();
     var values = sh.getDataRange().getValues();
+    // 先驗證：取消碼須對上同聯絡方式任一筆（舊報名無取消碼不放行，待站長選方案，見 SECURITY-F3.md）
+    var verified = false;
+    for (var v = 1; v < values.length; v++) {
+      if (normContact_(values[v][3]) === contact && values[v][10] &&
+          String(values[v][10]) === cancelCodeHash_(cancelCode)) { verified = true; break; }
+    }
+    if (!verified) return jsonOut_({ ok: false, error: '找不到符合的報名，請確認暱稱、聯絡方式和取消碼與報名時相同' });
     var changed = 0;
     for (var i = 1; i < values.length; i++) {
       var r = values[i];
-      if (String(r[9] || 'active') !== 'active') continue;
-      if (normContact_(r[3]) !== contact) continue;
-      if (String(r[2]) !== nickname) continue;
-      if (!r[10] || String(r[10]) !== cancelCodeHash_(cancelCode)) continue; // F3：舊報名無取消碼不放行，待站長選方案
+      if (normContact_(r[3]) !== contact) continue; // 同一人＝同聯絡方式，全部一起處理
       var dStr = r[4] instanceof Date
         ? Utilities.formatDate(r[4], 'Asia/Taipei', 'yyyy-MM-dd')
         : String(r[4]);
-      if (!deleteAll && dStr !== date) continue;
       if (deleteAll) {
-        // 刪除個資：清空暱稱與聯絡方式，標記 deleted
+        if (String(r[9] || 'active') === 'deleted' && !r[2] && !r[3]) continue;
+        // 一次刪乾淨：所有日期/角色/暱稱寫法/不同取消碼批次，個資欄全清
         sh.getRange(i + 1, 3).setValue('');
         sh.getRange(i + 1, 4).setValue('');
+        sh.getRange(i + 1, 7).setValue('');
         sh.getRange(i + 1, 9).setValue(false);
         sh.getRange(i + 1, 10).setValue('deleted');
+        sh.getRange(i + 1, 11).setValue('');
       } else {
+        if (String(r[9] || 'active') !== 'active') continue;
+        if (String(r[2]) !== nickname) continue;
+        if (dStr !== date) continue;
         sh.getRange(i + 1, 9).setValue(false);
         sh.getRange(i + 1, 10).setValue('cancelled');
       }
