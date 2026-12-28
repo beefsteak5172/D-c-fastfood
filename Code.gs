@@ -37,7 +37,7 @@ function safeCell_(s) {
   return s;
 }
 function normContact_(s) {
-  return cleanText_(s, 60).toLowerCase().replace(/[\s\-()]/g, '');
+  return cleanText_(s, 60).toLowerCase().replace(/^'/, '').replace(/[\s\-()]/g, '');
 }
 function validDate_(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -71,7 +71,9 @@ function getSheet_() {
     sh.setFrozenRows(1);
     // 公開核准欄（I）設為核取方塊
     sh.getRange('I2:I1000').insertCheckboxes();
+    sh.getRange('D2:D1000').setNumberFormat('@'); // F4 聯絡方式純文字，保留開頭 0
   }
+  try { sh.getRange('D2:D1000').setNumberFormat('@'); } catch (e) {}
   return sh;
 }
 
@@ -208,7 +210,7 @@ function signup_(body) {
       d = String(d);
       if (existing[normContact_(contact) + '|' + d + '|' + role]) return;
       sh.appendRow([
-        uid_(), now, safeCell_(nickname), safeCell_(contact), d,
+        uid_(), now, safeCell_(nickname), "'" + safeCell_(contact), d, // F4 純文字前綴
         role, safeCell_(meal), portions, false, 'active', cancelCodeHash_(cancelCode)
       ]);
       added++;
