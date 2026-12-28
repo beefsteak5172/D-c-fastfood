@@ -42,7 +42,7 @@ function handle_(e, body) {
     if (action === 'order') return out_(placeOrder_(body || {}));
     // 以下都要店家密碼
     var token = (body && body.token) || p.token || '';
-    if (token !== TOKEN) return out_({ ok: false, error: '密碼不對，請確認網頁與 Apps Script 的密碼相同。' });
+    var authErr = authGate_(token); if (authErr) return out_({ ok: false, error: authErr });
     if (action === 'adminLoad') return out_({ ok: true, shop: shop_(), menu: menu_(false) });
     if (action === 'saveMenu') { saveMenu_(body || {}); return out_({ ok: true, shop: shop_(), menu: menu_(false) }); }
     if (action === 'orders') return out_({ ok: true, orders: orders_() });
@@ -56,10 +56,30 @@ function handle_(e, body) {
       return out_({ ok: true, updated: new Date().toISOString() });
     }
     if (action === 'load') return out_({ ok: true, data: loadLedger_() });
-    return out_({ ok: false, error: '不認識的動作：' + action });
+    return out_({ ok: false, error: '不認識的動作。' });
   } catch (err) {
-    return out_({ ok: false, error: String(err && err.message || err) });
+    return out_({ ok: false, error: '處理失敗，請稍後再試。' });
   }
+}
+
+function authGate_(token) {
+  var cache = CacheService.getScriptCache();
+  if (cache.get('auth_lock')) return '嘗試太多次，請等 10 分鐘再試。';
+  if (String(TOKEN).length < 8) return '店家密碼至少要 8 個字，請先在 Apps Script 改好再重新部署。';
+  if (token !== TOKEN) {
+    var n = Number(cache.get('auth_fail') || 0) + 1;
+    cache.put('auth_fail', String(n), 600);
+    if (n >= 5) cache.put('auth_lock', '1', 600);
+    return '密碼不對，請確認網頁與 Apps Script 的密碼相同。';
+  }
+  cache.remove('auth_fail');
+  return '';
+}
+function rateKey_(key, limit, secs) {
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), secs);
+  return n > limit;
 }
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -157,6 +177,9 @@ function saveMenu_(body) {
 function placeOrder_(body) {
   var shop = shop_();
   if (!shop.open) return { ok: false, error: '店家目前暫停接受點餐，請直接向店員點餐。' };
+  var minKey = Math.floor(Date.now() / 60000);
+  if (rateKey_('order_all_' + minKey, 30, 70)) return { ok: false, error: '現在訂單很多，請等一分鐘再送。' };
+  if (rateKey_('order_table_' + clean_(body.table || body.name, 30) + '_' + minKey, 3, 70)) return { ok: false, error: '送太快了，請等一分鐘再送。' };
   var items = Array.isArray(body.items) ? body.items : [];
   if (!items.length || items.length > 50) return { ok: false, error: '訂單品項不正確，請重新選擇。' };
   var menuMap = {};
