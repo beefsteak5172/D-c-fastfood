@@ -127,7 +127,7 @@ var trialMode=qs.get("trial")==="1"||qs.get("demo")==="1"||!!tt;
 try{
   if(t&&!trialMode)localStorage.setItem("abei-claim-token-"+TOOL,t);
   else if(!trialMode)t=localStorage.getItem("abei-claim-token-"+TOOL)||"";
-  if(tt)sessionStorage.setItem("abei-trial-token-"+TOOL,tt);
+  sessionStorage.removeItem("abei-trial-token-"+TOOL);/* 體驗憑證不存裝置 */
 }catch(e){}
 try{
   if(qs.get("t")||qs.get("tt")||qs.get("tc")){
@@ -137,6 +137,7 @@ try{
 }catch(e){}
 var token=trialMode?tt:t;
 var callbacks=[],content=null,authType=null,blocked=false;
+var trialSession="",trialChain=Promise.resolve();/* shell-trial-session v2:工作階段只存記憶體 */
 var gate=document.createElement("div");
 gate.id="shellGate";
 gate.style.cssText="position:fixed;inset:0;background:#1d2229;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:18px sans-serif";
@@ -165,16 +166,25 @@ function block(){
     +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>'
     +'<a href="'+claimHref()+'" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新領用</a>');
 }
-function post(action,data){
+function postOnce(action,data){
   var payload={action:action,toolCode:TOOL,data:data||{}};
-  if(trialMode)payload.trialToken=token;else payload.claimToken=token;
+  if(trialMode){if(trialSession)payload.trialSession=trialSession;else payload.trialToken=token}
+  else payload.claimToken=token;
   return fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
     .then(function(r){
       return r.json().catch(function(){return null}).then(function(j){
+        if(trialMode&&j&&j.trialSession){trialSession=j.trialSession;token="";
+          try{sessionStorage.removeItem("abei-trial-token-"+TOOL)}catch(e){}}
         if(r.status===403||!j||!j.ok){block();throw new Error("shell-blocked")}
         return j;
       });
     });
+}
+function post(action,data){
+  if(!trialMode)return postOnce(action,data);
+  var p=trialChain.then(function(){return postOnce(action,data)},function(){return postOnce(action,data)});
+  trialChain=p.then(function(){},function(){});
+  return p;
 }
 window.__shell={tool:TOOL,backendUrl:BACKEND_URL,trialMode:trialMode,post:post,block:block,
   get content(){return content},get authType(){return authType}};
