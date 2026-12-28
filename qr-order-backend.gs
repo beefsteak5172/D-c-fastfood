@@ -63,17 +63,18 @@ function handle_(e, body) {
 }
 
 function authGate_(token) {
-  var cache = CacheService.getScriptCache();
-  if (cache.get('auth_lock')) return '嘗試太多次，請等 10 分鐘再試。';
+  // F5：Apps Script 拿不到來源 IP，無法依來源鎖定；全域鎖會讓陌生人輸錯就鎖住店家，故移除。
+  // 改為正確密碼永遠放行（先比對），錯誤嘗試逐次延遲回覆，拖慢猜測且不鎖店家。
   if (String(TOKEN).length < 8) return '店家密碼至少要 8 個字，請先在 Apps Script 改好再重新部署。';
-  if (token !== TOKEN) {
-    var n = Number(cache.get('auth_fail') || 0) + 1;
-    cache.put('auth_fail', String(n), 600);
-    if (n >= 5) cache.put('auth_lock', '1', 600);
-    return '密碼不對，請確認網頁與 Apps Script 的密碼相同。';
+  if (token === TOKEN) {
+    try { CacheService.getScriptCache().remove('auth_fail'); } catch (e) {}
+    return '';
   }
-  cache.remove('auth_fail');
-  return '';
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get('auth_fail') || 0) + 1;
+  cache.put('auth_fail', String(n), 600);
+  try { Utilities.sleep(Math.min(n * 1000, 5000)); } catch (e) {}
+  return '密碼不對，請確認網頁與 Apps Script 的密碼相同。';
 }
 function rateKey_(key, limit, secs) {
   var cache = CacheService.getScriptCache();
