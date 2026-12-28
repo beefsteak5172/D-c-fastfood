@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://REPLACE-WITH-STAGING-WORKER.workers.dev; object-src 'none'; base-uri 'none'"><title>配方表・體驗版（3個月）</title><style>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-tool-shell-test.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'"><title>配方表・體驗版（3個月）</title><style>
 *{box-sizing:border-box}body{margin:0;font:16px "Microsoft JhengHei",sans-serif;background:#1d2229;color:#222;height:100vh;display:flex;flex-direction:column}
 header,footer{display:flex;gap:8px;padding:8px;align-items:center;color:#fff}header b{flex:1;font-size:20px}
 button,input,select,textarea{font:inherit;border:1px solid #ccc;border-radius:8px;padding:8px;background:#fff;width:100%}
@@ -9,7 +9,7 @@ section{flex:1;overflow:auto;background:#eef0f3;border-radius:10px;padding:12px}
 .row{display:flex;gap:8px;margin-bottom:8px}.row label{flex:1}
 table{width:100%;border-collapse:collapse;background:#fff}th{background:#e8eaed}td,th{border:1px solid #ccc;padding:3px}td input,td select{border:0}
 textarea{height:46vh;white-space:pre-wrap;tab-size:12}
-footer div{flex:1;background:#333b45;border-radius:8px;padding:6px 10px}footer b{display:block;font-size:24px}label{min-width:0}[hidden]{display:none!important}#pv h3{margin-top:0}.old{color:#b45309}</style><script src="backend-config.js?v=bc1"></script><script>
+footer div{flex:1;background:#333b45;border-radius:8px;padding:6px 10px}footer b{display:block;font-size:24px}label{min-width:0}[hidden]{display:none!important}#pv h3{margin-top:0}.old{color:#b45309}</style><script src="backend-config.js?v=bc2"></script><script>
 /* 前端只有畫面：內容、計算、資格判斷都在後端。
    未部署新測試後端前不可合併上線；部署後把 BACKEND_URL 與上方 CSP connect-src 一起改成新測試部署網址。
    不要指向線上 Worker 冒充新版。前端不放密鑰。 */

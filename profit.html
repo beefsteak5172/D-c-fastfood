@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://REPLACE-WITH-STAGING-WORKER.workers.dev; object-src 'none'; base-uri 'none'">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src https://abei-tool-shell-test.tobehonesttw.workers.dev; object-src 'none'; base-uri 'none'">
 <script>
 /* 只給電腦版：手機、平板直接跳開。Windows 觸控螢幕放行 */
 (function(){var u=navigator.userAgent,mm=function(q){return window.matchMedia&&matchMedia(q).matches};
@@ -113,7 +113,7 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 #ordForm{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
 #ordForm label{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:nowrap}#ordForm input,#ordForm select{height:52px;min-height:52px;padding:8px 10px;text-align:left}
 .acts{grid-template-columns:repeat(3,minmax(0,1fr))}#ordSum{grid-template-columns:repeat(4,minmax(0,1fr))}.acts button{margin:0}
-</style><script src="backend-config.js?v=bc1"></script><script>
+</style><script src="backend-config.js?v=bc2"></script><script>
 /* 前端只有畫面：內容、計算、資格判斷都在後端。
    未部署新測試後端前不可合併上線；部署後把 BACKEND_URL 與上方 CSP connect-src 一起改成新測試部署網址。
    不要指向線上 Worker 冒充新版。前端不放密鑰。 */
