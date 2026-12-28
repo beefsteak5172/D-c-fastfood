@@ -191,7 +191,7 @@ function cls(o){
 function ageMin(o){return Math.max(0,Math.floor((Date.now()-Date.parse(o.createdAt))/60000))}
 function card(o,c){
   var no=String(o.orderNo||'').split('-').pop(),a=ageMin(o),late=(c==='wait'||c==='prep')&&a>=15;
-  var items=(o.lines||[]).map(function(l){return esc(l.name)+' ×'+l.qty+((l.detail&&l.detail.length)?' <i>'+esc(l.detail.join('、'))+'</i>':'')}).join('<br>');
+  var items=(o.lines||[]).map(function(l){return esc(l.name)+' ×'+esc(Math.min(99,Math.max(1,Math.floor(Number(l.qty)||1))))+((l.detail&&l.detail.length)?' <i>'+esc(l.detail.join('、'))+'</i>':'')}).join('<br>');
   var h='<div class="card'+(late?' late':'')+'"><div class="h"><span class="no">#'+esc(no)+'</span><span class="ty">'+typeTxt(o)+'</span></div>'
    +'<div class="meta">'+esc(o.name||'')+(o.pickup&&typeOf(o)!=='dine'?'・取餐 '+esc(o.pickup):'')+(o.courierCompany?'・'+esc(o.courierCompany):'')+'</div>'
    +'<div class="it">'+items+'</div>'+(o.note?'<div class="note">備註：'+esc(o.note)+'</div>':'')

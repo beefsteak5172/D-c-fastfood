@@ -159,7 +159,7 @@ function viewRows(){const d=$('historyDate').value,p=$('historyPeriod').value;if
   const k=p==='day'?10:p==='month'?7:4,t=d.slice(0,k);
   return hist.filter(o=>typeMatch(o)&&oDate(o).slice(0,k)===t).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))}
 const pickNo=o=>String(o.orderNo||'').split('-').pop();
-const itemText=o=>(o.lines||[]).map(l=>l.name+' ×'+l.qty+(l.detail&&l.detail.length?'（'+l.detail.join('、')+'）':'')).join('；');
+const itemText=o=>(o.lines||[]).map(l=>l.name+' ×'+Math.min(99,Math.max(1,Math.floor(Number(l.qty)||1)))+(l.detail&&l.detail.length?'（'+l.detail.join('、')+'）':'')).join('；');
 const stText=o=>o.kitchen==='DONE'?'已通知客人':'已完成（未通知）';
 function sumCard(title,a){
   return `<div class="sc"><h4>${esc(title)}</h4><div class="big">$${fm(a.tot)}<span style="font-size:13px;font-weight:400;color:var(--mut)"> 含稅</span></div>
@@ -250,14 +250,14 @@ function card(o,done){
       details=picked.length?picked:(Array.isArray(l.detail)?l.detail:[]);
     }
     const showDetail=details.length&&(c.detail||steakSet);
-    return `<div class="l"><b>${esc(l.name)} ×${l.qty}</b>${showDetail?`<div class="d">${steakSet?'實際牛排：':''}${esc(details.join('、'))}</div>`:(steakSet?'<div class="d">未找到牛排品項</div>':'')}</div>`;
+    return `<div class="l"><b>${esc(l.name)} ×${esc(Math.min(99,Math.max(1,Math.floor(Number(l.qty)||1))))}</b>${showDetail?`<div class="d">${steakSet?'實際牛排：':''}${esc(details.join('、'))}</div>`:(steakSet?'<div class="d">未找到牛排品項</div>':'')}</div>`;
   }).join('');
   const waiting=!!busy[o.orderNo];
   const act=done
     ?`<div class="actions">${o.kitchen==='DONE'?'':`<button class="nb" data-notify="${esc(o.orderNo)}" ${waiting?'disabled':''}>${waiting?'處理中…':'通知客人'}</button>`}<button class="rb" data-back="${esc(o.orderNo)}">退回新進</button>${c.abandon?`<button class="ab" data-abandon="${esc(o.orderNo)}" ${waiting?'disabled':''}>棄單</button>`:''}</div>`
     :`<div class="actions"><button class="quiet" data-complete="${esc(o.orderNo)}" ${waiting?'disabled':''}>${waiting?'處理中…':'完成（靜默）'}</button><button class="nb" data-notify="${esc(o.orderNo)}" ${waiting?'disabled':''}>${waiting?'處理中…':'通知客人'}</button>${c.abandon?`<button class="ab" data-abandon="${esc(o.orderNo)}" ${waiting?'disabled':''}>棄單</button>`:''}</div>`;
   const tag=done?(o.kitchen==='DONE'?'<span class="tag ok">已通知客人（客人頁開啟時會顯示浮動提醒）</span>':'<span class="tag bad">已完成，尚未通知客人</span>'):'';
-  return `<div class="card ${done?'done':'new'}"><div class="top">${c.batch?`<input type="checkbox" class="bk" data-bsel="${esc(o.orderNo)}" ${batchSel.has(o.orderNo)?'checked':''}>`:''}<span class="tb">${title}</span>${act}${c.price?`<span class="pr">$${o.total}</span>`:''}</div>${sub.length?`<div class="meta">${sub.join('　')}</div>`:''}<div class="ls">${ls}</div>${deliveryBlock(o)}${c.note&&o.note?`<div class="note">備註：${esc(o.note)}</div>`:''}${tag}</div>`;
+  return `<div class="card ${done?'done':'new'}"><div class="top">${c.batch?`<input type="checkbox" class="bk" data-bsel="${esc(o.orderNo)}" ${batchSel.has(o.orderNo)?'checked':''}>`:''}<span class="tb">${title}</span>${act}${c.price?`<span class="pr">$${Number(o.total)||0}</span>`:''}</div>${sub.length?`<div class="meta">${sub.join('　')}</div>`:''}<div class="ls">${ls}</div>${deliveryBlock(o)}${c.note&&o.note?`<div class="note">備註：${esc(o.note)}</div>`:''}${tag}</div>`;
 }
 function openCfg(){
   const old=document.getElementById('cfgov');if(old)old.remove();
