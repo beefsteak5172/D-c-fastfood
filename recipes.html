@@ -554,8 +554,15 @@ function render(){
   renderMenu();
   if(home)renderHome();else renderGrid();
 }
-function goWall(cat){state.cat=cat;state.view="wall";state.limit=60;render();window.scrollTo(0,0)}
-function goHome(){state.view="home";state.q="";document.getElementById("q").value="";render();window.scrollTo(0,0)}
+/* 返回鍵:影片->影片牆->首頁->離開。用history狀態堆疊,?v=/?r=分享連結保留在最上層 */
+var navReopen=false;
+function navState(){return (history.state&&history.state.abeiView)||""}
+function navPush(view,url,extra){try{var st={abeiView:view};if(extra)for(var k in extra)st[k]=extra[k];history.pushState(st,"",url||location.pathname)}catch(e){}}
+function navReplace(view,url,extra){try{var st={abeiView:view};if(extra)for(var k in extra)st[k]=extra[k];history.replaceState(st,"",url||location.pathname)}catch(e){}}
+try{if(!navState())navReplace("home",location.pathname+location.search)}catch(e){}
+function ensureWallFor(r){if(navState()==="wall")return;if(state.view!=="wall"){state.cat=r.c;state.view="wall";render()}navPush("wall")}
+function goWall(cat){var from=state.view;state.cat=cat;state.view="wall";state.limit=60;render();window.scrollTo(0,0);if(from!=="wall")navPush("wall");else navReplace("wall")}
+function goHome(){if(navState()==="wall"){history.back();return}state.view="home";state.q="";document.getElementById("q").value="";render();window.scrollTo(0,0);navReplace("home")}
 document.getElementById("catgrid").addEventListener("click",function(e){var b=e.target.closest("button[data-cat]");if(b)goWall(b.getAttribute("data-cat"))});
 document.getElementById("backHome").addEventListener("click",goHome);
 document.querySelector(".brand").addEventListener("click",goHome);
@@ -564,7 +571,7 @@ menuEl.addEventListener("click",function(e){
  var b=e.target.closest("button[data-cat]");if(!b)return;
  goWall(b.getAttribute("data-cat"));
 });
-document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();state.limit=60;if(state.q){state.view="wall";render()}else if(state.view==="wall")renderGrid()});
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim();state.limit=60;if(state.q){if(state.view!=="wall"){state.view="wall";render();navPush("wall")}else render()}else if(state.view==="wall")renderGrid()});
 document.getElementById("brandCount").textContent=DATA.length+" 支直式影片，點一下全螢幕播放";var fc=document.getElementById("footCount");if(fc)fc.textContent=DATA.length;
 render();
 
@@ -593,7 +600,7 @@ function showVideo(i){
  document.getElementById("pCat").textContent=r.rank?(r.c+"・第"+r.rank+"名"):r.c;
  document.getElementById("pTitle").textContent=r.t;
  document.getElementById("pPos").textContent=(playIdx+1)+" / "+playList.length;document.getElementById("pViews").textContent="👁 "+(VIEW_COUNTS[viewKey(r)]||0)+" 次觀看";countView(r);
- try{history.replaceState(null,"","?v="+DATA.indexOf(r))}catch(e){}
+ navReplace("player","?v="+DATA.indexOf(r),{v:DATA.indexOf(r)});
  syncPlayerFav();
  stageEl.classList.remove("drive");frameHost.innerHTML="";document.getElementById("pBar").style.width="0";document.getElementById("pBarB").style.width="0";
  document.getElementById("pEnd").classList.remove("show");clearTimeout(endTimer);
@@ -639,18 +646,19 @@ function openRecipe(r,card){
  document.getElementById("rmDone").textContent=r.done||"";
  document.getElementById("rmStore").textContent=r.store||"";
  try{var _notes=JSON.parse(localStorage.getItem("beidan_notes")||"{}");document.getElementById("rmNote").value=_notes[r.id||r.t]||"";var _succ=JSON.parse(localStorage.getItem("beidan_success")||"{}");document.getElementById("rmNoteOut").textContent=_succ[r.id||r.t]?("已回報做成功 "+_succ[r.id||r.t]+" 次（存在這台裝置）"):""}catch(e){}
+ if(!navReopen){ensureWallFor(r);navPush("recipe","?r="+r.id,{r:r.id})}
  recipeModalEl.hidden=false;
  document.body.classList.add("rm-open");document.documentElement.classList.add("rm-open");
- try{history.replaceState(null,"","?r="+r.id)}catch(e){}
  recipeModalEl.querySelector(".rm-sheet").scrollTop=0;
  document.getElementById("rmClose").focus({preventScroll:true});
 }
-function closeRecipe(){
+function closeRecipeNow(){
  recipeModalEl.hidden=true;rmCurrent=null;
  document.body.classList.remove("rm-open");document.documentElement.classList.remove("rm-open");
- try{history.replaceState(null,"",location.pathname)}catch(e){}
+ if(navState()==="recipe")navReplace(state.view==="wall"?"wall":"home");
  if(rmLastCard)rmLastCard.focus({preventScroll:true});
 }
+function closeRecipe(){if(navState()==="recipe"){history.back();return}closeRecipeNow()}
 document.getElementById("rmClose").addEventListener("click",closeRecipe);
 recipeModalEl.querySelector("[data-rm-close]").addEventListener("click",closeRecipe);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!recipeModalEl.hidden){e.preventDefault();closeRecipe()}});
@@ -668,6 +676,7 @@ function openPlayer(i,card,list){
  var _list=list||visible(),_r=_list[i];
  if(_r&&_r.nv){openRecipe(_r,card);return}
  playList=_list.filter(function(x){return !x.nv});i=playList.indexOf(_r);lastCard=card||null;
+ if(!navReopen){ensureWallFor(_r);navPush("player","?v="+DATA.indexOf(_r),{v:DATA.indexOf(_r)})}
  playerEl.hidden=false;playerEl.classList.add("open");
  try{var fs=playerEl.requestFullscreen?playerEl.requestFullscreen():playerEl.webkitRequestFullscreen&&playerEl.webkitRequestFullscreen();if(fs&&fs.catch)fs.catch(function(){});}catch(e){}
  try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});}catch(e){}
@@ -676,15 +685,16 @@ function openPlayer(i,card,list){
  showVideo(i);
  gestureEl.focus({preventScroll:true});
 }
-function closePlayer(){
+function closePlayerNow(){
  clearTimeout(readyTimer);clearTimeout(endTimer);hideChrome();
  frameHost.innerHTML="";
  playerEl.classList.remove("open");playerEl.hidden=true;
  document.body.classList.remove("player-open");document.documentElement.classList.remove("player-open");
  playIdx=-1;
- try{history.replaceState(null,"",location.pathname)}catch(e){}
+ if(navState()==="player")navReplace(state.view==="wall"?"wall":"home");
  if(lastCard)lastCard.focus({preventScroll:true});
 }
+function closePlayer(){if(navState()==="player"){history.back();return}closePlayerNow()}
 function step(d){
  var now=Date.now();if(now-navLock<450)return;navLock=now;
  showVideo(playIdx+d);
@@ -751,12 +761,29 @@ gestureEl.addEventListener("touchend",function(e){
  if(Math.abs(dy)>48&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);
 },{passive:true});
 
+/* 返回/前進:依history狀態回到影片牆/首頁,或重開影片/材料卡 */
+window.addEventListener("popstate",function(e){
+ var st=e.state||{},view=st.abeiView||"";
+ if(view==="player"){
+  if(playerEl.hidden&&typeof st.v==="number"&&DATA[st.v]){var r=DATA[st.v],list=DATA.filter(function(x){return x.c===r.c});state.cat=r.c;state.view="wall";render();navReopen=true;openPlayer(list.indexOf(r),null,list);navReopen=false}
+  return;
+ }
+ if(view==="recipe"){
+  if(recipeModalEl.hidden&&st.r){var r2=TEXT.filter(function(x){return x.id===st.r})[0];if(r2){state.cat=r2.c;state.view="wall";render();navReopen=true;openRecipe(r2,null);navReopen=false}}
+  return;
+ }
+ if(!playerEl.hidden)closePlayerNow();
+ if(!recipeModalEl.hidden)closeRecipeNow();
+ if(view==="wall"){state.view="wall";render()}
+ else if(view==="home"){state.view="home";state.q="";document.getElementById("q").value="";render();window.scrollTo(0,0)}
+});
 /* Shared dish link (?v=N): open that dish directly, playlist = its category */
 (function(){
  var m=location.search.match(/[?&]v=(\d+)/);if(!m)return;
  var r=DATA[parseInt(m[1],10)];if(!r)return;
  var list=DATA.filter(function(x){return x.c===r.c});
- state.cat=r.c;state.view="wall";render();
+ navReplace("home",location.pathname);
+ state.cat=r.c;state.view="wall";render();navPush("wall");
  openPlayer(list.indexOf(r),null,list);
 })();
 
@@ -764,7 +791,8 @@ gestureEl.addEventListener("touchend",function(e){
 (function(){
  var m=location.search.match(/[?&]r=([\w-]+)/);if(!m)return;
  var r=TEXT.filter(function(x){return x.id===m[1]})[0];if(!r)return;
- state.cat=r.c;state.view="wall";render();
+ navReplace("home",location.pathname);
+ state.cat=r.c;state.view="wall";render();navPush("wall");
  openRecipe(r,null);
 })();
 

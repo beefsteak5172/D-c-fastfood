@@ -61,20 +61,28 @@ function setPending(){try{var v=JSON.stringify({tool:selected,mode:MODE,ts:Date.
 function getPending(){try{var v=localStorage.getItem("abei-claim-pending")||"";if(v){var o=JSON.parse(v);if(o&&Date.now()-Number(o.ts||0)<900000)return o;localStorage.removeItem("abei-claim-pending");}}catch(e){}try{if(sessionStorage.getItem("abei-claim-pending"))return{tool:selected,mode:sessionStorage.getItem("abei-claim-mode")||"claim",ts:Date.now()};}catch(e){}return null;}
 function clearPending(){try{localStorage.removeItem("abei-claim-pending");sessionStorage.removeItem("abei-claim-pending");}catch(e){}}
 var PENDING=getPending();if(PENDING&&PENDING.tool&&!selected)selected=PENDING.tool;
-function applySingle(){if(!selected)return;var g=$("tools");if(selected.charAt(0)==="K"&&!document.querySelector('[data-code="'+selected+'"]')){var b=document.createElement("button");b.className="tool";b.dataset.code=selected;b.innerHTML="<b></b><small>手機電腦可用・每月3次・間隔7天・換新舊作廢</small>";b.querySelector("b").textContent=(typeof NAMES!=="undefined"&&NAMES[selected])||selected;b.onclick=function(){if(busy)return;applySingle();if(needFs())showFsGate();else claimNow();};g.appendChild(b);}g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
+function applySingle(){if(!selected)return;var g=$("tools");if(selected.charAt(0)==="K"&&!document.querySelector('[data-code="'+selected+'"]')){var b=document.createElement("button");b.className="tool";b.dataset.code=selected;b.innerHTML="<b></b><small>手機電腦可用・每月3次・間隔7天・換新舊作廢</small>";b.querySelector("b").textContent=(typeof NAMES!=="undefined"&&NAMES[selected])||selected;b.onclick=function(){if(busy)return;applySingle();if(needFs())showFsGate();else claimNow(false,true);};g.appendChild(b);}g.classList.add("single");document.querySelectorAll(".tool").forEach(function(b){if(b.dataset.code!==selected)b.remove();else b.classList.add("sel");});}
 function needFs(){return !inLine&&document.documentElement.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement;}
-function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent=MODE==="trial"?"進入全螢幕並體驗登記":"進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow();};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
-var leaving=false;document.addEventListener("fullscreenchange",function(){if(selected&&needFs()&&!busy&&!leaving&&!done&&!PENDING&&!LOGIN_RETURN)showFsGate();});
+function showFsGate(){if(!selected||!needFs())return;var old=$("fsGate");if(old)old.remove();var d=document.createElement("div");d.id="fsGate";d.innerHTML='<div class="heart">❤</div><h1>'+NAMES[selected]+'</h1><p>點燃生命之火・幫助需要幫助的人</p>';var b=document.createElement("button");b.type="button";b.textContent=MODE==="trial"?"進入全螢幕並體驗登記":"進入全螢幕並領用";b.onclick=function(){var go=function(){d.remove();claimNow(false,true);};try{var r=document.documentElement.requestFullscreen();if(r&&r.then)r.then(go).catch(go);else setTimeout(go,250);}catch(e){go();}};d.appendChild(b);document.body.appendChild(d);}
+var leaving=false;document.addEventListener("fullscreenchange",function(){if(selected&&needFs()&&!busy&&!leaving&&!done&&!PENDING&&!LOGIN_RETURN&&!AB_TRIAL_BLOCKED)showFsGate();});
 var NAMES=Object.assign({A:"A 小店點餐機",B:"B 小店記帳本",C:"C 小店損益表",D:"D 配方表"},{"K01": "📦 庫存盤點", "K02": "⏳ 保存期限", "K03": "🔪 備料清單", "K04": "🌡️ 溫度紀錄", "K05": "🧽 清潔排程", "K06": "🏷️ 過敏原標籤", "K07": "👥 員工班表", "K08": "🗑️ 耗損紀錄", "K09": "🛒 叫貨清單", "K10": "🌅 開店檢查", "K11": "🌙 收店檢查", "K12": "🔧 設備保養", "K13": "🚚 供應商", "K14": "👅 試味紀錄", "K15": "💬 客訴紀錄", "K16": "📌 雜項紀錄", "K17": "🌟 願望清單", "K18": "🍱 剩食紀錄", "K19": "🍲 生產存放", "K20": "💰 銷售剩餘", "K21": "📥 進貨驗收", "K22": "🛢️ 油品更換", "K23": "🪪 證照到期", "K24": "🛠️ 故障報修", "K25": "🛡️ 食安自檢", "K26": "💡 水電瓦斯", "K27": "📈 客流尖峰", "K28": "🗓️ 智慧排休表", "K29": "🥩 物料評估表第二版", "K30": "🧊 冷卻復熱紀錄", "K31": "🧼 員工健康與洗手", "K32": "🐀 病媒防治", "K33": "💧 水質與製冰機", "K34": "📋 菜單成本卡", "K35": "🎁 外帶外送訂單"});
 Object.assign(cfg,{"K01": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-stock.html", "K02": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-expiry.html", "K03": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-prep.html", "K04": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-temp.html", "K05": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-clean.html", "K06": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-allergen.html", "K07": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-shift.html", "K08": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-waste.html", "K09": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-order.html", "K10": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-open.html", "K11": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-close.html", "K12": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-equip.html", "K13": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-supplier.html", "K14": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-taste.html", "K15": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-complaint.html", "K16": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-misc.html", "K17": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-bucket.html", "K18": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-leftover.html", "K19": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-production.html", "K20": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-sales.html", "K21": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-receive.html", "K22": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-oil.html", "K23": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-license.html", "K24": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-repair.html", "K25": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-haccp.html", "K26": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-utility.html", "K27": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-peak.html", "K28": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-roster.html", "K29": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-material.html", "K30": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-cool.html", "K31": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-health.html", "K32": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-pest.html", "K33": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-water.html", "K34": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-menucost.html", "K35": "https://beefsteak5172.github.io/D-c-fastfood/kitchen-takeout.html"});
 var busy=false;var done=false;var MODE="claim";try{if(new URLSearchParams(location.search).get("trial")==="1")MODE="trial";if(PENDING&&PENDING.mode==="trial")MODE="trial";}catch(e){}
+/* A、B體驗暫不開放:不顯示體驗鈕、不走體驗登記、不扣次數。
+   體驗來源(網址 trial=1、liff.state 內 trial=1、或 pending mode=trial)一律清掉 pending、
+   不送任何請求、不自動領用;要正式領用必須由客人自己再按一次領用。 */
+var TRIAL_HIDDEN=(selected==="A"||selected==="B");
+var TRIAL_SOURCE=false;try{var _tq=new URLSearchParams(location.search);if(_tq.get("trial")==="1")TRIAL_SOURCE=true;var _ls=_tq.get("liff.state")||"";try{_ls=decodeURIComponent(_ls);}catch(e){}if(/[?&]trial=1(&|$)/.test(_ls))TRIAL_SOURCE=true;if(/(^|[?&#])trial=1(&|$)/.test(location.hash||""))TRIAL_SOURCE=true;}catch(e){}
+if(PENDING&&PENDING.mode==="trial")TRIAL_SOURCE=true;
+var AB_TRIAL_BLOCKED=TRIAL_HIDDEN&&TRIAL_SOURCE;
+if(AB_TRIAL_BLOCKED){MODE="claim";clearPending();PENDING=null;try{sessionStorage.removeItem("abei-claim-mode");}catch(e){}}
 function setBusy(v){busy=v;document.querySelectorAll(".tool").forEach(function(b){b.disabled=v;});}
 document.querySelectorAll(".tool").forEach(function(btn){
   btn.onclick=function(){
     if(busy)return;
     document.querySelectorAll(".tool").forEach(function(b){b.classList.remove("sel");});
     btn.classList.add("sel");MODE="claim";selected=btn.dataset.code;try{sessionStorage.setItem("abei-claim-tool",selected);}catch(e){}
-    applySingle();if(needFs())showFsGate();else claimNow();
+    applySingle();if(needFs())showFsGate();else claimNow(false,true);
   };
 });
 
@@ -87,12 +95,13 @@ function refresh(){
   }
   st.className="";st.textContent="";
 }
-applySingle();if(!PENDING&&!LOGIN_RETURN)showFsGate();
-(function(){if(!selected)return;var box=$("trialBox");
+applySingle();if(!PENDING&&!LOGIN_RETURN&&!AB_TRIAL_BLOCKED)showFsGate();
+(function(){if(AB_TRIAL_BLOCKED){var st0=$("status");st0.className="no";st0.textContent="A、B 體驗暫不開放。要正式領用，請自己再按一次上面的工具領用。";$("trialBox").innerHTML='<p class="note">A、B 體驗暫不開放，不會扣體驗次數，也不會自動領用。</p>';return;}if(!selected||TRIAL_HIDDEN)return;var box=$("trialBox");
 box.innerHTML='<button type="button" class="ghost" id="trialBtn">▶ 先體驗（LINE 登入登記・每人每天總共限2次）</button><p class="note">體驗也要 LINE 登入登記：來幾次、體驗哪個都記在 Google，每人每天總共只能體驗 2 次、不管選哪個工具，後端管次數；體驗憑證只能開一次，重新整理要重新登記、再算一次。體驗不算領用、不扣領用次數。'+(selected==="A"||selected==="B"?"體驗帳號登記後顯示。":"")+'</p>';
-var tb=$("trialBtn");if(tb)tb.onclick=function(){if(busy)return;MODE="trial";if(needFs())showFsGate();else claimNow();};
+var tb=$("trialBtn");if(tb)tb.onclick=function(){if(busy)return;MODE="trial";if(needFs())showFsGate();else claimNow(false,true);};
 if(MODE==="trial"&&!needFs()){/*登入返回由pending接續；首次帶trial進來等使用者點體驗鈕或全螢幕鈕*/}})();
 refresh();
+if(AB_TRIAL_BLOCKED){var _st=$("status");_st.className="no";_st.textContent="A、B 體驗暫不開放。要正式領用，請自己再按一次上面的工具領用。";}
 
 function deviceId(){
   var key="abei-claim-device-v1",v="";
@@ -140,8 +149,11 @@ function trialRequestId(){
 }
 function storedTrial(){try{return sessionStorage.getItem("abei-trial-token-"+selected)||localStorage.getItem("abei-trial-token-"+selected)||"";}catch(e){return "";}}
 var confirmReplaceFlag=false;
-function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
+function claimNow(confirmFlag,explicit){confirmReplaceFlag=!!confirmFlag;
   if(busy||!selected)return;
+  if(AB_TRIAL_BLOCKED&&!explicit)return;/*體驗來源自動接續:不送請求、不自動領用*/
+  if(explicit)AB_TRIAL_BLOCKED=false;/*客人自己再按一次,才走正式領用*/
+  if(TRIAL_HIDDEN)MODE="claim";
   if(!configured()){refresh();return;}
   var st=$("status"),res=$("result");
   setBusy(true);res.innerHTML="";
@@ -218,7 +230,7 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
         else{var tu=cfg[selected]||"";if(tu){leaving=true;setBusy(true);location.href=tu+(tu.indexOf("?")<0?"?":"&")+"trial=1&tt="+encodeURIComponent(data.trialToken)+"&tc="+(data.trialCount||"");}}
       }else{st.className="no";st.textContent=data.reason||"體驗登記未完成，請稍後再試。";}
       diag("體驗登記完成");return;}
-    if(data.needConfirm){setBusy(false);var msg="警告：你目前領用的是「"+(data.currentToolName||NAMES[resultTool]||resultTool)+"」。再領新的「"+NAMES[selected]+"」，舊的會被刪除、不能再用。\n廚房工具每人一個月最多領／換 3 次，每次間隔至少 7 天，這次會算本月第 "+(data.monthCountNext||"")+" 次。\n按「確定」才換，按「取消」保留舊的、不扣次數。";if(window.confirm(msg)){claimNow(true);}else{st.className="no";st.textContent="已取消，保留目前的 "+(data.currentToolName||NAMES[resultTool]||resultTool)+"，沒有扣次數。";}diag("換領警告");return;}
+    if(data.needConfirm){setBusy(false);var msg="警告：你目前領用的是「"+(data.currentToolName||NAMES[resultTool]||resultTool)+"」。再領新的「"+NAMES[selected]+"」，舊的會被刪除、不能再用。\n廚房工具每人一個月最多領／換 3 次，每次間隔至少 7 天，這次會算本月第 "+(data.monthCountNext||"")+" 次。\n按「確定」才換，按「取消」保留舊的、不扣次數。";if(window.confirm(msg)){claimNow(true,true);}else{st.className="no";st.textContent="已取消，保留目前的 "+(data.currentToolName||NAMES[resultTool]||resultTool)+"，沒有扣次數。";}diag("換領警告");return;}
     var sameTool=!data.allowed&&resultTool===selected&&!!resultExpiry;
     if(data.allowed||sameTool){
       st.className="ok";
@@ -241,7 +253,7 @@ function claimNow(confirmFlag){confirmReplaceFlag=!!confirmFlag;
 // 登入返回自動接續：有pending與已選工具且已登入，不用再按直接送出
 initLiff().then(function(){
   // 核准/登入返回：不顯示全螢幕門、不要求再按，直接接續登記並進工具
-  if(selected&&(PENDING||LOGIN_RETURN)&&typeof liff!=="undefined"&&liff.isLoggedIn()){var g=$("fsGate");if(g)g.remove();claimNow();}
+  if(selected&&!AB_TRIAL_BLOCKED&&(PENDING||LOGIN_RETURN)&&typeof liff!=="undefined"&&liff.isLoggedIn()){var g=$("fsGate");if(g)g.remove();claimNow();}
 }).catch(function(){});
 })();
 </script>
