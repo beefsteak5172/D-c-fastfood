@@ -159,7 +159,9 @@ function viewRows(){const d=$('historyDate').value,p=$('historyPeriod').value;if
   const k=p==='day'?10:p==='month'?7:4,t=d.slice(0,k);
   return hist.filter(o=>typeMatch(o)&&oDate(o).slice(0,k)===t).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))}
 const pickNo=o=>String(o.orderNo||'').split('-').pop();
-const itemText=o=>(o.lines||[]).map(l=>l.name+' ×'+Math.min(99,Math.max(1,Math.floor(Number(l.qty)||1)))+(l.detail&&l.detail.length?'（'+l.detail.join('、')+'）':'')).join('；');
+const qtyBad=q=>!(Number.isInteger(Number(q))&&Number(q)>=1&&Number(q)<=99);
+const qtyTxt=q=>String(q==null?'':q)+(qtyBad(q)?' ⚠異常數量，請人工確認':'');
+const itemText=o=>(o.lines||[]).map(l=>l.name+' ×'+qtyTxt(l.qty)+(l.detail&&l.detail.length?'（'+l.detail.join('、')+'）':'')).join('；');
 const stText=o=>o.kitchen==='DONE'?'已通知客人':'已完成（未通知）';
 function sumCard(title,a){
   return `<div class="sc"><h4>${esc(title)}</h4><div class="big">$${fm(a.tot)}<span style="font-size:13px;font-weight:400;color:var(--mut)"> 含稅</span></div>
@@ -250,7 +252,7 @@ function card(o,done){
       details=picked.length?picked:(Array.isArray(l.detail)?l.detail:[]);
     }
     const showDetail=details.length&&(c.detail||steakSet);
-    return `<div class="l"><b>${esc(l.name)} ×${esc(Math.min(99,Math.max(1,Math.floor(Number(l.qty)||1))))}</b>${showDetail?`<div class="d">${steakSet?'實際牛排：':''}${esc(details.join('、'))}</div>`:(steakSet?'<div class="d">未找到牛排品項</div>':'')}</div>`;
+    return `<div class="l"><b>${esc(l.name)} ×${esc(qtyTxt(l.qty))}</b>${showDetail?`<div class="d">${steakSet?'實際牛排：':''}${esc(details.join('、'))}</div>`:(steakSet?'<div class="d">未找到牛排品項</div>':'')}</div>`;
   }).join('');
   const waiting=!!busy[o.orderNo];
   const act=done
