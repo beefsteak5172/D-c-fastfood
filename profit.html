@@ -155,9 +155,20 @@ function showGate(html){
   gate.innerHTML=html;
   var b=document.getElementById("shellExport");
   if(b)b.onclick=exportBackup;
-  if(!gate.isConnected&&document.body)document.body.appendChild(gate);
+  if(!gate.isConnected){
+    if(document.body)document.body.appendChild(gate);
+    else document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
+  }
+}
+function blockTrialReregister(){
+  if(blocked)return;blocked=true;
+  showGate('<div style="font-size:64px;color:#ff6b81">❤</div>'
+    +'<p>體驗已結束：重新整理後體驗憑證不會保留，<br>請重新登記體驗才能繼續（每人每天總共 2 次）。<br>舊紀錄還在這台裝置，沒有被刪除。</p>'
+    +'<a href="claim.html?tool='+TOOL+'&trial=1" style="background:#ffb300;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none">重新登記體驗</a>'
+    +'<button id="shellExport" type="button" style="background:#fff;color:#000;padding:16px 28px;border-radius:10px;font-weight:700;border:0;cursor:pointer">匯出備份</button>');
 }
 function block(){
+  if(trialMode){blockTrialReregister();return}
   if(blocked)return;blocked=true;
   /* 拿不到內容／資格不符：停在擋住畫面，只給匯出備份＋重新領用。
      舊本機紀錄不刪，匯出後可再匯入。 */
@@ -193,7 +204,8 @@ window.__onShellContent=function(fn){
 };
 showGate('<div style="font-size:64px;color:#ff6b81">❤</div><p>正在向後端確認資格並載入內容…</p>');
 document.addEventListener("DOMContentLoaded",function(){if(!gate.isConnected)document.body.appendChild(gate)});
-if(!token){block();return}
+if(!token){if(trialMode)blockTrialReregister();else block();return}
+setTimeout(function(){if(!content)block()},20000);
 post("toolContent",{clientDay:new Date().getDate()}).then(function(j){
   content=j.content;authType=j.authType;
   gate.remove();
