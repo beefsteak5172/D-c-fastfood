@@ -113,13 +113,13 @@ th,td{border:1px solid #ccc}td{background:#fff}th,.pl .h td{background:#e8eaed;c
 #ordForm{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
 #ordForm label{display:flex;flex-direction:column;gap:2px;min-width:0;white-space:nowrap}#ordForm input,#ordForm select{height:52px;min-height:52px;padding:8px 10px;text-align:left}
 .acts{grid-template-columns:repeat(3,minmax(0,1fr))}#ordSum{grid-template-columns:repeat(4,minmax(0,1fr))}.acts button{margin:0}
-</style><script>
+</style><script src="backend-config.js?v=bc1"></script><script>
 /* 前端只有畫面：內容、計算、資格判斷都在後端。
    未部署新測試後端前不可合併上線；部署後把 BACKEND_URL 與上方 CSP connect-src 一起改成新測試部署網址。
    不要指向線上 Worker 冒充新版。前端不放密鑰。 */
 (function(){
 var TOOL="C",RECORD_KEY="abei_profit_v1",EXPORT_NAME="損益表備份";
-var BACKEND_URL="https://REPLACE-WITH-STAGING-WORKER.workers.dev/"; /* 可改常數：新測試部署佔位，尚未部署 */
+var BACKEND_URL=window.ABEI_BACKEND_URL||""; /* 網址集中在 backend-config.js */
 var qs=new URLSearchParams(location.search);
 var t=qs.get("t")||"",tt=qs.get("tt")||"";
 var trialMode=qs.get("trial")==="1"||qs.get("demo")==="1"||!!tt;

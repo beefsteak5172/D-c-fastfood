@@ -56,3 +56,29 @@
 - 體驗計算核銷：C/D 體驗 calc 在 Worker 算，憑證核銷靠 check 拒已用；部署時須真機驗一次體驗憑證不能重複用，若可重複，Apps 需加 trialRedeem。
 - 每請求驗增加 Apps check 量與延遲，測試部署量測配額；toolStats 整包紀錄接近上限時注意 2.5M body 上限。
 - C/D 既有使用者改走領用憑證，上線前確認領用流程發得出正式憑證，否則被擋（仍可匯出）。
+
+## 2026-12-28 六項追加（未合併、未部署）
+1. 私人包壓縮檔另行交付（不 push 公開 repo）；已掃描無密碼/金鑰，寫死的 Apps Script 網址已移除，改由變數提供。狀態：完成未測（真部署未測）。
+2. K/K28/K29 與 C/D 統一改用測試後端佔位網址，集中設定在 `backend-config.js`（唯一一處）；各頁 CSP 同步佔位網域；版本 kt14/kr13/km12。部署後只改 backend-config.js 一行＋各頁 CSP 網域。狀態：完成未測。
+3. 後端 check 是否扣體驗次數、同一體驗憑證能否重複用：**未確認**。本機舊版 Apps Script 的 check 只讀不扣、體驗憑證同日同工具可重複用；但已部署的一次憑證修補若照做，check 會核銷，殼版每請求 check 會在第二次被擋。兩者不一致且手上沒有部署版原始碼，不可猜。拿法：script.google.com 開領用專案→左邊檔案逐一複製（遮 HASH_SALT/金鑰值）→另看「部署→管理部署作業」目前版本號→交回比對；或真機用一次體驗憑證連續操作兩次看第二次是否被擋（會用掉體驗次數）。狀態：卡住（缺部署版原始碼）。
+4. fix-cloud 防覆蓋已併入殼版 kitchen-tool（逐模組時間戳、衝突保留兩份、覆蓋前自動備份+還原、匯入/刪除/復原更新時間）；重跑 6 步重現共 16 項全過。狀態：完成未測（實機未測）。
+5. 手動步驟見下；Worker 變數只有一個名稱：`UPSTREAM_APPS_URL`（不要把值貼對話）。
+6. A、B 先不動。狀態：待我同意（維持卡住）。
+
+## 手動步驟（一步一個動作）
+1. 開 dash.cloudflare.com，登入。
+2. 左邊點 Workers & Pages。
+3. 點 Create。
+4. 選 Worker。
+5. 名稱填 abei-tool-shell-test。
+6. 點 Deploy。
+7. 點 Edit code。
+8. 把私人包 worker.js 全部貼上，取代原內容。
+9. 點 Deploy。
+10. 回 Worker 頁，點 Settings。
+11. 點 Variables and Secrets。
+12. 新增變數，名稱填 UPSTREAM_APPS_URL。
+13. 值填領用 Apps Script 的 exec 網址（自己填，不要貼對話）。
+14. 點 Save / Deploy。
+15. 把新 Worker 網址貼回對話（只有網址，不是密鑰）。
+16. 我改 backend-config.js 與各頁 CSP，假資料驗收後回報。
