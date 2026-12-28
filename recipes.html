@@ -395,8 +395,8 @@ main{background:#fff}
 <script src="data/chunk-06.js?v=protect2"></script>
 <script src="data/chunk-07.js?v=protect2"></script>
 <script src="data/chunk-08.js?v=protect2"></script>
-<script src="data/chunk-09.js?v=protect3"></script>
-<script src="data/chunk-text.js?v=rw3"></script>
+<script src="data/chunk-09.js?v=tenchefs1"></script>
+<script src="data/chunk-text.js?v=tenchefs1"></script>
 <script>
 var CATS=[
   {id:"all",name:"全部影片"},
@@ -416,7 +416,7 @@ var CATS=[
   {id:"麵食・主食",name:"麵食主食"},
   {id:"湯品・飲品",name:"湯品飲品"},
   {id:"小吃・點心",name:"小吃點心"},
-  {id:"人外有人",name:"人外有人",kind:"text"},
+  {id:"人外有人",name:"人外有人",kind:"mixed"},
   {id:"鄉野傳奇材料卡",name:"鄉野傳奇材料卡",kind:"text"}
 ];
 var state={cat:"all",q:"",view:"home",limit:60};
@@ -427,9 +427,10 @@ function countFor(id){
  if(id==="all")return DATA.length;
  var c=catOf(id);
  if(c&&c.kind==="text")return TEXT.filter(function(r){return r.c===id}).length;
+ if(c&&c.kind==="mixed")return DATA.filter(function(r){return r.c===id}).length+TEXT.filter(function(r){return r.c===id}).length;
  return DATA.filter(function(r){return r.c===id}).length;
 }
-function countUnit(id){var c=catOf(id);return (c&&c.kind==="text")?"道":"支"}
+function countUnit(id){var c=catOf(id);return (c&&(c.kind==="text"||c.kind==="mixed"))?"道":"支"}
 var RELATED_SYNONYMS=[["高麗菜",["高麗菜","包菜"]],["包菜",["包菜","高麗菜"]],["甘藍",["高麗菜","包菜","甘藍"]],["番茄",["番茄","蕃茄"]],["蕃茄",["蕃茄","番茄"]],["紅蘿蔔",["紅蘿蔔","胡蘿蔔"]],["胡蘿蔔",["胡蘿蔔","紅蘿蔔"]],["馬鈴薯",["馬鈴薯","土豆"]],["土豆",["土豆","馬鈴薯"]],["地瓜",["地瓜","番薯"]],["番薯",["番薯","地瓜"]],["青花菜",["青花菜","西蘭花"]],["西蘭花",["西蘭花","青花菜"]],["小黃瓜",["小黃瓜","黃瓜"]],["黃瓜",["黃瓜","小黃瓜"]],["茄子",["茄子"]],["玉米",["玉米"]],["洋蔥",["洋蔥"]],["南瓜",["南瓜"]],["菇",["菇"]],["雞蛋",["雞蛋","蛋"]],["雞肉",["雞"]],["豬肉",["豬","排骨","五花"]],["牛肉",["牛肉","牛排","牛腩"]],["鮭魚",["鮭魚","三文魚"]],["三文魚",["三文魚","鮭魚"]]];
 function relatedTerms(q){
  q=String(q||"").trim();if(!q)return[];
@@ -462,6 +463,7 @@ function visible(){
  }
  var cat=catOf(state.cat);
  if(cat&&cat.kind==="text")return TEXT.filter(function(r){return r.c===state.cat});
+ if(cat&&cat.kind==="mixed")return DATA.filter(function(r){return r.c===state.cat}).concat(TEXT.filter(function(r){return r.c===state.cat}));
  return DATA.filter(function(r){return state.cat==="all"||r.c===state.cat});
 }
 var _H=function(a){return a.join("")};
@@ -540,7 +542,7 @@ function renderGrid(){
    relatedTitle.innerHTML=state.q?("🍳 「"+esc(state.q)+"」相關做法 <small>"+(list.length?("本站 "+list.length+" "+unit+"，點卡看做法"):"暫無站內相關做法")+"</small>"):"";
  }
  var shown=list.slice(0,state.limit);
- if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站 3,832 支影片與材料卡裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
+ if(!list.length){gridEl.innerHTML='<div class="empty"><b>暫無站內相關做法</b>本站影片與材料卡裡，菜名沒有「'+esc(state.q)+'」。換個食材或菜名試試，或清除搜尋字詞。</div>'}
  else gridEl.innerHTML=shown.map(function(r,i){return cardHtml(r,i,"data-i")}).join("");
  var lm=document.getElementById("loadMore");
  lm.hidden=list.length<=state.limit;
