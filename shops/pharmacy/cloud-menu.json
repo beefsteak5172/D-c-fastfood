@@ -1,685 +1,1662 @@
 {
- "menu": [
+ "menuVersion": "pharmacy-20261231-18",
+ "sourceUpdatedAt": "2026-12-31",
+ "generatedAt": "2026-12-31",
+ "note": "藥好日範本服務18項，價格參考價待定版，後端預約尚未開通",
+ "shopName": "藥好日",
+ "items": [
   {
-   "title": "處方箋與諮詢預約",
-   "description": "",
-   "items": [
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "處方箋與諮詢預約",
+   "name": "處方箋預約領藥",
+   "rawName": "處方箋預約領藥",
+   "basePrice": 0,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m001",
-     "name": "處方箋預約領藥",
-     "itemShortName": "處方箋預約領藥",
-     "printShortName": "處方箋預約領藥",
-     "price": 0,
-     "description": "線上先預約、到店持處方箋由藥師核對後領藥；處方藥不線上販售、不寄送，費用依健保與現場規定。",
-     "hoverDescription": "",
-     "image": "images/m001.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m002",
-     "name": "慢性處方箋預約備藥",
-     "itemShortName": "慢性處方箋預約備藥",
-     "printShortName": "慢性處方箋預約備藥",
-     "price": 0,
-     "description": "慢性處方箋先預約備藥，到店持處方箋與健保卡由藥師核對領藥；處方藥不線上販售。",
-     "hoverDescription": "",
-     "image": "images/m002.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m003",
-     "name": "藥師用藥諮詢預約",
-     "itemShortName": "藥師用藥諮詢預約",
-     "printShortName": "藥師用藥諮詢預約",
-     "price": 0,
-     "description": "預約藥師面談，說明用藥方式與注意事項；不取代醫師診斷，身體不適請就醫。",
-     "hoverDescription": "",
-     "image": "images/m003.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m004",
-     "name": "營養保健諮詢預約",
-     "itemShortName": "營養保健諮詢預約",
-     "printShortName": "營養保健諮詢預約",
-     "price": 0,
-     "description": "預約諮詢日常營養與保健品挑選原則，不宣稱療效、不取代醫療建議。",
-     "hoverDescription": "",
-     "image": "images/m004.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m005",
-     "name": "居家用藥整理諮詢",
-     "itemShortName": "居家用藥整理諮詢",
-     "printShortName": "居家用藥整理諮詢",
-     "price": 300,
-     "description": "協助整理家中藥品清單與藥盒分裝方式，過期藥品請勿自行服用；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m005.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m006",
-     "name": "廢棄藥品回收諮詢",
-     "itemShortName": "廢棄藥品回收諮詢",
-     "printShortName": "廢棄藥品回收諮詢",
-     "price": 0,
-     "description": "預約到店諮詢廢棄藥品回收方式，請勿將藥品丟入馬桶或一般垃圾。",
-     "hoverDescription": "",
-     "image": "images/m006.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "健康量測服務",
-   "description": "",
-   "items": [
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "處方箋與諮詢預約",
+   "name": "慢性處方箋預約備藥",
+   "rawName": "慢性處方箋預約備藥",
+   "basePrice": 0,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m007",
-     "name": "血壓量測",
-     "itemShortName": "血壓量測",
-     "printShortName": "血壓量測",
-     "price": 50,
-     "description": "到店量測血壓並記錄，數值異常請就醫諮詢；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m007.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m008",
-     "name": "血糖量測諮詢",
-     "itemShortName": "血糖量測諮詢",
-     "printShortName": "血糖量測諮詢",
-     "price": 100,
-     "description": "到店量測與紀錄諮詢，結果僅供參考、異常請就醫；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m008.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m009",
-     "name": "體脂體組成量測",
-     "itemShortName": "體脂體組成量測",
-     "printShortName": "體脂體組成量測",
-     "price": 100,
-     "description": "量測體重與體組成並說明紀錄方式，不宣稱減重療效；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m009.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m010",
-     "name": "健康風險評估諮詢",
-     "itemShortName": "健康風險評估諮詢",
-     "printShortName": "健康風險評估諮詢",
-     "price": 200,
-     "description": "依量測與生活習慣做健康風險提醒與轉介建議，不取代醫師診斷；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m010.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m011",
-     "name": "體溫血氧量測",
-     "itemShortName": "體溫血氧量測",
-     "printShortName": "體溫血氧量測",
-     "price": 50,
-     "description": "到店量測體溫與血氧，數值異常請儘速就醫；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m011.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m012",
-     "name": "健康紀錄整理諮詢",
-     "itemShortName": "健康紀錄整理諮詢",
-     "printShortName": "健康紀錄整理諮詢",
-     "price": 200,
-     "description": "協助整理量測紀錄與回診提醒清單；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m012.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "保健與日常用品",
-   "description": "",
-   "items": [
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "處方箋與諮詢預約",
+   "name": "藥師用藥諮詢預約",
+   "rawName": "藥師用藥諮詢預約",
+   "basePrice": 0,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m013",
-     "name": "綜合維生素保健品",
-     "itemShortName": "綜合維生素保健品",
-     "printShortName": "綜合維生素保健品",
-     "price": 599,
-     "description": "日常營養補充保健品，食用前請詳閱標示、不宣稱療效；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m013.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m014",
-     "name": "益生菌保健品",
-     "itemShortName": "益生菌保健品",
-     "printShortName": "益生菌保健品",
-     "price": 699,
-     "description": "日常保健食品，食用前請詳閱標示、不宣稱療效；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m014.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m015",
-     "name": "魚油保健品",
-     "itemShortName": "魚油保健品",
-     "printShortName": "魚油保健品",
-     "price": 799,
-     "description": "日常保健食品，食用前請詳閱標示、不宣稱療效；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m015.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "處方箋與諮詢預約",
+   "name": "營養保健諮詢預約",
+   "rawName": "營養保健諮詢預約",
+   "basePrice": 0,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m016",
-     "name": "葉黃素保健品",
-     "itemShortName": "葉黃素保健品",
-     "printShortName": "葉黃素保健品",
-     "price": 699,
-     "description": "日常保健食品，食用前請詳閱標示、不宣稱療效；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m016.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m017",
-     "name": "成人口罩一盒",
-     "itemShortName": "成人口罩一盒",
-     "printShortName": "成人口罩一盒",
-     "price": 199,
-     "description": "日常防護口罩一盒，規格以現場標示為準；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m017.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "處方箋與諮詢預約",
+   "name": "居家用藥整理諮詢",
+   "rawName": "居家用藥整理諮詢",
+   "basePrice": 300,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m018",
-     "name": "傷口照護用品組",
-     "itemShortName": "傷口照護用品組",
-     "printShortName": "傷口照護用品組",
-     "price": 249,
-     "description": "紗布、棉棒與護理用品組合，傷口嚴重請就醫；價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m018.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "處方箋與諮詢預約",
+   "name": "廢棄藥品回收諮詢",
+   "rawName": "廢棄藥品回收諮詢",
+   "basePrice": 0,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "健康量測服務",
+   "name": "血壓量測",
+   "rawName": "血壓量測",
+   "basePrice": 50,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "健康量測服務",
+   "name": "血糖量測諮詢",
+   "rawName": "血糖量測諮詢",
+   "basePrice": 100,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "健康量測服務",
+   "name": "體脂體組成量測",
+   "rawName": "體脂體組成量測",
+   "basePrice": 100,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "健康量測服務",
+   "name": "健康風險評估諮詢",
+   "rawName": "健康風險評估諮詢",
+   "basePrice": 200,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "健康量測服務",
+   "name": "體溫血氧量測",
+   "rawName": "體溫血氧量測",
+   "basePrice": 50,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "健康量測服務",
+   "name": "健康紀錄整理諮詢",
+   "rawName": "健康紀錄整理諮詢",
+   "basePrice": 200,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "保健與日常用品",
+   "name": "綜合維生素保健品",
+   "rawName": "綜合維生素保健品",
+   "basePrice": 599,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "保健與日常用品",
+   "name": "益生菌保健品",
+   "rawName": "益生菌保健品",
+   "basePrice": 699,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "保健與日常用品",
+   "name": "魚油保健品",
+   "rawName": "魚油保健品",
+   "basePrice": 799,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "保健與日常用品",
+   "name": "葉黃素保健品",
+   "rawName": "葉黃素保健品",
+   "basePrice": 699,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "保健與日常用品",
+   "name": "成人口罩一盒",
+   "rawName": "成人口罩一盒",
+   "basePrice": 199,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "保健與日常用品",
+   "name": "傷口照護用品組",
+   "rawName": "傷口照護用品組",
+   "basePrice": 249,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "領取方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "到店領取",
+       "rawName": "到店領取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "藥師電話確認後到店",
+       "rawName": "藥師電話確認後到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "家人代領（攜證件與處方箋）",
+       "rawName": "家人代領（攜證件與處方箋）",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 09:00–12:00",
+       "rawName": "上午 09:00–12:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 13:00–17:00",
+       "rawName": "下午 13:00–17:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00–21:00",
+       "rawName": "晚上 18:00–21:00",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "諮詢方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "到店面談",
+       "rawName": "到店面談",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "電話諮詢",
+       "rawName": "電話諮詢",
+       "price": 0,
+       "active": true
+      }
      ]
     }
    ]
@@ -690,120 +1667,49 @@
    "id": "addon-1",
    "name": "藥盒分裝盒",
    "price": 99,
-   "image": "images/addon-01.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-01.jpg"
   },
   {
    "id": "addon-2",
    "name": "血壓紀錄本",
    "price": 49,
-   "image": "images/addon-02.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-02.jpg"
   },
   {
    "id": "addon-3",
    "name": "保健品禮盒包裝",
    "price": 80,
-   "image": "images/addon-03.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-03.jpg"
   },
   {
    "id": "addon-4",
    "name": "環保購物袋",
    "price": 30,
-   "image": "images/addon-04.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-04.jpg"
   },
   {
    "id": "addon-5",
    "name": "電子體溫計",
    "price": 299,
-   "image": "images/addon-05.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-05.jpg"
   },
   {
    "id": "addon-6",
    "name": "血壓計袖帶配件",
    "price": 499,
-   "image": "images/addon-06.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-06.jpg"
   },
   {
    "id": "addon-7",
    "name": "護膝護具",
    "price": 399,
-   "image": "images/addon-07.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-07.jpg"
   },
   {
    "id": "addon-8",
    "name": "拋棄式手套一盒",
    "price": 149,
-   "image": "images/addon-08.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-08.jpg"
   }
- ],
- "meta": {
-  "sizeChoice": {
-   "title": "領取方式",
-   "limit": 1
-  },
-  "sweetChoice": {
-   "title": "預約時段",
-   "limit": 1
-  },
-  "iceChoice": {
-   "title": "諮詢方式",
-   "limit": 1
-  }
- },
- "options": {
-  "sizeChoice": [
-   {
-    "name": "到店領取",
-    "price": 0
-   },
-   {
-    "name": "藥師電話確認後到店",
-    "price": 0
-   },
-   {
-    "name": "家人代領（攜證件與處方箋）",
-    "price": 0
-   }
-  ],
-  "sweetChoice": [
-   {
-    "name": "上午 09:00–12:00",
-    "price": 0
-   },
-   {
-    "name": "下午 13:00–17:00",
-    "price": 0
-   },
-   {
-    "name": "晚上 18:00–21:00",
-    "price": 0
-   }
-  ],
-  "iceChoice": [
-   {
-    "name": "到店面談",
-    "price": 0
-   },
-   {
-    "name": "電話諮詢",
-    "price": 0
-   }
-  ]
- },
- "updatedAt": "2026-12-30"
+ ]
 }
