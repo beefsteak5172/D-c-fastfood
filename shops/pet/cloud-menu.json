@@ -1,685 +1,2166 @@
 {
- "menu": [
+ "menuVersion": "pet-20261231-18",
+ "sourceUpdatedAt": "2026-12-31",
+ "generatedAt": "2026-12-31",
+ "note": "寵好日範本服務18項，價格參考價待定版，後端預約尚未開通",
+ "shopName": "寵好日",
+ "items": [
   {
-   "title": "洗澡護理",
-   "description": "",
-   "items": [
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "洗澡護理",
+   "name": "基礎洗澡",
+   "rawName": "基礎洗澡",
+   "basePrice": 600,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m001",
-     "name": "基礎洗澡",
-     "itemShortName": "基礎洗澡",
-     "printShortName": "基礎洗澡",
-     "price": 600,
-     "description": "溫和洗劑全身洗淨、吹乾梳毛，洗後清爽蓬鬆。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m001.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m002",
-     "name": "溫和幼犬洗澡",
-     "itemShortName": "溫和幼犬洗澡",
-     "printShortName": "溫和幼犬洗澡",
-     "price": 500,
-     "description": "幼犬專用低敏洗劑，輕柔洗澡不驚嚇。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m002.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m003",
-     "name": "貓咪洗澡",
-     "itemShortName": "貓咪洗澡",
-     "printShortName": "貓咪洗澡",
-     "price": 800,
-     "description": "貓咪專屬輕柔洗澡，減少緊迫、吹乾梳順。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m003.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m004",
-     "name": "藥浴護理",
-     "itemShortName": "藥浴護理",
-     "printShortName": "藥浴護理",
-     "price": 900,
-     "description": "依皮膚狀況藥浴浸泡護理，舒緩搔癢。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m004.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m005",
-     "name": "泡泡SPA",
-     "itemShortName": "泡泡SPA",
-     "printShortName": "泡泡SPA",
-     "price": 1000,
-     "description": "細緻泡泡浴放鬆毛孩，洗後毛髮柔順。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m005.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m006",
-     "name": "深層去油洗澡",
-     "itemShortName": "深層去油洗澡",
-     "printShortName": "深層去油洗澡",
-     "price": 850,
-     "description": "深層清潔油脂與髒污，適合油性皮膚。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m006.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "剪毛造型",
-   "description": "",
-   "items": [
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "洗澡護理",
+   "name": "溫和幼犬洗澡",
+   "rawName": "溫和幼犬洗澡",
+   "basePrice": 500,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m007",
-     "name": "全身剪毛",
-     "itemShortName": "全身剪毛",
-     "printShortName": "全身剪毛",
-     "price": 1200,
-     "description": "全身毛髮修剪整齊，依身形修出俐落線條。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m007.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m008",
-     "name": "造型修剪",
-     "itemShortName": "造型修剪",
-     "printShortName": "造型修剪",
-     "price": 1500,
-     "description": "貴賓／比熊等造型精修，圓潤可愛。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m008.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m009",
-     "name": "夏天清涼剃毛",
-     "itemShortName": "夏天清涼剃毛",
-     "printShortName": "夏天清涼剃毛",
-     "price": 1000,
-     "description": "夏天剃短清涼，保留適當長度護膚。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m009.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m010",
-     "name": "貓咪剃毛",
-     "itemShortName": "貓咪剃毛",
-     "printShortName": "貓咪剃毛",
-     "price": 1300,
-     "description": "長毛貓剃毛整理，減少打結與掉毛。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m010.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m011",
-     "name": "臉部圓頭造型",
-     "itemShortName": "臉部圓頭造型",
-     "printShortName": "臉部圓頭造型",
-     "price": 600,
-     "description": "臉部圓頭精修，眼睛周圍清爽不遮眼。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m011.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m012",
-     "name": "尾巴造型修剪",
-     "itemShortName": "尾巴造型修剪",
-     "printShortName": "尾巴造型修剪",
-     "price": 400,
-     "description": "尾巴造型精修，蓬鬆有型。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m012.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "精緻護理",
-   "description": "",
-   "items": [
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "洗澡護理",
+   "name": "貓咪洗澡",
+   "rawName": "貓咪洗澡",
+   "basePrice": 800,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m013",
-     "name": "剪指甲磨甲",
-     "itemShortName": "剪指甲磨甲",
-     "printShortName": "剪指甲磨甲",
-     "price": 200,
-     "description": "剪指甲並磨圓邊緣，避免抓傷與劈裂。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m013.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m014",
-     "name": "清耳朵",
-     "itemShortName": "清耳朵",
-     "printShortName": "清耳朵",
-     "price": 200,
-     "description": "耳道清潔護理，減少耳垢與異味。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m014.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m015",
-     "name": "刷牙口腔護理",
-     "itemShortName": "刷牙口腔護理",
-     "printShortName": "刷牙口腔護理",
-     "price": 300,
-     "description": "寵物牙刷刷牙，口腔清新護理。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m015.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "洗澡護理",
+   "name": "藥浴護理",
+   "rawName": "藥浴護理",
+   "basePrice": 900,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m016",
-     "name": "腳底毛修剪",
-     "itemShortName": "腳底毛修剪",
-     "printShortName": "腳底毛修剪",
-     "price": 200,
-     "description": "修剪腳底毛，止滑好走路。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m016.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m017",
-     "name": "肛門腺清理",
-     "itemShortName": "肛門腺清理",
-     "printShortName": "肛門腺清理",
-     "price": 200,
-     "description": "輕柔清理肛門腺，減少異味不適。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m017.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "洗澡護理",
+   "name": "泡泡SPA",
+   "rawName": "泡泡SPA",
+   "basePrice": 1000,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m018",
-     "name": "毛髮護理保濕",
-     "itemShortName": "毛髮護理保濕",
-     "printShortName": "毛髮護理保濕",
-     "price": 500,
-     "description": "護毛保濕梳整，毛髮亮澤不打結。價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m018.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "洗澡護理",
+   "name": "深層去油洗澡",
+   "rawName": "深層去油洗澡",
+   "basePrice": 850,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "剪毛造型",
+   "name": "全身剪毛",
+   "rawName": "全身剪毛",
+   "basePrice": 1200,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "剪毛造型",
+   "name": "造型修剪",
+   "rawName": "造型修剪",
+   "basePrice": 1500,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "剪毛造型",
+   "name": "夏天清涼剃毛",
+   "rawName": "夏天清涼剃毛",
+   "basePrice": 1000,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "剪毛造型",
+   "name": "貓咪剃毛",
+   "rawName": "貓咪剃毛",
+   "basePrice": 1300,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "剪毛造型",
+   "name": "臉部圓頭造型",
+   "rawName": "臉部圓頭造型",
+   "basePrice": 600,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "剪毛造型",
+   "name": "尾巴造型修剪",
+   "rawName": "尾巴造型修剪",
+   "basePrice": 400,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "精緻護理",
+   "name": "剪指甲磨甲",
+   "rawName": "剪指甲磨甲",
+   "basePrice": 200,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "精緻護理",
+   "name": "清耳朵",
+   "rawName": "清耳朵",
+   "basePrice": 200,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "精緻護理",
+   "name": "刷牙口腔護理",
+   "rawName": "刷牙口腔護理",
+   "basePrice": 300,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "精緻護理",
+   "name": "腳底毛修剪",
+   "rawName": "腳底毛修剪",
+   "basePrice": 200,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "精緻護理",
+   "name": "肛門腺清理",
+   "rawName": "肛門腺清理",
+   "basePrice": 200,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "精緻護理",
+   "name": "毛髮護理保濕",
+   "rawName": "毛髮護理保濕",
+   "basePrice": 500,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "寵物大小",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "小型犬",
+       "rawName": "小型犬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中型犬",
+       "rawName": "中型犬",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型犬",
+       "rawName": "大型犬",
+       "price": 400,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "貓咪",
+       "rawName": "貓咪",
+       "price": 100,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "毛長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "短毛",
+       "rawName": "短毛",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "中長毛",
+       "rawName": "中長毛",
+       "price": 100,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "長毛",
+       "rawName": "長毛",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "打結處理",
+       "rawName": "打結處理",
+       "price": 150,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "上午時段",
+       "rawName": "上午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "下午時段",
+       "rawName": "下午時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "晚上時段",
+       "rawName": "晚上時段",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "指定美容師",
+       "rawName": "指定美容師",
+       "price": 100,
+       "active": true
+      }
      ]
     }
    ]
@@ -690,136 +2171,49 @@
    "id": "addon-1",
    "name": "除蚤洗劑",
    "price": 200,
-   "image": "images/addon-01.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-01.jpg"
   },
   {
    "id": "addon-2",
    "name": "護毛素加強",
    "price": 200,
-   "image": "images/addon-02.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-02.jpg"
   },
   {
    "id": "addon-3",
    "name": "造型蝴蝶結",
    "price": 100,
-   "image": "images/addon-03.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-03.jpg"
   },
   {
    "id": "addon-4",
    "name": "寵物香氛",
    "price": 100,
-   "image": "images/addon-04.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-04.jpg"
   },
   {
    "id": "addon-5",
    "name": "去廢毛",
    "price": 300,
-   "image": "images/addon-05.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-05.jpg"
   },
   {
    "id": "addon-6",
    "name": "淚痕護理",
    "price": 150,
-   "image": "images/addon-06.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-06.jpg"
   },
   {
    "id": "addon-7",
    "name": "肉墊保濕",
    "price": 150,
-   "image": "images/addon-07.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-07.jpg"
   },
   {
    "id": "addon-8",
    "name": "接送服務",
    "price": 300,
-   "image": "images/addon-08.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-08.jpg"
   }
- ],
- "meta": {
-  "sizeChoice": {
-   "title": "寵物大小",
-   "limit": 1
-  },
-  "sweetChoice": {
-   "title": "毛長",
-   "limit": 1
-  },
-  "iceChoice": {
-   "title": "時段",
-   "limit": 1
-  }
- },
- "options": {
-  "sizeChoice": [
-   {
-    "name": "小型犬",
-    "price": 0
-   },
-   {
-    "name": "中型犬",
-    "price": 200
-   },
-   {
-    "name": "大型犬",
-    "price": 400
-   },
-   {
-    "name": "貓咪",
-    "price": 100
-   }
-  ],
-  "sweetChoice": [
-   {
-    "name": "短毛",
-    "price": 0
-   },
-   {
-    "name": "中長毛",
-    "price": 100
-   },
-   {
-    "name": "長毛",
-    "price": 200
-   },
-   {
-    "name": "打結處理",
-    "price": 150
-   }
-  ],
-  "iceChoice": [
-   {
-    "name": "上午時段",
-    "price": 0
-   },
-   {
-    "name": "下午時段",
-    "price": 0
-   },
-   {
-    "name": "晚上時段",
-    "price": 0
-   },
-   {
-    "name": "指定美容師",
-    "price": 100
-   }
-  ]
- },
- "updatedAt": "2026-12-30"
+ ]
 }
