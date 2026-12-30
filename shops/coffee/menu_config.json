@@ -1,0 +1,1863 @@
+{
+ "menu": [
+  {
+   "title": "經典咖啡",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "美式咖啡",
+     "itemShortName": "美式咖啡",
+     "printShortName": "美式咖啡",
+     "price": 90,
+     "description": "美式咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "拿鐵咖啡",
+     "itemShortName": "拿鐵咖啡",
+     "printShortName": "拿鐵咖啡",
+     "price": 120,
+     "description": "拿鐵咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "卡布奇諾",
+     "itemShortName": "卡布奇諾",
+     "printShortName": "卡布奇諾",
+     "price": 120,
+     "description": "卡布奇諾，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "摩卡咖啡",
+     "itemShortName": "摩卡咖啡",
+     "printShortName": "摩卡咖啡",
+     "price": 140,
+     "description": "摩卡咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "焦糖瑪奇朵",
+     "itemShortName": "焦糖瑪奇朵",
+     "printShortName": "焦糖瑪奇朵",
+     "price": 140,
+     "description": "焦糖瑪奇朵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "濃縮咖啡",
+     "itemShortName": "濃縮咖啡",
+     "printShortName": "濃縮咖啡",
+     "price": 80,
+     "description": "濃縮咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m007",
+     "name": "馥列白",
+     "itemShortName": "馥列白",
+     "printShortName": "馥列白",
+     "price": 130,
+     "description": "馥列白，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "手沖單品咖啡",
+     "itemShortName": "手沖單品咖啡",
+     "printShortName": "手沖單品咖啡",
+     "price": 160,
+     "description": "手沖單品咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "特調飲品",
+   "description": "",
+   "items": [
+    {
+     "id": "m009",
+     "name": "西西里咖啡",
+     "itemShortName": "西西里咖啡",
+     "printShortName": "西西里咖啡",
+     "price": 140,
+     "description": "西西里咖啡，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "生椰拿鐵",
+     "itemShortName": "生椰拿鐵",
+     "printShortName": "生椰拿鐵",
+     "price": 150,
+     "description": "生椰拿鐵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "抹茶拿鐵",
+     "itemShortName": "抹茶拿鐵",
+     "printShortName": "抹茶拿鐵",
+     "price": 140,
+     "description": "抹茶拿鐵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "焙茶拿鐵",
+     "itemShortName": "焙茶拿鐵",
+     "printShortName": "焙茶拿鐵",
+     "price": 140,
+     "description": "焙茶拿鐵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m013",
+     "name": "可可歐蕾",
+     "itemShortName": "可可歐蕾",
+     "printShortName": "可可歐蕾",
+     "price": 130,
+     "description": "可可歐蕾，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "黑糖珍珠拿鐵",
+     "itemShortName": "黑糖珍珠拿鐵",
+     "printShortName": "黑糖珍珠拿鐵",
+     "price": 150,
+     "description": "黑糖珍珠拿鐵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "桂花釀拿鐵",
+     "itemShortName": "桂花釀拿鐵",
+     "printShortName": "桂花釀拿鐵",
+     "price": 150,
+     "description": "桂花釀拿鐵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "氣泡冰美式",
+     "itemShortName": "氣泡冰美式",
+     "printShortName": "氣泡冰美式",
+     "price": 130,
+     "description": "氣泡冰美式，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "茶飲果汁",
+   "description": "",
+   "items": [
+    {
+     "id": "m017",
+     "name": "伯爵紅茶",
+     "itemShortName": "伯爵紅茶",
+     "printShortName": "伯爵紅茶",
+     "price": 90,
+     "description": "伯爵紅茶，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "茉莉綠茶",
+     "itemShortName": "茉莉綠茶",
+     "printShortName": "茉莉綠茶",
+     "price": 80,
+     "description": "茉莉綠茶，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m019",
+     "name": "烏龍茶",
+     "itemShortName": "烏龍茶",
+     "printShortName": "烏龍茶",
+     "price": 90,
+     "description": "烏龍茶，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m019.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m020",
+     "name": "水果茶",
+     "itemShortName": "水果茶",
+     "printShortName": "水果茶",
+     "price": 140,
+     "description": "水果茶，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m020.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m021",
+     "name": "鮮榨柳橙汁",
+     "itemShortName": "鮮榨柳橙汁",
+     "printShortName": "鮮榨柳橙汁",
+     "price": 120,
+     "description": "鮮榨柳橙汁，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m021.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m022",
+     "name": "檸檬氣泡飲",
+     "itemShortName": "檸檬氣泡飲",
+     "printShortName": "檸檬氣泡飲",
+     "price": 110,
+     "description": "檸檬氣泡飲，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m022.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "手作甜點",
+   "description": "",
+   "items": [
+    {
+     "id": "m023",
+     "name": "巴斯克乳酪蛋糕",
+     "itemShortName": "巴斯克乳酪蛋糕",
+     "printShortName": "巴斯克乳酪蛋糕",
+     "price": 150,
+     "description": "巴斯克乳酪蛋糕，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m023.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m024",
+     "name": "提拉米蘇",
+     "itemShortName": "提拉米蘇",
+     "printShortName": "提拉米蘇",
+     "price": 160,
+     "description": "提拉米蘇，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m024.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m025",
+     "name": "檸檬塔",
+     "itemShortName": "檸檬塔",
+     "printShortName": "檸檬塔",
+     "price": 140,
+     "description": "檸檬塔，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m025.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m026",
+     "name": "巧克力布朗尼",
+     "itemShortName": "巧克力布朗尼",
+     "printShortName": "巧克力布朗尼",
+     "price": 130,
+     "description": "巧克力布朗尼，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m026.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m027",
+     "name": "肉桂捲",
+     "itemShortName": "肉桂捲",
+     "printShortName": "肉桂捲",
+     "price": 120,
+     "description": "肉桂捲，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m027.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m028",
+     "name": "可麗露",
+     "itemShortName": "可麗露",
+     "printShortName": "可麗露",
+     "price": 90,
+     "description": "可麗露，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m028.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m029",
+     "name": "抹茶千層蛋糕",
+     "itemShortName": "抹茶千層蛋糕",
+     "printShortName": "抹茶千層蛋糕",
+     "price": 170,
+     "description": "抹茶千層蛋糕，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m029.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m030",
+     "name": "焦糖布丁",
+     "itemShortName": "焦糖布丁",
+     "printShortName": "焦糖布丁",
+     "price": 110,
+     "description": "焦糖布丁，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m030.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "輕食鹹食",
+   "description": "",
+   "items": [
+    {
+     "id": "m031",
+     "name": "燻雞可頌",
+     "itemShortName": "燻雞可頌",
+     "printShortName": "燻雞可頌",
+     "price": 160,
+     "description": "燻雞可頌，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m031.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m032",
+     "name": "鮪魚三明治",
+     "itemShortName": "鮪魚三明治",
+     "printShortName": "鮪魚三明治",
+     "price": 140,
+     "description": "鮪魚三明治，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m032.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m033",
+     "name": "酪梨吐司",
+     "itemShortName": "酪梨吐司",
+     "printShortName": "酪梨吐司",
+     "price": 180,
+     "description": "酪梨吐司，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m033.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m034",
+     "name": "凱薩沙拉",
+     "itemShortName": "凱薩沙拉",
+     "printShortName": "凱薩沙拉",
+     "price": 180,
+     "description": "凱薩沙拉，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m034.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m035",
+     "name": "義大利肉醬麵",
+     "itemShortName": "義大利肉醬麵",
+     "printShortName": "義大利肉醬麵",
+     "price": 220,
+     "description": "義大利肉醬麵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m035.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m036",
+     "name": "奶油培根義大利麵",
+     "itemShortName": "奶油培根義大利麵",
+     "printShortName": "奶油培根義大利麵",
+     "price": 230,
+     "description": "奶油培根義大利麵，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m036.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m037",
+     "name": "南瓜濃湯",
+     "itemShortName": "南瓜濃湯",
+     "printShortName": "南瓜濃湯",
+     "price": 120,
+     "description": "南瓜濃湯，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m037.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m038",
+     "name": "番茄蔬菜湯",
+     "itemShortName": "番茄蔬菜湯",
+     "printShortName": "番茄蔬菜湯",
+     "price": 120,
+     "description": "番茄蔬菜湯，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m038.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "冰品與其他",
+   "description": "",
+   "items": [
+    {
+     "id": "m039",
+     "name": "咖啡冰沙",
+     "itemShortName": "咖啡冰沙",
+     "printShortName": "咖啡冰沙",
+     "price": 150,
+     "description": "咖啡冰沙，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m039.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m040",
+     "name": "抹茶冰沙",
+     "itemShortName": "抹茶冰沙",
+     "printShortName": "抹茶冰沙",
+     "price": 150,
+     "description": "抹茶冰沙，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m040.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m041",
+     "name": "香草冰淇淋",
+     "itemShortName": "香草冰淇淋",
+     "printShortName": "香草冰淇淋",
+     "price": 100,
+     "description": "香草冰淇淋，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m041.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m042",
+     "name": "咖啡凍",
+     "itemShortName": "咖啡凍",
+     "printShortName": "咖啡凍",
+     "price": 90,
+     "description": "咖啡凍，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m042.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m043",
+     "name": "手工餅乾",
+     "itemShortName": "手工餅乾",
+     "printShortName": "手工餅乾",
+     "price": 80,
+     "description": "手工餅乾，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m043.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m044",
+     "name": "咖啡豆半磅",
+     "itemShortName": "咖啡豆半磅",
+     "printShortName": "咖啡豆半磅",
+     "price": 450,
+     "description": "咖啡豆半磅，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m044.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m045",
+     "name": "濾掛咖啡十入",
+     "itemShortName": "濾掛咖啡十入",
+     "printShortName": "濾掛咖啡十入",
+     "price": 350,
+     "description": "濾掛咖啡十入，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m045.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m046",
+     "name": "保溫杯",
+     "itemShortName": "保溫杯",
+     "printShortName": "保溫杯",
+     "price": 590,
+     "description": "保溫杯，現點現做。 杯型、甜度、冰量自己選。",
+     "hoverDescription": "",
+     "image": "images/m046.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加一份濃縮",
+   "price": 30,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-2",
+   "name": "燕麥奶",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-3",
+   "name": "豆奶",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-4",
+   "name": "鮮奶油",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-5",
+   "name": "焦糖醬",
+   "price": 15,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-6",
+   "name": "珍珠",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-7",
+   "name": "外帶杯",
+   "price": 5,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-8",
+   "name": "紙袋",
+   "price": 10,
+   "image": "",
+   "isAvailable": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "杯型",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "甜度",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "冰量",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "中杯",
+    "price": 0
+   },
+   {
+    "name": "大杯",
+    "price": 20
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "正常甜",
+    "price": 0
+   },
+   {
+    "name": "少糖",
+    "price": 0
+   },
+   {
+    "name": "半糖",
+    "price": 0
+   },
+   {
+    "name": "無糖",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "正常冰",
+    "price": 0
+   },
+   {
+    "name": "少冰",
+    "price": 0
+   },
+   {
+    "name": "去冰",
+    "price": 0
+   },
+   {
+    "name": "熱飲",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
