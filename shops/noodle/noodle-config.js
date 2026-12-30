@@ -1,0 +1,1 @@
+window.NOODLE_CONFIG={shopName:"好麵日麵店",proxyUrl:"https://noodle-proxy.tobehonesttw.workers.dev",liffId:"",oaId:"",cloudEnabled:false,note:"獨立後端與Worker部署完成後把cloudEnabled改true；未部署前本機送單取號"};
