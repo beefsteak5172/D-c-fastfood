@@ -1,0 +1,44 @@
+{
+ "shopName": "茶好日",
+ "englishName": "CHA GOOD DAY",
+ "slogan": "現搖好茶，甜度冰量自己選。",
+ "intro": "現搖好茶，甜度冰量自己選。",
+ "hours": "每天 10:00–22:00",
+ "closedDays": "無公休",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "外帶",
+  "內用",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#F4FAF1",
+  "primary": "#2E7D4F",
+  "accent": "#7FB069"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "lastOrderTime": "21:30",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "含稅定價",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ }
+}

@@ -1,0 +1,3800 @@
+{
+ "menu": [
+  {
+   "title": "茶類",
+   "description": "現泡好茶，清爽回甘。甜度冰量自己選，無糖也好喝。",
+   "items": [
+    {
+     "id": "m001",
+     "name": "茉香綠茶",
+     "itemShortName": "茉香綠茶",
+     "printShortName": "茉香綠茶",
+     "price": 30,
+     "description": "茉莉花香清清淡淡，冰冰喝最解渴，下午來一杯剛剛好。",
+     "hoverDescription": "茉莉花香清清淡淡，冰冰喝最解渴，下午來一杯剛剛好。",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "阿薩姆紅茶",
+     "itemShortName": "阿薩姆紅茶",
+     "printShortName": "阿薩姆紅茶",
+     "price": 30,
+     "description": "茶香濃厚帶點麥芽甜，單喝順口，加奶更香。",
+     "hoverDescription": "茶香濃厚帶點麥芽甜，單喝順口，加奶更香。",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "四季春青茶",
+     "itemShortName": "四季春青茶",
+     "printShortName": "四季春青茶",
+     "price": 35,
+     "description": "青茶清爽回甘，不苦不澀，天天喝也不膩。",
+     "hoverDescription": "青茶清爽回甘，不苦不澀，天天喝也不膩。",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "高山烏龍茶",
+     "itemShortName": "高山烏龍茶",
+     "printShortName": "高山烏龍茶",
+     "price": 35,
+     "description": "高山烏龍焙香沉穩，入口滑順，尾韻帶淡淡花香。",
+     "hoverDescription": "高山烏龍焙香沉穩，入口滑順，尾韻帶淡淡花香。",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "古早冬瓜茶",
+     "itemShortName": "古早冬瓜茶",
+     "printShortName": "古早冬瓜茶",
+     "price": 30,
+     "description": "古早味冬瓜茶甜得溫潤，冰鎮後最消暑。",
+     "hoverDescription": "古早味冬瓜茶甜得溫潤，冰鎮後最消暑。",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "無糖麥茶",
+     "itemShortName": "無糖麥茶",
+     "printShortName": "無糖麥茶",
+     "price": 25,
+     "description": "無糖麥茶香氣樸實，配便當、配炸物都清爽。",
+     "hoverDescription": "無糖麥茶香氣樸實，配便當、配炸物都清爽。",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m025",
+     "name": "翡翠綠茶",
+     "itemShortName": "翡翠綠茶",
+     "printShortName": "翡翠綠茶",
+     "price": 35,
+     "description": "翡翠綠茶茶湯透亮，鮮爽帶甘，適合喜歡清淡的人。",
+     "hoverDescription": "翡翠綠茶茶湯透亮，鮮爽帶甘，適合喜歡清淡的人。",
+     "image": "images/m025.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m026",
+     "name": "文山包種茶",
+     "itemShortName": "文山包種茶",
+     "printShortName": "文山包種茶",
+     "price": 40,
+     "description": "文山包種花香細緻，喝起來輕盈又優雅。",
+     "hoverDescription": "文山包種花香細緻，喝起來輕盈又優雅。",
+     "image": "images/m026.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m027",
+     "name": "鐵觀音茶",
+     "itemShortName": "鐵觀音茶",
+     "printShortName": "鐵觀音茶",
+     "price": 40,
+     "description": "鐵觀音焙火香濃，茶味厚實，老饕最愛這一味。",
+     "hoverDescription": "鐵觀音焙火香濃，茶味厚實，老饕最愛這一味。",
+     "image": "images/m027.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m028",
+     "name": "東方美人茶",
+     "itemShortName": "東方美人茶",
+     "printShortName": "東方美人茶",
+     "price": 45,
+     "description": "東方美人蜜香迷人，果香與茶香在嘴裡慢慢散開。",
+     "hoverDescription": "東方美人蜜香迷人，果香與茶香在嘴裡慢慢散開。",
+     "image": "images/m028.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m029",
+     "name": "日月潭紅玉茶",
+     "itemShortName": "日月潭紅玉茶",
+     "printShortName": "日月潭紅玉茶",
+     "price": 45,
+     "description": "日月潭紅玉帶淡淡肉桂與薄荷香，層次豐富不單調。",
+     "hoverDescription": "日月潭紅玉帶淡淡肉桂與薄荷香，層次豐富不單調。",
+     "image": "images/m029.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m030",
+     "name": "蜜香紅茶",
+     "itemShortName": "蜜香紅茶",
+     "printShortName": "蜜香紅茶",
+     "price": 40,
+     "description": "蜜香紅茶自然甘甜，不用加糖就很好喝。",
+     "hoverDescription": "蜜香紅茶自然甘甜，不用加糖就很好喝。",
+     "image": "images/m030.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m031",
+     "name": "桂花烏龍茶",
+     "itemShortName": "桂花烏龍茶",
+     "printShortName": "桂花烏龍茶",
+     "price": 40,
+     "description": "桂花香氣輕輕飄，烏龍茶底厚實，越喝越順。",
+     "hoverDescription": "桂花香氣輕輕飄，烏龍茶底厚實，越喝越順。",
+     "image": "images/m031.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m032",
+     "name": "玫瑰花茶",
+     "itemShortName": "玫瑰花茶",
+     "printShortName": "玫瑰花茶",
+     "price": 40,
+     "description": "玫瑰花茶香氣柔和，溫熱喝特別放鬆。",
+     "hoverDescription": "玫瑰花茶香氣柔和，溫熱喝特別放鬆。",
+     "image": "images/m032.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m033",
+     "name": "菊花茶",
+     "itemShortName": "菊花茶",
+     "printShortName": "菊花茶",
+     "price": 35,
+     "description": "菊花茶清香降火氣，熬夜後來一杯最舒服。",
+     "hoverDescription": "菊花茶清香降火氣，熬夜後來一杯最舒服。",
+     "image": "images/m033.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m034",
+     "name": "洛神花茶",
+     "itemShortName": "洛神花茶",
+     "printShortName": "洛神花茶",
+     "price": 40,
+     "description": "洛神酸香開胃，顏色紅通通，冰喝酸甜過癮。",
+     "hoverDescription": "洛神酸香開胃，顏色紅通通，冰喝酸甜過癮。",
+     "image": "images/m034.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m035",
+     "name": "青草茶",
+     "itemShortName": "青草茶",
+     "printShortName": "青草茶",
+     "price": 30,
+     "description": "青草茶清涼退火，台灣人從小喝到大的味道。",
+     "hoverDescription": "青草茶清涼退火，台灣人從小喝到大的味道。",
+     "image": "images/m035.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m036",
+     "name": "仙草茶",
+     "itemShortName": "仙草茶",
+     "printShortName": "仙草茶",
+     "price": 35,
+     "description": "仙草茶甘潤順喉，微甜微涼，夏天必備。",
+     "hoverDescription": "仙草茶甘潤順喉，微甜微涼，夏天必備。",
+     "image": "images/m036.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m037",
+     "name": "決明子茶",
+     "itemShortName": "決明子茶",
+     "printShortName": "決明子茶",
+     "price": 30,
+     "description": "決明子茶帶烘焙香，溫潤不苦，飯後喝很舒服。",
+     "hoverDescription": "決明子茶帶烘焙香，溫潤不苦，飯後喝很舒服。",
+     "image": "images/m037.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m038",
+     "name": "玄米茶",
+     "itemShortName": "玄米茶",
+     "printShortName": "玄米茶",
+     "price": 35,
+     "description": "玄米茶有爆米花般的香氣，茶香與穀香一起來。",
+     "hoverDescription": "玄米茶有爆米花般的香氣，茶香與穀香一起來。",
+     "image": "images/m038.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m039",
+     "name": "蕎麥茶",
+     "itemShortName": "蕎麥茶",
+     "printShortName": "蕎麥茶",
+     "price": 35,
+     "description": "蕎麥茶香氣溫和，晚上喝也沒負擔。",
+     "hoverDescription": "蕎麥茶香氣溫和，晚上喝也沒負擔。",
+     "image": "images/m039.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m040",
+     "name": "牛蒡茶",
+     "itemShortName": "牛蒡茶",
+     "printShortName": "牛蒡茶",
+     "price": 35,
+     "description": "牛蒡香氣沉穩，喝起來清爽無負擔，養生族首選。",
+     "hoverDescription": "牛蒡香氣沉穩，喝起來清爽無負擔，養生族首選。",
+     "image": "images/m040.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "奶茶",
+   "description": "茶香配奶香，珍珠、波霸加料自己挑，濃郁順口喝不膩。",
+   "items": [
+    {
+     "id": "m007",
+     "name": "珍珠奶茶",
+     "itemShortName": "珍珠奶茶",
+     "printShortName": "珍珠奶茶",
+     "price": 55,
+     "description": "珍珠Q彈、奶茶香濃，台灣手搖的招牌就是這一杯。",
+     "hoverDescription": "珍珠Q彈、奶茶香濃，台灣手搖的招牌就是這一杯。",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "波霸奶茶",
+     "itemShortName": "波霸奶茶",
+     "printShortName": "波霸奶茶",
+     "price": 55,
+     "description": "波霸大顆有嚼勁，每一口都咬得到滿足感。",
+     "hoverDescription": "波霸大顆有嚼勁，每一口都咬得到滿足感。",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "紅茶拿鐵",
+     "itemShortName": "紅茶拿鐵",
+     "printShortName": "紅茶拿鐵",
+     "price": 55,
+     "description": "紅茶與鮮奶比例剛好，茶香奶香誰也不搶戲。",
+     "hoverDescription": "紅茶與鮮奶比例剛好，茶香奶香誰也不搶戲。",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "綠茶拿鐵",
+     "itemShortName": "綠茶拿鐵",
+     "printShortName": "綠茶拿鐵",
+     "price": 55,
+     "description": "綠茶清香配鮮奶，喝起來輕盈不厚重。",
+     "hoverDescription": "綠茶清香配鮮奶，喝起來輕盈不厚重。",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "烏龍奶茶",
+     "itemShortName": "烏龍奶茶",
+     "printShortName": "烏龍奶茶",
+     "price": 50,
+     "description": "烏龍焙香遇上奶香，濃郁中帶點成熟茶韻。",
+     "hoverDescription": "烏龍焙香遇上奶香，濃郁中帶點成熟茶韻。",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "冬瓜鮮奶",
+     "itemShortName": "冬瓜鮮奶",
+     "printShortName": "冬瓜鮮奶",
+     "price": 50,
+     "description": "冬瓜甜香加鮮奶，古早味搖身變成滑順新滋味。",
+     "hoverDescription": "冬瓜甜香加鮮奶，古早味搖身變成滑順新滋味。",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m041",
+     "name": "焦糖奶茶",
+     "itemShortName": "焦糖奶茶",
+     "printShortName": "焦糖奶茶",
+     "price": 55,
+     "description": "焦糖香氣甜而不膩，奶茶控喝一口就上癮。",
+     "hoverDescription": "焦糖香氣甜而不膩，奶茶控喝一口就上癮。",
+     "image": "images/m041.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m042",
+     "name": "榛果奶茶",
+     "itemShortName": "榛果奶茶",
+     "printShortName": "榛果奶茶",
+     "price": 60,
+     "description": "榛果堅果香濃郁，像把甜點搖進杯子裡。",
+     "hoverDescription": "榛果堅果香濃郁，像把甜點搖進杯子裡。",
+     "image": "images/m042.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m043",
+     "name": "香草奶茶",
+     "itemShortName": "香草奶茶",
+     "printShortName": "香草奶茶",
+     "price": 55,
+     "description": "香草氣息柔和甜美，小朋友也愛這一味。",
+     "hoverDescription": "香草氣息柔和甜美，小朋友也愛這一味。",
+     "image": "images/m043.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m044",
+     "name": "芋頭鮮奶",
+     "itemShortName": "芋頭鮮奶",
+     "printShortName": "芋頭鮮奶",
+     "price": 60,
+     "description": "芋頭綿密香濃，喝得到真材實料的芋香。",
+     "hoverDescription": "芋頭綿密香濃，喝得到真材實料的芋香。",
+     "image": "images/m044.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m045",
+     "name": "地瓜鮮奶",
+     "itemShortName": "地瓜鮮奶",
+     "printShortName": "地瓜鮮奶",
+     "price": 60,
+     "description": "地瓜自然甜香配鮮奶，樸實又暖心。",
+     "hoverDescription": "地瓜自然甜香配鮮奶，樸實又暖心。",
+     "image": "images/m045.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m046",
+     "name": "紅豆鮮奶",
+     "itemShortName": "紅豆鮮奶",
+     "printShortName": "紅豆鮮奶",
+     "price": 60,
+     "description": "紅豆鬆軟綿密，奶香裡藏著古早甜湯的記憶。",
+     "hoverDescription": "紅豆鬆軟綿密，奶香裡藏著古早甜湯的記憶。",
+     "image": "images/m046.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m047",
+     "name": "綠豆鮮奶",
+     "itemShortName": "綠豆鮮奶",
+     "printShortName": "綠豆鮮奶",
+     "price": 60,
+     "description": "綠豆清甜解膩，夏天喝特別清爽。",
+     "hoverDescription": "綠豆清甜解膩，夏天喝特別清爽。",
+     "image": "images/m047.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m048",
+     "name": "花生鮮奶",
+     "itemShortName": "花生鮮奶",
+     "printShortName": "花生鮮奶",
+     "price": 60,
+     "description": "花生香氣濃厚，滑順濃郁，越喝越香。",
+     "hoverDescription": "花生香氣濃厚，滑順濃郁，越喝越香。",
+     "image": "images/m048.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m049",
+     "name": "芝麻鮮奶",
+     "itemShortName": "芝麻鮮奶",
+     "printShortName": "芝麻鮮奶",
+     "price": 60,
+     "description": "芝麻香氣沉穩，營養又好喝，長輩也喜歡。",
+     "hoverDescription": "芝麻香氣沉穩，營養又好喝，長輩也喜歡。",
+     "image": "images/m049.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m050",
+     "name": "杏仁鮮奶",
+     "itemShortName": "杏仁鮮奶",
+     "printShortName": "杏仁鮮奶",
+     "price": 65,
+     "description": "杏仁香氣獨特，配鮮奶意外地順口迷人。",
+     "hoverDescription": "杏仁香氣獨特，配鮮奶意外地順口迷人。",
+     "image": "images/m050.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m051",
+     "name": "椰香奶茶",
+     "itemShortName": "椰香奶茶",
+     "printShortName": "椰香奶茶",
+     "price": 60,
+     "description": "椰香清甜帶南洋風情，一秒到海島度假。",
+     "hoverDescription": "椰香清甜帶南洋風情，一秒到海島度假。",
+     "image": "images/m051.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m052",
+     "name": "泰式奶茶",
+     "itemShortName": "泰式奶茶",
+     "printShortName": "泰式奶茶",
+     "price": 60,
+     "description": "泰式奶茶橘紅濃郁，香料與煉乳香氣十足。",
+     "hoverDescription": "泰式奶茶橘紅濃郁，香料與煉乳香氣十足。",
+     "image": "images/m052.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m053",
+     "name": "港式奶茶",
+     "itemShortName": "港式奶茶",
+     "printShortName": "港式奶茶",
+     "price": 60,
+     "description": "港式奶茶茶味濃烈絲滑，醒神提氣第一名。",
+     "hoverDescription": "港式奶茶茶味濃烈絲滑，醒神提氣第一名。",
+     "image": "images/m053.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m054",
+     "name": "鴛鴦奶茶",
+     "itemShortName": "鴛鴦奶茶",
+     "printShortName": "鴛鴦奶茶",
+     "price": 65,
+     "description": "咖啡與奶茶雙重香氣，鴛鴦的魅力喝過就懂。",
+     "hoverDescription": "咖啡與奶茶雙重香氣，鴛鴦的魅力喝過就懂。",
+     "image": "images/m054.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m055",
+     "name": "布丁奶茶",
+     "itemShortName": "布丁奶茶",
+     "printShortName": "布丁奶茶",
+     "price": 60,
+     "description": "布丁滑嫩香甜，吸一口滿滿蛋香與奶香。",
+     "hoverDescription": "布丁滑嫩香甜，吸一口滿滿蛋香與奶香。",
+     "image": "images/m055.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m056",
+     "name": "仙草奶茶",
+     "itemShortName": "仙草奶茶",
+     "printShortName": "仙草奶茶",
+     "price": 55,
+     "description": "仙草滑溜清涼，配奶茶解膩又有趣。",
+     "hoverDescription": "仙草滑溜清涼，配奶茶解膩又有趣。",
+     "image": "images/m056.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "果汁",
+   "description": "新鮮水果現打現搖，酸甜清爽，天熱最解渴。",
+   "items": [
+    {
+     "id": "m013",
+     "name": "檸檬綠茶",
+     "itemShortName": "檸檬綠茶",
+     "printShortName": "檸檬綠茶",
+     "price": 45,
+     "description": "檸檬酸香提味，綠茶清爽，酸甜比例剛剛好。",
+     "hoverDescription": "檸檬酸香提味，綠茶清爽，酸甜比例剛剛好。",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "百香綠茶",
+     "itemShortName": "百香綠茶",
+     "printShortName": "百香綠茶",
+     "price": 45,
+     "description": "百香果香氣奔放，酸甜開胃，夏天最對味。",
+     "hoverDescription": "百香果香氣奔放，酸甜開胃，夏天最對味。",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "葡萄柚綠茶",
+     "itemShortName": "葡萄柚綠茶",
+     "printShortName": "葡萄柚綠茶",
+     "price": 55,
+     "description": "葡萄柚微苦回甘，清爽不膩，懂喝的人都點它。",
+     "hoverDescription": "葡萄柚微苦回甘，清爽不膩，懂喝的人都點它。",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "柳橙綠茶",
+     "itemShortName": "柳橙綠茶",
+     "printShortName": "柳橙綠茶",
+     "price": 50,
+     "description": "柳橙鮮甜多汁，配綠茶清新又解渴。",
+     "hoverDescription": "柳橙鮮甜多汁，配綠茶清新又解渴。",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "金桔檸檬",
+     "itemShortName": "金桔檸檬",
+     "printShortName": "金桔檸檬",
+     "price": 45,
+     "description": "金桔檸檬酸香濃縮，小小一杯大大滿足。",
+     "hoverDescription": "金桔檸檬酸香濃縮，小小一杯大大滿足。",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "多多綠茶",
+     "itemShortName": "多多綠茶",
+     "printShortName": "多多綠茶",
+     "price": 50,
+     "description": "多多酸甜配綠茶，清爽順口，大人小孩都愛。",
+     "hoverDescription": "多多酸甜配綠茶，清爽順口，大人小孩都愛。",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m057",
+     "name": "西瓜汁",
+     "itemShortName": "西瓜汁",
+     "printShortName": "西瓜汁",
+     "price": 50,
+     "description": "西瓜現打清甜多汁，冰冰喝就是夏天的味道。",
+     "hoverDescription": "西瓜現打清甜多汁，冰冰喝就是夏天的味道。",
+     "image": "images/m057.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m058",
+     "name": "木瓜牛奶",
+     "itemShortName": "木瓜牛奶",
+     "printShortName": "木瓜牛奶",
+     "price": 65,
+     "description": "木瓜牛奶濃郁滑順，夜市經典，香甜不膩。",
+     "hoverDescription": "木瓜牛奶濃郁滑順，夜市經典，香甜不膩。",
+     "image": "images/m058.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m059",
+     "name": "酪梨牛奶",
+     "itemShortName": "酪梨牛奶",
+     "printShortName": "酪梨牛奶",
+     "price": 75,
+     "description": "酪梨牛奶綿密如奶昔，營養滿分、飽足感十足。",
+     "hoverDescription": "酪梨牛奶綿密如奶昔，營養滿分、飽足感十足。",
+     "image": "images/m059.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m060",
+     "name": "芒果冰沙",
+     "itemShortName": "芒果冰沙",
+     "printShortName": "芒果冰沙",
+     "price": 70,
+     "description": "芒果冰沙香甜濃郁，每一口都是盛夏芒果香。",
+     "hoverDescription": "芒果冰沙香甜濃郁，每一口都是盛夏芒果香。",
+     "image": "images/m060.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m061",
+     "name": "草莓冰沙",
+     "itemShortName": "草莓冰沙",
+     "printShortName": "草莓冰沙",
+     "price": 70,
+     "description": "草莓冰沙酸甜粉嫩，少女心直接被收服。",
+     "hoverDescription": "草莓冰沙酸甜粉嫩，少女心直接被收服。",
+     "image": "images/m061.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m062",
+     "name": "鳳梨冰沙",
+     "itemShortName": "鳳梨冰沙",
+     "printShortName": "鳳梨冰沙",
+     "price": 60,
+     "description": "鳳梨冰沙酸甜開胃，台灣鳳梨的香氣最迷人。",
+     "hoverDescription": "鳳梨冰沙酸甜開胃，台灣鳳梨的香氣最迷人。",
+     "image": "images/m062.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m063",
+     "name": "奇異果汁",
+     "itemShortName": "奇異果汁",
+     "printShortName": "奇異果汁",
+     "price": 65,
+     "description": "奇異果酸甜清新，維他命C滿滿，喝了有精神。",
+     "hoverDescription": "奇異果酸甜清新，維他命C滿滿，喝了有精神。",
+     "image": "images/m063.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m064",
+     "name": "蘋果汁",
+     "itemShortName": "蘋果汁",
+     "printShortName": "蘋果汁",
+     "price": 55,
+     "description": "蘋果汁清甜順口，簡單卻最耐喝。",
+     "hoverDescription": "蘋果汁清甜順口，簡單卻最耐喝。",
+     "image": "images/m064.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m065",
+     "name": "芭樂汁",
+     "itemShortName": "芭樂汁",
+     "printShortName": "芭樂汁",
+     "price": 50,
+     "description": "芭樂汁清香微甜，台灣味十足，清爽無負擔。",
+     "hoverDescription": "芭樂汁清香微甜，台灣味十足，清爽無負擔。",
+     "image": "images/m065.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m066",
+     "name": "番茄梅汁",
+     "itemShortName": "番茄梅汁",
+     "printShortName": "番茄梅汁",
+     "price": 55,
+     "description": "番茄梅汁酸鹹甘甜，開胃解膩，老饕私房味。",
+     "hoverDescription": "番茄梅汁酸鹹甘甜，開胃解膩，老饕私房味。",
+     "image": "images/m066.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m067",
+     "name": "甘蔗汁",
+     "itemShortName": "甘蔗汁",
+     "printShortName": "甘蔗汁",
+     "price": 45,
+     "description": "甘蔗汁天然清甜，現榨的香氣喝一口就知道。",
+     "hoverDescription": "甘蔗汁天然清甜，現榨的香氣喝一口就知道。",
+     "image": "images/m067.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m068",
+     "name": "椰子水",
+     "itemShortName": "椰子水",
+     "printShortName": "椰子水",
+     "price": 50,
+     "description": "椰子水清甜解渴，運動後補充水分最適合。",
+     "hoverDescription": "椰子水清甜解渴，運動後補充水分最適合。",
+     "image": "images/m068.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m069",
+     "name": "火龍果汁",
+     "itemShortName": "火龍果汁",
+     "printShortName": "火龍果汁",
+     "price": 65,
+     "description": "火龍果顏色鮮豔，口感清甜，拍照也好看。",
+     "hoverDescription": "火龍果顏色鮮豔，口感清甜，拍照也好看。",
+     "image": "images/m069.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m070",
+     "name": "桑椹汁",
+     "itemShortName": "桑椹汁",
+     "printShortName": "桑椹汁",
+     "price": 60,
+     "description": "桑椹酸甜濃郁，帶點莓果香，越喝越開胃。",
+     "hoverDescription": "桑椹酸甜濃郁，帶點莓果香，越喝越開胃。",
+     "image": "images/m070.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m071",
+     "name": "蔓越莓汁",
+     "itemShortName": "蔓越莓汁",
+     "printShortName": "蔓越莓汁",
+     "price": 60,
+     "description": "蔓越莓酸香明顯，清爽不甜膩，女生最愛。",
+     "hoverDescription": "蔓越莓酸香明顯，清爽不甜膩，女生最愛。",
+     "image": "images/m071.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m072",
+     "name": "水蜜桃汁",
+     "itemShortName": "水蜜桃汁",
+     "printShortName": "水蜜桃汁",
+     "price": 65,
+     "description": "水蜜桃香氣甜美多汁，像咬下一口新鮮桃子。",
+     "hoverDescription": "水蜜桃香氣甜美多汁，像咬下一口新鮮桃子。",
+     "image": "images/m072.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "特調",
+   "description": "店家特調組合，黑糖、抹茶、優格通通有，好喝也好拍。",
+   "items": [
+    {
+     "id": "m019",
+     "name": "梅子綠茶",
+     "itemShortName": "梅子綠茶",
+     "printShortName": "梅子綠茶",
+     "price": 55,
+     "description": "梅子酸甘配綠茶，解膩開胃，吃重口味後最適合。",
+     "hoverDescription": "梅子酸甘配綠茶，解膩開胃，吃重口味後最適合。",
+     "image": "images/m019.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m020",
+     "name": "蜂蜜檸檬",
+     "itemShortName": "蜂蜜檸檬",
+     "printShortName": "蜂蜜檸檬",
+     "price": 55,
+     "description": "蜂蜜香甜、檸檬清爽，潤喉又解渴的經典組合。",
+     "hoverDescription": "蜂蜜香甜、檸檬清爽，潤喉又解渴的經典組合。",
+     "image": "images/m020.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m021",
+     "name": "黑糖珍珠鮮奶",
+     "itemShortName": "黑糖珍珠鮮奶",
+     "printShortName": "黑糖珍珠鮮奶",
+     "price": 65,
+     "description": "黑糖香氣濃郁，珍珠Q彈，鮮奶滑順，三重享受。",
+     "hoverDescription": "黑糖香氣濃郁，珍珠Q彈，鮮奶滑順，三重享受。",
+     "image": "images/m021.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m022",
+     "name": "抹茶拿鐵",
+     "itemShortName": "抹茶拿鐵",
+     "printShortName": "抹茶拿鐵",
+     "price": 65,
+     "description": "抹茶微苦回甘，鮮奶柔和，京都風味在杯中。",
+     "hoverDescription": "抹茶微苦回甘，鮮奶柔和，京都風味在杯中。",
+     "image": "images/m022.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m023",
+     "name": "可可拿鐵",
+     "itemShortName": "可可拿鐵",
+     "printShortName": "可可拿鐵",
+     "price": 60,
+     "description": "可可香濃不甜膩，大人小孩都愛的療癒味。",
+     "hoverDescription": "可可香濃不甜膩，大人小孩都愛的療癒味。",
+     "image": "images/m023.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m024",
+     "name": "咖啡拿鐵",
+     "itemShortName": "咖啡拿鐵",
+     "printShortName": "咖啡拿鐵",
+     "price": 65,
+     "description": "咖啡香與奶香平衡，順口好喝，日常必備。",
+     "hoverDescription": "咖啡香與奶香平衡，順口好喝，日常必備。",
+     "image": "images/m024.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m073",
+     "name": "黑糖鮮奶",
+     "itemShortName": "黑糖鮮奶",
+     "printShortName": "黑糖鮮奶",
+     "price": 60,
+     "description": "黑糖鮮奶甜香溫潤，熱熱喝暖心又暖胃。",
+     "hoverDescription": "黑糖鮮奶甜香溫潤，熱熱喝暖心又暖胃。",
+     "image": "images/m073.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m074",
+     "name": "虎紋珍珠鮮奶",
+     "itemShortName": "虎紋珍珠鮮奶",
+     "printShortName": "虎紋珍珠鮮奶",
+     "price": 70,
+     "description": "虎紋黑糖掛杯超吸睛，拍照打卡第一名。",
+     "hoverDescription": "虎紋黑糖掛杯超吸睛，拍照打卡第一名。",
+     "image": "images/m074.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m075",
+     "name": "抹茶珍珠鮮奶",
+     "itemShortName": "抹茶珍珠鮮奶",
+     "printShortName": "抹茶珍珠鮮奶",
+     "price": 70,
+     "description": "抹茶珍珠鮮奶，茶香、奶香、Q彈一次滿足。",
+     "hoverDescription": "抹茶珍珠鮮奶，茶香、奶香、Q彈一次滿足。",
+     "image": "images/m075.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m076",
+     "name": "焙茶拿鐵",
+     "itemShortName": "焙茶拿鐵",
+     "printShortName": "焙茶拿鐵",
+     "price": 65,
+     "description": "焙茶烘焙香沉穩，配鮮奶有種成熟的溫柔。",
+     "hoverDescription": "焙茶烘焙香沉穩，配鮮奶有種成熟的溫柔。",
+     "image": "images/m076.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m077",
+     "name": "玄米拿鐵",
+     "itemShortName": "玄米拿鐵",
+     "printShortName": "玄米拿鐵",
+     "price": 60,
+     "description": "玄米香氣配鮮奶，穀香奶香意外地合拍。",
+     "hoverDescription": "玄米香氣配鮮奶，穀香奶香意外地合拍。",
+     "image": "images/m077.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m078",
+     "name": "紫薯拿鐵",
+     "itemShortName": "紫薯拿鐵",
+     "printShortName": "紫薯拿鐵",
+     "price": 65,
+     "description": "紫薯香甜綿密，顏色夢幻，喝起來很療癒。",
+     "hoverDescription": "紫薯香甜綿密，顏色夢幻，喝起來很療癒。",
+     "image": "images/m078.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m079",
+     "name": "南瓜拿鐵",
+     "itemShortName": "南瓜拿鐵",
+     "printShortName": "南瓜拿鐵",
+     "price": 60,
+     "description": "南瓜自然甜香，滑順濃郁，秋天感滿滿。",
+     "hoverDescription": "南瓜自然甜香，滑順濃郁，秋天感滿滿。",
+     "image": "images/m079.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m080",
+     "name": "薑汁鮮奶",
+     "itemShortName": "薑汁鮮奶",
+     "printShortName": "薑汁鮮奶",
+     "price": 60,
+     "description": "薑汁微辣暖身，天冷時來一杯全身都暖了。",
+     "hoverDescription": "薑汁微辣暖身，天冷時來一杯全身都暖了。",
+     "image": "images/m080.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m081",
+     "name": "肉桂鮮奶",
+     "itemShortName": "肉桂鮮奶",
+     "printShortName": "肉桂鮮奶",
+     "price": 60,
+     "description": "肉桂香氣溫暖，配鮮奶像冬日裡的擁抱。",
+     "hoverDescription": "肉桂香氣溫暖，配鮮奶像冬日裡的擁抱。",
+     "image": "images/m081.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m082",
+     "name": "薄荷可可",
+     "itemShortName": "薄荷可可",
+     "printShortName": "薄荷可可",
+     "price": 65,
+     "description": "薄荷清涼遇上可可，冰爽中帶濃郁，超提神。",
+     "hoverDescription": "薄荷清涼遇上可可，冰爽中帶濃郁，超提神。",
+     "image": "images/m082.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m083",
+     "name": "草莓鮮奶",
+     "itemShortName": "草莓鮮奶",
+     "printShortName": "草莓鮮奶",
+     "price": 70,
+     "description": "草莓鮮奶粉嫩香甜，喝得到草莓的酸甜果香。",
+     "hoverDescription": "草莓鮮奶粉嫩香甜，喝得到草莓的酸甜果香。",
+     "image": "images/m083.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m084",
+     "name": "藍莓優格飲",
+     "itemShortName": "藍莓優格飲",
+     "printShortName": "藍莓優格飲",
+     "price": 70,
+     "description": "藍莓優格酸甜濃稠，莓果香氣滿滿。",
+     "hoverDescription": "藍莓優格酸甜濃稠，莓果香氣滿滿。",
+     "image": "images/m084.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m085",
+     "name": "芒果優格飲",
+     "itemShortName": "芒果優格飲",
+     "printShortName": "芒果優格飲",
+     "price": 70,
+     "description": "芒果優格香甜滑順，夏日限定感十足。",
+     "hoverDescription": "芒果優格香甜滑順，夏日限定感十足。",
+     "image": "images/m085.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m086",
+     "name": "百香優格飲",
+     "itemShortName": "百香優格飲",
+     "printShortName": "百香優格飲",
+     "price": 70,
+     "description": "百香優格酸香開胃，濃稠口感越喝越順。",
+     "hoverDescription": "百香優格酸香開胃，濃稠口感越喝越順。",
+     "image": "images/m086.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "咖啡",
+   "description": "現萃咖啡香氣足，美式、拿鐵任你選，下午提神靠它。",
+   "items": [
+    {
+     "id": "m087",
+     "name": "美式咖啡",
+     "itemShortName": "美式咖啡",
+     "printShortName": "美式咖啡",
+     "price": 45,
+     "description": "美式清爽不苦澀，提神醒腦，日常工作好夥伴。",
+     "hoverDescription": "美式清爽不苦澀，提神醒腦，日常工作好夥伴。",
+     "image": "images/m087.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m088",
+     "name": "拿鐵咖啡",
+     "itemShortName": "拿鐵咖啡",
+     "printShortName": "拿鐵咖啡",
+     "price": 60,
+     "description": "拿鐵奶香柔和，咖啡香氣溫順，新手也好入口。",
+     "hoverDescription": "拿鐵奶香柔和，咖啡香氣溫順，新手也好入口。",
+     "image": "images/m088.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m089",
+     "name": "卡布奇諾",
+     "itemShortName": "卡布奇諾",
+     "printShortName": "卡布奇諾",
+     "price": 60,
+     "description": "卡布奇諾奶泡綿密，撒上可可粉，經典義式風情。",
+     "hoverDescription": "卡布奇諾奶泡綿密，撒上可可粉，經典義式風情。",
+     "image": "images/m089.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m090",
+     "name": "摩卡咖啡",
+     "itemShortName": "摩卡咖啡",
+     "printShortName": "摩卡咖啡",
+     "price": 65,
+     "description": "摩卡巧克力與咖啡交融，甜香濃郁最療癒。",
+     "hoverDescription": "摩卡巧克力與咖啡交融，甜香濃郁最療癒。",
+     "image": "images/m090.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m091",
+     "name": "焦糖瑪奇朵",
+     "itemShortName": "焦糖瑪奇朵",
+     "printShortName": "焦糖瑪奇朵",
+     "price": 70,
+     "description": "焦糖瑪奇朵層次分明，焦糖香氣在舌尖綻放。",
+     "hoverDescription": "焦糖瑪奇朵層次分明，焦糖香氣在舌尖綻放。",
+     "image": "images/m091.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m092",
+     "name": "榛果拿鐵",
+     "itemShortName": "榛果拿鐵",
+     "printShortName": "榛果拿鐵",
+     "price": 65,
+     "description": "榛果拿鐵堅果香濃，喝起來像甜點一樣滿足。",
+     "hoverDescription": "榛果拿鐵堅果香濃，喝起來像甜點一樣滿足。",
+     "image": "images/m092.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m093",
+     "name": "香草拿鐵",
+     "itemShortName": "香草拿鐵",
+     "printShortName": "香草拿鐵",
+     "price": 65,
+     "description": "香草拿鐵甜香柔和，下午茶時光的最佳選擇。",
+     "hoverDescription": "香草拿鐵甜香柔和，下午茶時光的最佳選擇。",
+     "image": "images/m093.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m094",
+     "name": "黑糖拿鐵",
+     "itemShortName": "黑糖拿鐵",
+     "printShortName": "黑糖拿鐵",
+     "price": 65,
+     "description": "黑糖拿鐵帶古早甜香，咖啡也能喝出台灣味。",
+     "hoverDescription": "黑糖拿鐵帶古早甜香，咖啡也能喝出台灣味。",
+     "image": "images/m094.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m095",
+     "name": "椰香拿鐵",
+     "itemShortName": "椰香拿鐵",
+     "printShortName": "椰香拿鐵",
+     "price": 70,
+     "description": "椰香拿鐵清甜滑順，南洋風情與咖啡的相遇。",
+     "hoverDescription": "椰香拿鐵清甜滑順，南洋風情與咖啡的相遇。",
+     "image": "images/m095.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m096",
+     "name": "燕麥拿鐵",
+     "itemShortName": "燕麥拿鐵",
+     "printShortName": "燕麥拿鐵",
+     "price": 70,
+     "description": "燕麥拿鐵穀香溫潤，乳糖不耐也能安心喝。",
+     "hoverDescription": "燕麥拿鐵穀香溫潤，乳糖不耐也能安心喝。",
+     "image": "images/m096.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m097",
+     "name": "冰滴咖啡",
+     "itemShortName": "冰滴咖啡",
+     "printShortName": "冰滴咖啡",
+     "price": 70,
+     "description": "冰滴咖啡香氣醇厚不酸澀，慢慢品最有層次。",
+     "hoverDescription": "冰滴咖啡香氣醇厚不酸澀，慢慢品最有層次。",
+     "image": "images/m097.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m098",
+     "name": "西西里咖啡",
+     "itemShortName": "西西里咖啡",
+     "printShortName": "西西里咖啡",
+     "price": 65,
+     "description": "西西里咖啡檸檬酸香提味，清爽醒神超解膩。",
+     "hoverDescription": "西西里咖啡檸檬酸香提味，清爽醒神超解膩。",
+     "image": "images/m098.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m099",
+     "name": "蜂蜜拿鐵",
+     "itemShortName": "蜂蜜拿鐵",
+     "printShortName": "蜂蜜拿鐵",
+     "price": 65,
+     "description": "蜂蜜拿鐵自然甘甜，潤順好喝不膩口。",
+     "hoverDescription": "蜂蜜拿鐵自然甘甜，潤順好喝不膩口。",
+     "image": "images/m099.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m100",
+     "name": "桂花拿鐵",
+     "itemShortName": "桂花拿鐵",
+     "printShortName": "桂花拿鐵",
+     "price": 70,
+     "description": "桂花拿鐵花香輕盈，咖啡裡藏著秋天的香氣。",
+     "hoverDescription": "桂花拿鐵花香輕盈，咖啡裡藏著秋天的香氣。",
+     "image": "images/m100.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "珍珠",
+   "price": 10,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-2",
+   "name": "椰果",
+   "price": 10,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-3",
+   "name": "布丁",
+   "price": 15,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-4",
+   "name": "仙草",
+   "price": 10,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-5",
+   "name": "蘆薈",
+   "price": 15,
+   "image": "",
+   "isAvailable": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "杯型",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "甜度",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "冰量",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": {
+   "title": "杯型",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "甜度",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "冰量",
+   "limit": 1
+  }
+ },
+ "updatedAt": "2026-12-29"
+}
