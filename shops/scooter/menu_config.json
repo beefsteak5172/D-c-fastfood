@@ -1,0 +1,817 @@
+{
+ "menu": [
+  {
+   "title": "日常保養",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "機油更換",
+     "itemShortName": "機油更換",
+     "printShortName": "機油更換",
+     "price": 350,
+     "description": "機油更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "齒輪油更換",
+     "itemShortName": "齒輪油更換",
+     "printShortName": "齒輪油更換",
+     "price": 150,
+     "description": "齒輪油更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "空氣濾芯更換",
+     "itemShortName": "空氣濾芯更換",
+     "printShortName": "空氣濾芯更換",
+     "price": 300,
+     "description": "空氣濾芯更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "火星塞更換",
+     "itemShortName": "火星塞更換",
+     "printShortName": "火星塞更換",
+     "price": 250,
+     "description": "火星塞更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "煞車皮更換",
+     "itemShortName": "煞車皮更換",
+     "printShortName": "煞車皮更換",
+     "price": 600,
+     "description": "煞車皮更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "輪胎更換",
+     "itemShortName": "輪胎更換",
+     "printShortName": "輪胎更換",
+     "price": 1200,
+     "description": "輪胎更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "維修檢測",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "電瓶更換",
+     "itemShortName": "電瓶更換",
+     "printShortName": "電瓶更換",
+     "price": 900,
+     "description": "電瓶更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "傳動皮帶更換",
+     "itemShortName": "傳動皮帶更換",
+     "printShortName": "傳動皮帶更換",
+     "price": 1500,
+     "description": "傳動皮帶更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "啟動馬達維修",
+     "itemShortName": "啟動馬達維修",
+     "printShortName": "啟動馬達維修",
+     "price": 1800,
+     "description": "啟動馬達維修，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "避震器更換",
+     "itemShortName": "避震器更換",
+     "printShortName": "避震器更換",
+     "price": 2200,
+     "description": "避震器更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "鏈條齒盤更換",
+     "itemShortName": "鏈條齒盤更換",
+     "printShortName": "鏈條齒盤更換",
+     "price": 1600,
+     "description": "鏈條齒盤更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "燈系電系檢修",
+     "itemShortName": "燈系電系檢修",
+     "printShortName": "燈系電系檢修",
+     "price": 500,
+     "description": "燈系電系檢修，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "美容改裝",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "全車美容打蠟",
+     "itemShortName": "全車美容打蠟",
+     "printShortName": "全車美容打蠟",
+     "price": 800,
+     "description": "全車美容打蠟，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "坐墊換皮包覆",
+     "itemShortName": "坐墊換皮包覆",
+     "printShortName": "坐墊換皮包覆",
+     "price": 1200,
+     "description": "坐墊換皮包覆，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "手機支架安裝",
+     "itemShortName": "手機支架安裝",
+     "printShortName": "手機支架安裝",
+     "price": 450,
+     "description": "手機支架安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "行車紀錄器安裝",
+     "itemShortName": "行車紀錄器安裝",
+     "printShortName": "行車紀錄器安裝",
+     "price": 3500,
+     "description": "行車紀錄器安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "USB充電座安裝",
+     "itemShortName": "USB充電座安裝",
+     "printShortName": "USB充電座安裝",
+     "price": 600,
+     "description": "USB充電座安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "後箱架安裝",
+     "itemShortName": "後箱架安裝",
+     "printShortName": "後箱架安裝",
+     "price": 1500,
+     "description": "後箱架安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "全車健檢",
+   "price": 200,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "胎壓檢測充氣",
+   "price": 50,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "鏈條清潔上油",
+   "price": 150,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "精緻洗車",
+   "price": 250,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "安全帽內襯清洗",
+   "price": 200,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "代辦驗車",
+   "price": 300,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "道路救援（市區）",
+   "price": 500,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "防鏽保養噴塗",
+   "price": 350,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "車種",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "到店時間",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "取車方式",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "125cc以下",
+    "price": 0
+   },
+   {
+    "name": "150cc",
+    "price": 0
+   },
+   {
+    "name": "大型重機",
+    "price": 300
+   },
+   {
+    "name": "電動機車",
+    "price": 0
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "今日到店",
+    "price": 0
+   },
+   {
+    "name": "明日預約",
+    "price": 0
+   },
+   {
+    "name": "週末預約",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "店內等候取車",
+    "price": 0
+   },
+   {
+    "name": "完成後自取",
+    "price": 0
+   },
+   {
+    "name": "到府牽送車",
+    "price": 200
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
