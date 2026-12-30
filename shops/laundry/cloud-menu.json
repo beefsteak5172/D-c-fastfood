@@ -1,0 +1,813 @@
+{
+ "menu": [
+  {
+   "title": "日常衣物洗滌",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "襯衫洗燙",
+     "itemShortName": "襯衫洗燙",
+     "printShortName": "襯衫洗燙",
+     "price": 80,
+     "description": "襯衫洗燙，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "T恤上衣洗滌",
+     "itemShortName": "T恤上衣洗滌",
+     "printShortName": "T恤上衣洗滌",
+     "price": 60,
+     "description": "T恤上衣洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "長褲牛仔褲洗滌",
+     "itemShortName": "長褲牛仔褲洗滌",
+     "printShortName": "長褲牛仔褲洗滌",
+     "price": 90,
+     "description": "長褲牛仔褲洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "洋裝裙裝洗滌",
+     "itemShortName": "洋裝裙裝洗滌",
+     "printShortName": "洋裝裙裝洗滌",
+     "price": 150,
+     "description": "洋裝裙裝洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "西裝外套乾洗",
+     "itemShortName": "西裝外套乾洗",
+     "printShortName": "西裝外套乾洗",
+     "price": 250,
+     "description": "西裝外套乾洗，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "毛衣針織洗滌",
+     "itemShortName": "毛衣針織洗滌",
+     "printShortName": "毛衣針織洗滌",
+     "price": 180,
+     "description": "毛衣針織洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "居家大件洗滌",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "棉被洗滌",
+     "itemShortName": "棉被洗滌",
+     "printShortName": "棉被洗滌",
+     "price": 350,
+     "description": "棉被洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "床單被套洗滌",
+     "itemShortName": "床單被套洗滌",
+     "printShortName": "床單被套洗滌",
+     "price": 200,
+     "description": "床單被套洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "毛毯洗滌",
+     "itemShortName": "毛毯洗滌",
+     "printShortName": "毛毯洗滌",
+     "price": 250,
+     "description": "毛毯洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "窗簾洗滌",
+     "itemShortName": "窗簾洗滌",
+     "printShortName": "窗簾洗滌",
+     "price": 300,
+     "description": "窗簾洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "沙發套洗滌",
+     "itemShortName": "沙發套洗滌",
+     "printShortName": "沙發套洗滌",
+     "price": 400,
+     "description": "沙發套洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "地毯洗滌",
+     "itemShortName": "地毯洗滌",
+     "printShortName": "地毯洗滌",
+     "price": 500,
+     "description": "地毯洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "特殊護理",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "羽絨外套洗滌",
+     "itemShortName": "羽絨外套洗滌",
+     "printShortName": "羽絨外套洗滌",
+     "price": 350,
+     "description": "羽絨外套洗滌，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "皮衣保養",
+     "itemShortName": "皮衣保養",
+     "printShortName": "皮衣保養",
+     "price": 800,
+     "description": "皮衣保養，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "婚紗禮服護理",
+     "itemShortName": "婚紗禮服護理",
+     "printShortName": "婚紗禮服護理",
+     "price": 1200,
+     "description": "婚紗禮服護理，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "球鞋清洗",
+     "itemShortName": "球鞋清洗",
+     "printShortName": "球鞋清洗",
+     "price": 250,
+     "description": "球鞋清洗，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "包包清洗保養",
+     "itemShortName": "包包清洗保養",
+     "printShortName": "包包清洗保養",
+     "price": 600,
+     "description": "包包清洗保養，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "娃娃玩偶清洗",
+     "itemShortName": "娃娃玩偶清洗",
+     "printShortName": "娃娃玩偶清洗",
+     "price": 200,
+     "description": "娃娃玩偶清洗，專業洗滌護理、分類處理、洗後摺疊包裝，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加急件",
+   "price": 100,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "去漬處理",
+   "price": 80,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "防蟎處理",
+   "price": 120,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "柔軟精香氛",
+   "price": 30,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "摺衣服務",
+   "price": 50,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "防塵套",
+   "price": 40,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "收送服務",
+   "price": 100,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "衣架一組",
+   "price": 30,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "洗滌方式",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "取件時間",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "香氛",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "水洗",
+    "price": 0
+   },
+   {
+    "name": "乾洗",
+    "price": 50
+   },
+   {
+    "name": "手洗精緻護理",
+    "price": 80
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "一般三天取件",
+    "price": 0
+   },
+   {
+    "name": "加急隔日取件",
+    "price": 100
+   },
+   {
+    "name": "當日急件",
+    "price": 200
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "無香",
+    "price": 0
+   },
+   {
+    "name": "清香",
+    "price": 0
+   },
+   {
+    "name": "柔軟香氛",
+    "price": 30
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
