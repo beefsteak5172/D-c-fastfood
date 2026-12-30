@@ -1,0 +1,823 @@
+{
+ "menu": [
+  {
+   "title": "經典肉粽",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "招牌五花肉粽",
+     "itemShortName": "招牌五花肉粽",
+     "printShortName": "招牌五花肉粽",
+     "price": 65,
+     "description": "招牌五花肉粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "鹹蛋黃肉粽",
+     "itemShortName": "鹹蛋黃肉粽",
+     "printShortName": "鹹蛋黃肉粽",
+     "price": 75,
+     "description": "鹹蛋黃肉粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "花生肉粽",
+     "itemShortName": "花生肉粽",
+     "printShortName": "花生肉粽",
+     "price": 60,
+     "description": "花生肉粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "栗子香菇肉粽",
+     "itemShortName": "栗子香菇肉粽",
+     "printShortName": "栗子香菇肉粽",
+     "price": 80,
+     "description": "栗子香菇肉粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "北部粽",
+     "itemShortName": "北部粽",
+     "printShortName": "北部粽",
+     "price": 70,
+     "description": "北部粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "南部粽",
+     "itemShortName": "南部粽",
+     "printShortName": "南部粽",
+     "price": 70,
+     "description": "南部粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "素食養生",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "香菇素粽",
+     "itemShortName": "香菇素粽",
+     "printShortName": "香菇素粽",
+     "price": 55,
+     "description": "香菇素粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "紫米養生粽",
+     "itemShortName": "紫米養生粽",
+     "printShortName": "紫米養生粽",
+     "price": 60,
+     "description": "紫米養生粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "五穀健康粽",
+     "itemShortName": "五穀健康粽",
+     "printShortName": "五穀健康粽",
+     "price": 60,
+     "description": "五穀健康粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "芋頭素粽",
+     "itemShortName": "芋頭素粽",
+     "printShortName": "芋頭素粽",
+     "price": 60,
+     "description": "芋頭素粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "甜粽冰粽",
+   "description": "",
+   "items": [
+    {
+     "id": "m011",
+     "name": "紅豆甜粽",
+     "itemShortName": "紅豆甜粽",
+     "printShortName": "紅豆甜粽",
+     "price": 50,
+     "description": "紅豆甜粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "水晶冰粽",
+     "itemShortName": "水晶冰粽",
+     "printShortName": "水晶冰粽",
+     "price": 55,
+     "description": "水晶冰粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m013",
+     "name": "黑糖甜粽",
+     "itemShortName": "黑糖甜粽",
+     "printShortName": "黑糖甜粽",
+     "price": 50,
+     "description": "黑糖甜粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "抹茶甜粽",
+     "itemShortName": "抹茶甜粽",
+     "printShortName": "抹茶甜粽",
+     "price": 60,
+     "description": "抹茶甜粽，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "湯品小菜",
+   "description": "",
+   "items": [
+    {
+     "id": "m015",
+     "name": "四神湯",
+     "itemShortName": "四神湯",
+     "printShortName": "四神湯",
+     "price": 50,
+     "description": "四神湯，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "排骨湯",
+     "itemShortName": "排骨湯",
+     "printShortName": "排骨湯",
+     "price": 60,
+     "description": "排骨湯，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "涼拌小黃瓜",
+     "itemShortName": "涼拌小黃瓜",
+     "printShortName": "涼拌小黃瓜",
+     "price": 40,
+     "description": "涼拌小黃瓜，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "滷蛋滷豆干",
+     "itemShortName": "滷蛋滷豆干",
+     "printShortName": "滷蛋滷豆干",
+     "price": 40,
+     "description": "滷蛋滷豆干，糯米香Q、餡料飽滿。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加鹹蛋黃",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "加栗子",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "加花生粉",
+   "price": 10,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "加香菜",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "甜辣醬包",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "蒜蓉醬油包",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "禮盒提袋",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "保冷袋",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "份量",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "加熱方式",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "醬料",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "1顆",
+    "price": 0
+   },
+   {
+    "name": "2顆",
+    "price": 55
+   },
+   {
+    "name": "禮盒6入",
+    "price": 300
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "現吃蒸熱",
+    "price": 0
+   },
+   {
+    "name": "冷藏回家蒸",
+    "price": 0
+   },
+   {
+    "name": "冷凍保存",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "原味不加醬",
+    "price": 0
+   },
+   {
+    "name": "甜辣醬",
+    "price": 0
+   },
+   {
+    "name": "蒜蓉醬油",
+    "price": 0
+   },
+   {
+    "name": "花生粉香菜",
+    "price": 10
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}

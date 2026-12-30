@@ -1,0 +1,44 @@
+{
+ "shopName": "粽好日",
+ "englishName": "ZONGZI GOOD DAY",
+ "slogan": "手工粽子，份量醬料自己選。",
+ "intro": "手工粽子，份量醬料自己選。",
+ "hours": "每天 09:00–20:00（暫定，待店家確認）",
+ "closedDays": "無公休",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "外帶",
+  "內用",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#F1F8E9",
+  "primary": "#2E7D32",
+  "accent": "#C62828"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "lastOrderTime": "19:30",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "含稅定價",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ }
+}

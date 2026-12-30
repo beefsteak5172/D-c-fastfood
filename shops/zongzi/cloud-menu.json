@@ -1,0 +1,1741 @@
+{
+ "menuVersion": "zongzi-20261230-18",
+ "sourceUpdatedAt": "2026-12-30",
+ "generatedAt": "2026-12-30",
+ "note": "粽好日範本菜單18項，價格參考價待定版",
+ "shopName": "粽好日",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "經典肉粽",
+   "name": "招牌五花肉粽",
+   "rawName": "招牌五花肉粽",
+   "basePrice": 65,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "招牌五花肉粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "經典肉粽",
+   "name": "鹹蛋黃肉粽",
+   "rawName": "鹹蛋黃肉粽",
+   "basePrice": 75,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鹹蛋黃肉粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "經典肉粽",
+   "name": "花生肉粽",
+   "rawName": "花生肉粽",
+   "basePrice": 60,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "花生肉粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "經典肉粽",
+   "name": "栗子香菇肉粽",
+   "rawName": "栗子香菇肉粽",
+   "basePrice": 80,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "栗子香菇肉粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "經典肉粽",
+   "name": "北部粽",
+   "rawName": "北部粽",
+   "basePrice": 70,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "北部粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "經典肉粽",
+   "name": "南部粽",
+   "rawName": "南部粽",
+   "basePrice": 70,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "南部粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "素食養生",
+   "name": "香菇素粽",
+   "rawName": "香菇素粽",
+   "basePrice": 55,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "香菇素粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "素食養生",
+   "name": "紫米養生粽",
+   "rawName": "紫米養生粽",
+   "basePrice": 60,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "紫米養生粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "素食養生",
+   "name": "五穀健康粽",
+   "rawName": "五穀健康粽",
+   "basePrice": 60,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "五穀健康粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "素食養生",
+   "name": "芋頭素粽",
+   "rawName": "芋頭素粽",
+   "basePrice": 60,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "芋頭素粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "甜粽冰粽",
+   "name": "紅豆甜粽",
+   "rawName": "紅豆甜粽",
+   "basePrice": 50,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "紅豆甜粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "甜粽冰粽",
+   "name": "水晶冰粽",
+   "rawName": "水晶冰粽",
+   "basePrice": 55,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "水晶冰粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "甜粽冰粽",
+   "name": "黑糖甜粽",
+   "rawName": "黑糖甜粽",
+   "basePrice": 50,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "黑糖甜粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "甜粽冰粽",
+   "name": "抹茶甜粽",
+   "rawName": "抹茶甜粽",
+   "basePrice": 60,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "加熱方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "現吃蒸熱",
+       "rawName": "現吃蒸熱",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "冷藏回家蒸",
+       "rawName": "冷藏回家蒸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "冷凍保存",
+       "rawName": "冷凍保存",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味不加醬",
+       "rawName": "原味不加醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "甜辣醬",
+       "rawName": "甜辣醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蒜蓉醬油",
+       "rawName": "蒜蓉醬油",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "花生粉香菜",
+       "rawName": "花生粉香菜",
+       "price": 10,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "抹茶甜粽，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "湯品小菜",
+   "name": "四神湯",
+   "rawName": "四神湯",
+   "basePrice": 50,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "四神湯，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "湯品小菜",
+   "name": "排骨湯",
+   "rawName": "排骨湯",
+   "basePrice": 60,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "排骨湯，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "湯品小菜",
+   "name": "涼拌小黃瓜",
+   "rawName": "涼拌小黃瓜",
+   "basePrice": 40,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "涼拌小黃瓜，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "湯品小菜",
+   "name": "滷蛋滷豆干",
+   "rawName": "滷蛋滷豆干",
+   "basePrice": 40,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "1顆",
+       "rawName": "1顆",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "2顆",
+       "rawName": "2顆",
+       "price": 55,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "禮盒6入",
+       "rawName": "禮盒6入",
+       "price": 300,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "滷蛋滷豆干，糯米香Q、餡料飽滿；份量、加熱方式與醬料自己選。價格為範本參考價，待店家定版。"
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加鹹蛋黃",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "加栗子",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "加花生粉",
+   "price": 10,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "加香菜",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "甜辣醬包",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "蒜蓉醬油包",
+   "price": 5,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "禮盒提袋",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "保冷袋",
+   "price": 20,
+   "image": "",
+   "isAvailable": true,
+   "active": true
+  }
+ ]
+}
