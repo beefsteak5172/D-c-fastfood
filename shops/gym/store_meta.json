@@ -1,0 +1,44 @@
+{
+ "shopName": "健好日",
+ "englishName": "GYM GOOD DAY",
+ "slogan": "專業健身，課程教練方案，時段強度教練自己選。",
+ "intro": "專業健身，課程教練方案，時段強度教練自己選。",
+ "hours": "每天 06:00–22:00（暫定，待店家確認）",
+ "closedDays": "無公休",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "外帶",
+  "內用",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#FFF8E1",
+  "primary": "#8D6E00",
+  "accent": "#B71C1C"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "lastOrderTime": "21:30",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "含稅定價",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ }
+}

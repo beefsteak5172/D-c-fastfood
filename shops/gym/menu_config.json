@@ -1,0 +1,817 @@
+{
+ "menu": [
+  {
+   "title": "團體課程",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "重訓入門課",
+     "itemShortName": "重訓入門課",
+     "printShortName": "重訓入門課",
+     "price": 350,
+     "description": "重訓入門課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "燃脂飛輪課",
+     "itemShortName": "燃脂飛輪課",
+     "printShortName": "燃脂飛輪課",
+     "price": 300,
+     "description": "燃脂飛輪課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "瑜珈伸展課",
+     "itemShortName": "瑜珈伸展課",
+     "printShortName": "瑜珈伸展課",
+     "price": 300,
+     "description": "瑜珈伸展課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "拳擊有氧課",
+     "itemShortName": "拳擊有氧課",
+     "printShortName": "拳擊有氧課",
+     "price": 350,
+     "description": "拳擊有氧課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "核心訓練課",
+     "itemShortName": "核心訓練課",
+     "printShortName": "核心訓練課",
+     "price": 300,
+     "description": "核心訓練課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "舞蹈律動課",
+     "itemShortName": "舞蹈律動課",
+     "printShortName": "舞蹈律動課",
+     "price": 300,
+     "description": "舞蹈律動課，專業教練帶領、依程度分級、課後伸展放鬆，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "私人教練",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "一對一私人教練",
+     "itemShortName": "一對一私人教練",
+     "printShortName": "一對一私人教練",
+     "price": 1200,
+     "description": "一對一私人教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "增肌專項教練",
+     "itemShortName": "增肌專項教練",
+     "printShortName": "增肌專項教練",
+     "price": 1300,
+     "description": "增肌專項教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "減脂專項教練",
+     "itemShortName": "減脂專項教練",
+     "printShortName": "減脂專項教練",
+     "price": 1300,
+     "description": "減脂專項教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "體態矯正教練",
+     "itemShortName": "體態矯正教練",
+     "printShortName": "體態矯正教練",
+     "price": 1400,
+     "description": "體態矯正教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "運動表現教練",
+     "itemShortName": "運動表現教練",
+     "printShortName": "運動表現教練",
+     "price": 1500,
+     "description": "運動表現教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "銀髮肌力教練",
+     "itemShortName": "銀髮肌力教練",
+     "printShortName": "銀髮肌力教練",
+     "price": 1000,
+     "description": "銀髮肌力教練，一對一客製課表、動作指導與進度追蹤，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "會員方案",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "單次入場",
+     "itemShortName": "單次入場",
+     "printShortName": "單次入場",
+     "price": 250,
+     "description": "單次入場，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "月費方案",
+     "itemShortName": "月費方案",
+     "printShortName": "月費方案",
+     "price": 1288,
+     "description": "月費方案，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "季費方案",
+     "itemShortName": "季費方案",
+     "printShortName": "季費方案",
+     "price": 3288,
+     "description": "季費方案，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "年費方案",
+     "itemShortName": "年費方案",
+     "printShortName": "年費方案",
+     "price": 9888,
+     "description": "年費方案，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "學生方案",
+     "itemShortName": "學生方案",
+     "printShortName": "學生方案",
+     "price": 888,
+     "description": "學生方案，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "雙人同行方案",
+     "itemShortName": "雙人同行方案",
+     "printShortName": "雙人同行方案",
+     "price": 1988,
+     "description": "雙人同行方案，全館器材與團體課程使用，價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "運動毛巾",
+   "price": 50,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "置物櫃租用",
+   "price": 100,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "體組成檢測",
+   "price": 300,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "營養諮詢",
+   "price": 500,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "運動按摩30分鐘",
+   "price": 600,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "高蛋白飲",
+   "price": 120,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "停車折抵",
+   "price": 50,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "淋浴用品包",
+   "price": 80,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "預約時段",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "訓練強度",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "教練選擇",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "早場 06:00-10:00",
+    "price": 0
+   },
+   {
+    "name": "午場 10:00-16:00",
+    "price": 0
+   },
+   {
+    "name": "晚場 16:00-22:00",
+    "price": 0
+   },
+   {
+    "name": "全天不限時",
+    "price": 100
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "輕鬆入門",
+    "price": 0
+   },
+   {
+    "name": "中等強度",
+    "price": 0
+   },
+   {
+    "name": "高強度挑戰",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "不指定教練",
+    "price": 0
+   },
+   {
+    "name": "指定教練",
+    "price": 200
+   },
+   {
+    "name": "資深教練",
+    "price": 400
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
