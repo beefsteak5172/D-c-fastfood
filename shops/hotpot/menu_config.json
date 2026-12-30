@@ -1,0 +1,1873 @@
+{
+ "menu": [
+  {
+   "title": "湯底",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "原味豚骨湯底",
+     "itemShortName": "原味豚骨湯底",
+     "printShortName": "原味豚骨湯底",
+     "price": 120,
+     "description": "濃郁豚骨高湯，涮肉涮菜都合適。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "麻辣湯底",
+     "itemShortName": "麻辣湯底",
+     "printShortName": "麻辣湯底",
+     "price": 150,
+     "description": "花椒辣椒麻辣香，辣度可選。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "番茄湯底",
+     "itemShortName": "番茄湯底",
+     "printShortName": "番茄湯底",
+     "price": 130,
+     "description": "酸甜番茄湯，清爽開胃。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "牛奶起司湯底",
+     "itemShortName": "牛奶起司湯底",
+     "printShortName": "牛奶起司湯底",
+     "price": 160,
+     "description": "奶香濃郁，起司滑順。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "菌菇素食湯底",
+     "itemShortName": "菌菇素食湯底",
+     "printShortName": "菌菇素食湯底",
+     "price": 120,
+     "description": "多種菇類熬煮，素食可。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "沙茶湯底",
+     "itemShortName": "沙茶湯底",
+     "printShortName": "沙茶湯底",
+     "price": 130,
+     "description": "台式沙茶香氣，涮肉最對味。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m007",
+     "name": "酸菜白肉湯底",
+     "itemShortName": "酸菜白肉湯底",
+     "printShortName": "酸菜白肉湯底",
+     "price": 150,
+     "description": "酸菜酸香，配白肉一絕。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "藥膳養生湯底",
+     "itemShortName": "藥膳養生湯底",
+     "printShortName": "藥膳養生湯底",
+     "price": 160,
+     "description": "枸杞紅棗藥膳，溫補暖身。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "肉品",
+   "description": "",
+   "items": [
+    {
+     "id": "m009",
+     "name": "雪花牛肉盤",
+     "itemShortName": "雪花牛肉盤",
+     "printShortName": "雪花牛肉盤",
+     "price": 280,
+     "description": "油花均勻，涮三秒入口即化。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "梅花豬肉盤",
+     "itemShortName": "梅花豬肉盤",
+     "printShortName": "梅花豬肉盤",
+     "price": 220,
+     "description": "肉質軟嫩不乾柴。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "小羔羊肉盤",
+     "itemShortName": "小羔羊肉盤",
+     "printShortName": "小羔羊肉盤",
+     "price": 260,
+     "description": "鮮嫩無腥味。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "去骨雞腿盤",
+     "itemShortName": "去骨雞腿盤",
+     "printShortName": "去骨雞腿盤",
+     "price": 200,
+     "description": "鮮嫩雞腿肉，久煮不柴。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m013",
+     "name": "和牛肩小排盤",
+     "itemShortName": "和牛肩小排盤",
+     "printShortName": "和牛肩小排盤",
+     "price": 480,
+     "description": "頂級油花，入口即化。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "豬五花盤",
+     "itemShortName": "豬五花盤",
+     "printShortName": "豬五花盤",
+     "price": 200,
+     "description": "肥瘦相間，涮酸菜湯最搭。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "牛筋牛肚盤",
+     "itemShortName": "牛筋牛肚盤",
+     "printShortName": "牛筋牛肚盤",
+     "price": 240,
+     "description": "Q彈牛筋與脆肚雙拼。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "綜合肉品拼盤",
+     "itemShortName": "綜合肉品拼盤",
+     "printShortName": "綜合肉品拼盤",
+     "price": 420,
+     "description": "牛豬羊三拼，一次滿足。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "海鮮",
+   "description": "",
+   "items": [
+    {
+     "id": "m017",
+     "name": "鮮蝦盤",
+     "itemShortName": "鮮蝦盤",
+     "printShortName": "鮮蝦盤",
+     "price": 240,
+     "description": "新鮮白蝦，肉質彈牙。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "蛤蜊盤",
+     "itemShortName": "蛤蜊盤",
+     "printShortName": "蛤蜊盤",
+     "price": 180,
+     "description": "顆顆飽滿，湯頭更鮮甜。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m019",
+     "name": "鯛魚片盤",
+     "itemShortName": "鯛魚片盤",
+     "printShortName": "鯛魚片盤",
+     "price": 200,
+     "description": "無刺魚片，涮一下就熟。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m019.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m020",
+     "name": "透抽盤",
+     "itemShortName": "透抽盤",
+     "printShortName": "透抽盤",
+     "price": 220,
+     "description": "鮮脆透抽，口感Q彈。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m020.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m021",
+     "name": "干貝盤",
+     "itemShortName": "干貝盤",
+     "printShortName": "干貝盤",
+     "price": 320,
+     "description": "生食級干貝，鮮甜滑嫩。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m021.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m022",
+     "name": "綜合海鮮拼盤",
+     "itemShortName": "綜合海鮮拼盤",
+     "printShortName": "綜合海鮮拼盤",
+     "price": 450,
+     "description": "蝦蛤魚透抽綜合，澎湃上桌。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m022.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "蔬菜",
+   "description": "",
+   "items": [
+    {
+     "id": "m023",
+     "name": "綜合蔬菜盤",
+     "itemShortName": "綜合蔬菜盤",
+     "printShortName": "綜合蔬菜盤",
+     "price": 150,
+     "description": "高麗菜玉米菇類綜合一盤。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m023.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m024",
+     "name": "葉菜盤",
+     "itemShortName": "葉菜盤",
+     "printShortName": "葉菜盤",
+     "price": 80,
+     "description": "當季葉菜，新鮮脆嫩。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m024.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m025",
+     "name": "綜合菇盤",
+     "itemShortName": "綜合菇盤",
+     "printShortName": "綜合菇盤",
+     "price": 120,
+     "description": "金針菇香菇杏鮑菇綜合。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m025.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m026",
+     "name": "玉米南瓜芋頭盤",
+     "itemShortName": "玉米南瓜芋頭盤",
+     "printShortName": "玉米南瓜芋頭盤",
+     "price": 100,
+     "description": "甜玉米南瓜芋頭，煮軟入味。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m026.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m027",
+     "name": "豆腐盤",
+     "itemShortName": "豆腐盤",
+     "printShortName": "豆腐盤",
+     "price": 80,
+     "description": "嫩豆腐與油豆腐雙拼。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m027.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m028",
+     "name": "冬瓜絲瓜盤",
+     "itemShortName": "冬瓜絲瓜盤",
+     "printShortName": "冬瓜絲瓜盤",
+     "price": 80,
+     "description": "清甜瓜類，解膩清爽。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m028.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "火鍋料",
+   "description": "",
+   "items": [
+    {
+     "id": "m029",
+     "name": "魚丸盤",
+     "itemShortName": "魚丸盤",
+     "printShortName": "魚丸盤",
+     "price": 90,
+     "description": "手工魚丸彈牙鮮香。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m029.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m030",
+     "name": "貢丸盤",
+     "itemShortName": "貢丸盤",
+     "printShortName": "貢丸盤",
+     "price": 90,
+     "description": "豬肉貢丸，咬下爆汁。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m030.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m031",
+     "name": "魚餃盤",
+     "itemShortName": "魚餃盤",
+     "printShortName": "魚餃盤",
+     "price": 100,
+     "description": "燕餃魚餃，皮薄餡鮮。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m031.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m032",
+     "name": "甜不辣盤",
+     "itemShortName": "甜不辣盤",
+     "printShortName": "甜不辣盤",
+     "price": 80,
+     "description": "台式甜不辣，越煮越香。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m032.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m033",
+     "name": "蟹肉棒魚豆腐盤",
+     "itemShortName": "蟹肉棒魚豆腐盤",
+     "printShortName": "蟹肉棒魚豆腐盤",
+     "price": 100,
+     "description": "蟹肉棒與魚豆腐雙拼。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m033.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m034",
+     "name": "鴨血盤",
+     "itemShortName": "鴨血盤",
+     "printShortName": "鴨血盤",
+     "price": 80,
+     "description": "滑嫩鴨血，麻辣鍋必點。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m034.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m035",
+     "name": "豆皮響鈴捲盤",
+     "itemShortName": "豆皮響鈴捲盤",
+     "printShortName": "豆皮響鈴捲盤",
+     "price": 100,
+     "description": "豆皮捲涮三秒，吸滿湯汁。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m035.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m036",
+     "name": "綜合火鍋料拼盤",
+     "itemShortName": "綜合火鍋料拼盤",
+     "printShortName": "綜合火鍋料拼盤",
+     "price": 180,
+     "description": "丸餃甜不辣綜合，一盤齊全。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m036.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "主食",
+   "description": "",
+   "items": [
+    {
+     "id": "m037",
+     "name": "白飯",
+     "itemShortName": "白飯",
+     "printShortName": "白飯",
+     "price": 20,
+     "description": "香Q白飯一碗。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m037.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m038",
+     "name": "科學麵",
+     "itemShortName": "科學麵",
+     "printShortName": "科學麵",
+     "price": 30,
+     "description": "火鍋經典，吸湯最香。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m038.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m039",
+     "name": "烏龍麵",
+     "itemShortName": "烏龍麵",
+     "printShortName": "烏龍麵",
+     "price": 50,
+     "description": "Q彈烏龍麵。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m039.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m040",
+     "name": "冬粉",
+     "itemShortName": "冬粉",
+     "printShortName": "冬粉",
+     "price": 40,
+     "description": "滑順冬粉，吸滿湯汁。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m040.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m041",
+     "name": "滷肉飯",
+     "itemShortName": "滷肉飯",
+     "printShortName": "滷肉飯",
+     "price": 50,
+     "description": "台式滷肉飯，香氣十足。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m041.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "飲料",
+   "description": "",
+   "items": [
+    {
+     "id": "m042",
+     "name": "冬瓜茶",
+     "itemShortName": "冬瓜茶",
+     "printShortName": "冬瓜茶",
+     "price": 40,
+     "description": "古早味冬瓜茶，解辣清爽。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m042.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m043",
+     "name": "酸梅湯",
+     "itemShortName": "酸梅湯",
+     "printShortName": "酸梅湯",
+     "price": 50,
+     "description": "酸甜酸梅湯，火鍋好朋友。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m043.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m044",
+     "name": "古早味紅茶",
+     "itemShortName": "古早味紅茶",
+     "printShortName": "古早味紅茶",
+     "price": 40,
+     "description": "紅茶清香不澀。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m044.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m045",
+     "name": "可樂汽水",
+     "itemShortName": "可樂汽水",
+     "printShortName": "可樂汽水",
+     "price": 40,
+     "description": "冰涼汽水一罐。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m045.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m046",
+     "name": "柳橙汁",
+     "itemShortName": "柳橙汁",
+     "printShortName": "柳橙汁",
+     "price": 60,
+     "description": "新鮮柳橙汁。 份量、辣度、沾醬自己選。",
+     "hoverDescription": "",
+     "image": "images/m046.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加湯底一壺",
+   "price": 50,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-2",
+   "name": "鴛鴦鍋加價",
+   "price": 80,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-3",
+   "name": "沙茶沾醬",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-4",
+   "name": "蒜泥蔥花沾醬",
+   "price": 20,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-5",
+   "name": "雞蛋一顆",
+   "price": 15,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-6",
+   "name": "老油條",
+   "price": 60,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-7",
+   "name": "手工蛋餃加點",
+   "price": 80,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-8",
+   "name": "外帶湯底打包盒",
+   "price": 30,
+   "image": "",
+   "isAvailable": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "份量",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "辣度",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "沾醬",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "小份",
+    "price": 0
+   },
+   {
+    "name": "大份",
+    "price": 80
+   },
+   {
+    "name": "雙人份",
+    "price": 150
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "不辣",
+    "price": 0
+   },
+   {
+    "name": "微辣",
+    "price": 0
+   },
+   {
+    "name": "中辣",
+    "price": 0
+   },
+   {
+    "name": "大辣",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "沙茶醬",
+    "price": 0
+   },
+   {
+    "name": "蒜泥醬油",
+    "price": 0
+   },
+   {
+    "name": "胡麻醬",
+    "price": 0
+   },
+   {
+    "name": "不沾醬",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}

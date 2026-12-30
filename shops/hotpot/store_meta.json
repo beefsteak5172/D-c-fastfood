@@ -1,0 +1,46 @@
+{
+ "shopName": "鍋好日",
+ "englishName": "HOTPOT GOOD DAY",
+ "slogan": "湯底肉品海鮮自己選，熱騰騰上桌。",
+ "intro": "湯底肉品海鮮自己選，熱騰騰上桌。",
+ "hours": "每天 11:00–23:00",
+ "closedDays": "無公休",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "內用",
+  "外帶",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#FFF4EC",
+  "primary": "#C0392B",
+  "accent": "#E67E22"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "lastOrderTime": "22:30",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "含稅定價",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ }
+}
