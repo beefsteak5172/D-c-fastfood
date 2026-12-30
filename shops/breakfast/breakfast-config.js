@@ -1,0 +1,1 @@
+window.BREAKFAST_CONFIG={shopName:"早安早餐屋",proxyUrl:"https://breakfast-proxy.tobehonesttw.workers.dev",liffId:"",oaId:"",cloudEnabled:false,note:"獨立後端與Worker部署完成後把cloudEnabled改true；未部署前本機送單取號"};

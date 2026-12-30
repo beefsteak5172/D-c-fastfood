@@ -1,0 +1,581 @@
+{
+ "menuVersion": "breakfast-20261230-64",
+ "items": [
+  {
+   "storeItemId": "breakfast-b00",
+   "id": "b00",
+   "name": "招牌總匯套餐",
+   "basePrice": 99,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b01",
+   "id": "b01",
+   "name": "雞腿堡套餐",
+   "basePrice": 109,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b02",
+   "id": "b02",
+   "name": "豬排蛋餅套餐",
+   "basePrice": 95,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b03",
+   "id": "b03",
+   "name": "鐵板麵套餐",
+   "basePrice": 99,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b04",
+   "id": "b04",
+   "name": "蘿蔔糕套餐",
+   "basePrice": 85,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b05",
+   "id": "b05",
+   "name": "法式吐司套餐",
+   "basePrice": 95,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b06",
+   "id": "b06",
+   "name": "兒童套餐",
+   "basePrice": 79,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b07",
+   "id": "b07",
+   "name": "雙人分享餐",
+   "basePrice": 189,
+   "cat": "招牌套餐",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b10",
+   "id": "b10",
+   "name": "豬排蛋堡",
+   "basePrice": 65,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b11",
+   "id": "b11",
+   "name": "雞腿堡",
+   "basePrice": 75,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b12",
+   "id": "b12",
+   "name": "牛肉堡",
+   "basePrice": 85,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b13",
+   "id": "b13",
+   "name": "鮪魚蛋吐司",
+   "basePrice": 60,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b14",
+   "id": "b14",
+   "name": "火腿蛋吐司",
+   "basePrice": 50,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b15",
+   "id": "b15",
+   "name": "肉鬆蛋吐司",
+   "basePrice": 55,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b16",
+   "id": "b16",
+   "name": "花生厚片",
+   "basePrice": 45,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b17",
+   "id": "b17",
+   "name": "巧克力厚片",
+   "basePrice": 45,
+   "cat": "漢堡吐司",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b20",
+   "id": "b20",
+   "name": "原味蛋餅",
+   "basePrice": 40,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b21",
+   "id": "b21",
+   "name": "起司蛋餅",
+   "basePrice": 55,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b22",
+   "id": "b22",
+   "name": "玉米蛋餅",
+   "basePrice": 50,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b23",
+   "id": "b23",
+   "name": "鮪魚蛋餅",
+   "basePrice": 60,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b24",
+   "id": "b24",
+   "name": "豬排蛋餅",
+   "basePrice": 65,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b25",
+   "id": "b25",
+   "name": "九層塔蛋餅",
+   "basePrice": 50,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b26",
+   "id": "b26",
+   "name": "薯餅蛋餅",
+   "basePrice": 60,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b27",
+   "id": "b27",
+   "name": "培根蛋餅",
+   "basePrice": 60,
+   "cat": "蛋餅",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b30",
+   "id": "b30",
+   "name": "蘑菇鐵板麵",
+   "basePrice": 65,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b31",
+   "id": "b31",
+   "name": "黑胡椒鐵板麵",
+   "basePrice": 65,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b32",
+   "id": "b32",
+   "name": "豬排鐵板麵",
+   "basePrice": 95,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b33",
+   "id": "b33",
+   "name": "雞腿鐵板麵",
+   "basePrice": 105,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b34",
+   "id": "b34",
+   "name": "牛肉鐵板麵",
+   "basePrice": 115,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b35",
+   "id": "b35",
+   "name": "雙蛋鐵板麵",
+   "basePrice": 75,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b36",
+   "id": "b36",
+   "name": "起司鐵板麵",
+   "basePrice": 80,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b37",
+   "id": "b37",
+   "name": "綜合鐵板麵",
+   "basePrice": 110,
+   "cat": "鐵板麵",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b40",
+   "id": "b40",
+   "name": "小籠包",
+   "basePrice": 70,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b41",
+   "id": "b41",
+   "name": "鍋貼",
+   "basePrice": 60,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b42",
+   "id": "b42",
+   "name": "水煎包",
+   "basePrice": 45,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b43",
+   "id": "b43",
+   "name": "燒餅油條",
+   "basePrice": 50,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b44",
+   "id": "b44",
+   "name": "飯糰",
+   "basePrice": 55,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b45",
+   "id": "b45",
+   "name": "蘿蔔糕",
+   "basePrice": 50,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b46",
+   "id": "b46",
+   "name": "蔥抓餅",
+   "basePrice": 50,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b47",
+   "id": "b47",
+   "name": "饅頭夾蛋",
+   "basePrice": 45,
+   "cat": "中式早點",
+   "station": "蒸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b50",
+   "id": "b50",
+   "name": "薯餅",
+   "basePrice": 35,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b51",
+   "id": "b51",
+   "name": "雞塊",
+   "basePrice": 55,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b52",
+   "id": "b52",
+   "name": "熱狗",
+   "basePrice": 40,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b53",
+   "id": "b53",
+   "name": "薯條",
+   "basePrice": 50,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b54",
+   "id": "b54",
+   "name": "雞米花",
+   "basePrice": 60,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b55",
+   "id": "b55",
+   "name": "地瓜球",
+   "basePrice": 50,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b56",
+   "id": "b56",
+   "name": "蘿蔔糕加蛋",
+   "basePrice": 60,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b57",
+   "id": "b57",
+   "name": "洋蔥圈",
+   "basePrice": 55,
+   "cat": "炸物小點",
+   "station": "炸台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b60",
+   "id": "b60",
+   "name": "紅茶",
+   "basePrice": 25,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b61",
+   "id": "b61",
+   "name": "奶茶",
+   "basePrice": 35,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b62",
+   "id": "b62",
+   "name": "豆漿",
+   "basePrice": 30,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b63",
+   "id": "b63",
+   "name": "米漿",
+   "basePrice": 35,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b64",
+   "id": "b64",
+   "name": "咖啡",
+   "basePrice": 45,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b65",
+   "id": "b65",
+   "name": "鮮奶茶",
+   "basePrice": 50,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b66",
+   "id": "b66",
+   "name": "柳橙汁",
+   "basePrice": 45,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b67",
+   "id": "b67",
+   "name": "冬瓜茶",
+   "basePrice": 25,
+   "cat": "飲料",
+   "station": "吧台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b70",
+   "id": "b70",
+   "name": "荷包蛋",
+   "basePrice": 20,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b71",
+   "id": "b71",
+   "name": "起司片",
+   "basePrice": 15,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b72",
+   "id": "b72",
+   "name": "火腿片",
+   "basePrice": 25,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b73",
+   "id": "b73",
+   "name": "培根",
+   "basePrice": 35,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b74",
+   "id": "b74",
+   "name": "豬排",
+   "basePrice": 45,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b75",
+   "id": "b75",
+   "name": "雞腿排",
+   "basePrice": 55,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b76",
+   "id": "b76",
+   "name": "薯餅加點",
+   "basePrice": 35,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  },
+  {
+   "storeItemId": "breakfast-b77",
+   "id": "b77",
+   "name": "玉米粒",
+   "basePrice": 20,
+   "cat": "加點",
+   "station": "煎台",
+   "active": true
+  }
+ ]
+}
