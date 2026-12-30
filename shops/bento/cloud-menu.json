@@ -1,0 +1,2931 @@
+{
+ "menuVersion": "bento-20261230-24",
+ "sourceUpdatedAt": "2026-12-30",
+ "generatedAt": "2026-12-30",
+ "note": "幸福便當屋範本菜單24項，價格為範本參考價待店家定版，照片為真照片範本圖，正式營業前換店家實拍",
+ "shopName": "幸福便當屋",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "招牌便當",
+   "name": "招牌雞腿便當",
+   "rawName": "招牌雞腿便當",
+   "basePrice": 120,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "招牌便當",
+   "name": "排骨便當",
+   "rawName": "排骨便當",
+   "basePrice": 115,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "招牌便當",
+   "name": "雙主菜便當",
+   "rawName": "雙主菜便當",
+   "basePrice": 150,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "招牌便當",
+   "name": "控肉便當",
+   "rawName": "控肉便當",
+   "basePrice": 120,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "招牌便當",
+   "name": "三寶飯",
+   "rawName": "三寶飯",
+   "basePrice": 145,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "招牌便當",
+   "name": "打拋豬便當",
+   "rawName": "打拋豬便當",
+   "basePrice": 115,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "雞肉便當",
+   "name": "炸雞腿便當",
+   "rawName": "炸雞腿便當",
+   "basePrice": 125,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "雞肉便當",
+   "name": "三杯雞便當",
+   "rawName": "三杯雞便當",
+   "basePrice": 125,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "雞肉便當",
+   "name": "照燒雞便當",
+   "rawName": "照燒雞便當",
+   "basePrice": 120,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "雞肉便當",
+   "name": "雞排便當",
+   "rawName": "雞排便當",
+   "basePrice": 130,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "豬肉便當",
+   "name": "炸排骨便當",
+   "rawName": "炸排骨便當",
+   "basePrice": 115,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "豬肉便當",
+   "name": "叉燒便當",
+   "rawName": "叉燒便當",
+   "basePrice": 125,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "豬肉便當",
+   "name": "蔥爆豬便當",
+   "rawName": "蔥爆豬便當",
+   "basePrice": 115,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "豬肉便當",
+   "name": "肉燥便當",
+   "rawName": "肉燥便當",
+   "basePrice": 95,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "海鮮便當",
+   "name": "鯖魚便當",
+   "rawName": "鯖魚便當",
+   "basePrice": 125,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "海鮮便當",
+   "name": "鮭魚便當",
+   "rawName": "鮭魚便當",
+   "basePrice": 160,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "海鮮便當",
+   "name": "虱目魚便當",
+   "rawName": "虱目魚便當",
+   "basePrice": 135,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "素食便當",
+   "name": "蔬食便當",
+   "rawName": "蔬食便當",
+   "basePrice": 100,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M019",
+   "storeItemId": "m019",
+   "category": "素食便當",
+   "name": "菇菇便當",
+   "rawName": "菇菇便當",
+   "basePrice": 105,
+   "image": "m019.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M020",
+   "storeItemId": "m020",
+   "category": "單點小菜",
+   "name": "炸雞腿",
+   "rawName": "炸雞腿",
+   "basePrice": 75,
+   "image": "m020.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M021",
+   "storeItemId": "m021",
+   "category": "單點小菜",
+   "name": "香腸",
+   "rawName": "香腸",
+   "basePrice": 45,
+   "image": "m021.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M022",
+   "storeItemId": "m022",
+   "category": "單點小菜",
+   "name": "滷蛋",
+   "rawName": "滷蛋",
+   "basePrice": 20,
+   "image": "m022.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M023",
+   "storeItemId": "m023",
+   "category": "湯品飲料",
+   "name": "貢丸湯",
+   "rawName": "貢丸湯",
+   "basePrice": 45,
+   "image": "m023.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M024",
+   "storeItemId": "m024",
+   "category": "湯品飲料",
+   "name": "紅茶",
+   "rawName": "紅茶",
+   "basePrice": 25,
+   "image": "m024.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "飯量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "正常飯",
+       "rawName": "正常飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "少飯",
+       "rawName": "少飯",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "加飯",
+       "rawName": "加飯",
+       "price": 10,
+       "active": true
+      },
+      {
+       "id": "Z4",
+       "name": "換五穀飯",
+       "rawName": "換五穀飯",
+       "price": 15,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "配菜",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "時蔬配菜",
+       "rawName": "時蔬配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "滷蛋配菜",
+       "rawName": "滷蛋配菜",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "醃蘿蔔",
+       "rawName": "醃蘿蔔",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "不要配菜",
+       "rawName": "不要配菜",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "辣度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "不辣",
+       "rawName": "不辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "小辣",
+       "rawName": "小辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "中辣",
+       "rawName": "中辣",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "大辣",
+       "rawName": "大辣",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加滷蛋",
+   "price": 15
+  },
+  {
+   "id": "addon-2",
+   "name": "加飯",
+   "price": 10
+  },
+  {
+   "id": "addon-3",
+   "name": "加主菜",
+   "price": 40
+  },
+  {
+   "id": "addon-4",
+   "name": "加香腸",
+   "price": 45
+  },
+  {
+   "id": "addon-5",
+   "name": "加貢丸",
+   "price": 35
+  },
+  {
+   "id": "addon-6",
+   "name": "加青菜",
+   "price": 40
+  },
+  {
+   "id": "addon-7",
+   "name": "加湯",
+   "price": 30
+  },
+  {
+   "id": "addon-8",
+   "name": "外帶餐盒",
+   "price": 5
+  }
+ ]
+}

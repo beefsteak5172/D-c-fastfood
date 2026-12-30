@@ -1,0 +1,47 @@
+{
+ "shopName": "幸福便當屋",
+ "englishName": "HAPPY BENTO",
+ "slogan": "熱騰騰家常便當，飯量辣度自己選。",
+ "intro": "熱騰騰家常便當，飯量辣度自己選。價格為範本參考價，待店家定版。",
+ "hours": "每天 10:30–20:00（暫定，待店家定版）",
+ "closedDays": "待店家定版",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "外帶",
+  "內用",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#FFF7ED",
+  "primary": "#B45309",
+  "accent": "#15803D"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "lastOrderTime": "19:30（暫定）",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "待店家定版",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ },
+ "priceNote": "範本參考價，待店家定版"
+}

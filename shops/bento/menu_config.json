@@ -1,0 +1,1064 @@
+{
+ "menu": [
+  {
+   "title": "招牌便當",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m001",
+     "name": "招牌雞腿便當",
+     "itemShortName": "招牌雞腿便當",
+     "printShortName": "招牌雞腿便當",
+     "price": 120,
+     "description": "招牌雞腿便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "排骨便當",
+     "itemShortName": "排骨便當",
+     "printShortName": "排骨便當",
+     "price": 115,
+     "description": "排骨便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "雙主菜便當",
+     "itemShortName": "雙主菜便當",
+     "printShortName": "雙主菜便當",
+     "price": 150,
+     "description": "雙主菜便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "控肉便當",
+     "itemShortName": "控肉便當",
+     "printShortName": "控肉便當",
+     "price": 120,
+     "description": "控肉便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "三寶飯",
+     "itemShortName": "三寶飯",
+     "printShortName": "三寶飯",
+     "price": 145,
+     "description": "三寶飯，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "打拋豬便當",
+     "itemShortName": "打拋豬便當",
+     "printShortName": "打拋豬便當",
+     "price": 115,
+     "description": "打拋豬便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "雞肉便當",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m007",
+     "name": "炸雞腿便當",
+     "itemShortName": "炸雞腿便當",
+     "printShortName": "炸雞腿便當",
+     "price": 125,
+     "description": "炸雞腿便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "三杯雞便當",
+     "itemShortName": "三杯雞便當",
+     "printShortName": "三杯雞便當",
+     "price": 125,
+     "description": "三杯雞便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "照燒雞便當",
+     "itemShortName": "照燒雞便當",
+     "printShortName": "照燒雞便當",
+     "price": 120,
+     "description": "照燒雞便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "雞排便當",
+     "itemShortName": "雞排便當",
+     "printShortName": "雞排便當",
+     "price": 130,
+     "description": "雞排便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "豬肉便當",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m011",
+     "name": "炸排骨便當",
+     "itemShortName": "炸排骨便當",
+     "printShortName": "炸排骨便當",
+     "price": 115,
+     "description": "炸排骨便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "叉燒便當",
+     "itemShortName": "叉燒便當",
+     "printShortName": "叉燒便當",
+     "price": 125,
+     "description": "叉燒便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m013",
+     "name": "蔥爆豬便當",
+     "itemShortName": "蔥爆豬便當",
+     "printShortName": "蔥爆豬便當",
+     "price": 115,
+     "description": "蔥爆豬便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "肉燥便當",
+     "itemShortName": "肉燥便當",
+     "printShortName": "肉燥便當",
+     "price": 95,
+     "description": "肉燥便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "海鮮便當",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m015",
+     "name": "鯖魚便當",
+     "itemShortName": "鯖魚便當",
+     "printShortName": "鯖魚便當",
+     "price": 125,
+     "description": "鯖魚便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "鮭魚便當",
+     "itemShortName": "鮭魚便當",
+     "printShortName": "鮭魚便當",
+     "price": 160,
+     "description": "鮭魚便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "虱目魚便當",
+     "itemShortName": "虱目魚便當",
+     "printShortName": "虱目魚便當",
+     "price": 135,
+     "description": "虱目魚便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "素食便當",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m018",
+     "name": "蔬食便當",
+     "itemShortName": "蔬食便當",
+     "printShortName": "蔬食便當",
+     "price": 100,
+     "description": "蔬食便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m019",
+     "name": "菇菇便當",
+     "itemShortName": "菇菇便當",
+     "printShortName": "菇菇便當",
+     "price": 105,
+     "description": "菇菇便當，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m019.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "單點小菜",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m020",
+     "name": "炸雞腿",
+     "itemShortName": "炸雞腿",
+     "printShortName": "炸雞腿",
+     "price": 75,
+     "description": "炸雞腿，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m020.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m021",
+     "name": "香腸",
+     "itemShortName": "香腸",
+     "printShortName": "香腸",
+     "price": 45,
+     "description": "香腸，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m021.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m022",
+     "name": "滷蛋",
+     "itemShortName": "滷蛋",
+     "printShortName": "滷蛋",
+     "price": 20,
+     "description": "滷蛋，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m022.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "湯品飲料",
+   "description": "範本參考價，正式價格待店家定版",
+   "items": [
+    {
+     "id": "m023",
+     "name": "貢丸湯",
+     "itemShortName": "貢丸湯",
+     "printShortName": "貢丸湯",
+     "price": 45,
+     "description": "貢丸湯，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m023.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m024",
+     "name": "紅茶",
+     "itemShortName": "紅茶",
+     "printShortName": "紅茶",
+     "price": 25,
+     "description": "紅茶，熱騰騰家常便當；飯量、配菜與辣度自己選。範本參考價，待店家定版。",
+     "hoverDescription": "",
+     "image": "images/m024.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加滷蛋",
+   "price": 15,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-2",
+   "name": "加飯",
+   "price": 10,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-3",
+   "name": "加主菜",
+   "price": 40,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-4",
+   "name": "加香腸",
+   "price": 45,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-5",
+   "name": "加貢丸",
+   "price": 35,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-6",
+   "name": "加青菜",
+   "price": 40,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-7",
+   "name": "加湯",
+   "price": 30,
+   "image": "",
+   "isAvailable": true
+  },
+  {
+   "id": "addon-8",
+   "name": "外帶餐盒",
+   "price": 5,
+   "image": "",
+   "isAvailable": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "飯量",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "配菜",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "辣度",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "正常飯",
+    "price": 0
+   },
+   {
+    "name": "少飯",
+    "price": 0
+   },
+   {
+    "name": "加飯",
+    "price": 10
+   },
+   {
+    "name": "換五穀飯",
+    "price": 15
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "時蔬配菜",
+    "price": 0
+   },
+   {
+    "name": "滷蛋配菜",
+    "price": 0
+   },
+   {
+    "name": "醃蘿蔔",
+    "price": 0
+   },
+   {
+    "name": "不要配菜",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "不辣",
+    "price": 0
+   },
+   {
+    "name": "小辣",
+    "price": 0
+   },
+   {
+    "name": "中辣",
+    "price": 0
+   },
+   {
+    "name": "大辣",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30",
+ "priceNote": "範本參考價，正式價格與稅金待店家定版"
+}
