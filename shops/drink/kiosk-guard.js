@@ -3,3 +3,5 @@
   'use strict';
   window.CHAHAO_KIOSK_GUARD = true;
 })();
+
+/* unify-fix: tablet coarse-pointer allowed via PATCH guard */
