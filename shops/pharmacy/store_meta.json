@@ -1,0 +1,43 @@
+{
+ "shopName": "藥好日",
+ "englishName": "PHARMACY GOOD DAY",
+ "slogan": "處方箋預約領藥、藥師諮詢、健康量測，領取方式與時段自己選。",
+ "intro": "處方藥不線上販售：線上只做預約，到店持處方箋由藥師核對領藥。保健品不宣稱療效。",
+ "hours": "每天 09:00–21:00（暫定，待店家確認）",
+ "closedDays": "無公休（暫定）",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "到店領取",
+  "預約諮詢"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#E6F4F1",
+  "primary": "#0E7C6B",
+  "accent": "#0E7C6B"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "lastOrderTime": "20:30",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "含稅定價",
+ "taxId": "無",
+ "ports": {
+  "print": 8865,
+  "boards": 8999
+ }
+}
