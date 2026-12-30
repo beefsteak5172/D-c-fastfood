@@ -1,0 +1,825 @@
+{
+ "menu": [
+  {
+   "title": "洗澡護理",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "基礎洗澡",
+     "itemShortName": "基礎洗澡",
+     "printShortName": "基礎洗澡",
+     "price": 600,
+     "description": "溫和洗劑全身洗淨、吹乾梳毛，洗後清爽蓬鬆。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "溫和幼犬洗澡",
+     "itemShortName": "溫和幼犬洗澡",
+     "printShortName": "溫和幼犬洗澡",
+     "price": 500,
+     "description": "幼犬專用低敏洗劑，輕柔洗澡不驚嚇。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "貓咪洗澡",
+     "itemShortName": "貓咪洗澡",
+     "printShortName": "貓咪洗澡",
+     "price": 800,
+     "description": "貓咪專屬輕柔洗澡，減少緊迫、吹乾梳順。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "藥浴護理",
+     "itemShortName": "藥浴護理",
+     "printShortName": "藥浴護理",
+     "price": 900,
+     "description": "依皮膚狀況藥浴浸泡護理，舒緩搔癢。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "泡泡SPA",
+     "itemShortName": "泡泡SPA",
+     "printShortName": "泡泡SPA",
+     "price": 1000,
+     "description": "細緻泡泡浴放鬆毛孩，洗後毛髮柔順。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "深層去油洗澡",
+     "itemShortName": "深層去油洗澡",
+     "printShortName": "深層去油洗澡",
+     "price": 850,
+     "description": "深層清潔油脂與髒污，適合油性皮膚。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "剪毛造型",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "全身剪毛",
+     "itemShortName": "全身剪毛",
+     "printShortName": "全身剪毛",
+     "price": 1200,
+     "description": "全身毛髮修剪整齊，依身形修出俐落線條。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "造型修剪",
+     "itemShortName": "造型修剪",
+     "printShortName": "造型修剪",
+     "price": 1500,
+     "description": "貴賓／比熊等造型精修，圓潤可愛。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "夏天清涼剃毛",
+     "itemShortName": "夏天清涼剃毛",
+     "printShortName": "夏天清涼剃毛",
+     "price": 1000,
+     "description": "夏天剃短清涼，保留適當長度護膚。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "貓咪剃毛",
+     "itemShortName": "貓咪剃毛",
+     "printShortName": "貓咪剃毛",
+     "price": 1300,
+     "description": "長毛貓剃毛整理，減少打結與掉毛。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "臉部圓頭造型",
+     "itemShortName": "臉部圓頭造型",
+     "printShortName": "臉部圓頭造型",
+     "price": 600,
+     "description": "臉部圓頭精修，眼睛周圍清爽不遮眼。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "尾巴造型修剪",
+     "itemShortName": "尾巴造型修剪",
+     "printShortName": "尾巴造型修剪",
+     "price": 400,
+     "description": "尾巴造型精修，蓬鬆有型。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "精緻護理",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "剪指甲磨甲",
+     "itemShortName": "剪指甲磨甲",
+     "printShortName": "剪指甲磨甲",
+     "price": 200,
+     "description": "剪指甲並磨圓邊緣，避免抓傷與劈裂。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "清耳朵",
+     "itemShortName": "清耳朵",
+     "printShortName": "清耳朵",
+     "price": 200,
+     "description": "耳道清潔護理，減少耳垢與異味。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "刷牙口腔護理",
+     "itemShortName": "刷牙口腔護理",
+     "printShortName": "刷牙口腔護理",
+     "price": 300,
+     "description": "寵物牙刷刷牙，口腔清新護理。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "腳底毛修剪",
+     "itemShortName": "腳底毛修剪",
+     "printShortName": "腳底毛修剪",
+     "price": 200,
+     "description": "修剪腳底毛，止滑好走路。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "肛門腺清理",
+     "itemShortName": "肛門腺清理",
+     "printShortName": "肛門腺清理",
+     "price": 200,
+     "description": "輕柔清理肛門腺，減少異味不適。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "毛髮護理保濕",
+     "itemShortName": "毛髮護理保濕",
+     "printShortName": "毛髮護理保濕",
+     "price": 500,
+     "description": "護毛保濕梳整，毛髮亮澤不打結。價格為範本參考價待定版。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "除蚤洗劑",
+   "price": 200,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "護毛素加強",
+   "price": 200,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "造型蝴蝶結",
+   "price": 100,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "寵物香氛",
+   "price": 100,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "去廢毛",
+   "price": 300,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "淚痕護理",
+   "price": 150,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "肉墊保濕",
+   "price": 150,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "接送服務",
+   "price": 300,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "寵物大小",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "毛長",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "時段",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "小型犬",
+    "price": 0
+   },
+   {
+    "name": "中型犬",
+    "price": 200
+   },
+   {
+    "name": "大型犬",
+    "price": 400
+   },
+   {
+    "name": "貓咪",
+    "price": 100
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "短毛",
+    "price": 0
+   },
+   {
+    "name": "中長毛",
+    "price": 100
+   },
+   {
+    "name": "長毛",
+    "price": 200
+   },
+   {
+    "name": "打結處理",
+    "price": 150
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "上午時段",
+    "price": 0
+   },
+   {
+    "name": "下午時段",
+    "price": 0
+   },
+   {
+    "name": "晚上時段",
+    "price": 0
+   },
+   {
+    "name": "指定美容師",
+    "price": 100
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
