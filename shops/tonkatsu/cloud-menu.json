@@ -1,0 +1,2235 @@
+{
+ "menuVersion": "tonkatsu-20261230-18",
+ "sourceUpdatedAt": "2026-12-30",
+ "generatedAt": "2026-12-30",
+ "note": "豬排好日範本菜單18項，價格參考價待定版",
+ "shopName": "豬排好日",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "經典豬排定食",
+   "name": "招牌里肌豬排定食",
+   "rawName": "招牌里肌豬排定食",
+   "basePrice": 280,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "經典豬排定食",
+   "name": "腰內豬排定食",
+   "rawName": "腰內豬排定食",
+   "basePrice": 300,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "經典豬排定食",
+   "name": "起司豬排定食",
+   "rawName": "起司豬排定食",
+   "basePrice": 320,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "經典豬排定食",
+   "name": "味噌豬排定食",
+   "rawName": "味噌豬排定食",
+   "basePrice": 300,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "經典豬排定食",
+   "name": "蘿蔔泥豬排定食",
+   "rawName": "蘿蔔泥豬排定食",
+   "basePrice": 300,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "經典豬排定食",
+   "name": "咖哩豬排飯",
+   "rawName": "咖哩豬排飯",
+   "basePrice": 290,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "雞排海鮮炸物",
+   "name": "雞排定食",
+   "rawName": "雞排定食",
+   "basePrice": 260,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "雞排海鮮炸物",
+   "name": "炸蝦定食",
+   "rawName": "炸蝦定食",
+   "basePrice": 320,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "雞排海鮮炸物",
+   "name": "炸牡蠣定食",
+   "rawName": "炸牡蠣定食",
+   "basePrice": 330,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "雞排海鮮炸物",
+   "name": "綜合炸物定食",
+   "rawName": "綜合炸物定食",
+   "basePrice": 350,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "雞排海鮮炸物",
+   "name": "豬排丼",
+   "rawName": "豬排丼",
+   "basePrice": 260,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "雞排海鮮炸物",
+   "name": "親子丼",
+   "rawName": "親子丼",
+   "basePrice": 240,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "丼飯咖哩小菜",
+   "name": "咖哩豬排飯大盛",
+   "rawName": "咖哩豬排飯大盛",
+   "basePrice": 330,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "丼飯咖哩小菜",
+   "name": "紅酒燴牛肉飯",
+   "rawName": "紅酒燴牛肉飯",
+   "basePrice": 300,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "丼飯咖哩小菜",
+   "name": "薑汁燒肉定食",
+   "rawName": "薑汁燒肉定食",
+   "basePrice": 260,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "丼飯咖哩小菜",
+   "name": "豬肉味噌湯",
+   "rawName": "豬肉味噌湯",
+   "basePrice": 80,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "丼飯咖哩小菜",
+   "name": "茶碗蒸",
+   "rawName": "茶碗蒸",
+   "basePrice": 70,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "丼飯咖哩小菜",
+   "name": "高麗菜絲沙拉",
+   "rawName": "高麗菜絲沙拉",
+   "basePrice": 60,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "份量",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常份量",
+       "rawName": "正常份量",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "大盛加肉",
+       "rawName": "大盛加肉",
+       "price": 80,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "小盛",
+       "rawName": "小盛",
+       "price": -30,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "白飯",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "白飯正常",
+       "rawName": "白飯正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "白飯大盛",
+       "rawName": "白飯大盛",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "白飯少一點",
+       "rawName": "白飯少一點",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "五穀飯",
+       "rawName": "五穀飯",
+       "price": 20,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "醬料",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "原味豬排醬",
+       "rawName": "原味豬排醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "味噌醬",
+       "rawName": "味噌醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "蘿蔔泥柚子醋",
+       "rawName": "蘿蔔泥柚子醋",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I4",
+       "name": "塔塔醬",
+       "rawName": "塔塔醬",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I5",
+       "name": "不加醬",
+       "rawName": "不加醬",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加白飯",
+   "price": 30,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "加高麗菜絲",
+   "price": 30,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "加味噌湯",
+   "price": 40,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "加豬排醬",
+   "price": 10,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "加炸蝦一隻",
+   "price": 80,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "加腰內豬排一塊",
+   "price": 120,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "日式漬物",
+   "price": 40,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "熱麥茶",
+   "price": 30,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "menu": [
+  {
+   "title": "經典豬排定食",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "招牌里肌豬排定食",
+     "itemShortName": "招牌里肌豬排定食",
+     "printShortName": "招牌里肌豬排定食",
+     "price": 280,
+     "description": "招牌里肌豬排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "腰內豬排定食",
+     "itemShortName": "腰內豬排定食",
+     "printShortName": "腰內豬排定食",
+     "price": 300,
+     "description": "腰內豬排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "起司豬排定食",
+     "itemShortName": "起司豬排定食",
+     "printShortName": "起司豬排定食",
+     "price": 320,
+     "description": "起司豬排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "味噌豬排定食",
+     "itemShortName": "味噌豬排定食",
+     "printShortName": "味噌豬排定食",
+     "price": 300,
+     "description": "味噌豬排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "蘿蔔泥豬排定食",
+     "itemShortName": "蘿蔔泥豬排定食",
+     "printShortName": "蘿蔔泥豬排定食",
+     "price": 300,
+     "description": "蘿蔔泥豬排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "咖哩豬排飯",
+     "itemShortName": "咖哩豬排飯",
+     "printShortName": "咖哩豬排飯",
+     "price": 290,
+     "description": "咖哩豬排飯，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "雞排海鮮炸物",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "雞排定食",
+     "itemShortName": "雞排定食",
+     "printShortName": "雞排定食",
+     "price": 260,
+     "description": "雞排定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "炸蝦定食",
+     "itemShortName": "炸蝦定食",
+     "printShortName": "炸蝦定食",
+     "price": 320,
+     "description": "炸蝦定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "炸牡蠣定食",
+     "itemShortName": "炸牡蠣定食",
+     "printShortName": "炸牡蠣定食",
+     "price": 330,
+     "description": "炸牡蠣定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "綜合炸物定食",
+     "itemShortName": "綜合炸物定食",
+     "printShortName": "綜合炸物定食",
+     "price": 350,
+     "description": "綜合炸物定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "豬排丼",
+     "itemShortName": "豬排丼",
+     "printShortName": "豬排丼",
+     "price": 260,
+     "description": "豬排丼，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "親子丼",
+     "itemShortName": "親子丼",
+     "printShortName": "親子丼",
+     "price": 240,
+     "description": "親子丼，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "丼飯咖哩小菜",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "咖哩豬排飯大盛",
+     "itemShortName": "咖哩豬排飯大盛",
+     "printShortName": "咖哩豬排飯大盛",
+     "price": 330,
+     "description": "咖哩豬排飯大盛，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "紅酒燴牛肉飯",
+     "itemShortName": "紅酒燴牛肉飯",
+     "printShortName": "紅酒燴牛肉飯",
+     "price": 300,
+     "description": "紅酒燴牛肉飯，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "薑汁燒肉定食",
+     "itemShortName": "薑汁燒肉定食",
+     "printShortName": "薑汁燒肉定食",
+     "price": 260,
+     "description": "薑汁燒肉定食，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "豬肉味噌湯",
+     "itemShortName": "豬肉味噌湯",
+     "printShortName": "豬肉味噌湯",
+     "price": 80,
+     "description": "豬肉味噌湯，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "茶碗蒸",
+     "itemShortName": "茶碗蒸",
+     "printShortName": "茶碗蒸",
+     "price": 70,
+     "description": "茶碗蒸，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "高麗菜絲沙拉",
+     "itemShortName": "高麗菜絲沙拉",
+     "printShortName": "高麗菜絲沙拉",
+     "price": 60,
+     "description": "高麗菜絲沙拉，現點現炸、酥脆多汁，附白飯味噌湯高麗菜絲（小菜湯品除外）。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加白飯",
+   "price": 30,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "加高麗菜絲",
+   "price": 30,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "加味噌湯",
+   "price": 40,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "加豬排醬",
+   "price": 10,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "加炸蝦一隻",
+   "price": 80,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "加腰內豬排一塊",
+   "price": 120,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "日式漬物",
+   "price": 40,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "熱麥茶",
+   "price": 30,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "份量",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "白飯",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "醬料",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "正常份量",
+    "price": 0
+   },
+   {
+    "name": "大盛加肉",
+    "price": 80
+   },
+   {
+    "name": "小盛",
+    "price": -30
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "白飯正常",
+    "price": 0
+   },
+   {
+    "name": "白飯大盛",
+    "price": 20
+   },
+   {
+    "name": "白飯少一點",
+    "price": 0
+   },
+   {
+    "name": "五穀飯",
+    "price": 20
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "原味豬排醬",
+    "price": 0
+   },
+   {
+    "name": "味噌醬",
+    "price": 0
+   },
+   {
+    "name": "蘿蔔泥柚子醋",
+    "price": 0
+   },
+   {
+    "name": "塔塔醬",
+    "price": 0
+   },
+   {
+    "name": "不加醬",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}
