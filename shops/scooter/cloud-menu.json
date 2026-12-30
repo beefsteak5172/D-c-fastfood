@@ -1,685 +1,1914 @@
 {
- "menu": [
+ "menuVersion": "scooter-20261231-18",
+ "sourceUpdatedAt": "2026-12-31",
+ "generatedAt": "2026-12-31",
+ "note": "車好日範本服務18項，價格參考價待定版，後端預約尚未開通",
+ "shopName": "車好日",
+ "items": [
   {
-   "title": "日常保養",
-   "description": "",
-   "items": [
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "日常保養",
+   "name": "機油更換",
+   "rawName": "機油更換",
+   "basePrice": 350,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m001",
-     "name": "機油更換",
-     "itemShortName": "機油更換",
-     "printShortName": "機油更換",
-     "price": 350,
-     "description": "機油更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m001.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m002",
-     "name": "齒輪油更換",
-     "itemShortName": "齒輪油更換",
-     "printShortName": "齒輪油更換",
-     "price": 150,
-     "description": "齒輪油更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m002.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m003",
-     "name": "空氣濾芯更換",
-     "itemShortName": "空氣濾芯更換",
-     "printShortName": "空氣濾芯更換",
-     "price": 300,
-     "description": "空氣濾芯更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m003.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m004",
-     "name": "火星塞更換",
-     "itemShortName": "火星塞更換",
-     "printShortName": "火星塞更換",
-     "price": 250,
-     "description": "火星塞更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m004.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m005",
-     "name": "煞車皮更換",
-     "itemShortName": "煞車皮更換",
-     "printShortName": "煞車皮更換",
-     "price": 600,
-     "description": "煞車皮更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m005.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m006",
-     "name": "輪胎更換",
-     "itemShortName": "輪胎更換",
-     "printShortName": "輪胎更換",
-     "price": 1200,
-     "description": "輪胎更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m006.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "維修檢測",
-   "description": "",
-   "items": [
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "日常保養",
+   "name": "齒輪油更換",
+   "rawName": "齒輪油更換",
+   "basePrice": 150,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m007",
-     "name": "電瓶更換",
-     "itemShortName": "電瓶更換",
-     "printShortName": "電瓶更換",
-     "price": 900,
-     "description": "電瓶更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m007.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m008",
-     "name": "傳動皮帶更換",
-     "itemShortName": "傳動皮帶更換",
-     "printShortName": "傳動皮帶更換",
-     "price": 1500,
-     "description": "傳動皮帶更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m008.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m009",
-     "name": "啟動馬達維修",
-     "itemShortName": "啟動馬達維修",
-     "printShortName": "啟動馬達維修",
-     "price": 1800,
-     "description": "啟動馬達維修，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m009.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m010",
-     "name": "避震器更換",
-     "itemShortName": "避震器更換",
-     "printShortName": "避震器更換",
-     "price": 2200,
-     "description": "避震器更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m010.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m011",
-     "name": "鏈條齒盤更換",
-     "itemShortName": "鏈條齒盤更換",
-     "printShortName": "鏈條齒盤更換",
-     "price": 1600,
-     "description": "鏈條齒盤更換，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m011.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
-     ]
-    },
-    {
-     "id": "m012",
-     "name": "燈系電系檢修",
-     "itemShortName": "燈系電系檢修",
-     "printShortName": "燈系電系檢修",
-     "price": 500,
-     "description": "燈系電系檢修，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m012.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
-      },
-      "sweetChoice": {
-       "choices": 1
-      },
-      "iceChoice": {
-       "choices": 1
-      }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     }
    ]
   },
   {
-   "title": "美容改裝",
-   "description": "",
-   "items": [
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "日常保養",
+   "name": "空氣濾芯更換",
+   "rawName": "空氣濾芯更換",
+   "basePrice": 300,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
     {
-     "id": "m013",
-     "name": "全車美容打蠟",
-     "itemShortName": "全車美容打蠟",
-     "printShortName": "全車美容打蠟",
-     "price": 800,
-     "description": "全車美容打蠟，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m013.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m014",
-     "name": "坐墊換皮包覆",
-     "itemShortName": "坐墊換皮包覆",
-     "printShortName": "坐墊換皮包覆",
-     "price": 1200,
-     "description": "坐墊換皮包覆，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m014.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m015",
-     "name": "手機支架安裝",
-     "itemShortName": "手機支架安裝",
-     "printShortName": "手機支架安裝",
-     "price": 450,
-     "description": "手機支架安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m015.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "日常保養",
+   "name": "火星塞更換",
+   "rawName": "火星塞更換",
+   "basePrice": 250,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m016",
-     "name": "行車紀錄器安裝",
-     "itemShortName": "行車紀錄器安裝",
-     "printShortName": "行車紀錄器安裝",
-     "price": 3500,
-     "description": "行車紀錄器安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m016.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
      ]
     },
     {
-     "id": "m017",
-     "name": "USB充電座安裝",
-     "itemShortName": "USB充電座安裝",
-     "printShortName": "USB充電座安裝",
-     "price": 600,
-     "description": "USB充電座安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m017.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "日常保養",
+   "name": "煞車皮更換",
+   "rawName": "煞車皮更換",
+   "basePrice": 600,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
      ]
     },
     {
-     "id": "m018",
-     "name": "後箱架安裝",
-     "itemShortName": "後箱架安裝",
-     "printShortName": "後箱架安裝",
-     "price": 1500,
-     "description": "後箱架安裝，專業機車維修保養、施工前確認報價、完工檢查交車，價格為範本參考價待定版。",
-     "hoverDescription": "",
-     "image": "images/m018.jpg",
-     "gallery": [],
-     "ingredients": [],
-     "nutrition": {
-      "protein": 0,
-      "calories": 0,
-      "carbs": 0,
-      "fat": 0
-     },
-     "isAvailable": true,
-     "isHidden": false,
-     "isHoverInfoEnabled": false,
-     "customizations": {
-      "sizeChoice": {
-       "choices": 1
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
       },
-      "sweetChoice": {
-       "choices": 1
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
       },
-      "iceChoice": {
-       "choices": 1
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
       }
-     },
-     "customizationOrder": [
-      "sizeChoice",
-      "sweetChoice",
-      "iceChoice"
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "日常保養",
+   "name": "輪胎更換",
+   "rawName": "輪胎更換",
+   "basePrice": 1200,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "維修檢測",
+   "name": "電瓶更換",
+   "rawName": "電瓶更換",
+   "basePrice": 900,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "維修檢測",
+   "name": "傳動皮帶更換",
+   "rawName": "傳動皮帶更換",
+   "basePrice": 1500,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "維修檢測",
+   "name": "啟動馬達維修",
+   "rawName": "啟動馬達維修",
+   "basePrice": 1800,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "維修檢測",
+   "name": "避震器更換",
+   "rawName": "避震器更換",
+   "basePrice": 2200,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "維修檢測",
+   "name": "鏈條齒盤更換",
+   "rawName": "鏈條齒盤更換",
+   "basePrice": 1600,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "維修檢測",
+   "name": "燈系電系檢修",
+   "rawName": "燈系電系檢修",
+   "basePrice": 500,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "美容改裝",
+   "name": "全車美容打蠟",
+   "rawName": "全車美容打蠟",
+   "basePrice": 800,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "美容改裝",
+   "name": "坐墊換皮包覆",
+   "rawName": "坐墊換皮包覆",
+   "basePrice": 1200,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "美容改裝",
+   "name": "手機支架安裝",
+   "rawName": "手機支架安裝",
+   "basePrice": 450,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "美容改裝",
+   "name": "行車紀錄器安裝",
+   "rawName": "行車紀錄器安裝",
+   "basePrice": 3500,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "美容改裝",
+   "name": "USB充電座安裝",
+   "rawName": "USB充電座安裝",
+   "basePrice": 600,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "美容改裝",
+   "name": "後箱架安裝",
+   "rawName": "後箱架安裝",
+   "basePrice": 1500,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "車種",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "125cc以下",
+       "rawName": "125cc以下",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "150cc",
+       "rawName": "150cc",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "大型重機",
+       "rawName": "大型重機",
+       "price": 300,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "電動機車",
+       "rawName": "電動機車",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "到店時間",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "今日到店",
+       "rawName": "今日到店",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "明日預約",
+       "rawName": "明日預約",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "週末預約",
+       "rawName": "週末預約",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "取車方式",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "店內等候取車",
+       "rawName": "店內等候取車",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "完成後自取",
+       "rawName": "完成後自取",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "到府牽送車",
+       "rawName": "到府牽送車",
+       "price": 200,
+       "active": true
+      }
      ]
     }
    ]
@@ -690,128 +1919,49 @@
    "id": "addon-1",
    "name": "全車健檢",
    "price": 200,
-   "image": "images/addon-01.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-01.jpg"
   },
   {
    "id": "addon-2",
    "name": "胎壓檢測充氣",
    "price": 50,
-   "image": "images/addon-02.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-02.jpg"
   },
   {
    "id": "addon-3",
    "name": "鏈條清潔上油",
    "price": 150,
-   "image": "images/addon-03.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-03.jpg"
   },
   {
    "id": "addon-4",
    "name": "精緻洗車",
    "price": 250,
-   "image": "images/addon-04.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-04.jpg"
   },
   {
    "id": "addon-5",
    "name": "安全帽內襯清洗",
    "price": 200,
-   "image": "images/addon-05.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-05.jpg"
   },
   {
    "id": "addon-6",
    "name": "代辦驗車",
    "price": 300,
-   "image": "images/addon-06.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-06.jpg"
   },
   {
    "id": "addon-7",
    "name": "道路救援（市區）",
    "price": 500,
-   "image": "images/addon-07.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-07.jpg"
   },
   {
    "id": "addon-8",
    "name": "防鏽保養噴塗",
    "price": 350,
-   "image": "images/addon-08.jpg",
-   "isAvailable": true,
-   "active": true
+   "image": "addon-08.jpg"
   }
- ],
- "meta": {
-  "sizeChoice": {
-   "title": "車種",
-   "limit": 1
-  },
-  "sweetChoice": {
-   "title": "到店時間",
-   "limit": 1
-  },
-  "iceChoice": {
-   "title": "取車方式",
-   "limit": 1
-  }
- },
- "options": {
-  "sizeChoice": [
-   {
-    "name": "125cc以下",
-    "price": 0
-   },
-   {
-    "name": "150cc",
-    "price": 0
-   },
-   {
-    "name": "大型重機",
-    "price": 300
-   },
-   {
-    "name": "電動機車",
-    "price": 0
-   }
-  ],
-  "sweetChoice": [
-   {
-    "name": "今日到店",
-    "price": 0
-   },
-   {
-    "name": "明日預約",
-    "price": 0
-   },
-   {
-    "name": "週末預約",
-    "price": 0
-   }
-  ],
-  "iceChoice": [
-   {
-    "name": "店內等候取車",
-    "price": 0
-   },
-   {
-    "name": "完成後自取",
-    "price": 0
-   },
-   {
-    "name": "到府牽送車",
-    "price": 200
-   }
-  ]
- },
- "updatedAt": "2026-12-30"
+ ]
 }
