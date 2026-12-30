@@ -1,0 +1,817 @@
+{
+ "menu": [
+  {
+   "title": "剪髮造型",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "精緻剪髮",
+     "itemShortName": "精緻剪髮",
+     "printShortName": "精緻剪髮",
+     "price": 500,
+     "description": "精緻剪髮，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "男士剪髮",
+     "itemShortName": "男士剪髮",
+     "printShortName": "男士剪髮",
+     "price": 400,
+     "description": "男士剪髮，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "兒童剪髮",
+     "itemShortName": "兒童剪髮",
+     "printShortName": "兒童剪髮",
+     "price": 350,
+     "description": "兒童剪髮，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "洗髮造型",
+     "itemShortName": "洗髮造型",
+     "printShortName": "洗髮造型",
+     "price": 300,
+     "description": "洗髮造型，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m005",
+     "name": "瀏海修剪",
+     "itemShortName": "瀏海修剪",
+     "printShortName": "瀏海修剪",
+     "price": 150,
+     "description": "瀏海修剪，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "造型吹整",
+     "itemShortName": "造型吹整",
+     "printShortName": "造型吹整",
+     "price": 450,
+     "description": "造型吹整，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "染燙護理",
+   "description": "",
+   "items": [
+    {
+     "id": "m007",
+     "name": "單色染髮",
+     "itemShortName": "單色染髮",
+     "printShortName": "單色染髮",
+     "price": 1800,
+     "description": "單色染髮，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "挑染設計",
+     "itemShortName": "挑染設計",
+     "printShortName": "挑染設計",
+     "price": 2500,
+     "description": "挑染設計，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m009",
+     "name": "燙髮造型",
+     "itemShortName": "燙髮造型",
+     "printShortName": "燙髮造型",
+     "price": 2200,
+     "description": "燙髮造型，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "縮毛矯正",
+     "itemShortName": "縮毛矯正",
+     "printShortName": "縮毛矯正",
+     "price": 2800,
+     "description": "縮毛矯正，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "深層護髮",
+     "itemShortName": "深層護髮",
+     "printShortName": "深層護髮",
+     "price": 900,
+     "description": "深層護髮，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "頭皮護理",
+     "itemShortName": "頭皮護理",
+     "printShortName": "頭皮護理",
+     "price": 800,
+     "description": "頭皮護理，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "特殊造型",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "新娘造型",
+     "itemShortName": "新娘造型",
+     "printShortName": "新娘造型",
+     "price": 3500,
+     "description": "新娘造型，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "宴會造型",
+     "itemShortName": "宴會造型",
+     "printShortName": "宴會造型",
+     "price": 1500,
+     "description": "宴會造型，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "編髮造型",
+     "itemShortName": "編髮造型",
+     "printShortName": "編髮造型",
+     "price": 800,
+     "description": "編髮造型，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "接髮設計",
+     "itemShortName": "接髮設計",
+     "printShortName": "接髮設計",
+     "price": 4000,
+     "description": "接髮設計，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m017",
+     "name": "漂髮設計",
+     "itemShortName": "漂髮設計",
+     "printShortName": "漂髮設計",
+     "price": 2000,
+     "description": "漂髮設計，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "髮質重建護理",
+     "itemShortName": "髮質重建護理",
+     "printShortName": "髮質重建護理",
+     "price": 1500,
+     "description": "髮質重建護理，專業設計師服務，設計師/時段/髮長可選（價格範本參考價待定版）。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加購洗髮",
+   "price": 200,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "頭皮按摩",
+   "price": 300,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "精油護髮",
+   "price": 500,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "造型定型",
+   "price": 150,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "髮膜護理",
+   "price": 400,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "眉毛修剪",
+   "price": 200,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-7",
+   "name": "鬍鬚修剪",
+   "price": 250,
+   "image": "images/addon-07.jpg",
+   "isAvailable": true,
+   "active": true
+  },
+  {
+   "id": "addon-8",
+   "name": "髮品小樣",
+   "price": 100,
+   "image": "images/addon-08.jpg",
+   "isAvailable": true,
+   "active": true
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "設計師",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "預約時段",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "髮長",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "不指定設計師",
+    "price": 0
+   },
+   {
+    "name": "資深設計師",
+    "price": 200
+   },
+   {
+    "name": "店長設計師",
+    "price": 400
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "上午 10:00",
+    "price": 0
+   },
+   {
+    "name": "下午 14:00",
+    "price": 0
+   },
+   {
+    "name": "晚上 18:00",
+    "price": 0
+   },
+   {
+    "name": "晚上 19:30",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "短髮",
+    "price": 0
+   },
+   {
+    "name": "中長髮",
+    "price": 200
+   },
+   {
+    "name": "長髮",
+    "price": 400
+   }
+  ]
+ },
+ "updatedAt": "2026-12-30"
+}

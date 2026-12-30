@@ -1,0 +1,1967 @@
+{
+ "menuVersion": "hair-20261230-18",
+ "sourceUpdatedAt": "2026-12-30",
+ "generatedAt": "2026-12-30",
+ "note": "髮好日範本服務18項，價格參考價待定版",
+ "shopName": "髮好日",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "剪髮造型",
+   "name": "精緻剪髮",
+   "rawName": "精緻剪髮",
+   "basePrice": 500,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "剪髮造型",
+   "name": "男士剪髮",
+   "rawName": "男士剪髮",
+   "basePrice": 400,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "剪髮造型",
+   "name": "兒童剪髮",
+   "rawName": "兒童剪髮",
+   "basePrice": 350,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "剪髮造型",
+   "name": "洗髮造型",
+   "rawName": "洗髮造型",
+   "basePrice": 300,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "剪髮造型",
+   "name": "瀏海修剪",
+   "rawName": "瀏海修剪",
+   "basePrice": 150,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "剪髮造型",
+   "name": "造型吹整",
+   "rawName": "造型吹整",
+   "basePrice": 450,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "染燙護理",
+   "name": "單色染髮",
+   "rawName": "單色染髮",
+   "basePrice": 1800,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "染燙護理",
+   "name": "挑染設計",
+   "rawName": "挑染設計",
+   "basePrice": 2500,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "染燙護理",
+   "name": "燙髮造型",
+   "rawName": "燙髮造型",
+   "basePrice": 2200,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "染燙護理",
+   "name": "縮毛矯正",
+   "rawName": "縮毛矯正",
+   "basePrice": 2800,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "染燙護理",
+   "name": "深層護髮",
+   "rawName": "深層護髮",
+   "basePrice": 900,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "染燙護理",
+   "name": "頭皮護理",
+   "rawName": "頭皮護理",
+   "basePrice": 800,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "特殊造型",
+   "name": "新娘造型",
+   "rawName": "新娘造型",
+   "basePrice": 3500,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "特殊造型",
+   "name": "宴會造型",
+   "rawName": "宴會造型",
+   "basePrice": 1500,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "特殊造型",
+   "name": "編髮造型",
+   "rawName": "編髮造型",
+   "basePrice": 800,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "特殊造型",
+   "name": "接髮設計",
+   "rawName": "接髮設計",
+   "basePrice": 4000,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "特殊造型",
+   "name": "漂髮設計",
+   "rawName": "漂髮設計",
+   "basePrice": 2000,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "特殊造型",
+   "name": "髮質重建護理",
+   "rawName": "髮質重建護理",
+   "basePrice": 1500,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "設計師",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不指定設計師",
+       "rawName": "不指定設計師",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "資深設計師",
+       "rawName": "資深設計師",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "店長設計師",
+       "rawName": "店長設計師",
+       "price": 400,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "預約時段",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "上午 10:00",
+       "rawName": "上午 10:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "下午 14:00",
+       "rawName": "下午 14:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "晚上 18:00",
+       "rawName": "晚上 18:00",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "晚上 19:30",
+       "rawName": "晚上 19:30",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "iceChoice",
+     "title": "髮長",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "I1",
+       "name": "短髮",
+       "rawName": "短髮",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "I2",
+       "name": "中長髮",
+       "rawName": "中長髮",
+       "price": 200,
+       "active": true
+      },
+      {
+       "id": "I3",
+       "name": "長髮",
+       "rawName": "長髮",
+       "price": 400,
+       "active": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "加購洗髮",
+   "price": 200,
+   "image": "addon-01.jpg"
+  },
+  {
+   "id": "addon-2",
+   "name": "頭皮按摩",
+   "price": 300,
+   "image": "addon-02.jpg"
+  },
+  {
+   "id": "addon-3",
+   "name": "精油護髮",
+   "price": 500,
+   "image": "addon-03.jpg"
+  },
+  {
+   "id": "addon-4",
+   "name": "造型定型",
+   "price": 150,
+   "image": "addon-04.jpg"
+  },
+  {
+   "id": "addon-5",
+   "name": "髮膜護理",
+   "price": 400,
+   "image": "addon-05.jpg"
+  },
+  {
+   "id": "addon-6",
+   "name": "眉毛修剪",
+   "price": 200,
+   "image": "addon-06.jpg"
+  },
+  {
+   "id": "addon-7",
+   "name": "鬍鬚修剪",
+   "price": 250,
+   "image": "addon-07.jpg"
+  },
+  {
+   "id": "addon-8",
+   "name": "髮品小樣",
+   "price": 100,
+   "image": "addon-08.jpg"
+  }
+ ]
+}
