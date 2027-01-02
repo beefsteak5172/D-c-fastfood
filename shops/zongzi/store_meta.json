@@ -3,8 +3,8 @@
  "englishName": "ZONGZI GOOD DAY",
  "slogan": "手工粽子，份量醬料自己選。",
  "intro": "手工粽子，份量醬料自己選。",
- "hours": "每天 09:00–20:00（暫定，待店家確認）",
- "closedDays": "無公休",
+ "hours": "待提供",
+ "closedDays": "待提供",
  "address": "待提供",
  "phone": "待提供",
  "mapUrl": "待提供",
@@ -33,9 +33,9 @@
   "A3",
   "A4"
  ],
- "lastOrderTime": "19:30",
+ "lastOrderTime": "待提供",
  "invoice": "關閉（無統編，不開發票）",
- "tax": "含稅定價",
+ "tax": "含稅定價（不另加稅，稅率0）",
  "taxId": "無",
  "ports": {
   "print": 8865,

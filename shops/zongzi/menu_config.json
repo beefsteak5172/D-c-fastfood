@@ -696,7 +696,7 @@
    "id": "addon-1",
    "name": "加鹹蛋黃",
    "price": 20,
-   "image": "",
+   "image": "images/addon-01.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -704,7 +704,7 @@
    "id": "addon-2",
    "name": "加栗子",
    "price": 20,
-   "image": "",
+   "image": "images/addon-02.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -712,7 +712,7 @@
    "id": "addon-3",
    "name": "加花生粉",
    "price": 10,
-   "image": "",
+   "image": "images/addon-03.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -720,7 +720,7 @@
    "id": "addon-4",
    "name": "加香菜",
    "price": 5,
-   "image": "",
+   "image": "images/addon-04.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -728,7 +728,7 @@
    "id": "addon-5",
    "name": "甜辣醬包",
    "price": 5,
-   "image": "",
+   "image": "images/addon-05.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -736,7 +736,7 @@
    "id": "addon-6",
    "name": "蒜蓉醬油包",
    "price": 5,
-   "image": "",
+   "image": "images/addon-06.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -744,7 +744,7 @@
    "id": "addon-7",
    "name": "禮盒提袋",
    "price": 20,
-   "image": "",
+   "image": "images/addon-07.jpg",
    "isAvailable": true,
    "active": true
   },
@@ -752,7 +752,7 @@
    "id": "addon-8",
    "name": "保冷袋",
    "price": 20,
-   "image": "",
+   "image": "images/addon-08.jpg",
    "isAvailable": true,
    "active": true
   }
