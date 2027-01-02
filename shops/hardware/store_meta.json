@@ -1,0 +1,38 @@
+{
+ "shopName": "五金行",
+ "englishName": "HARDWARE",
+ "slogan": "五金用品，規格自己選，到店取貨。",
+ "intro": "手工具、電動工具、水電材料、建材五金與安全防護用品，條碼庫存管理。",
+ "hours": "待提供",
+ "closedDays": "待提供",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "到店取貨",
+  "門市詢價"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#FFFFFF",
+  "primary": "#1E3A8A",
+  "accent": "#F97316"
+ },
+ "tables": [],
+ "lastOrderTime": "待提供",
+ "invoice": "關閉（無統編，不開發票）",
+ "tax": "價格含稅（稅率0，不重複加）",
+ "taxId": "無",
+ "ports": {
+  "print": 8873,
+  "boards": 9007
+ }
+}

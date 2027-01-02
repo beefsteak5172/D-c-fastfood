@@ -1,0 +1,1407 @@
+{
+ "menu": [
+  {
+   "title": "手工具",
+   "description": "",
+   "items": [
+    {
+     "id": "m001",
+     "name": "螺絲起子組",
+     "itemShortName": "螺絲起子組",
+     "printShortName": "螺絲起子組",
+     "price": 299,
+     "unit": "組",
+     "description": "螺絲起子組，規格自己選，單位：組，到店取貨／大量詢價；價格含稅。條碼 4710000000001（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m001.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000001",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "組",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "組",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "組",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "組",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m002",
+     "name": "活動扳手",
+     "itemShortName": "活動扳手",
+     "printShortName": "活動扳手",
+     "price": 250,
+     "unit": "支",
+     "description": "活動扳手，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000002（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m002.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000002",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "支",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m003",
+     "name": "鋼絲鉗",
+     "itemShortName": "鋼絲鉗",
+     "printShortName": "鋼絲鉗",
+     "price": 220,
+     "unit": "支",
+     "description": "鋼絲鉗，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000003（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m003.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000003",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "支",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m004",
+     "name": "捲尺",
+     "itemShortName": "捲尺",
+     "printShortName": "捲尺",
+     "price": 150,
+     "unit": "個",
+     "description": "捲尺，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000004（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m004.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000004",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "個",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "電動工具",
+   "description": "",
+   "items": [
+    {
+     "id": "m005",
+     "name": "充電電鑽",
+     "itemShortName": "充電電鑽",
+     "printShortName": "充電電鑽",
+     "price": 2990,
+     "unit": "台",
+     "description": "充電電鑽，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000005（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m005.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000005",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "台",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m006",
+     "name": "角磨機",
+     "itemShortName": "角磨機",
+     "printShortName": "角磨機",
+     "price": 1890,
+     "unit": "台",
+     "description": "角磨機，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000006（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m006.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000006",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "台",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m007",
+     "name": "電動起子",
+     "itemShortName": "電動起子",
+     "printShortName": "電動起子",
+     "price": 1290,
+     "unit": "台",
+     "description": "電動起子，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000007（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m007.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000007",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "台",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m008",
+     "name": "熱風槍",
+     "itemShortName": "熱風槍",
+     "printShortName": "熱風槍",
+     "price": 990,
+     "unit": "台",
+     "description": "熱風槍，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000008（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m008.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000008",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "台",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "台",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "水電材料",
+   "description": "",
+   "items": [
+    {
+     "id": "m009",
+     "name": "PVC水管",
+     "itemShortName": "PVC水管",
+     "printShortName": "PVC水管",
+     "price": 120,
+     "unit": "公尺",
+     "description": "PVC水管，規格自己選，單位：公尺，到店取貨／大量詢價；價格含稅。條碼 4710000000009（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m009.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000009",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "公尺",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m010",
+     "name": "水龍頭",
+     "itemShortName": "水龍頭",
+     "printShortName": "水龍頭",
+     "price": 650,
+     "unit": "個",
+     "description": "水龍頭，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000010（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m010.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000010",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "個",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m011",
+     "name": "電線",
+     "itemShortName": "電線",
+     "printShortName": "電線",
+     "price": 45,
+     "unit": "公尺",
+     "description": "電線，規格自己選，單位：公尺，到店取貨／大量詢價；價格含稅。條碼 4710000000011（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m011.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000011",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "公尺",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "公尺",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m012",
+     "name": "開關插座",
+     "itemShortName": "開關插座",
+     "printShortName": "開關插座",
+     "price": 180,
+     "unit": "個",
+     "description": "開關插座，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000012（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m012.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000012",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "個",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "建材五金",
+   "description": "",
+   "items": [
+    {
+     "id": "m013",
+     "name": "螺絲釘",
+     "itemShortName": "螺絲釘",
+     "printShortName": "螺絲釘",
+     "price": 180,
+     "unit": "公斤",
+     "description": "螺絲釘，規格自己選，單位：公斤，到店取貨／大量詢價；價格含稅。條碼 4710000000013（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m013.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000013",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "公斤",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m014",
+     "name": "膨脹螺絲",
+     "itemShortName": "膨脹螺絲",
+     "printShortName": "膨脹螺絲",
+     "price": 25,
+     "unit": "個",
+     "description": "膨脹螺絲，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000014（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m014.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000014",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "個",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "個",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m015",
+     "name": "鐵釘",
+     "itemShortName": "鐵釘",
+     "printShortName": "鐵釘",
+     "price": 90,
+     "unit": "公斤",
+     "description": "鐵釘，規格自己選，單位：公斤，到店取貨／大量詢價；價格含稅。條碼 4710000000015（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m015.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000015",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "公斤",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "公斤",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m016",
+     "name": "矽利康",
+     "itemShortName": "矽利康",
+     "printShortName": "矽利康",
+     "price": 110,
+     "unit": "支",
+     "description": "矽利康，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000016（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m016.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000016",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "支",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "支",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "安全防護",
+   "description": "",
+   "items": [
+    {
+     "id": "m017",
+     "name": "工作手套",
+     "itemShortName": "工作手套",
+     "printShortName": "工作手套",
+     "price": 120,
+     "unit": "雙",
+     "description": "工作手套，規格自己選，單位：雙，到店取貨／大量詢價；價格含稅。條碼 4710000000017（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m017.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000017",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "雙",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "雙",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "雙",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "雙",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m018",
+     "name": "護目鏡",
+     "itemShortName": "護目鏡",
+     "printShortName": "護目鏡",
+     "price": 150,
+     "unit": "副",
+     "description": "護目鏡，規格自己選，單位：副，到店取貨／大量詢價；價格含稅。條碼 4710000000018（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m018.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000018",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "副",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "副",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "副",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "副",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m019",
+     "name": "安全帽",
+     "itemShortName": "安全帽",
+     "printShortName": "安全帽",
+     "price": 350,
+     "unit": "頂",
+     "description": "安全帽，規格自己選，單位：頂，到店取貨／大量詢價；價格含稅。條碼 4710000000019（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m019.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000019",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "頂",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "頂",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "頂",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "頂",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    },
+    {
+     "id": "m020",
+     "name": "防塵口罩",
+     "itemShortName": "防塵口罩",
+     "printShortName": "防塵口罩",
+     "price": 200,
+     "unit": "盒",
+     "description": "防塵口罩，規格自己選，單位：盒，到店取貨／大量詢價；價格含稅。條碼 4710000000020（條碼待提供正式條碼）。庫存每規格20。",
+     "hoverDescription": "",
+     "image": "images/m020.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "barcode": "4710000000020",
+     "variants": [
+      {
+       "spec": "標準",
+       "unit": "盒",
+       "stock": 20
+      },
+      {
+       "spec": "大",
+       "unit": "盒",
+       "stock": 20
+      },
+      {
+       "spec": "特大",
+       "unit": "盒",
+       "stock": 20
+      },
+      {
+       "spec": "整箱",
+       "unit": "盒",
+       "stock": 20
+      }
+     ],
+     "stock": 80,
+     "customizations": {
+      "sizeChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      },
+      "iceChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "sizeChoice",
+      "sweetChoice",
+      "iceChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "絕緣開關插座",
+   "price": 40,
+   "image": "images/addon-01.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-01.jpg",
+   "barcode": "4710000001001",
+   "stock": 50,
+   "unit": "卷",
+   "description": "絕緣開關插座，單位：卷，價格含稅。"
+  },
+  {
+   "id": "addon-2",
+   "name": "砂紙",
+   "price": 20,
+   "image": "images/addon-02.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-02.jpg",
+   "barcode": "4710000001002",
+   "stock": 50,
+   "unit": "張",
+   "description": "砂紙，單位：張，價格含稅。"
+  },
+  {
+   "id": "addon-3",
+   "name": "鑽頭組",
+   "price": 450,
+   "image": "images/addon-03.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-03.jpg",
+   "barcode": "4710000001003",
+   "stock": 50,
+   "unit": "組",
+   "description": "鑽頭組，單位：組，價格含稅。"
+  },
+  {
+   "id": "addon-4",
+   "name": "充電電池",
+   "price": 800,
+   "image": "images/addon-04.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-04.jpg",
+   "barcode": "4710000001004",
+   "stock": 50,
+   "unit": "顆",
+   "description": "充電電池，單位：顆，價格含稅。"
+  },
+  {
+   "id": "addon-5",
+   "name": "潤滑油",
+   "price": 180,
+   "image": "images/addon-05.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-05.jpg",
+   "barcode": "4710000001005",
+   "stock": 50,
+   "unit": "罐",
+   "description": "潤滑油，單位：罐，價格含稅。"
+  },
+  {
+   "id": "addon-6",
+   "name": "束帶",
+   "price": 90,
+   "image": "images/addon-06.jpg",
+   "isAvailable": true,
+   "img": "./images/addon-06.jpg",
+   "barcode": "4710000001006",
+   "stock": 50,
+   "unit": "包",
+   "description": "束帶，單位：包，價格含稅。"
+  }
+ ],
+ "meta": {
+  "sizeChoice": {
+   "title": "規格",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "顏色",
+   "limit": 1
+  },
+  "iceChoice": {
+   "title": "取貨方式",
+   "limit": 1
+  }
+ },
+ "options": {
+  "sizeChoice": [
+   {
+    "name": "標準",
+    "price": 0
+   },
+   {
+    "name": "大",
+    "price": 20
+   },
+   {
+    "name": "小",
+    "price": 0
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "藍",
+    "price": 0
+   },
+   {
+    "name": "黑",
+    "price": 0
+   },
+   {
+    "name": "紅",
+    "price": 0
+   },
+   {
+    "name": "白",
+    "price": 0
+   }
+  ],
+  "iceChoice": [
+   {
+    "name": "到店取貨",
+    "price": 0
+   },
+   {
+    "name": "門市詢價",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2027-01-02"
+}

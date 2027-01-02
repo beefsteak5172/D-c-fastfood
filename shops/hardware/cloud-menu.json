@@ -1,0 +1,1673 @@
+{
+ "menuVersion": "hardware-20270102-20",
+ "sourceUpdatedAt": "2027-01-02",
+ "generatedAt": "2027-01-02",
+ "note": "五金行價格含稅、稅率0不重複加；正式價格與實拍待提供",
+ "shopName": "五金行",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "手工具",
+   "name": "螺絲起子組",
+   "rawName": "螺絲起子組",
+   "basePrice": 299,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "螺絲起子組，規格自己選，單位：組，到店取貨／大量詢價；價格含稅。條碼 4710000000001（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000001",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "手工具",
+   "name": "活動扳手",
+   "rawName": "活動扳手",
+   "basePrice": 250,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "活動扳手，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000002（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000002",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "手工具",
+   "name": "鋼絲鉗",
+   "rawName": "鋼絲鉗",
+   "basePrice": 220,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鋼絲鉗，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000003（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000003",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "手工具",
+   "name": "捲尺",
+   "rawName": "捲尺",
+   "basePrice": 150,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "捲尺，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000004（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000004",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "電動工具",
+   "name": "充電電鑽",
+   "rawName": "充電電鑽",
+   "basePrice": 2990,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "充電電鑽，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000005（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000005",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "電動工具",
+   "name": "角磨機",
+   "rawName": "角磨機",
+   "basePrice": 1890,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "角磨機，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000006（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000006",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "電動工具",
+   "name": "電動起子",
+   "rawName": "電動起子",
+   "basePrice": 1290,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "電動起子，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000007（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000007",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "電動工具",
+   "name": "熱風槍",
+   "rawName": "熱風槍",
+   "basePrice": 990,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "熱風槍，規格自己選，單位：台，到店取貨／大量詢價；價格含稅。條碼 4710000000008（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000008",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "水電材料",
+   "name": "PVC水管",
+   "rawName": "PVC水管",
+   "basePrice": 120,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "PVC水管，規格自己選，單位：公尺，到店取貨／大量詢價；價格含稅。條碼 4710000000009（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000009",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "水電材料",
+   "name": "水龍頭",
+   "rawName": "水龍頭",
+   "basePrice": 650,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "水龍頭，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000010（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000010",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "水電材料",
+   "name": "電線",
+   "rawName": "電線",
+   "basePrice": 45,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "電線，規格自己選，單位：公尺，到店取貨／大量詢價；價格含稅。條碼 4710000000011（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000011",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "水電材料",
+   "name": "開關插座",
+   "rawName": "開關插座",
+   "basePrice": 180,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "開關插座，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000012（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000012",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "建材五金",
+   "name": "螺絲釘",
+   "rawName": "螺絲釘",
+   "basePrice": 180,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "螺絲釘，規格自己選，單位：公斤，到店取貨／大量詢價；價格含稅。條碼 4710000000013（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000013",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "建材五金",
+   "name": "膨脹螺絲",
+   "rawName": "膨脹螺絲",
+   "basePrice": 25,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "膨脹螺絲，規格自己選，單位：個，到店取貨／大量詢價；價格含稅。條碼 4710000000014（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000014",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "建材五金",
+   "name": "鐵釘",
+   "rawName": "鐵釘",
+   "basePrice": 90,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鐵釘，規格自己選，單位：公斤，到店取貨／大量詢價；價格含稅。條碼 4710000000015（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000015",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "建材五金",
+   "name": "矽利康",
+   "rawName": "矽利康",
+   "basePrice": 110,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "矽利康，規格自己選，單位：支，到店取貨／大量詢價；價格含稅。條碼 4710000000016（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000016",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "安全防護",
+   "name": "工作手套",
+   "rawName": "工作手套",
+   "basePrice": 120,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "工作手套，規格自己選，單位：雙，到店取貨／大量詢價；價格含稅。條碼 4710000000017（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000017",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "安全防護",
+   "name": "護目鏡",
+   "rawName": "護目鏡",
+   "basePrice": 150,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "護目鏡，規格自己選，單位：副，到店取貨／大量詢價；價格含稅。條碼 4710000000018（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000018",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M019",
+   "storeItemId": "m019",
+   "category": "安全防護",
+   "name": "安全帽",
+   "rawName": "安全帽",
+   "basePrice": 350,
+   "image": "m019.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "安全帽，規格自己選，單位：頂，到店取貨／大量詢價；價格含稅。條碼 4710000000019（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000019",
+   "stock": 80,
+   "active": true
+  },
+  {
+   "id": "M020",
+   "storeItemId": "m020",
+   "category": "安全防護",
+   "name": "防塵口罩",
+   "rawName": "防塵口罩",
+   "basePrice": 200,
+   "image": "m020.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "規格",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準",
+       "rawName": "標準",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "大",
+       "rawName": "大",
+       "price": 20,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "小",
+       "rawName": "小",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "顏色",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "藍",
+       "rawName": "藍",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "黑",
+       "rawName": "黑",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "紅",
+       "rawName": "紅",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "白",
+       "rawName": "白",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "防塵口罩，規格自己選，單位：盒，到店取貨／大量詢價；價格含稅。條碼 4710000000020（條碼待提供正式條碼）。庫存每規格20。",
+   "barcode": "4710000000020",
+   "stock": 80,
+   "active": true
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "絕緣開關插座",
+   "price": 40,
+   "image": "addon-01.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "砂紙",
+   "price": 20,
+   "image": "addon-02.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "鑽頭組",
+   "price": 450,
+   "image": "addon-03.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "充電電池",
+   "price": 800,
+   "image": "addon-04.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "潤滑油",
+   "price": 180,
+   "image": "addon-05.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "束帶",
+   "price": 90,
+   "image": "addon-06.jpg",
+   "active": true
+  }
+ ]
+}
