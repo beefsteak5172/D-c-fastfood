@@ -1,0 +1,28 @@
+# 三明治輕食展示版照片來源
+
+- item01 火腿蛋三明治｜File:Australia Dairy Company - Ham and Egg Sandwich.jpg｜City Foodsters｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Australia_Dairy_Company_-_Ham_and_Egg_Sandwich.jpg
+- item02 起司蛋三明治｜File:Dutch cheese & egg with mustardmayo sandwich - KEEK lunchroom 2024-11-28.jpg｜Andy Li｜CC0｜https://commons.wikimedia.org/wiki/File:Dutch_cheese_%26_egg_with_mustardmayo_sandwich_-_KEEK_lunchroom_2024-11-28.jpg
+- item03 培根蛋三明治｜File:Bacon & egg sandwich - Monty's 2026-02-19.jpg｜Andy Li｜CC0｜https://commons.wikimedia.org/wiki/File:Bacon_%26_egg_sandwich_-_Monty%27s_2026-02-19.jpg
+- item04 玉米蔬菜三明治｜File:Corn veg sandwich (2026).jpg｜Gpkp｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Corn_veg_sandwich_(2026).jpg
+- item05 豬排三明治｜File:Katsu sando (37686169334).jpg｜Kent Wang from London, United Kingdom｜CC BY-SA 2.0｜https://commons.wikimedia.org/wiki/File:Katsu_sando_(37686169334).jpg
+- item06 雞排三明治｜File:Fried chicken sandwich.jpg｜Breawycker｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Fried_chicken_sandwich.jpg
+- item07 火雞總匯三明治｜File:Turkey club sandwich and potato chips - Cambridge, MA.jpg｜Daderot｜CC0｜https://commons.wikimedia.org/wiki/File:Turkey_club_sandwich_and_potato_chips_-_Cambridge,_MA.jpg
+- item08 BLT培根生菜番茄三明治｜File:Bacon, Lettuce, Tomato (BLT) sandwich in Brisbane.jpg｜Chris Olszewski｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Bacon,_Lettuce,_Tomato_(BLT)_sandwich_in_Brisbane.jpg
+- item09 鮪魚三明治｜File:Tuna salad sandwich.jpg｜jeffreyw｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Tuna_salad_sandwich.jpg
+- item10 蛋沙拉三明治｜File:Egg Salad Sandwich.jpg｜Kiwima｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Egg_Salad_Sandwich.jpg
+- item11 蔬菜三明治｜File:Vegetable Sandwich 2.jpg｜Ganesh Mohan T｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Vegetable_Sandwich_2.jpg
+- item12 酪梨蛋吐司｜File:Avocado Sandwich, Baton Rouge Dec 2026.jpg｜Paul Lowry｜CC BY 4.0｜https://commons.wikimedia.org/wiki/File:Avocado_Sandwich,_Baton_Rouge_Dec_2026.jpg
+- item13 花生醬香蕉三明治｜File:Peanut butter and banana sandwich on homemade bread - Massachusetts.jpg｜Daderot｜CC0｜https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_sandwich_on_homemade_bread_-_Massachusetts.jpg
+- item14 草莓果醬吐司｜File:Peanut butter and strawberry jam on bread for breakfast, Singapore - 20130428.jpg｜Jacklee｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Peanut_butter_and_strawberry_jam_on_bread_for_breakfast,_Singapore_-_20130428.jpg
+- item15 巧克力醬三明治｜File:Nutella sandwich.jpg｜Alexis Lamster｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Nutella_sandwich.jpg
+- item16 蜂蜜奶油厚吐司｜File:Honey Butter Toast with Sea Salt - Ikigai Coffee 2025-02-23.jpg｜Andy Li｜CC0｜https://commons.wikimedia.org/wiki/File:Honey_Butter_Toast_with_Sea_Salt_-_Ikigai_Coffee_2025-02-23.jpg
+- item17 肉鬆麵包｜File:Pork floss bun.jpg｜ProjectManhattan｜CC BY-SA 3.0｜https://commons.wikimedia.org/wiki/File:Pork_floss_bun.jpg
+- item18 小黃瓜起司三明治｜File:Sandwich with cucumber and cheese.jpg｜Flygklubben｜CC BY-SA 4.0｜https://commons.wikimedia.org/wiki/File:Sandwich_with_cucumber_and_cheese.jpg
+- item19 烤起司三明治｜File:Grilled cheese sandwich.jpg｜Maggie Hoffman｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich.jpg
+- item20 南瓜起司三明治｜File:Pumpkin Cheddar Breakfast Sandwich - New Orleans.jpg｜Stephanie｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Pumpkin_Cheddar_Breakfast_Sandwich_-_New_Orleans.jpg
+- addon1 荷包蛋｜File:Fried egg cooking in a pan.jpg｜Own work (see source page)｜CC BY-SA 3.0｜https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg
+- addon2 起司片｜File:Processed cheese slices.jpg｜see source page｜Public domain｜https://commons.wikimedia.org/wiki/File:Processed_cheese_slices.jpg
+- addon3 火腿片｜File:Sliced cooked ham.jpg｜Anna.Massini｜CC BY 4.0｜https://commons.wikimedia.org/wiki/File:Sliced_cooked_ham.jpg
+- addon4 培根｜File:Bacon strips.jpg｜Didriks from Cambridge, MA, USA｜CC BY 2.0｜https://commons.wikimedia.org/wiki/File:Bacon_strips.jpg
+- addon5 生菜番茄沙拉｜File:Lettuce, Tomato and Onion Salad - Traditional Side Dish for Argentine Asado.png｜Horacio Cambeiro｜CC BY-SA 3.0｜https://commons.wikimedia.org/wiki/File:Lettuce,_Tomato_and_Onion_Salad_-_Traditional_Side_Dish_for_Argentine_Asado.png
+- addon6 薯條小份｜File:French Fries.JPG｜StockSnap｜CC0｜https://commons.wikimedia.org/wiki/File:French_Fries.JPG
