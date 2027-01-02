@@ -1,0 +1,1533 @@
+{
+ "menuVersion": "flower-20270102-20-fixed2",
+ "sourceUpdatedAt": "2027-01-02",
+ "generatedAt": "2027-01-02",
+ "note": "花好日價格含稅、不另加稅；正式價格與實拍待提供",
+ "shopName": "花好日",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "m001",
+   "category": "節慶花束",
+   "name": "玫瑰花束十一朵",
+   "rawName": "玫瑰花束十一朵",
+   "basePrice": 1280,
+   "image": "m001.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮紅玫瑰熱情浪漫，包裝精緻大方，一心一意寓意。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M002",
+   "storeItemId": "m002",
+   "category": "節慶花束",
+   "name": "玫瑰花束二十一朵",
+   "rawName": "玫瑰花束二十一朵",
+   "basePrice": 2080,
+   "image": "m002.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮紅玫瑰熱情浪漫，包裝精緻大方，愛意濃烈表達。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M003",
+   "storeItemId": "m003",
+   "category": "節慶花束",
+   "name": "玫瑰花束九十九朵",
+   "rawName": "玫瑰花束九十九朵",
+   "basePrice": 6780,
+   "image": "m003.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮紅玫瑰熱情浪漫，包裝精緻大方，求婚告白震撼。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M004",
+   "storeItemId": "m004",
+   "category": "節慶花束",
+   "name": "玫瑰花束彩虹玫瑰花束十一朵",
+   "rawName": "玫瑰花束彩虹玫瑰花束十一朵",
+   "basePrice": 1880,
+   "image": "m004.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "彩虹玫瑰繽紛色彩，包裝精緻大方，吸睛浪漫。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M005",
+   "storeItemId": "m005",
+   "category": "盆花盆栽",
+   "name": "蘭花盆栽單株款",
+   "rawName": "蘭花盆栽單株款",
+   "basePrice": 1680,
+   "image": "m005.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "蝴蝶蘭高雅大方，開幕祝賀體面，桌面擺設優雅。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M006",
+   "storeItemId": "m006",
+   "category": "盆花盆栽",
+   "name": "蘭花盆栽三株組盆",
+   "rawName": "蘭花盆栽三株組盆",
+   "basePrice": 3480,
+   "image": "m006.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "蝴蝶蘭高雅大方，開幕祝賀體面，開幕送禮大方。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M007",
+   "storeItemId": "m007",
+   "category": "盆花盆栽",
+   "name": "蘭花盆栽五株組盆",
+   "rawName": "蘭花盆栽五株組盆",
+   "basePrice": 5180,
+   "image": "m007.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "蝴蝶蘭高雅大方，開幕祝賀體面，重要場合氣派。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M008",
+   "storeItemId": "m008",
+   "category": "盆花盆栽",
+   "name": "蘭花盆栽高盆組盆款",
+   "rawName": "蘭花盆栽高盆組盆款",
+   "basePrice": 2580,
+   "image": "m008.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "蝴蝶蘭高雅大方，開幕祝賀體面，開幕喬遷招財寓意。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M009",
+   "storeItemId": "m009",
+   "category": "乾燥花永生花",
+   "name": "乾燥花束小束款",
+   "rawName": "乾燥花束小束款",
+   "basePrice": 780,
+   "image": "m009.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "乾燥花材保存長久，復古文青風格，桌面擺設療癒。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M010",
+   "storeItemId": "m010",
+   "category": "乾燥花永生花",
+   "name": "乾燥花束大束款",
+   "rawName": "乾燥花束大束款",
+   "basePrice": 1280,
+   "image": "m010.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "乾燥花材保存長久，復古文青風格，拍照道具吸睛。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M011",
+   "storeItemId": "m011",
+   "category": "乾燥花永生花",
+   "name": "乾燥花束混搭棉花款",
+   "rawName": "乾燥花束混搭棉花款",
+   "basePrice": 980,
+   "image": "m011.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "乾燥花材保存長久，復古文青風格，柔軟溫馨質感。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M012",
+   "storeItemId": "m012",
+   "category": "乾燥花永生花",
+   "name": "乾燥花束附花瓶款",
+   "rawName": "乾燥花束附花瓶款",
+   "basePrice": 1980,
+   "image": "m012.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "乾燥花材保存長久，附花瓶擺設方便，復古文青風格。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M013",
+   "storeItemId": "m013",
+   "category": "婚禮花藝",
+   "name": "新娘捧花圓形捧花",
+   "rawName": "新娘捧花圓形捧花",
+   "basePrice": 2880,
+   "image": "m013.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "依禮服配色設計，拍照上鏡優雅，經典百搭造型。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M014",
+   "storeItemId": "m014",
+   "category": "婚禮花藝",
+   "name": "新娘捧花瀑布捧花",
+   "rawName": "新娘捧花瀑布捧花",
+   "basePrice": 3680,
+   "image": "m014.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "依禮服配色設計，拍照上鏡優雅，垂墜優雅氣派。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M015",
+   "storeItemId": "m015",
+   "category": "婚禮花藝",
+   "name": "新娘捧花乾燥花捧花",
+   "rawName": "新娘捧花乾燥花捧花",
+   "basePrice": 2280,
+   "image": "m015.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "依禮服配色設計，拍照上鏡優雅，保存紀念長久。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M016",
+   "storeItemId": "m016",
+   "category": "婚禮花藝",
+   "name": "新娘捧花附花冠套組",
+   "rawName": "新娘捧花附花冠套組",
+   "basePrice": 4380,
+   "image": "m016.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "依禮服配色設計，拍照上鏡優雅，戶外婚禮仙氣造型。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M017",
+   "storeItemId": "m017",
+   "category": "開幕祝賀",
+   "name": "開幕花籃單座",
+   "rawName": "開幕花籃單座",
+   "basePrice": 2680,
+   "image": "m017.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮花豐盛喜氣，開幕祝賀體面大方，基本祝賀花籃。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M018",
+   "storeItemId": "m018",
+   "category": "開幕祝賀",
+   "name": "開幕花籃一對",
+   "rawName": "開幕花籃一對",
+   "basePrice": 5080,
+   "image": "m018.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮花豐盛喜氣，開幕祝賀體面大方，成雙成對氣派。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M019",
+   "storeItemId": "m019",
+   "category": "開幕祝賀",
+   "name": "開幕花籃高架花籃",
+   "rawName": "開幕花籃高架花籃",
+   "basePrice": 3880,
+   "image": "m019.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "鮮花豐盛喜氣，開幕祝賀體面大方，醒目吸睛展示。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  },
+  {
+   "id": "M020",
+   "storeItemId": "m020",
+   "category": "開幕祝賀",
+   "name": "祝賀盆花基本款",
+   "rawName": "祝賀盆花基本款",
+   "basePrice": 1980,
+   "image": "m020.jpg",
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "sizeChoice",
+     "title": "花束尺寸",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "Z1",
+       "name": "標準尺寸",
+       "rawName": "標準尺寸",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "Z2",
+       "name": "加大尺寸",
+       "rawName": "加大尺寸",
+       "price": 500,
+       "active": true
+      },
+      {
+       "id": "Z3",
+       "name": "精緻小束",
+       "rawName": "精緻小束",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "卡片服務",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "不附卡片",
+       "rawName": "不附卡片",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "附手寫卡片",
+       "rawName": "附手寫卡片",
+       "price": 50,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "附精美賀卡",
+       "rawName": "附精美賀卡",
+       "price": 100,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "info": "盆花保存較久，店面擺設美觀，開幕祝賀適用。 價格含稅、不另加稅。",
+   "barcode": "",
+   "stock": 0,
+   "active": true
+  }
+ ],
+ "addons": [
+  {
+   "id": "addon-1",
+   "name": "手寫卡片服務",
+   "price": 50,
+   "image": "addon-01.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-2",
+   "name": "精美賀卡加購",
+   "price": 100,
+   "image": "addon-02.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-3",
+   "name": "花瓶加購",
+   "price": 350,
+   "image": "addon-03.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-4",
+   "name": "緞帶包裝升級",
+   "price": 120,
+   "image": "addon-04.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-5",
+   "name": "氣球加購",
+   "price": 180,
+   "image": "addon-05.jpg",
+   "active": true
+  },
+  {
+   "id": "addon-6",
+   "name": "巧克力禮盒",
+   "price": 420,
+   "image": "addon-06.jpg",
+   "active": true
+  }
+ ]
+}

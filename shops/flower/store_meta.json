@@ -1,0 +1,38 @@
+{
+ "shopName": "花好日",
+ "englishName": "FLOWER",
+ "slogan": "花束、盆花與祝賀花禮，尺寸卡片自己選，到店取貨。",
+ "intro": "節慶花束、盆花盆栽、乾燥花永生花、婚禮花藝與開幕祝賀花禮。",
+ "hours": "待提供",
+ "closedDays": "待提供",
+ "address": "待提供",
+ "phone": "待提供",
+ "mapUrl": "待提供",
+ "area": "待提供",
+ "city": "待提供",
+ "orderTypes": [
+  "到店取貨",
+  "配送"
+ ],
+ "delivery": true,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "待提供",
+ "paperWidth": "80mm",
+ "colors": {
+  "bg": "#FFFFFF",
+  "primary": "#C2410C",
+  "accent": "#FDE68A"
+ },
+ "tables": [],
+ "lastOrderTime": "待提供",
+ "invoice": "關閉（統編待提供，不開發票）",
+ "tax": "價格含稅、不另加稅",
+ "taxId": "待提供",
+ "ports": {
+  "print": 8874,
+  "boards": 9008
+ }
+}
